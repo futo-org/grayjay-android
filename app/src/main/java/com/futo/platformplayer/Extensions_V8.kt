@@ -316,6 +316,24 @@ fun <T: V8Value> V8ValuePromise.toV8ValueAsync(plugin: V8Plugin): V8Deferred<T> 
             }
         });
     }
+    val settled = plugin.busy {
+        if(promise.isPending)
+            return@busy false;
+        try {
+            if(promise.isFulfilled)
+                underlyingDef.complete(promise.getResult<V8Value>().retainPromiseResult() as T);
+            else {
+                val exceptionFound = promise.getResult<V8Value>().toException(plugin.config);
+                underlyingDef.completeExceptionally(CancellationException(exceptionFound.message, exceptionFound));
+            }
+        }
+        catch(ex: Throwable) {
+            underlyingDef.completeExceptionally(ex);
+        }
+        return@busy true;
+    }
+    if(settled)
+        return def;
     plugin.registerPromise(promise) {
         if(def.isActive)
             def.cancel("Cancelled by system");
