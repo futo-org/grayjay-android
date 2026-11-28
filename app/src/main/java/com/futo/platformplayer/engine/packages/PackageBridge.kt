@@ -103,6 +103,7 @@ class PackageBridge : V8Package {
             add("ReloadRequiredException");
             add("HttpBatchClient");
             add("Async");
+            add("AsyncHttp");
             add("UMPSource");
             if (isWidevineSupported()) {
                 add("HLSWidevineSource");
