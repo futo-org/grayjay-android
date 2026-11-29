@@ -1,0 +1,26 @@
+#version 310 es
+precision highp float;
+precision highp int;
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(std430, binding = 0) writeonly buffer InputBuffer { float values[]; };
+uniform highp sampler2D uFrame;
+uniform ivec2 uSourceSize;
+uniform ivec2 uTensorSize;
+
+int reflectIndex(int value, int length) {
+    if (length <= 1) return 0;
+    int period = 2 * (length - 1);
+    int index = value % period;
+    return index < length ? index : period - index;
+}
+
+void main() {
+    ivec2 pixel = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(pixel, uTensorSize))) return;
+    ivec2 source = ivec2(reflectIndex(pixel.x, uSourceSize.x), reflectIndex(pixel.y, uSourceSize.y));
+    vec3 rgb = texelFetch(uFrame, ivec2(source.x, uSourceSize.y - 1 - source.y), 0).rgb;
+    int index = (pixel.y * uTensorSize.x + pixel.x) * 3;
+    values[index] = rgb.r;
+    values[index + 1] = rgb.g;
+    values[index + 2] = rgb.b;
+}

@@ -736,7 +736,10 @@ class StatePlayer {
                     .setPrioritizeTimeOverSizeThresholds(true)
                     .build())
             .setVideoScalingMode(C.VIDEO_SCALING_MODE_SCALE_TO_FIT)
-            .build();
+            .build().apply {
+                // Media3 requires this before prepare() to allow effects to be toggled during playback.
+                setVideoEffects(emptyList())
+            };
     }
 
     fun dispose(){

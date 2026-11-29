@@ -1,0 +1,31 @@
+{
+  "name": "QuickSRNet Small 2x",
+  "license": "BSD-3-Clause",
+  "checkpointUrl": "https://github.com/quic/aimet-model-zoo/releases/download/phase_2_january_artifacts/quicksrnet_small_2x_checkpoint_float32.pth.tar",
+  "checkpointSha256": "d95d70f1d2366cb9c28d99f8c7aa5bb07e1ffeaf5d7e30d9c66ab0fa28c6d0f8",
+  "templateSha256": "5354f029d5d1033e667bb5ab1a08bbb3ae06dc55b3220f183beeadef28ad7e8a",
+  "sha256": "603699c75fe25beef671070e24e90df3fe0f45c3cfe0104909cbb01decfccf02",
+  "inputShape": [
+    1,
+    128,
+    128,
+    3
+  ],
+  "outputShape": [
+    1,
+    256,
+    256,
+    3
+  ],
+  "dtype": "float32",
+  "layout": "NHWC",
+  "range": [
+    0,
+    1
+  ],
+  "exportScript": "tools/upscaler/export_small_2x.py",
+  "validation": {
+    "samples": 4,
+    "maxAbsoluteErrorAgainstTorch": 1.7881393432617188e-06
+  }
+}
