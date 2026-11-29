@@ -1,0 +1,50 @@
+{
+  "model": "deh264",
+  "scale": 1,
+  "sourceHashes": {
+    "span.pth": "59d96e844503a93303cbd780ba083d68049745b5307cb90bb3c05aad8180bb49",
+    "deh264.safetensors": "e647896a282e71661d1f155c488be35c4349f96584fc74389a06fc1ea4822431",
+    "span_arch.py": "9ff5a8d5b570877a5cdb09e0ca31c9313b2a07177fb63d91d1c02d05c3118cd1",
+    "rtmosr.py": "fe77c57010de99e4ab317d5cacac60305363d03f693de8a852017a3738a84646"
+  },
+  "validation": [
+    {
+      "width": 32,
+      "height": 24,
+      "maxError": 1.2293457984924316e-06
+    },
+    {
+      "width": 35,
+      "height": 27,
+      "maxError": 8.344650268554688e-07
+    }
+  ],
+  "models": [
+    {
+      "file": "deh264-128x128.tflite",
+      "width": 128,
+      "height": 128,
+      "sha256": "efd74ddf26239981fea2a3bb3c8fc788dd7896ace80f00d5ef0162c4da52de54",
+      "bytes": 1028012
+    },
+    {
+      "file": "deh264-640x360.tflite",
+      "width": 640,
+      "height": 360,
+      "sha256": "0ac9b3a34828f333a4d842e7637fdb66b6609934b893baee0f14a450591bac7a",
+      "bytes": 1028012
+    },
+    {
+      "file": "deh264-854x480.tflite",
+      "width": 854,
+      "height": 480,
+      "sha256": "5b2e56fa96ac86e230d30d235bffadc3dde64c7d65a33e91d6559849ac686b5a",
+      "bytes": 1028480
+    }
+  ],
+  "author": "TNTwise",
+  "license": "CC-BY-4.0",
+  "source": "https://github.com/TNTwise/Models/releases/tag/DeH264_V1_Batch",
+  "architecture": "RTMoSR Light, Rewaifu, MIT",
+  "pipeline": "Reflect pad to multiples of 8, native 1x restoration, crop to source, FSR 1.0 screen output"
+}

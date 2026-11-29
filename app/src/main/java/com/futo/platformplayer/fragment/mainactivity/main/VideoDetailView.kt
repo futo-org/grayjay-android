@@ -161,6 +161,7 @@ import com.futo.platformplayer.views.overlays.QueueEditorOverlay
 import com.futo.platformplayer.views.overlays.RepliesOverlay
 import com.futo.platformplayer.views.overlays.WebviewOverlay
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuButtonList
+import com.futo.platformplayer.upscaler.UpscalerMenu
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuGroup
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuItem
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuOverlay
@@ -2733,7 +2734,8 @@ class VideoDetailView : ConstraintLayout {
                             SlideUpMenuItem(this.context, R.drawable.ic_edit, it.name, "", tag = it,
                                 call = { handleSelectSubtitleTrack(it) })
                         }.toList().toTypedArray())
-            else null);
+            else null,
+            if (!_isCasting) UpscalerMenu(context, _player.upscaler) else null);
     }
 
     private fun updateQueueState() {
@@ -2999,12 +3001,12 @@ class VideoDetailView : ConstraintLayout {
     private fun setCastEnabled(isCasting: Boolean) {
         Logger.i(TAG, "setCastEnabled(isCasting=$isCasting)")
 
-        video?.let { updateQualitySourcesOverlay(it, videoLocal); };
-
         val changed = _isCasting != isCasting;
         _isCasting = isCasting;
+        video?.let { updateQualitySourcesOverlay(it, videoLocal); };
 
         if(isCasting) {
+            _player.upscaler.setEnabled(false)
             setFullscreen(false);
             _player.stopAndReleaseSabrSession();
             _player.hideControls(false);

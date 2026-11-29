@@ -58,6 +58,9 @@ import com.futo.platformplayer.views.behavior.GestureControlView
 import com.futo.platformplayer.views.others.ProgressBar
 import com.futo.platformplayer.views.video.thumbnails.ISeekThumbnailProvider
 import com.futo.platformplayer.views.video.thumbnails.SeekThumbnailLoader
+import com.futo.platformplayer.views.video.controls.PlayerActionBar
+import com.futo.platformplayer.upscaler.PlayerUpscaler
+import com.futo.platformplayer.upscaler.UpscalerToggleButton
 import com.futo.platformplayer.withMaxSizePx
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -86,6 +89,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
 
     val videoControls: PlayerControlView;
     private val _videoControls_fullscreen: PlayerControlView;
+    private val _actions: PlayerActionBar
+    private val _actionsFullscreen: PlayerActionBar
     val background: FrameLayout;
     private val _layoutControls: FrameLayout;
     val gestureControl: GestureControlView;
@@ -153,6 +158,9 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
     private var _desiredResizeModePortrait: Int = AspectRatioFrameLayout.RESIZE_MODE_FIT
 
     private val _seekThumbnails = SeekThumbnailLoader();
+
+    @UnstableApi
+    val upscaler = PlayerUpscaler(context)
 
     //Events
     val onMinimize = Event1<FutoVideoPlayer>();
@@ -222,6 +230,14 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         _control_duration_fullscreen = _videoControls_fullscreen.findViewById(R.id.text_duration);
         _control_pause_fullscreen = _videoControls_fullscreen.findViewById(R.id.button_pause);
 
+        videoControls.findViewById<UpscalerToggleButton>(R.id.button_upscale).bind(upscaler)
+        _videoControls_fullscreen.findViewById<UpscalerToggleButton>(R.id.button_upscale).bind(upscaler)
+        _actions = videoControls.findViewById(R.id.button_container)
+        _actionsFullscreen = _videoControls_fullscreen.findViewById(R.id.button_container)
+        _actions.bind(upscaler)
+        _actionsFullscreen.bind(upscaler)
+
+
         _loaderGame = findViewById(R.id.loader_overlay)
         _loaderGame.visibility = View.GONE
         loaderGameVisibilityChanged.emit(false)
@@ -235,9 +251,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
             }
         }
 
-        val castVisibility = if (Settings.instance.casting.enabled) View.VISIBLE else View.GONE
-        _control_cast.visibility = castVisibility
-        _control_cast_fullscreen.visibility = castVisibility
+        _actions.setAvailable(R.id.button_cast, Settings.instance.casting.enabled)
+        _actionsFullscreen.setAvailable(R.id.button_cast, Settings.instance.casting.enabled)
 
         _buttonPrevious.setOnClickListener { onPrevious.emit() };
         _buttonNext.setOnClickListener { onNext.emit() };
@@ -297,6 +312,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         background = findViewById(R.id.layout_controls_background);
         _layoutControls = findViewById(R.id.layout_controls);
         gestureControl = findViewById(R.id.gesture_control);
+        _actions.onInteraction = { gestureControl.restartHideJob() }
+        _actionsFullscreen.onInteraction = { gestureControl.restartHideJob() }
 
         gestureControl.setupTouchArea(_layoutControls, background);
         gestureControl.onSpeedHoldStart.subscribe {
@@ -360,6 +377,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
             _videoView.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_ZOOM;
             val player = StatePlayer.instance.getPlayerOrCreate(context);
             changePlayer(player);
+            upscaler.attach(player.player)
 
             videoControls.player = player.player;
             _videoControls_fullscreen.player = player.player;
@@ -386,8 +404,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
             result
         } else false;
 
-        if (!attrShowSettings)
-            _control_videosettings.visibility = View.GONE;
+        _actions.setAvailable(R.id.button_settings, attrShowSettings)
         if (!attrShowFullScreen)
             _control_fullscreen.visibility = View.GONE;
         if (!attrShowMinimize)
@@ -521,6 +538,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         }
 
         updateLoopVideoUI();
+        updateRotateLock();
 
         if(!isInEditMode) {
             gestureControl.hideControls();
@@ -528,6 +546,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
     }
 
     private fun updateAutoplayButton() {
+        updateActionToggle(R.id.button_autoplay, StatePlayer.instance.autoplay)
         _control_autoplay.setColorFilter(ContextCompat.getColor(context, if (StatePlayer.instance.autoplay) com.futo.futopay.R.color.primary else R.color.white))
         _control_autoplay_fullscreen.setColorFilter(ContextCompat.getColor(context, if (StatePlayer.instance.autoplay) com.futo.futopay.R.color.primary else R.color.white))
     }
@@ -607,8 +626,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
     }
 
     fun setLoopVisible(visible: Boolean) {
-        _control_loop.visibility = if (visible) View.VISIBLE else View.GONE;
-        _control_loop_fullscreen.visibility = if (visible) View.VISIBLE else View.GONE;
+        _actions.setAvailable(R.id.button_loop, visible)
+        _actionsFullscreen.setAvailable(R.id.button_loop, visible)
         if (StatePlayer.instance.loopVideo && !visible)
             StatePlayer.instance.loopVideo = false
     }
@@ -617,7 +636,21 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         gestureControl.stopAllGestures();
     }
 
+    @OptIn(UnstableApi::class)
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        upscaler.attach(exoPlayer?.player)
+    }
+
+    @OptIn(UnstableApi::class)
+    override fun onDetachedFromWindow() {
+        upscaler.detach()
+        super.onDetachedFromWindow()
+    }
+
+    @OptIn(UnstableApi::class)
     fun attachPlayer() {
+        upscaler.attach(exoPlayer?.player)
         exoPlayer?.attach(_videoView, PLAYER_STATE_NAME);
     }
 
@@ -809,6 +842,11 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         }
     }
 
+    private fun updateActionToggle(id: Int, active: Boolean) {
+        _actions.setActive(id, active)
+        _actionsFullscreen.setActive(id, active)
+    }
+
     //Sizing
     @OptIn(UnstableApi::class)
     fun fitHeight(videoSize: VideoSize? = null) {
@@ -898,8 +936,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
     }
 
     fun updateRotateLock() {
-        _control_rotate_lock.visibility = View.VISIBLE;
-        _control_rotate_lock_fullscreen.visibility = View.VISIBLE;
+        updateActionToggle(R.id.button_rotate_lock, StatePlayer.instance.rotationLock)
 
         if(StatePlayer.instance.rotationLock) {
             _control_rotate_lock_fullscreen.setImageResource(R.drawable.ic_screen_lock_rotation_active);
@@ -911,6 +948,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         }
     }
     fun updateLoopVideoUI() {
+        updateActionToggle(R.id.button_loop, StatePlayer.instance.loopVideo)
         if(StatePlayer.instance.loopVideo) {
             _control_loop.setImageResource(R.drawable.ic_repeat_one_active);
             _control_loop_fullscreen.setImageResource(R.drawable.ic_repeat_one_active);

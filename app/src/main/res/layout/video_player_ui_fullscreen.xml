@@ -52,11 +52,15 @@
         app:layout_constraintLeft_toRightOf="@id/button_minimize"
         app:layout_constraintRight_toLeftOf="@id/button_container" />
 
-    <LinearLayout
+    <com.futo.platformplayer.views.video.controls.PlayerActionBar
         android:id="@+id/button_container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintHorizontal_bias="1"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/button_minimize"
         app:layout_constraintRight_toRightOf="parent">
         <ImageButton
             android:id="@+id/button_autoplay"
@@ -94,6 +98,16 @@
             android:clickable="true"
             android:padding="12dp"
             app:srcCompat="@drawable/ic_repeat_one" />
+        <com.futo.platformplayer.upscaler.UpscalerToggleButton
+            android:id="@+id/button_upscale"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:contentDescription="@string/upscaler_enable"
+            android:scaleType="fitCenter"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="12dp"
+            app:srcCompat="@drawable/ic_upscale" />
         <ImageButton
             android:id="@+id/button_settings"
             android:layout_width="50dp"
@@ -103,7 +117,17 @@
             android:clickable="true"
             android:padding="12dp"
             app:srcCompat="@drawable/ic_settings" />
-    </LinearLayout>
+        <ImageButton
+            android:id="@+id/button_player_actions_more"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/player_actions_more"
+            app:srcCompat="@drawable/ic_more" />
+    </com.futo.platformplayer.views.video.controls.PlayerActionBar>
 
     <ImageButton
         android:id="@+id/button_previous"

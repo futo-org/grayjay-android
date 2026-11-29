@@ -40,6 +40,7 @@ protobuf {
 android {
     namespace 'com.futo.platformplayer'
     compileSdk 36
+    ndkVersion '27.3.13750724'
     flavorDimensions "buildType"
     productFlavors {
         stable {
@@ -103,8 +104,21 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_static'
+            }
+        }
+
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/upscaler/CMakeLists.txt')
+            version '3.22.1'
         }
     }
 
@@ -146,6 +160,7 @@ android {
     }
     packagingOptions {
         jniLibs.useLegacyPackaging = true
+        dex.useLegacyPackaging = true
     }
     sourceSets {
         main {
@@ -194,9 +209,14 @@ dependencies {
     implementation 'androidx.media3:media3-exoplayer-rtsp:1.9.0'
     implementation 'androidx.media3:media3-exoplayer-smoothstreaming:1.9.0'
     implementation 'androidx.media3:media3-transformer:1.9.0'
+    implementation 'androidx.media3:media3-effect:1.9.0'
     implementation 'androidx.navigation:navigation-fragment-ktx:2.9.6'
     implementation 'androidx.navigation:navigation-ui-ktx:2.9.6'
     implementation 'androidx.media:media:1.7.1'
+
+    //Upscaling
+    runtimeOnly 'com.google.ai.edge.litert:litert:2.3.0'
+    runtimeOnly 'com.google.ai.edge.litert:litert-gpu:2.3.0'
 
     //Other
     implementation 'org.jsoup:jsoup:1.21.2'
