@@ -137,6 +137,11 @@ class StatePlugins {
             if (config.version <= c.version) {
                 return@withContext null;
             }
+            if (!config.isSupportedByApp()) {
+                Logger.w(TAG, "Update for '${c.name}' (${config.version}) requires app version ${config.getRequiredAppVersion()}, current ${SourcePluginConfig.getAppVersion()}. Keeping ${c.version}.");
+                notifyAppUpdateRequired(c, config);
+                return@withContext null;
+            }
 
             Logger.i(TAG, "Update is available (config.version=${config.version}, source.config.version=${c.version}).");
             return@withContext config;
@@ -145,6 +150,27 @@ class StatePlugins {
             return@withContext null;
         }
     }
+    private fun notifyAppUpdateRequired(installed: SourcePluginConfig, update: SourcePluginConfig) {
+        StateAnnouncement.instance.registerAnnouncement(
+            "PluginNeedsAppUpdate_${installed.id}_${update.version}",
+            "${installed.name} update needs a newer Grayjay",
+            "Version ${update.version} of ${installed.name} requires a newer version of Grayjay. You are keeping version ${installed.version} until Grayjay is updated.",
+            AnnouncementType.SESSION,
+            null,
+            null,
+            "Update Grayjay",
+            {
+                val context = StateApp.instance.contextOrNull;
+                if (context != null)
+                    StateApp.instance.scopeOrNull?.launch(Dispatchers.IO) {
+                        StateUpdate.instance.checkForUpdates(context, true);
+                    }
+            });
+    }
+    fun getAppUpdateRequiredMessage(config: SourcePluginConfig): String {
+        return "${config.name} version ${config.version} requires a newer version of Grayjay (build ${config.getRequiredAppVersion()} or newer, you have ${SourcePluginConfig.getAppVersion()}). Please update Grayjay first.";
+    }
+
     fun hasUpdateAvailable(c: SourcePluginConfig): Boolean {
         val updatesAvailableMap = _updatesAvailableMap
         synchronized(updatesAvailableMap) {
@@ -400,6 +426,13 @@ class StatePlugins {
         if (script.isEmpty())
             throw IllegalStateException("script empty");
 
+        if (!config.isSupportedByApp()) {
+            UIDialogs.showDialogOk(context, R.drawable.ic_error, getAppUpdateRequiredMessage(config)) {
+                handler?.invoke(false);
+            }
+            return;
+        }
+
         fun doInstall(reinstall: Boolean) {
             UIDialogs.showDialogProgress(context) {
                 it.setText("Downloading script...");
@@ -496,6 +529,10 @@ class StatePlugins {
     }
 
     fun installPluginBackground(context: Context, scope: CoroutineScope, config: SourcePluginConfig, script: String, onProgress: (text: String, progress: Double)->Unit, onConcluded: (ex: Throwable?)->Unit) {
+        if (!config.isSupportedByApp()) {
+            onConcluded(IllegalStateException(getAppUpdateRequiredMessage(config)));
+            return;
+        }
         scope.launch(Dispatchers.IO) {
             whileUpdating(config.id) {
                 withContext(Dispatchers.Main) {
@@ -570,6 +607,8 @@ class StatePlugins {
         try {
             if(config.id == StateDeveloper.DEV_ID)
                 throw IllegalStateException("Attempted to make developer plugin persistent, this is not allowed");
+            if(!config.isSupportedByApp())
+                throw IllegalStateException(getAppUpdateRequiredMessage(config));
 
             if(!config.scriptSignature.isNullOrBlank()) {
                 val isValid = config.validate(script);

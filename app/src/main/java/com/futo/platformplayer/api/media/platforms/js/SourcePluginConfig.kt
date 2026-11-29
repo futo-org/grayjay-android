@@ -1,6 +1,7 @@
 package com.futo.platformplayer.api.media.platforms.js
 
 import android.net.Uri
+import com.futo.platformplayer.BuildConfig
 import com.futo.platformplayer.SignatureProvider
 import com.futo.platformplayer.api.media.Serializer
 import com.futo.platformplayer.engine.IV8PluginConfig
@@ -55,7 +56,8 @@ class SourcePluginConfig(
     var allowAllHttpHeaderAccess: Boolean = false,
     var maxDownloadParallelism: Int = 0,
     var reduceFunctionsInLimitedVersion: Boolean = false,
-    var changelog: HashMap<String, List<String>>? = null
+    var changelog: HashMap<String, List<String>>? = null,
+    var minAppVersion: HashMap<String, Int>? = null
 ) : IV8PluginConfig {
 
     val absoluteIconUrl: String? get() = resolveAbsoluteUrl(iconUrl, sourceUrl);
@@ -137,6 +139,12 @@ class SourcePluginConfig(
         return true;
     }
 
+    fun getRequiredAppVersion(): Int? = minAppVersion?.get(APP_PLATFORM);
+    fun isSupportedByApp(appVersion: Int = getAppVersion()): Boolean {
+        val required = getRequiredAppVersion() ?: return true;
+        return appVersion >= required;
+    }
+
     fun getWarnings(scriptToCheck: String? = null) : List<Pair<String,String>> {
         val list = mutableListOf<Pair<String,String>>();
 
@@ -216,6 +224,9 @@ class SourcePluginConfig(
     }
 
     companion object {
+        const val APP_PLATFORM = "android";
+        fun getAppVersion(): Int = if(BuildConfig.VERSION_CODE == 1) Int.MAX_VALUE else BuildConfig.VERSION_CODE;
+
         fun fromJson(json: String, sourceUrl: String? = null): SourcePluginConfig {
             val obj = Serializer.json.decodeFromString<SourcePluginConfig>(json);
             if(obj.sourceUrl == null)

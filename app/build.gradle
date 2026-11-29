@@ -16,6 +16,48 @@ ext {
 println("Version Name: $gitVersionName")
 println("Version Code: $gitVersionCode")
 
+def getPluginCheckAppVersion() {
+    def name = gitVersionName?.toString()
+    if (name == null)
+        return null
+    if (name.isInteger())
+        return name.toInteger()
+    def match = name =~ /^(\d+)-\d+-g[0-9a-f]+/
+    if (match.find())
+        return match.group(1).toInteger() + 1
+    return null
+}
+
+def checkBundledPluginVersions(String flavorName) {
+    def appVersion = getPluginCheckAppVersion()
+    if (appVersion == null) {
+        println("Skipping bundled plugin version check, no release tag found ($gitVersionName)")
+        return
+    }
+    def dirs = [file("src/main/assets/sources"), file("src/$flavorName/assets/sources")].findAll { it.exists() }
+    def incompatible = []
+    dirs.each { dir ->
+        dir.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+            if (!f.name.endsWith(".json"))
+                return
+            def text = f.getText("UTF-8")
+            if (!text.contains("minAppVersion"))
+                return
+            def json
+            try {
+                json = new groovy.json.JsonSlurper().setType(groovy.json.JsonParserType.LAX).parseText(text)
+            } catch (Exception ex) {
+                throw new GradleException("Could not parse bundled plugin config ${f} to check minAppVersion: ${ex.message}")
+            }
+            def required = (json instanceof Map && json.minAppVersion instanceof Map) ? json.minAppVersion.android : null
+            if (required != null && (required as int) > appVersion)
+                incompatible.add("${project.relativePath(f)} requires Android app version ${required}")
+        }
+    }
+    if (!incompatible.isEmpty())
+        throw new GradleException("Bundled plugins require a newer app than this build (${appVersion}):\n" + incompatible.join("\n"))
+}
+
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('/opt/key.properties')
 if (keystorePropertiesFile.exists()) {
@@ -70,6 +112,12 @@ android {
     }
 
     android.applicationVariants.all { variant ->
+        variant.preBuildProvider.configure {
+            doFirst {
+                checkBundledPluginVersions(variant.flavorName)
+            }
+        }
+
         if (variant.flavorName == "unstable") {
             variant.preBuildProvider.configure {
                 doFirst {
