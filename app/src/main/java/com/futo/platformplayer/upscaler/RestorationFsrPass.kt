@@ -7,10 +7,10 @@ import androidx.media3.common.util.Size
 import androidx.media3.common.util.UnstableApi
 
 @UnstableApi
-internal class RestorationFsrPass(context: Context) : AutoCloseable {
+internal class RestorationFsrPass(context: Context, useFsr: Boolean = true) : AutoCloseable {
     private val pack = ComputeProgram(context, "upscaler/shaders/restore_pack.comp")
     private val unpack = ComputeProgram(context, "upscaler/shaders/restore_unpack.comp")
-    private val renderer = FsrRenderer(context)
+    private val renderer = if (useFsr) FsrRenderer(context) else null
     private val screen = FsrScreenSize.read(context)
     private var width = 0
     private var height = 0
@@ -23,6 +23,7 @@ internal class RestorationFsrPass(context: Context) : AutoCloseable {
         this.height = height
         tensorWidth = align(width)
         tensorHeight = align(height)
+        val renderer = renderer ?: return Size(width, height)
         val output = checkNotNull(FsrOutputSize.forScreen(width, height, screen.width, screen.height, maximum))
         renderer.configure(width, height, output.width, output.height)
         return Size(output.width, output.height)
@@ -49,10 +50,10 @@ internal class RestorationFsrPass(context: Context) : AutoCloseable {
         GlUtil.checkGlError()
     }
 
-    fun draw(texture: Int) = renderer.draw(texture)
+    fun draw(texture: Int) = checkNotNull(renderer).draw(texture)
 
     override fun close() {
-        renderer.close()
+        renderer?.close()
         pack.close()
         unpack.close()
     }

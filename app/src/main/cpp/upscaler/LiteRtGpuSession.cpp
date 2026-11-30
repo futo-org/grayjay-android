@@ -4,6 +4,7 @@
 #include <jni.h>
 #include <android/log.h>
 
+#include <cstring>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -46,6 +47,9 @@ namespace {
     F(LiteRtGetTensorBufferRequirementsBufferSize) \
     F(LiteRtGetTensorBufferRequirementsStrides) \
     F(LiteRtCreateTensorBufferFromGlBuffer) \
+    F(LiteRtCreateManagedTensorBuffer) \
+    F(LiteRtLockTensorBuffer) \
+    F(LiteRtUnlockTensorBuffer) \
     F(LiteRtDestroyTensorBuffer) \
     F(LiteRtRunCompiledModel)
 
@@ -100,6 +104,9 @@ private:
     LiteRtTensorBuffer input_ = nullptr;
     LiteRtTensorBuffer output_ = nullptr;
     GLuint buffers_[2] = {};
+    size_t packed_sizes_[2] = {};
+    bool staged_[2] = {};
+    bool gl_interop_ = false;
 
 public:
     explicit Session(LiteRtApi& api) : api_(api) {}
@@ -158,15 +165,15 @@ public:
         Check(api_.LiteRtCompiledModelIsNonCpuFullyAccelerated(compiled_, &fully_accelerated), "Check GPU delegation");
         if (!fully_accelerated) throw std::runtime_error("Model is not fully delegated to GPU");
         __android_log_print(ANDROID_LOG_INFO, "LiteRtGpuSession", "FP16 requested; model fully GPU delegated");
-        bool interop = false;
-        Check(api_.LiteRtEnvironmentSupportsClGlInterop(environment_, &interop), "Check GPU buffer interoperability");
-        if (!interop) throw std::runtime_error("GPU does not support OpenCL/OpenGL buffer interoperability");
+        Check(api_.LiteRtEnvironmentSupportsClGlInterop(environment_, &gl_interop_), "Check GPU buffer interoperability");
         LiteRtTensorBufferRequirements input_req = nullptr, output_req = nullptr;
         Check(api_.LiteRtGetCompiledModelInputBufferRequirements(compiled_, 0, 0, &input_req), "Get input requirements");
         Check(api_.LiteRtGetCompiledModelOutputBufferRequirements(compiled_, 0, 0, &output_req), "Get output requirements");
         glGenBuffers(2, buffers_);
-        CreateBuffer(input_type, input_req, buffers_[0], &input_);
-        CreateBuffer(output_type, output_req, buffers_[1], &output_);
+        CreateBuffer(input_type, input_req, 0, &input_);
+        CreateBuffer(output_type, output_req, 1, &output_);
+        __android_log_print(ANDROID_LOG_INFO, "LiteRtGpuSession", "GPU frame transfer: %s",
+                            staged_[0] || staged_[1] ? "staged OpenCL buffers" : "shared OpenCL/OpenGL buffers");
     }
 
     void GetBuffers(jint* ids) const {
@@ -175,9 +182,10 @@ public:
     }
 
     void Run() {
-        // Complete GL writes before the OpenCL queue acquires the shared buffers.
         glFinish();
+        if (staged_[0]) UploadInput();
         Check(api_.LiteRtRunCompiledModel(compiled_, 0, 1, &input_, 1, &output_), "Run GPU model");
+        if (staged_[1]) DownloadOutput();
     }
 
 private:
@@ -192,34 +200,71 @@ private:
     }
 
     void CreateBuffer(const LiteRtRankedTensorType& type,
-                      LiteRtTensorBufferRequirements requirements, GLuint id,
+                      LiteRtTensorBufferRequirements requirements, size_t index,
                       LiteRtTensorBuffer* buffer) {
         int count = 0;
         Check(api_.LiteRtGetNumTensorBufferRequirementsSupportedBufferTypes(requirements, &count), "Get buffer types");
         int gl_type_index = -1;
+        int cl_type_index = -1;
         for (int i = 0; i < count; ++i) {
             LiteRtTensorBufferType buffer_type;
             Check(api_.LiteRtGetTensorBufferRequirementsSupportedTensorBufferType(requirements, i, &buffer_type), "Get buffer type");
             if (buffer_type == kLiteRtTensorBufferTypeGlBuffer) gl_type_index = i;
+            if (buffer_type == kLiteRtTensorBufferTypeOpenClBufferPacked) cl_type_index = i;
         }
-        if (gl_type_index < 0) throw std::runtime_error("GPU model does not accept GL buffers");
+        const int type_index = gl_interop_ && gl_type_index >= 0 ? gl_type_index : cl_type_index;
+        if (type_index < 0) throw std::runtime_error("GPU model does not accept packed GL or OpenCL buffers");
+        staged_[index] = type_index != gl_type_index;
         int num_strides = 0;
         const uint32_t* strides = nullptr;
         Check(api_.LiteRtGetTensorBufferRequirementsStrides(requirements, &num_strides, &strides), "Get strides");
         // The GPU backend reports one storage stride per supported buffer type.
-        // Its GL buffer entry uses zero for packed NHWC, not PHWC4 storage.
-        if (num_strides != 0 && (num_strides != count || strides[gl_type_index] != 0)) {
-            throw std::runtime_error("GPU GL buffer is not packed NHWC");
+        // A zero stride denotes packed NHWC, not PHWC4 storage.
+        if (num_strides != 0 && (num_strides != count || strides[type_index] != 0)) {
+            throw std::runtime_error("GPU buffer is not packed NHWC");
         }
         size_t size = 0;
         Check(api_.LiteRtGetTensorBufferRequirementsBufferSize(requirements, &size), "Get buffer size");
         const size_t packed_size = static_cast<size_t>(type.layout.dimensions[1]) * type.layout.dimensions[2] * 3 * sizeof(float);
         if (size < packed_size || size > 64 * 1024 * 1024) throw std::runtime_error("Invalid GPU buffer size");
-        glBindBuffer(GL_SHADER_STORAGE_BUFFER, id);
+        packed_sizes_[index] = packed_size;
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffers_[index]);
         glBufferData(GL_SHADER_STORAGE_BUFFER, static_cast<GLsizeiptr>(size), nullptr, GL_DYNAMIC_COPY);
         if (glGetError() != GL_NO_ERROR) throw std::runtime_error("Cannot allocate GPU buffer");
-        Check(api_.LiteRtCreateTensorBufferFromGlBuffer(environment_, &type,
-              GL_SHADER_STORAGE_BUFFER, id, size, 0, nullptr, buffer), "Wrap GL buffer");
+        if (staged_[index]) {
+            Check(api_.LiteRtCreateManagedTensorBuffer(environment_, kLiteRtTensorBufferTypeOpenClBufferPacked,
+                  &type, size, buffer), "Create packed OpenCL buffer");
+        } else {
+            Check(api_.LiteRtCreateTensorBufferFromGlBuffer(environment_, &type,
+                  GL_SHADER_STORAGE_BUFFER, buffers_[index], size, 0, nullptr, buffer), "Wrap GL buffer");
+        }
+    }
+
+    // Drivers without CL/GL sharing need host staging for transfers; inference stays on the GPU.
+    void UploadInput() {
+        void* destination = nullptr;
+        Check(api_.LiteRtLockTensorBuffer(input_, &destination, kLiteRtTensorBufferLockModeWrite), "Lock GPU input");
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffers_[0]);
+        const void* source = glMapBufferRange(GL_SHADER_STORAGE_BUFFER, 0,
+                                            static_cast<GLsizeiptr>(packed_sizes_[0]), GL_MAP_READ_BIT);
+        if (!source) {
+            api_.LiteRtUnlockTensorBuffer(input_);
+            throw std::runtime_error("Cannot map GL input for GPU transfer");
+        }
+        std::memcpy(destination, source, packed_sizes_[0]);
+        const bool intact = glUnmapBuffer(GL_SHADER_STORAGE_BUFFER) == GL_TRUE;
+        Check(api_.LiteRtUnlockTensorBuffer(input_), "Upload GPU input");
+        if (!intact) throw std::runtime_error("GL input became invalid during GPU transfer");
+    }
+
+    void DownloadOutput() {
+        void* source = nullptr;
+        Check(api_.LiteRtLockTensorBuffer(output_, &source, kLiteRtTensorBufferLockModeRead), "Download GPU output");
+        glBindBuffer(GL_SHADER_STORAGE_BUFFER, buffers_[1]);
+        glBufferSubData(GL_SHADER_STORAGE_BUFFER, 0, static_cast<GLsizeiptr>(packed_sizes_[1]), source);
+        const GLenum error = glGetError();
+        Check(api_.LiteRtUnlockTensorBuffer(output_), "Unlock GPU output");
+        if (error != GL_NO_ERROR) throw std::runtime_error("Cannot upload GPU output to GL buffer");
     }
 };
 

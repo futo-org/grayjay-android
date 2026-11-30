@@ -6,11 +6,12 @@ internal data class UpscaleModel(
     val scale: Int,
     val border: Int,
     val sha256: String,
-    val restoreBeforeFsr: Boolean = false
+    val isRestoration: Boolean = false,
+    val useFsr: Boolean = true
 ) {
     init {
         require(tileSize > 2 * border && border >= 0)
-        require(scale in 2..4 || (scale == 1 && restoreBeforeFsr))
+        require(scale in 2..4 || (scale == 1 && isRestoration))
     }
 
     companion object {

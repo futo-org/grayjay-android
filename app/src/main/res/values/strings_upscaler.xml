@@ -25,6 +25,9 @@
     <string name="upscaler_too_slow">Off · Upscaling cannot keep up with playback</string>
     <string name="upscaler_artcnn_c4f16_ds">ArtCNN C4F16_DS · 2×</string>
     <string name="upscaler_artcnn_c4f16_ds_description">Luma upscaling, denoising and sharpening</string>
+    <string name="upscaler_deh264_only">DeH264 Light</string>
+    <string name="upscaler_deh264_only_description">Clean compression artifacts at the original resolution</string>
+    <string name="upscaler_deh264_downgraded">Switched to DeH264 without FSR to improve playback performance</string>
     <string name="upscaler_deh264">DeH264 Light + FSR · Screen</string>
-    <string name="upscaler_deh264_description">Clean compression artifacts, then upscale to screen resolution</string>
+    <string name="upscaler_deh264_description">Clean compression artifacts, then upscale to screen resolution. Switches to DeH264 alone if playback lags.</string>
 </resources>

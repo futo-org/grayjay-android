@@ -10,7 +10,7 @@ internal object FrameModel {
         val bytes = context.assets.open(model.asset).use { it.readBytes() }
         val digest = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
         check(digest == model.sha256) { "Upscaler model checksum mismatch" }
-        return resize(bytes, model.tileSize, model.scale, width, height, model.restoreBeforeFsr)
+        return resize(bytes, model.tileSize, model.scale, width, height, model.isRestoration)
     }
 
     fun resize(bytes: ByteArray, tile: Int, scale: Int, width: Int, height: Int, downsampled: Boolean = false): ByteArray {

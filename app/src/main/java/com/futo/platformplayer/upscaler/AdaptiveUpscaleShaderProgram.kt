@@ -42,8 +42,8 @@ internal class AdaptiveUpscaleShaderProgram(
         outputTexture = 0
         width = inputWidth
         height = inputHeight
-        tensorWidth = if (model.restoreBeforeFsr) RestorationFsrPass.align(width) else width
-        tensorHeight = if (model.restoreBeforeFsr) RestorationFsrPass.align(height) else height
+        tensorWidth = if (model.isRestoration) RestorationFsrPass.align(width) else width
+        tensorHeight = if (model.isRestoration) RestorationFsrPass.align(height) else height
         run.resetPerformanceStatus()
         budget = FrameBudget()
         if (failed || !run.enabled) return Size(width, height)
@@ -63,8 +63,8 @@ internal class AdaptiveUpscaleShaderProgram(
                 "Software graphics cannot provide accelerated upscaling"
             }
             outputTexture = GpuTexture.createRgba8(width * model.scale, height * model.scale)
-            val output = if (model.restoreBeforeFsr) {
-                if (restoration == null) restoration = RestorationFsrPass(context)
+            val output = if (model.isRestoration) {
+                if (restoration == null) restoration = RestorationFsrPass(context, model.useFsr)
                 checkNotNull(restoration).configure(width, height, maximum[0])
             } else Size(width * model.scale, height * model.scale)
             if (startSession()) return output
@@ -90,7 +90,7 @@ internal class AdaptiveUpscaleShaderProgram(
                 engine.run()
                 restore.unpack(engine.outputBuffer, outputTexture)
                 restoreFramebuffer()
-                restore.draw(outputTexture)
+                if (model.useFsr) restore.draw(outputTexture) else drawCopy(outputTexture)
             } else {
                 pack.use()
                 glActiveTexture(GL_TEXTURE0)

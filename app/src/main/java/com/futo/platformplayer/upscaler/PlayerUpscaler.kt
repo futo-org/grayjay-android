@@ -57,7 +57,7 @@ class PlayerUpscaler(context: Context) : Player.Listener {
     fun selectModel(model: UpscalerModel) {
         if (selectedModel == model) return
         val restart = isEnabled
-        if (restart) disable(R.string.upscaler_off)
+        if (restart) disable(R.string.upscaler_off, clearEffects = false)
         selectedModel = model
         preferences.edit().putString("model", model.id).apply()
         onChanged.emit()
@@ -86,7 +86,9 @@ class PlayerUpscaler(context: Context) : Player.Listener {
             },
             onLagging = {
                 handler.post {
-                    if (generation == id && run != null) updateStatus(R.string.upscaler_lagging)
+                    if (generation == id && run != null && !downgradeRestoration()) {
+                        updateStatus(R.string.upscaler_lagging)
+                    }
                 }
             },
             onStarting = {
@@ -100,6 +102,7 @@ class PlayerUpscaler(context: Context) : Player.Listener {
             onFailure = { reason, error ->
                 handler.post {
                     if (generation == id && run != null) {
+                        if (reason == R.string.upscaler_too_slow && downgradeRestoration()) return@post
                         Logger.w("PlayerUpscaler", "Upscaling disabled: ${error?.message ?: context.getString(reason)}")
                         reject(reason)
                     }
@@ -151,6 +154,13 @@ class PlayerUpscaler(context: Context) : Player.Listener {
         }
     }
 
+    private fun downgradeRestoration(): Boolean {
+        if (selectedModel != UpscalerModel.DEH264_FSR) return false
+        selectModel(UpscalerModel.DEH264)
+        UIDialogs.toast(context, context.getString(R.string.upscaler_deh264_downgraded))
+        return true
+    }
+
     private fun supportsCurrentVideo(): Boolean {
         val currentPlayer = player ?: return false
         val formats = currentPlayer.currentTracks.groups.filter { it.isSelected }
@@ -173,13 +183,13 @@ class PlayerUpscaler(context: Context) : Player.Listener {
         )
     }
 
-    private fun disable(reason: Int) {
+    private fun disable(reason: Int, clearEffects: Boolean = true) {
         handler.removeCallbacks(startupTimeout)
         ++generation
         val previous = run
         run = null
         previous?.enabled = false
-        if (previous != null) player?.setVideoEffects(emptyList())
+        if (previous != null && clearEffects) player?.setVideoEffects(emptyList())
         updateStatus(reason)
     }
 
