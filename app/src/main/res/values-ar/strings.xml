@@ -108,6 +108,7 @@
     <string name="start">بدء</string>
     <string name="storage_space">مساحة التخزين</string>
     <string name="downloads">التنزيلات</string>
+    <string name="android_auto_open_app">افتح Grayjay على هاتفك أولاً</string>
     <string name="deselect_all">إلغاء تحديد الكل</string>
     <string name="select_all">تحديد الكل</string>
     <string name="add_casting_device">إضافة جهاز البث</string>

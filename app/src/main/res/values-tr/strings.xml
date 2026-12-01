@@ -135,6 +135,7 @@
     <string name="start">Başlat</string>
     <string name="storage_space">Depolama Alanı</string>
     <string name="downloads">İndirmeler</string>
+    <string name="android_auto_open_app">Önce telefonunuzda Grayjay\'i açın</string>
     <string name="deselect_all">Hepsinin seçimini kaldır</string>
     <string name="select_all">Hepsini seç</string>
     <string name="add_casting_device">Yayınlama cihazı ekle</string>

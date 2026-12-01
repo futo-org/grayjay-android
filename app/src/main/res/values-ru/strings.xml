@@ -111,6 +111,7 @@
     <string name="start">Начать</string>
     <string name="storage_space">Место для хранения</string>
     <string name="downloads">Загрузки</string>
+    <string name="android_auto_open_app">Сначала откройте Grayjay на телефоне</string>
     <string name="deselect_all">Снять все</string>
     <string name="select_all">Выбрать все</string>
     <string name="add_casting_device">Добавить устройство для трансляции</string>

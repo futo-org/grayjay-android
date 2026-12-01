@@ -114,6 +114,7 @@
     <string name="start">开始</string>
     <string name="storage_space">存储空间</string>
     <string name="downloads">下载</string>
+    <string name="android_auto_open_app">请先在手机上打开 Grayjay</string>
     <string name="deselect_all">取消全选</string>
     <string name="select_all">全选</string>
     <string name="add_casting_device">添加投影设备</string>
