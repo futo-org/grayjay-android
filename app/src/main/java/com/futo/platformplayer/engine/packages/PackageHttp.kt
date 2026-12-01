@@ -19,6 +19,15 @@ import com.futo.platformplayer.engine.internal.IV8Convertable
 import com.futo.platformplayer.engine.internal.V8BindObject
 import com.futo.platformplayer.invokeV8Void
 import com.futo.platformplayer.logging.Logger
+import com.caoccao.javet.utils.JavetResourceUtils
+import com.caoccao.javet.values.reference.V8ValuePromise
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.net.SocketTimeoutException
 import java.util.concurrent.ForkJoinPool
 import java.util.concurrent.ForkJoinTask
@@ -46,6 +55,9 @@ class PackageHttp: V8Package {
     private var _cleanedUp = false;
 
     private val _clients = mutableMapOf<String, PackageHttpClient>()
+
+    @Transient
+    private val _asyncScope = CoroutineScope(Dispatchers.IO + SupervisorJob());
 
     fun getClient(id: String?): PackageHttpClient {
         if(id == null)
@@ -84,6 +96,41 @@ class PackageHttp: V8Package {
         synchronized(aliveSockets) {
             aliveSockets.clear();
         }
+        _asyncScope.cancel();
+    }
+
+    internal fun runAsync(work: () -> Any?): V8ValuePromise {
+        val runtime = _plugin._runtime ?: throw IllegalStateException("Plugin [${_config.name}] runtime not available");
+        val resolver = runtime.createV8ValuePromise();
+        val promise = resolver.promise;
+        _asyncScope.launch {
+            val result = try { Result.success(work()) } catch (ex: Throwable) { Result.failure(ex) };
+            try {
+                _plugin.busy {
+                    try {
+                        if (_plugin.isStopped || runtime.isClosed || resolver.isClosed)
+                            return@busy;
+                        result.fold(
+                            onSuccess = { value -> runtime.toV8Value<Any?, V8Value>(value).use { resolver.resolve(it) } },
+                            onFailure = { ex -> createV8Error(runtime, ex).use { resolver.reject(it) } }
+                        );
+                        runtime.await();
+                    }
+                    finally {
+                        JavetResourceUtils.safeClose(resolver);
+                    }
+                }
+            }
+            catch (ex: Throwable) {
+                Logger.e(TAG, "Failed to settle async http promise for [${_config.name}]", ex);
+            }
+        };
+        return promise;
+    }
+
+    private fun createV8Error(runtime: V8Runtime, ex: Throwable): V8Value {
+        val message = ex.message ?: ex.javaClass.simpleName;
+        return runtime.getExecutor("new Error(${Json.encodeToString(message)})").execute();
     }
 
 
@@ -178,6 +225,19 @@ class PackageHttp: V8Package {
         else
             throw NotImplementedError("Body type " + body?.javaClass?.name?.toString() + " not implemented for POST");
     }
+
+    @V8Function
+    fun requestAsync(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false): V8ValuePromise
+        = getDefaultClient(useAuth).requestAsync(method, url, headers, bytesResult);
+    @V8Function
+    fun requestWithBodyAsync(method: String, url: String, body: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false): V8ValuePromise
+        = getDefaultClient(useAuth).requestWithBodyAsync(method, url, body, headers, bytesResult);
+    @V8Function
+    fun GETAsync(url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false): V8ValuePromise
+        = getDefaultClient(useAuth).GETAsync(url, headers, useByteResponse);
+    @V8Function
+    fun POSTAsync(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false): V8ValuePromise
+        = getDefaultClient(useAuth).POSTAsync(url, body, headers, useByteResponse);
 
     @V8Function
     fun socket(url: String, headers: Map<String, String>? = null, useAuth: Boolean = false): SocketResult {
@@ -300,6 +360,10 @@ class PackageHttp: V8Package {
 
 
         //Finalizer
+        @V8Function
+        fun executeAsync(): V8ValuePromise {
+            return _package.runAsync { execute() };
+        }
         @V8Function
         fun execute(): List<IBridgeHttpResponse?> {
             return _package.autoParallelPool(_reqs, -1) {
@@ -454,6 +518,34 @@ class PackageHttp: V8Package {
                 }
             };
         }
+        @V8Function
+        fun requestAsync(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false): V8ValuePromise
+            = _package.runAsync { requestInternal(method, url, headers, if(useBytes) ReturnType.BYTES else ReturnType.STRING) };
+        @V8Function
+        fun requestWithBodyAsync(method: String, url: String, body: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false): V8ValuePromise
+            = _package.runAsync { requestWithBodyInternal(method, url, body, headers, if(useBytes) ReturnType.BYTES else ReturnType.STRING) };
+        @V8Function
+        fun GETAsync(url: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false): V8ValuePromise
+            = _package.runAsync { GETInternal(url, headers, if(useBytes) ReturnType.BYTES else ReturnType.STRING) };
+        @V8Function
+        fun POSTAsync(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false): V8ValuePromise {
+            val returnType = if(useBytes) ReturnType.BYTES else ReturnType.STRING;
+            return when (val normalized = normalizePostBody(body)) {
+                is String -> _package.runAsync { POSTInternal(url, normalized, headers, returnType) };
+                is ByteArray -> _package.runAsync { POSTInternal(url, normalized, headers, returnType) };
+                else -> throw NotImplementedError("Body type " + body.javaClass.name + " not implemented for POST");
+            };
+        }
+
+        private fun normalizePostBody(body: Any): Any = when (body) {
+            is V8ValueString -> body.value;
+            is String -> body;
+            is V8ValueTypedArray -> body.toBytes();
+            is ByteArray -> body;
+            is ArrayList<*> -> body.map { (it as Double).toInt().toByte() }.toByteArray();
+            else -> throw NotImplementedError("Body type " + body.javaClass.name + " not implemented for POST");
+        };
+
         @V8Function
         fun POST(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false) : IBridgeHttpResponse {
             if(body is V8ValueString)
