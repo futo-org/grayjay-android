@@ -158,7 +158,6 @@ class SabrMediaPeriod(
             loadErrorHandlingPolicy,
             mediaSourceEventDispatcher,
             false,
-            null,
             C.TIME_UNSET,
             null
 
