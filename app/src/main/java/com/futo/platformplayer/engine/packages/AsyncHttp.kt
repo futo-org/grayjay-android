@@ -37,30 +37,45 @@ internal class AsyncHttp(private val plugin: V8Plugin) {
             val result = runCatching { work() }
             try {
                 plugin.busy {
-                    if (!isActive || plugin.isStopped || plugin._runtime !== currentRuntime || currentRuntime.isClosed || resolver.isClosed)
-                        return@busy
                     try {
-                        val value = result.getOrThrow()
-                        currentRuntime.toV8Value<Any?, V8Value>(value).use { resolver.resolve(it) }
-                    } catch (ex: Throwable) {
-                        val message = ex.message ?: ex.javaClass.simpleName
-                        currentRuntime.getExecutor("new Error(${Json.encodeToString(message)})")
-                            .execute<V8Value>().use { resolver.reject(it) }
+                        if (!isActive || plugin.isStopped || plugin._runtime !== currentRuntime || currentRuntime.isClosed || resolver.isClosed)
+                            return@busy
+                        try {
+                            val value = result.getOrThrow()
+                            currentRuntime.toV8Value<Any?, V8Value>(value).use { resolver.resolve(it) }
+                        } catch (ex: Throwable) {
+                            val message = ex.message ?: ex.javaClass.simpleName
+                            currentRuntime.getExecutor("new Error(${Json.encodeToString(message)})")
+                                .execute<V8Value>().use { resolver.reject(it) }
+                        }
+                        currentRuntime.await()
+                    } finally {
+                        closeResolver(currentRuntime, resolver)
                     }
-                    currentRuntime.await()
                 }
             } catch (ex: Throwable) {
                 Logger.e("AsyncHttp", "Failed to settle HTTP promise for [${plugin.config.name}]", ex)
+            } finally {
+                // Busy-lock recovery interrupts a holder that ran too long; the flag is stale once the lock is released.
+                Thread.interrupted()
             }
         }
-        // This also runs when cancellation prevents the coroutine from starting.
-        job.invokeOnCompletion {
-            plugin.busy {
-                if (!currentRuntime.isClosed)
-                    JavetResourceUtils.safeClose(resolver)
+        // Only a job cancelled before its settle block finished still owns the resolver here.
+        job.invokeOnCompletion { cause ->
+            if (cause == null)
+                return@invokeOnCompletion
+            try {
+                plugin.busy { closeResolver(currentRuntime, resolver) }
+            } catch (ex: Throwable) {
+                Logger.e("AsyncHttp", "Failed to release HTTP promise for [${plugin.config.name}]", ex)
             }
         }
         return promise
+    }
+
+    private fun closeResolver(runtime: V8Runtime, resolver: V8ValuePromise) {
+        if (!runtime.isClosed && !resolver.isClosed)
+            JavetResourceUtils.safeClose(resolver)
     }
 
     fun cleanup() {
