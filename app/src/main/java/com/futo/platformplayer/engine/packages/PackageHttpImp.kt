@@ -10,6 +10,7 @@ import com.caoccao.javet.enums.V8ProxyMode
 import com.caoccao.javet.interop.V8Runtime
 import com.caoccao.javet.values.V8Value
 import com.caoccao.javet.values.primitive.V8ValueString
+import com.caoccao.javet.values.reference.V8ValuePromise
 import com.caoccao.javet.values.reference.V8ValueTypedArray
 import com.curlbind.Libcurl
 import com.futo.platformplayer.api.http.ManagedHttpClient
@@ -20,6 +21,7 @@ import com.futo.platformplayer.engine.V8Plugin
 import com.futo.platformplayer.engine.exceptions.ScriptException
 import com.futo.platformplayer.engine.exceptions.ScriptImplementationException
 import com.futo.platformplayer.engine.internal.IV8Convertable
+import com.futo.platformplayer.engine.internal.copyViewBytes
 import com.futo.platformplayer.engine.internal.V8BindObject
 import com.futo.platformplayer.logging.Logger
 import java.net.SocketTimeoutException
@@ -46,6 +48,10 @@ class PackageHttpImp : V8Package {
     private var _batchPool: ForkJoinPool? = null
 
     private val _clients = mutableMapOf<String, PackageHttpClient>()
+    @Transient
+    private val _async = AsyncHttp(_plugin)
+
+    internal fun runAsync(work: () -> Any?): V8ValuePromise = _async.run(work)
 
     constructor(plugin: V8Plugin, config: IV8PluginConfig) : super(plugin) {
         _config = config
@@ -55,6 +61,7 @@ class PackageHttpImp : V8Package {
 
     fun cleanup() {
         Logger.w(TAG, "PackageHttpImp Cleaning up")
+        _async.cleanup()
     }
 
     @V8Function
@@ -71,6 +78,7 @@ class PackageHttpImp : V8Package {
         parallelism: Int,
         handle: (T) -> R
     ): List<Pair<R?, Throwable?>> {
+        if (data.isEmpty()) return emptyList()
         synchronized(_batchPoolLock) {
             val threadsToUse = if (parallelism <= 0) data.size else min(parallelism, data.size)
             if (_batchPool == null) {
@@ -359,6 +367,22 @@ class PackageHttpImp : V8Package {
         }
     }
 
+    @V8Function
+    fun requestAsync(method: String, url: String, headers: MutableMap<String, String>? = null, useAuth: Boolean = false, useByteResponses: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise =
+        getDefaultClient(useAuth).requestAsync(method, url, headers, useByteResponses, options)
+
+    @V8Function
+    fun requestWithBodyAsync(method: String, url: String, body: Any, headers: MutableMap<String, String>? = null, useAuth: Boolean = false, useByteResponses: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise =
+        getDefaultClient(useAuth).requestWithBodyAsync(method, url, body, headers, useByteResponses, options)
+
+    @V8Function
+    fun GETAsync(url: String, headers: MutableMap<String, String>? = null, useAuth: Boolean = false, useByteResponses: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise =
+        requestAsync("GET", url, headers, useAuth, useByteResponses, options)
+
+    @V8Function
+    fun POSTAsync(url: String, body: Any, headers: MutableMap<String, String>? = null, useAuth: Boolean = false, useByteResponses: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise =
+        requestWithBodyAsync("POST", url, body, headers, useAuth, useByteResponses, options)
+
     private fun <T> logExceptions(handle: () -> T): T {
         try {
             return handle()
@@ -424,7 +448,7 @@ class PackageHttpImp : V8Package {
         @Transient
         private val _reqs = existingRequests
 
-        @V8Function
+        // bind() keeps one callback per name, so only expose the overloads with options.
         fun request(
             method: String,
             url: String,
@@ -446,7 +470,6 @@ class PackageHttpImp : V8Package {
             return clientRequest(clientId, method, url, headers, options)
         }
 
-        @V8Function
         fun requestWithBody(
             method: String,
             url: String,
@@ -470,7 +493,6 @@ class PackageHttpImp : V8Package {
             return clientRequestWithBody(clientId, method, url, body, headers, options)
         }
 
-        @V8Function
         fun GET(
             url: String,
             headers: MutableMap<String, String> = HashMap(),
@@ -487,7 +509,6 @@ class PackageHttpImp : V8Package {
         ): BatchBuilder =
             clientGET(_package.getDefaultClient(useAuth).clientId(), url, headers, options)
 
-        @V8Function
         fun POST(
             url: String,
             body: String,
@@ -517,7 +538,6 @@ class PackageHttpImp : V8Package {
             return BatchBuilder(_package, _reqs)
         }
 
-        @V8Function
         fun clientRequest(
             clientId: String?,
             method: String,
@@ -558,7 +578,6 @@ class PackageHttpImp : V8Package {
             return BatchBuilder(_package, _reqs)
         }
 
-        @V8Function
         fun clientRequestWithBody(
             clientId: String?,
             method: String,
@@ -601,7 +620,6 @@ class PackageHttpImp : V8Package {
             return BatchBuilder(_package, _reqs)
         }
 
-        @V8Function
         fun clientGET(
             clientId: String?,
             url: String,
@@ -618,7 +636,6 @@ class PackageHttpImp : V8Package {
         ): BatchBuilder =
             clientRequest(clientId, "GET", url, headers, options)
 
-        @V8Function
         fun clientPOST(
             clientId: String?,
             url: String,
@@ -636,6 +653,14 @@ class PackageHttpImp : V8Package {
             options: MutableMap<String, Any?>?
         ): BatchBuilder =
             clientRequestWithBody(clientId, "POST", url, body, headers, options)
+
+        @V8Function
+        fun executeAsync(): V8ValuePromise {
+            val requests = _reqs.map { (client, descriptor) ->
+                Pair(client, descriptor.copy(headers = descriptor.headers.toMutableMap()))
+            }.toMutableList()
+            return _package.runAsync { BatchBuilder(_package, requests).execute() }
+        }
 
         @V8Function
         fun execute(): List<IBridgeHttpResponse?> {
@@ -1041,6 +1066,45 @@ class PackageHttpImp : V8Package {
             )
         }
 
+        @V8Function
+        fun requestAsync(method: String, url: String, headers: MutableMap<String, String>? = null, useBytes: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise =
+            performAsync(method, url, null, headers, useBytes, options)
+
+        @V8Function
+        fun requestWithBodyAsync(method: String, url: String, body: Any, headers: MutableMap<String, String>? = null, useBytes: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise {
+            // V8-backed strings and typed arrays must be copied before leaving the calling thread.
+            val bytes = when (body) {
+                is V8ValueString -> body.value.toByteArray(Charsets.UTF_8)
+                is String -> body.toByteArray(Charsets.UTF_8)
+                is V8ValueTypedArray -> body.copyViewBytes()
+                is ByteArray -> body.copyOf()
+                is List<*> -> body.map { (it as Number).toInt().toByte() }.toByteArray()
+                else -> throw NotImplementedError("Body type ${body.javaClass.name} not implemented for async HTTP")
+            }
+            return performAsync(method, url, bytes, headers, useBytes, options)
+        }
+
+        @V8Function
+        fun GETAsync(url: String, headers: MutableMap<String, String>? = null, useBytes: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise =
+            requestAsync("GET", url, headers, useBytes, options)
+
+        @V8Function
+        fun POSTAsync(url: String, body: Any, headers: MutableMap<String, String>? = null, useBytes: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise =
+            requestWithBodyAsync("POST", url, body, headers, useBytes, options)
+
+        private fun performAsync(method: String, url: String, body: ByteArray?, headers: Map<String, String>?, useBytes: Boolean, options: Map<String, Any?>?): V8ValuePromise {
+            val requestHeaders = headers.orEmpty().toMutableMap()
+            applyDefaultHeaders(requestHeaders)
+            val parsed = parseRequestOptions(options)
+            val target = parsed.impersonateTarget ?: impersonateTarget
+            val builtIn = parsed.useBuiltInHeaders ?: useBuiltInHeaders
+            val timeout = parsed.timeoutMs ?: timeoutMs
+            return _package.runAsync {
+                executeRequest(method, url, requestHeaders, body, if (useBytes) ReturnType.BYTES else ReturnType.STRING,
+                    target, builtIn, timeout, applyDefaults = false)
+            }
+        }
+
         private fun performCurl(
             method: String,
             url: String,
@@ -1091,9 +1155,10 @@ class PackageHttpImp : V8Package {
             returnType: ReturnType,
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
-            timeoutMsOverride: Int? = null
+            timeoutMsOverride: Int? = null,
+            applyDefaults: Boolean = true
         ): IBridgeHttpResponse {
-            applyDefaultHeaders(headers)
+            if (applyDefaults) applyDefaultHeaders(headers)
             return logExceptions {
                 catchHttp {
                     val resp = performCurl(

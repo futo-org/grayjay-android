@@ -104,6 +104,7 @@ class PackageBridge : V8Package {
             add("HttpBatchClient");
             add("Async");
             add("AsyncHttp");
+            add("AsyncHttpImp");
             add("UMPSource");
             if (isWidevineSupported()) {
                 add("HLSWidevineSource");
