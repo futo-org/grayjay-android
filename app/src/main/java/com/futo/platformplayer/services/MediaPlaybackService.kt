@@ -257,6 +257,12 @@ class MediaPlaybackService : MediaBrowserServiceCompat() {
         stopSelf()
     }
 
+    //For Android Auto: keeps updateMediaSession(null) from putting the previous video back while a new one loads
+    fun forgetCurrentVideo() {
+        _notif_last_video = null
+        _notif_last_bitmap = null
+    }
+
     fun updateMediaSession(videoUpdated: IPlatformVideo?) {
         Logger.v(TAG, "updateMediaSession");
         var isUpdating = false;

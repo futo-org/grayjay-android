@@ -163,7 +163,7 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
     }
 
     private fun setLoading(video: IPlatformVideo?) {
-        //Android Auto reports a failed selection after about 5 seconds unless the session shows the new item right away.
+        //Android Auto shows "Getting your selection" until the session shows a new item, and reports a failed selection after a few seconds.
         //The player replaces this with its own metadata and state once the video has loaded.
         _session.isActive = true
         _session.setMetadata(MediaMetadataCompat.Builder()
@@ -182,7 +182,6 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
             MediaControlReceiver.onPlayReceived.emit();
         }
         else {
-            setLoading(video)
             //Continue where it was left off, unless it was (nearly) finished; the seek happens once the player starts playing.
             //In the app this is the "Resume at" button, which would need a tap on the phone.
             val position = StateHistory.instance.getHistoryPosition(video.url)
@@ -194,6 +193,12 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
                 StatePlayer.instance.setPlaylist(playlist, index)
             else
                 StatePlayer.instance.setQueueWithPosition(videos, if (parentId == WATCH_LATER_ID) StatePlayer.TYPE_WATCHLATER else StatePlayer.TYPE_QUEUE, index)
+            //After the queue change, because during it the player reports the previous video once more.
+            //Skipped when the player has the new video already (downloads load at once).
+            if (_service.currentVideoUrl != video.url) {
+                _service.forgetCurrentVideo()
+                setLoading(video)
+            }
         }
         //Same as the player's Background button: audio only, and keeps playing while the app is in the background
         MediaControlReceiver.onBackgroundReceived.emit();
