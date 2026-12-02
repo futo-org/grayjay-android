@@ -151,6 +151,39 @@ class AsyncHttpDeviceTests(private val api: String) {
             assertEquals("/defaults", evaluate("httpimp.GETAsync('${server.url}/defaults').then(r => r.body)"))
     }
 
+
+    @Test(timeout = 20000)
+    fun authHeaderOptionsAreSnapshottedAcrossAsyncEntryPoints() {
+        val result = org.json.JSONArray(evaluate("""
+            (async () => {
+                const url = '${server.url}/headers';
+                const options = {authHeaders:false};
+                const client = $api.newClient(true);
+                const requests = [
+                    $api.GETAsync(url, {}, true, false, options),
+                    $api.POSTAsync(url, 'payload', {}, true, false, options),
+                    $api.requestAsync('GET', url, {}, true, false, options),
+                    $api.requestWithBodyAsync('POST', url, 'payload', {}, true, false, options),
+                    client.GETAsync(url, {}, false, options),
+                    client.POSTAsync(url, 'payload', {}, false, options),
+                    client.requestAsync('GET', url, {}, false, options),
+                    client.requestWithBodyAsync('POST', url, 'payload', {}, false, options)
+                ];
+                if ('$api' === 'httpimp')
+                    requests.push($api.batch().GET(url, {}, true, options).executeAsync().then(rs => rs[0]));
+                options.authHeaders = true;
+                return JSON.stringify((await Promise.all(requests)).map(r => ({body:JSON.parse(r.body),headers:r.headers})));
+            })()
+        """.trimIndent()))
+        assertEquals(if (api == "httpimp") 9 else 8, result.length())
+        for (i in 0 until result.length()) {
+            val response = result.getJSONObject(i)
+            assertEquals("", response.getJSONObject("body").getString("auth"))
+            assertTrue(response.getJSONObject("body").getString("cookie").contains("session=test"))
+            assertFalse(response.getJSONObject("headers").toString().contains("x-private", true))
+        }
+    }
+
     private class LocalServer : AutoCloseable {
         private val socket = ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
         private val executor = Executors.newCachedThreadPool()

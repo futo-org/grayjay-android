@@ -18,8 +18,19 @@ class SourcePluginAuthConfig(
     val domainHeadersToFind: Map<String, List<String>>? = null,
     val loginWarning: String? = null,
     val loginWarnings: List<Warning>? = null,
-    val uiMods: List<UIMod>? = null
+    val uiMods: List<UIMod>? = null,
+    val cookieRefresh: Map<String, CookieRefresh>? = null,
+    val credentials: Map<String, CredentialBinding> = emptyMap()
 ) {
+
+    @Serializable
+    data class CredentialBinding(val kind: String, val domain: String = "", val name: String = "", val exchangeUrls: List<String> = emptyList(), val nameTemplate: String? = null, val selectors: Map<String, String> = emptyMap())
+
+    @Serializable
+    class CookieRefresh(
+        val identityCookies: List<String> = listOf(),
+        val cookies: List<String> = listOf()
+    )
 
     @Serializable
     class Warning(

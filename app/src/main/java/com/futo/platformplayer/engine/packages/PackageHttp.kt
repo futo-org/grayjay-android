@@ -13,6 +13,7 @@ import com.caoccao.javet.values.reference.V8ValueTypedArray
 import com.futo.platformplayer.api.http.ManagedHttpClient
 import com.futo.platformplayer.api.media.platforms.js.SourcePluginConfig
 import com.futo.platformplayer.api.media.platforms.js.internal.JSHttpClient
+import com.futo.platformplayer.api.media.platforms.js.internal.AuthExchange
 import com.futo.platformplayer.engine.IV8PluginConfig
 import com.futo.platformplayer.engine.V8Plugin
 import com.futo.platformplayer.engine.internal.IV8Convertable
@@ -69,6 +70,17 @@ class PackageHttp: V8Package {
         _packageClient = PackageHttpClient(this, _client);
         _packageClientAuth = PackageHttpClient(this, _clientAuth);
     }
+
+    private fun requestWithPolicy(client: ManagedHttpClient, method: String, url: String, body: ByteArray?, headers: MutableMap<String, String>, authHeaders: Boolean?): ManagedHttpClient.Response {
+        val renewal = _plugin.httpClientAuth as? JSHttpClient
+        if (renewal?.isAuthRenewalInvocation == true)
+            return renewal.requestAuthRenewal(method, url, body, headers, (client as? JSHttpClient)?.hasAuthentication == true, authHeaders ?: (client as? JSHttpClient)?.doApplyAuthHeaders ?: true)
+        return client.execute(ManagedHttpClient.Request(url, method, body, headers).also { it.authHeaders = authHeaders })
+    }
+    @V8Function
+    fun renewAuth(options: V8ValueObject): Boolean = try {
+        (_plugin.httpClientAuth as? JSHttpClient)?.exchangeAuth(AuthExchange.options(options.toJsonString())) ?: false
+    } catch (_: Exception) { false }
 
     fun cleanup(){
         Logger.w(TAG, "PackageHttp Cleaning up")
@@ -148,58 +160,58 @@ class PackageHttp: V8Package {
     }
 
     @V8Function
-    fun request(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false) : IBridgeHttpResponse {
+    fun request(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false, options: MutableMap<String, Any?>? = null) : IBridgeHttpResponse {
         return if(useAuth)
-            _packageClientAuth.requestInternal(method, url, headers, if(bytesResult) ReturnType.BYTES else ReturnType.STRING)
+            _packageClientAuth.requestInternal(method, url, headers, if(bytesResult) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options))
         else
-            _packageClient.requestInternal(method, url, headers, if(bytesResult) ReturnType.BYTES else ReturnType.STRING);
+            _packageClient.requestInternal(method, url, headers, if(bytesResult) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options));
     }
 
     @V8Function
-    fun requestWithBody(method: String, url: String, body:String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false) : IBridgeHttpResponse {
+    fun requestWithBody(method: String, url: String, body:String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false, options: MutableMap<String, Any?>? = null) : IBridgeHttpResponse {
         return if(useAuth)
-            _packageClientAuth.requestWithBodyInternal(method, url, body, headers, if(bytesResult) ReturnType.BYTES else ReturnType.STRING)
+            _packageClientAuth.requestWithBodyInternal(method, url, body, headers, if(bytesResult) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options))
         else
-            _packageClient.requestWithBodyInternal(method, url, body, headers, if(bytesResult) ReturnType.BYTES else ReturnType.STRING);
+            _packageClient.requestWithBodyInternal(method, url, body, headers, if(bytesResult) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options));
     }
     @V8Function
-    fun GET(url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false) : IBridgeHttpResponse {
+    fun GET(url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false, options: MutableMap<String, Any?>? = null) : IBridgeHttpResponse {
         return if(useAuth)
-            _packageClientAuth.GETInternal(url, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING)
+            _packageClientAuth.GETInternal(url, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options))
         else
-            _packageClient.GETInternal(url, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING);
+            _packageClient.GETInternal(url, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options));
     }
     @V8Function
-    fun POST(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false) : IBridgeHttpResponse {
+    fun POST(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false, options: MutableMap<String, Any?>? = null) : IBridgeHttpResponse {
 
         val client = if(useAuth) _packageClientAuth else _packageClient;
 
         if(body is V8ValueString)
-            return client.POSTInternal(url, body.value, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING);
+            return client.POSTInternal(url, body.value, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options));
         else if(body is String)
-            return client.POSTInternal(url, body, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING);
+            return client.POSTInternal(url, body, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options));
         else if(body is V8ValueTypedArray)
-            return client.POSTInternal(url, body.toBytes(), headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING);
+            return client.POSTInternal(url, body.toBytes(), headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options));
         else if(body is ByteArray)
-            return client.POSTInternal(url, body, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING);
+            return client.POSTInternal(url, body, headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options));
         else if(body is ArrayList<*>) //Avoid this case, used purely for testing
-            return client.POSTInternal(url, body.map { (it as Double).toInt().toByte() }.toByteArray(), headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING);
+            return client.POSTInternal(url, body.map { (it as Double).toInt().toByte() }.toByteArray(), headers, if(useByteResponse) ReturnType.BYTES else ReturnType.STRING, AuthExchange.authHeaders(options));
         else
             throw NotImplementedError("Body type " + body?.javaClass?.name?.toString() + " not implemented for POST");
     }
 
     @V8Function
-    fun requestAsync(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false): V8ValuePromise
-        = getDefaultClient(useAuth).requestAsync(method, url, headers, bytesResult);
+    fun requestAsync(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise
+        = getDefaultClient(useAuth).requestAsync(method, url, headers, bytesResult, options);
     @V8Function
-    fun requestWithBodyAsync(method: String, url: String, body: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false): V8ValuePromise
-        = getDefaultClient(useAuth).requestWithBodyAsync(method, url, body, headers, bytesResult);
+    fun requestWithBodyAsync(method: String, url: String, body: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, bytesResult: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise
+        = getDefaultClient(useAuth).requestWithBodyAsync(method, url, body, headers, bytesResult, options);
     @V8Function
-    fun GETAsync(url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false): V8ValuePromise
-        = getDefaultClient(useAuth).GETAsync(url, headers, useByteResponse);
+    fun GETAsync(url: String, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise
+        = getDefaultClient(useAuth).GETAsync(url, headers, useByteResponse, options);
     @V8Function
-    fun POSTAsync(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false): V8ValuePromise
-        = getDefaultClient(useAuth).POSTAsync(url, body, headers, useByteResponse);
+    fun POSTAsync(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useAuth: Boolean = false, useByteResponse: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise
+        = getDefaultClient(useAuth).POSTAsync(url, body, headers, useByteResponse, options);
 
     @V8Function
     fun socket(url: String, headers: Map<String, String>? = null, useAuth: Boolean = false): SocketResult {
@@ -394,6 +406,8 @@ class PackageHttp: V8Package {
                 _defaultHeaders[pair.key] = pair.value;
         }
         @V8Function
+        fun setDoApplyAuthHeaders(apply: Boolean) { (_client as? JSHttpClient)?.doApplyAuthHeaders = apply }
+        @V8Function
         fun setDoApplyCookies(apply: Boolean) {
             if(_client is JSHttpClient)
                 _client.doApplyCookies = apply;
@@ -418,19 +432,19 @@ class PackageHttp: V8Package {
         @V8Function
         fun request(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false) : IBridgeHttpResponse
             = requestInternal(method, url, headers, if(useBytes) ReturnType.BYTES else ReturnType.STRING);
-        fun requestInternal(method: String, url: String, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType) : IBridgeHttpResponse {
+        fun requestInternal(method: String, url: String, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType, authHeaders: Boolean? = null) : IBridgeHttpResponse {
             applyDefaultHeaders(headers);
             return logExceptions {
                 return@logExceptions catchHttp {
                     val client = _client;
                     //logRequest(method, url, headers, null);
-                    val resp = client.requestMethod(method, url, headers);
+                    val resp = _package.requestWithPolicy(client, method, url, null, headers, authHeaders);
                     //logResponse(method, url, resp.code, resp.headers, responseBody);
                     return@catchHttp when(returnType) {
                         ReturnType.STRING -> BridgeHttpStringResponse(resp.url, resp.code, resp.body?.string(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         ReturnType.BYTES -> BridgeHttpBytesResponse(resp.url, resp.code, resp.body?.bytes(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         else -> throw NotImplementedError("Return type " + returnType.toString() + " not implemented");
                     }
                 }
@@ -439,20 +453,20 @@ class PackageHttp: V8Package {
         @V8Function
         fun requestWithBody(method: String, url: String, body:String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false) : IBridgeHttpResponse
             = requestWithBodyInternal(method, url, body, headers, if(useBytes) ReturnType.BYTES else ReturnType.STRING)
-        fun requestWithBodyInternal(method: String, url: String, body:String, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType) : IBridgeHttpResponse {
+        fun requestWithBodyInternal(method: String, url: String, body:String, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType, authHeaders: Boolean? = null) : IBridgeHttpResponse {
             applyDefaultHeaders(headers);
             return logExceptions {
                 catchHttp {
                     val client = _client;
                     //logRequest(method, url, headers, body);
-                    val resp = client.requestMethod(method, url, body, headers);
+                    val resp = _package.requestWithPolicy(client, method, url, body.toByteArray(), headers, authHeaders);
                     //logResponse(method, url, resp.code, resp.headers, responseBody);
 
                     return@catchHttp when(returnType) {
                         ReturnType.STRING -> BridgeHttpStringResponse(resp.url, resp.code, resp.body?.string(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         ReturnType.BYTES -> BridgeHttpBytesResponse(resp.url, resp.code, resp.body?.bytes(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         else -> throw NotImplementedError("Return type " + returnType.toString() + " not implemented");
                     }
                 }
@@ -462,22 +476,22 @@ class PackageHttp: V8Package {
         @V8Function
         fun GET(url: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false) : IBridgeHttpResponse
             = GETInternal(url, headers, if(useBytes) ReturnType.BYTES else ReturnType.STRING)
-        fun GETInternal(url: String, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType = ReturnType.STRING) : IBridgeHttpResponse {
+        fun GETInternal(url: String, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType = ReturnType.STRING, authHeaders: Boolean? = null) : IBridgeHttpResponse {
             applyDefaultHeaders(headers);
             return logExceptions {
                 catchHttp {
                     val client = _client;
                     //logRequest("GET", url, headers, null);
-                    val resp = client.get(url, headers);
+                    val resp = _package.requestWithPolicy(client, "GET", url, null, headers, authHeaders);
                     //val responseBody = resp.body?.string();
                     //logResponse("GET", url, resp.code, resp.headers, responseBody);
 
 
                     return@catchHttp when(returnType) {
                         ReturnType.STRING -> BridgeHttpStringResponse(resp.url, resp.code, resp.body?.string(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         ReturnType.BYTES -> BridgeHttpBytesResponse(resp.url, resp.code, resp.body?.bytes(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         else -> throw NotImplementedError("Return type " + returnType.toString() + " not implemented");
                     }
                 }
@@ -487,26 +501,29 @@ class PackageHttp: V8Package {
             headers.toMutableMap().also { applyDefaultHeaders(it) }
 
         @V8Function
-        fun requestAsync(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false): V8ValuePromise {
+        fun requestAsync(method: String, url: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise {
             val snapshot = asyncHeaders(headers)
-            return _package.runAsync { requestInternal(method, url, snapshot, if(useBytes) ReturnType.BYTES else ReturnType.STRING) }
+            val authHeaders = AuthExchange.authHeaders(options)
+            return _package.runAsync { requestInternal(method, url, snapshot, if(useBytes) ReturnType.BYTES else ReturnType.STRING, authHeaders) }
         }
         @V8Function
-        fun requestWithBodyAsync(method: String, url: String, body: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false): V8ValuePromise {
+        fun requestWithBodyAsync(method: String, url: String, body: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise {
             val snapshot = asyncHeaders(headers)
-            return _package.runAsync { requestWithBodyInternal(method, url, body, snapshot, if(useBytes) ReturnType.BYTES else ReturnType.STRING) }
+            val authHeaders = AuthExchange.authHeaders(options)
+            return _package.runAsync { requestWithBodyInternal(method, url, body, snapshot, if(useBytes) ReturnType.BYTES else ReturnType.STRING, authHeaders) }
         }
         @V8Function
-        fun GETAsync(url: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false): V8ValuePromise =
-            requestAsync("GET", url, headers, useBytes)
+        fun GETAsync(url: String, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise =
+            requestAsync("GET", url, headers, useBytes, options)
 
         @V8Function
-        fun POSTAsync(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false): V8ValuePromise {
+        fun POSTAsync(url: String, body: Any, headers: MutableMap<String, String> = HashMap(), useBytes: Boolean = false, options: MutableMap<String, Any?>? = null): V8ValuePromise {
             val snapshot = asyncHeaders(headers)
+            val authHeaders = AuthExchange.authHeaders(options)
             val returnType = if(useBytes) ReturnType.BYTES else ReturnType.STRING
             return when (val normalized = normalizePostBody(body)) {
-                is String -> _package.runAsync { POSTInternal(url, normalized, snapshot, returnType) }
-                is ByteArray -> _package.runAsync { POSTInternal(url, normalized, snapshot, returnType) }
+                is String -> _package.runAsync { POSTInternal(url, normalized, snapshot, returnType, authHeaders) }
+                is ByteArray -> _package.runAsync { POSTInternal(url, normalized, snapshot, returnType, authHeaders) }
                 else -> throw NotImplementedError("Body type " + body.javaClass.name + " not implemented for POST")
             }
         }
@@ -538,43 +555,43 @@ class PackageHttp: V8Package {
 
 
         //    = POSTInternal(url, body, headers, if(useBytes) ReturnType.BYTES else ReturnType.STRING)
-        fun POSTInternal(url: String, body: String, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType = ReturnType.STRING) : IBridgeHttpResponse {
+        fun POSTInternal(url: String, body: String, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType = ReturnType.STRING, authHeaders: Boolean? = null) : IBridgeHttpResponse {
             applyDefaultHeaders(headers);
             return logExceptions {
                 catchHttp {
                     val client = _client;
                     //logRequest("POST", url, headers, body);
-                    val resp = client.post(url, body, headers);
+                    val resp = _package.requestWithPolicy(client, "POST", url, body.toByteArray(), headers, authHeaders);
                     //val responseBody = resp.body?.string();
                     //logResponse("POST", url, resp.code, resp.headers, responseBody);
 
 
                     return@catchHttp when(returnType) {
                         ReturnType.STRING -> BridgeHttpStringResponse(resp.url, resp.code, resp.body?.string(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         ReturnType.BYTES -> BridgeHttpBytesResponse(resp.url, resp.code, resp.body?.bytes(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         else -> throw NotImplementedError("Return type " + returnType.toString() + " not implemented");
                     }
                 }
             };
         }
-        fun POSTInternal(url: String, body: ByteArray, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType = ReturnType.STRING) : IBridgeHttpResponse {
+        fun POSTInternal(url: String, body: ByteArray, headers: MutableMap<String, String> = HashMap(), returnType: ReturnType = ReturnType.STRING, authHeaders: Boolean? = null) : IBridgeHttpResponse {
             applyDefaultHeaders(headers);
             return logExceptions {
                 catchHttp {
                     val client = _client;
                     //logRequest("POST", url, headers, body);
-                    val resp = client.post(url, body, headers);
+                    val resp = _package.requestWithPolicy(client, "POST", url, body, headers, authHeaders);
                     //val responseBody = resp.body?.string();
                     //logResponse("POST", url, resp.code, resp.headers, responseBody);
 
 
                     return@catchHttp when(returnType) {
                         ReturnType.STRING -> BridgeHttpStringResponse(resp.url, resp.code, resp.body?.string(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         ReturnType.BYTES -> BridgeHttpBytesResponse(resp.url, resp.code, resp.body?.bytes(), sanitizeResponseHeaders(resp.headers,
-                            _client !is JSHttpClient || _client.isLoggedIn || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
+                            (_package._plugin.httpClientAuth as? JSHttpClient)?.isAuthRenewalInvocation == true || _client !is JSHttpClient || _client.hasAuthentication || _package._config !is SourcePluginConfig || !_package._config.allowAllHttpHeaderAccess));
                         else -> throw NotImplementedError("Return type " + returnType.toString() + " not implemented");
                     }
                 }
@@ -615,10 +632,12 @@ class PackageHttp: V8Package {
             else {
                 headers?.forEach { (header, values) ->
                     val lowerCaseHeader = header.lowercase()
-                    if(lowerCaseHeader == "set-cookie" && !values.any { it.lowercase().contains("httponly") })
-                        result[lowerCaseHeader] = values;
-                    else
-                        result[lowerCaseHeader] = values;
+                    if (lowerCaseHeader == "set-cookie") {
+                        val visible = values.filterNot { it.contains("httponly", ignoreCase = true) }
+                        if (visible.isNotEmpty()) result[lowerCaseHeader] = visible
+                    } else {
+                        result[lowerCaseHeader] = values
+                    }
                 }
             }
             return result

@@ -11,11 +11,16 @@ import com.caoccao.javet.interop.V8Runtime
 import com.caoccao.javet.values.V8Value
 import com.caoccao.javet.values.primitive.V8ValueString
 import com.caoccao.javet.values.reference.V8ValuePromise
+import com.caoccao.javet.values.reference.V8ValueObject
 import com.caoccao.javet.values.reference.V8ValueTypedArray
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import com.curlbind.Libcurl
 import com.futo.platformplayer.api.http.ManagedHttpClient
 import com.futo.platformplayer.api.media.platforms.js.SourcePluginConfig
 import com.futo.platformplayer.api.media.platforms.js.internal.JSHttpClient
+import com.futo.platformplayer.api.media.platforms.js.internal.AuthExchange
+import com.futo.platformplayer.api.media.platforms.js.internal.AuthExchangeOptions
 import com.futo.platformplayer.engine.IV8PluginConfig
 import com.futo.platformplayer.engine.V8Plugin
 import com.futo.platformplayer.engine.exceptions.ScriptException
@@ -58,6 +63,11 @@ class PackageHttpImp : V8Package {
         _packageClient = PackageHttpClient(this, plugin.httpClient)
         _packageClientAuth = PackageHttpClient(this, plugin.httpClientAuth)
     }
+
+    @V8Function
+    fun renewAuth(options: V8ValueObject): Boolean = try {
+        _packageClientAuth.exchangeAuth(AuthExchange.options(options.toJsonString()))
+    } catch (_: Exception) { false }
 
     fun cleanup() {
         Logger.w(TAG, "PackageHttpImp Cleaning up")
@@ -571,7 +581,8 @@ class PackageHttpImp : V8Package {
                         respType = respType,
                         impersonateTarget = opts.impersonateTarget,
                         useBuiltInHeaders = opts.useBuiltInHeaders,
-                        timeoutMs = opts.timeoutMs
+                        timeoutMs = opts.timeoutMs,
+                        authHeaders = opts.authHeaders
                     )
                 )
             )
@@ -613,7 +624,8 @@ class PackageHttpImp : V8Package {
                         respType = respType,
                         impersonateTarget = opts.impersonateTarget,
                         useBuiltInHeaders = opts.useBuiltInHeaders,
-                        timeoutMs = opts.timeoutMs
+                        timeoutMs = opts.timeoutMs,
+                        authHeaders = opts.authHeaders
                     )
                 )
             )
@@ -681,7 +693,8 @@ class PackageHttpImp : V8Package {
                         descriptor.respType,
                         descriptor.impersonateTarget,
                         descriptor.useBuiltInHeaders,
-                        descriptor.timeoutMs
+                        descriptor.timeoutMs,
+                        descriptor.authHeaders
                     )
                 } else {
                     client.requestInternal(
@@ -691,7 +704,8 @@ class PackageHttpImp : V8Package {
                         descriptor.respType,
                         descriptor.impersonateTarget,
                         descriptor.useBuiltInHeaders,
-                        descriptor.timeoutMs
+                        descriptor.timeoutMs,
+                        descriptor.authHeaders
                     )
                 }
             }.map {
@@ -733,6 +747,25 @@ class PackageHttpImp : V8Package {
             _package = pack
             _client = baseClient
         }
+
+        internal fun exchangeAuth(options: AuthExchangeOptions): Boolean =
+            (_package._plugin.httpClientAuth as? JSHttpClient)?.exchangeAuth(options) { request, remaining ->
+                sendExchange(request, remaining, options.impersonateTarget, options.useBuiltInHeaders)
+            } ?: false
+
+        private fun sendExchange(request: okhttp3.Request, remaining: Int, target: String? = null, builtIn: Boolean? = null, timeout: Int? = null): okhttp3.Response {
+            val body = request.body?.let { val buffer = okio.Buffer(); it.writeTo(buffer); buffer.readByteArray() }
+            val reply = Libcurl.perform(Libcurl.Request(url = request.url.toString(), method = request.method,
+                headers = request.headers.toMap(), body = body, impersonateTarget = target ?: impersonateTarget,
+                useBuiltInHeaders = builtIn ?: useBuiltInHeaders, timeoutMs = minOf(remaining, timeout ?: timeoutMs),
+                followRedirects = false, maxResponseBytes = 1024 * 1024))
+            val message = okhttp3.Response.Builder().request(request).protocol(okhttp3.Protocol.HTTP_1_1).code(reply.status).message("Renewal")
+                .body(reply.bodyBytes.toResponseBody(reply.headers.entries.firstOrNull { it.key.equals("content-type", true) }?.value?.firstOrNull()?.toMediaTypeOrNull()))
+            reply.headers.forEach { (name, values) -> values.forEach { message.addHeader(name, it) } }
+            return message.build()
+        }
+        @V8Function
+        fun setDoApplyAuthHeaders(apply: Boolean) { (_client as? JSHttpClient)?.doApplyAuthHeaders = apply }
 
         @V8Function
         fun setDefaultHeaders(defaultHeaders: Map<String, String>) {
@@ -800,7 +833,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 opts.impersonateTarget,
                 opts.useBuiltInHeaders,
-                opts.timeoutMs
+                opts.timeoutMs,
+                opts.authHeaders
             )
         }
 
@@ -811,7 +845,8 @@ class PackageHttpImp : V8Package {
             returnType: ReturnType,
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
-            timeoutMsOverride: Int? = null
+            timeoutMsOverride: Int? = null,
+            authHeadersOverride: Boolean? = null
         ): IBridgeHttpResponse {
             return executeRequest(
                 method,
@@ -821,7 +856,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 impersonateTargetOverride,
                 useBuiltInHeadersOverride,
-                timeoutMsOverride
+                timeoutMsOverride,
+                authHeadersOverride
             )
         }
 
@@ -854,7 +890,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 opts.impersonateTarget,
                 opts.useBuiltInHeaders,
-                opts.timeoutMs
+                opts.timeoutMs,
+                opts.authHeaders
             )
         }
 
@@ -866,7 +903,8 @@ class PackageHttpImp : V8Package {
             returnType: ReturnType,
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
-            timeoutMsOverride: Int? = null
+            timeoutMsOverride: Int? = null,
+            authHeadersOverride: Boolean? = null
         ): IBridgeHttpResponse {
             return executeRequest(
                 method,
@@ -876,7 +914,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 impersonateTargetOverride,
                 useBuiltInHeadersOverride,
-                timeoutMsOverride
+                timeoutMsOverride,
+                authHeadersOverride
             )
         }
 
@@ -888,7 +927,8 @@ class PackageHttpImp : V8Package {
             returnType: ReturnType,
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
-            timeoutMsOverride: Int? = null
+            timeoutMsOverride: Int? = null,
+            authHeadersOverride: Boolean? = null
         ): IBridgeHttpResponse {
             return executeRequest(
                 method,
@@ -898,7 +938,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 impersonateTargetOverride,
                 useBuiltInHeadersOverride,
-                timeoutMsOverride
+                timeoutMsOverride,
+                authHeadersOverride
             )
         }
 
@@ -925,7 +966,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 opts.impersonateTarget,
                 opts.useBuiltInHeaders,
-                opts.timeoutMs
+                opts.timeoutMs,
+                opts.authHeaders
             )
         }
 
@@ -935,7 +977,8 @@ class PackageHttpImp : V8Package {
             returnType: ReturnType = ReturnType.STRING,
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
-            timeoutMsOverride: Int? = null
+            timeoutMsOverride: Int? = null,
+            authHeadersOverride: Boolean? = null
         ): IBridgeHttpResponse {
             return executeRequest(
                 "GET",
@@ -945,7 +988,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 impersonateTargetOverride,
                 useBuiltInHeadersOverride,
-                timeoutMsOverride
+                timeoutMsOverride,
+                authHeadersOverride
             )
         }
 
@@ -978,7 +1022,8 @@ class PackageHttpImp : V8Package {
                         returnType,
                         opts.impersonateTarget,
                         opts.useBuiltInHeaders,
-                        opts.timeoutMs
+                        opts.timeoutMs,
+                opts.authHeaders
                     )
                 is String ->
                     POSTInternal(
@@ -988,7 +1033,8 @@ class PackageHttpImp : V8Package {
                         returnType,
                         opts.impersonateTarget,
                         opts.useBuiltInHeaders,
-                        opts.timeoutMs
+                        opts.timeoutMs,
+                opts.authHeaders
                     )
                 is V8ValueTypedArray ->
                     POSTInternal(
@@ -998,7 +1044,8 @@ class PackageHttpImp : V8Package {
                         returnType,
                         opts.impersonateTarget,
                         opts.useBuiltInHeaders,
-                        opts.timeoutMs
+                        opts.timeoutMs,
+                opts.authHeaders
                     )
                 is ByteArray ->
                     POSTInternal(
@@ -1008,7 +1055,8 @@ class PackageHttpImp : V8Package {
                         returnType,
                         opts.impersonateTarget,
                         opts.useBuiltInHeaders,
-                        opts.timeoutMs
+                        opts.timeoutMs,
+                opts.authHeaders
                     )
                 is ArrayList<*> ->
                     POSTInternal(
@@ -1018,7 +1066,8 @@ class PackageHttpImp : V8Package {
                         returnType,
                         opts.impersonateTarget,
                         opts.useBuiltInHeaders,
-                        opts.timeoutMs
+                        opts.timeoutMs,
+                opts.authHeaders
                     )
                 else -> throw NotImplementedError("Body type ${body?.javaClass?.name} not implemented for POST")
             }
@@ -1031,7 +1080,8 @@ class PackageHttpImp : V8Package {
             returnType: ReturnType = ReturnType.STRING,
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
-            timeoutMsOverride: Int? = null
+            timeoutMsOverride: Int? = null,
+            authHeadersOverride: Boolean? = null
         ): IBridgeHttpResponse {
             return executeRequest(
                 "POST",
@@ -1041,7 +1091,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 impersonateTargetOverride,
                 useBuiltInHeadersOverride,
-                timeoutMsOverride
+                timeoutMsOverride,
+                authHeadersOverride
             )
         }
 
@@ -1052,7 +1103,8 @@ class PackageHttpImp : V8Package {
             returnType: ReturnType = ReturnType.STRING,
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
-            timeoutMsOverride: Int? = null
+            timeoutMsOverride: Int? = null,
+            authHeadersOverride: Boolean? = null
         ): IBridgeHttpResponse {
             return executeRequest(
                 "POST",
@@ -1062,7 +1114,8 @@ class PackageHttpImp : V8Package {
                 returnType,
                 impersonateTargetOverride,
                 useBuiltInHeadersOverride,
-                timeoutMsOverride
+                timeoutMsOverride,
+                authHeadersOverride
             )
         }
 
@@ -1101,7 +1154,7 @@ class PackageHttpImp : V8Package {
             val timeout = parsed.timeoutMs ?: timeoutMs
             return _package.runAsync {
                 executeRequest(method, url, requestHeaders, body, if (useBytes) ReturnType.BYTES else ReturnType.STRING,
-                    target, builtIn, timeout, applyDefaults = false)
+                    target, builtIn, timeout, authHeadersOverride = parsed.authHeaders, applyDefaults = false)
             }
         }
 
@@ -1112,7 +1165,8 @@ class PackageHttpImp : V8Package {
             bodyBytes: ByteArray?,
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
-            timeoutMsOverride: Int? = null
+            timeoutMsOverride: Int? = null,
+            authHeadersOverride: Boolean? = null
         ): Libcurl.Response {
             val client = _client
             if (client is JSHttpClient) {
@@ -1128,7 +1182,7 @@ class PackageHttpImp : V8Package {
             val uri = url.toUri()
             val headers = hs.toMutableMap()
             if (client is JSHttpClient) {
-                client.applyHeaders(uri, headers, _client.isLoggedIn, true)
+                client.applyHeaders(uri, headers, _client.isLoggedIn, true, authHeadersOverride)
             }
 
             val req = Libcurl.Request(
@@ -1156,11 +1210,24 @@ class PackageHttpImp : V8Package {
             impersonateTargetOverride: String? = null,
             useBuiltInHeadersOverride: Boolean? = null,
             timeoutMsOverride: Int? = null,
+            authHeadersOverride: Boolean? = null,
             applyDefaults: Boolean = true
         ): IBridgeHttpResponse {
             if (applyDefaults) applyDefaultHeaders(headers)
             return logExceptions {
                 catchHttp {
+                    val renewal = _package._plugin.httpClientAuth as? JSHttpClient
+                    if (renewal?.isAuthRenewalInvocation == true) {
+                        val response = renewal.requestAuthRenewal(method, url, bodyBytes, headers, (_client as? JSHttpClient)?.hasAuthentication == true,
+                            authHeadersOverride ?: (_client as? JSHttpClient)?.doApplyAuthHeaders ?: true) { request, remaining ->
+                            sendExchange(request, remaining, impersonateTargetOverride, useBuiltInHeadersOverride, timeoutMsOverride)
+                        }
+                        val safeHeaders = sanitizeResponseHeaders(response.headers, true)
+                        return@catchHttp when (returnType) {
+                            ReturnType.STRING -> BridgeHttpStringResponse(response.url, response.code, response.body?.string(), safeHeaders)
+                            ReturnType.BYTES -> BridgeHttpBytesResponse(response.url, response.code, response.body?.bytes(), safeHeaders)
+                        }
+                    }
                     val resp = performCurl(
                         method,
                         url,
@@ -1168,7 +1235,8 @@ class PackageHttpImp : V8Package {
                         bodyBytes,
                         impersonateTargetOverride,
                         useBuiltInHeadersOverride,
-                        timeoutMsOverride
+                        timeoutMsOverride,
+                        authHeadersOverride
                     )
                     responseToBridge(resp, returnType)
                 }
@@ -1224,7 +1292,7 @@ class PackageHttpImp : V8Package {
 
         private fun shouldWhitelistHeaders(): Boolean {
             val cfg = parentConfig
-            return !(cfg is SourcePluginConfig && cfg.allowAllHttpHeaderAccess)
+            return (_client as? JSHttpClient)?.hasAuthentication == true || !(cfg is SourcePluginConfig && cfg.allowAllHttpHeaderAccess)
         }
 
         private fun applyDefaultHeaders(headerMap: MutableMap<String, String>) {
@@ -1252,10 +1320,9 @@ class PackageHttpImp : V8Package {
             } else {
                 headers?.forEach { (header, values) ->
                     val lowerCaseHeader = header.lowercase()
-                    if (lowerCaseHeader == "set-cookie" &&
-                        !values.any { it.lowercase().contains("httponly") }
-                    ) {
-                        result[lowerCaseHeader] = values
+                    if (lowerCaseHeader == "set-cookie") {
+                        val visible = values.filterNot { it.contains("httponly", ignoreCase = true) }
+                        if (visible.isNotEmpty()) result[lowerCaseHeader] = visible
                     } else {
                         result[lowerCaseHeader] = values
                     }
@@ -1312,7 +1379,8 @@ class PackageHttpImp : V8Package {
         val respType: ReturnType = ReturnType.STRING,
         val impersonateTarget: String? = null,
         val useBuiltInHeaders: Boolean? = null,
-        val timeoutMs: Int? = null
+        val timeoutMs: Int? = null,
+        val authHeaders: Boolean? = null
     )
 
     private fun catchHttp(handle: () -> BridgeHttpStringResponse): BridgeHttpStringResponse {
@@ -1345,7 +1413,8 @@ class PackageHttpImp : V8Package {
         internal data class RequestOptions(
             val impersonateTarget: String? = null,
             val useBuiltInHeaders: Boolean? = null,
-            val timeoutMs: Int? = null
+            val timeoutMs: Int? = null,
+            val authHeaders: Boolean? = null
         )
 
         internal fun parseRequestOptions(options: Map<String, Any?>?): RequestOptions {
@@ -1381,7 +1450,7 @@ class PackageHttpImp : V8Package {
                 }
             }
 
-            return RequestOptions(impersonateTarget, useBuiltInHeaders, timeoutMs)
+            return RequestOptions(impersonateTarget, useBuiltInHeaders, timeoutMs, AuthExchange.authHeaders(options))
         }
     }
 }

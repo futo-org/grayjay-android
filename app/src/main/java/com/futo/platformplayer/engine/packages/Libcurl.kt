@@ -23,7 +23,9 @@ object Libcurl {
         var body: ByteArray? = null,
         var impersonateTarget: String = "chrome136",
         var useBuiltInHeaders: Boolean = true,
-        var timeoutMs: Int = 30_000
+        var timeoutMs: Int = 30_000,
+        var followRedirects: Boolean = true,
+        var maxResponseBytes: Int = Int.MAX_VALUE
     )
 
     @Keep
@@ -106,7 +108,7 @@ object Libcurl {
             }
 
             checkOK(ce_setopt_str(easy, CURLOPT.URL, req.url))
-            checkOK(ce_setopt_long(easy, CURLOPT.FOLLOWLOCATION, 1))
+            checkOK(ce_setopt_long(easy, CURLOPT.FOLLOWLOCATION, if (req.followRedirects) 1 else 0))
             checkOK(ce_setopt_long(easy, CURLOPT.MAXREDIRS, 10))
             checkOK(ce_setopt_long(easy, CURLOPT.CONNECTTIMEOUT_MS, req.timeoutMs.toLong()))
             checkOK(ce_setopt_long(easy, CURLOPT.TIMEOUT_MS, req.timeoutMs.toLong()))
@@ -129,6 +131,7 @@ object Libcurl {
 
             checkOK(ce_set_write_callback(easy, object : WriteCallback {
                 override fun onWrite(chunk: ByteArray): Int {
+                    if (bodySink.size().toLong() + chunk.size > req.maxResponseBytes) return 0
                     bodySink.write(chunk)
                     return chunk.size
                 }
