@@ -10,8 +10,8 @@ The authenticated client has will apply headers and cookies if the user is logge
 See [Plugin Authentication](/docs/Authentication.md).
 These two clients are always available even when the user is not logged in, meaning it behaves similar to the unauthenticated client and can safely use it either way.
 
-Methods without an `Async` suffix are synchronous. Use the async methods below or
-`batch()` to make concurrent requests.
+>:warning: **Requests are synchronous**  
+>If you need to make multiple requests concurrently you **SHOULD** use the batch() method so that these requests happen concurrently. See [http.batch()](#batching).
 
 
 ## Common Usage
@@ -38,38 +38,6 @@ if(!resp.isOk) {
 const resultData = JSON.parse(resp.body);
 //Use your json result
 ```
-
-### Async HTTP and curl impersonation
-
-`bridge.supportedFeatures` includes `AsyncHttp` for Promise-returning `http`
-requests and `AsyncHttpImp` for their curl-impersonate equivalents on `httpimp`.
-Register the corresponding `Http` or `HttpImp` package in your config.
-
-Both packages provide `requestAsync`, `requestWithBodyAsync`, `GETAsync`,
-`POSTAsync`, and `batch().executeAsync()`. Responses have the same fields as
-synchronous responses. The byte-response flag returns an `ArrayBuffer` body.
-Default clients expose these methods too, with no `useAuthClient` argument.
-
-```javascript
-const responses = await Promise.all([
-    http.GETAsync(firstUrl, {}, false, false),
-    httpimp.GETAsync(secondUrl, {}, false, false, {
-        impersonateTarget: "chrome136",
-        useBuiltInHeaders: true,
-        timeoutMs: 10000
-    })
-]);
-const batch = await httpimp.batch().GET(firstUrl, {}, false).DUMMY().executeAsync();
-const client = httpimp.getDefaultClient(true);
-const response = await client.POSTAsync(url, new Uint8Array([1, 2, 3]), {}, true);
-```
-
-Curl request options remain the last optional argument. Request headers, byte
-uploads, and batch contents are copied before dispatch. HTTP runs on IO workers;
-V8 conversion and Promise settlement run while holding the plugin's runtime lock.
-Stopping the plugin cancels host waits and drops late results; an already running
-native transfer finishes or reaches its timeout. Async `source.enable()` is
-awaited before other source methods run.
 
 ### Web Socket
 ...
