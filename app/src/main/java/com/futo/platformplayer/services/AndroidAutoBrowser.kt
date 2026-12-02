@@ -1,6 +1,7 @@
 package com.futo.platformplayer.services
 
 import android.os.Bundle
+import android.os.SystemClock
 import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.MediaDescriptionCompat
 import android.support.v4.media.MediaMetadataCompat
@@ -33,6 +34,8 @@ import kotlinx.coroutines.withContext
 class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val _session: MediaSessionCompat) {
     private var _pendingResume: Pair<String, Long>? = null
     private var _connected = false
+    //Query, results and time of the last search
+    private var _lastSearch: Triple<String, List<IPlatformVideo>, Long>? = null
 
     fun getRoot(clientPackageName: String): MediaBrowserServiceCompat.BrowserRoot? {
         //Only Android Auto, so other media browsers (e.g. System UI media resumption) behave as before
@@ -237,6 +240,12 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
     }
 
     private fun search(query: String, onResult: (List<IPlatformVideo>) -> Unit) {
+        //Android Auto searches again when the user comes back to the results. A new search takes as long and returns them in another order.
+        val last = _lastSearch
+        if (last != null && last.first == query && SystemClock.elapsedRealtime() - last.third < SEARCH_REUSE_MS) {
+            onResult(last.second)
+            return
+        }
         StateApp.instance.scope.launch(Dispatchers.IO) {
             val videos = try {
                 //coroutineScope returns once every plugin's search has finished, so the list has all plugins' results
@@ -246,6 +255,8 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
                 listOf()
             }
             withContext(Dispatchers.Main) {
+                if (videos.isNotEmpty())
+                    _lastSearch = Triple(query, videos, SystemClock.elapsedRealtime())
                 safely { onResult(videos) }
             }
         }
@@ -291,5 +302,6 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
         private const val PLAYLIST_PREFIX = "playlist:"
         private const val SEARCH_ID = "search"
         private const val MAX_ITEMS = 500
+        private const val SEARCH_REUSE_MS = 10 * 60 * 1000L
     }
 }
