@@ -32,11 +32,13 @@ import kotlinx.coroutines.withContext
  */
 class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val _session: MediaSessionCompat) {
     private var _pendingResume: Pair<String, Long>? = null
+    private var _connected = false
 
     fun getRoot(clientPackageName: String): MediaBrowserServiceCompat.BrowserRoot? {
         //Only Android Auto, so other media browsers (e.g. System UI media resumption) behave as before
         if (!ENABLED || clientPackageName != ANDROID_AUTO_PACKAGE)
             return null
+        _connected = true
         return MediaBrowserServiceCompat.BrowserRoot(ROOT_ID, Bundle().apply {
             putBoolean(MediaConstants.BROWSER_SERVICE_EXTRAS_KEY_SEARCH_SUPPORTED, true)
         })
@@ -113,6 +115,16 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
             if (videos.isNotEmpty())
                 play(SEARCH_ID, videos, 0)
         }
+    }
+
+    //While the player loads another video it reports STATE_NONE. Android Auto then gives up on the selection or leaves the playing screen,
+    //so once Android Auto has connected, report buffering until the player has the new video.
+    //shortcut: a video that fails to load keeps showing as buffering, because the player doesn't report the failure here
+    fun sessionState(state: Int): Int {
+        val loading = StatePlayer.instance.currentVideo
+        return if (_connected && state == PlaybackStateCompat.STATE_NONE && loading != null && loading.url != _service.currentVideoUrl)
+            PlaybackStateCompat.STATE_BUFFERING
+        else state
     }
 
     //Called by the service whenever the player reports its state

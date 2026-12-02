@@ -452,7 +452,7 @@ class MediaPlaybackService : MediaBrowserServiceCompat() {
     }
 
     fun updateMediaSessionPlaybackState(state: Int, pos: Long) {
-        _mediaSession?.setPlaybackState(buildPlaybackState(state, pos));
+        _mediaSession?.setPlaybackState(buildPlaybackState(_androidAuto.sessionState(state), pos));
 
         _androidAuto.onPlaybackStateChanged(state);
 
