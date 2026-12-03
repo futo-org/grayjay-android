@@ -4,7 +4,6 @@ import android.app.ActivityManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
@@ -15,16 +14,18 @@ import android.media.AudioManager
 import android.media.AudioManager.OnAudioFocusChangeListener
 import android.media.MediaMetadata
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
-import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
+import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.util.Log
 import android.view.KeyEvent
 import androidx.core.app.NotificationCompat
+import androidx.media.MediaBrowserServiceCompat
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy
 import com.bumptech.glide.request.target.CustomTarget
@@ -41,7 +42,7 @@ import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.stores.FragmentedStorage
 import com.futo.platformplayer.withMaxSizePx
 
-class MediaPlaybackService : Service() {
+class MediaPlaybackService : MediaBrowserServiceCompat() {
     private val TAG = "MediaPlaybackService";
 
     private val MEDIA_NOTIF_ID = 2;
@@ -64,6 +65,8 @@ class MediaPlaybackService : Service() {
     private var _audioFocusLossTime_ms: Long? = null
     private var _playbackState = PlaybackStateCompat.STATE_NONE;
     private var _lastAudioFocusAttempt_ms: Long? = null
+    private lateinit var _androidAuto: AndroidAutoBrowser
+    val currentVideoUrl: String? get() = _notif_last_video?.url
     private val isPlaying get() = _playbackState != PlaybackStateCompat.STATE_PAUSED &&
         _playbackState != PlaybackStateCompat.STATE_STOPPED &&
         _playbackState != PlaybackStateCompat.STATE_NONE &&
@@ -133,12 +136,15 @@ class MediaPlaybackService : Service() {
         };
         _notificationManager!!.createNotificationChannel(_notificationChannel!!);
 
-        _mediaSession = MediaSessionCompat(this, "PlayerState");
-        _mediaSession?.isActive = true
-        _mediaSession?.setPlaybackState(PlaybackStateCompat.Builder()
-            .setState(PlaybackStateCompat.STATE_PLAYING, 0, 1f)
-            .build());
-        _mediaSession?.setCallback(object : MediaSessionCompat.Callback() {
+        val session = _mediaSession ?: createMediaSession()
+        session.isActive = true
+        session.setPlaybackState(buildPlaybackState(PlaybackStateCompat.STATE_PLAYING, 0))
+    }
+
+    //The session lives as long as the service, because Android Auto keeps a token to it
+    private fun createMediaSession(): MediaSessionCompat {
+        val session = MediaSessionCompat(this, "PlayerState")
+        session.setCallback(object : MediaSessionCompat.Callback() {
             override fun onSeekTo(pos: Long) {
                 super.onSeekTo(pos)
                 Logger.i(TAG, "Media session callback onSeekTo(pos = $pos)");
@@ -168,37 +174,67 @@ class MediaPlaybackService : Service() {
             override fun onSkipToPrevious() {
                 super.onSkipToPrevious();
                 Logger.i(TAG, "Media session callback onSkipToPrevious()");
-                MediaControlReceiver.onPreviousReceived.emit();
+                if (!_androidAuto.skip(true))
+                    MediaControlReceiver.onPreviousReceived.emit();
             }
 
             override fun onSkipToNext() {
                 super.onSkipToNext()
                 Logger.i(TAG, "Media session callback onSkipToNext()");
-                MediaControlReceiver.onNextReceived.emit();
+                if (!_androidAuto.skip(false))
+                    MediaControlReceiver.onNextReceived.emit();
+            }
+
+            override fun onPlayFromMediaId(mediaId: String?, extras: Bundle?) {
+                Logger.i(TAG, "Media session callback onPlayFromMediaId(mediaId = $mediaId)");
+                _androidAuto.playFromMediaId(mediaId);
+            }
+
+            override fun onPlayFromSearch(query: String?, extras: Bundle?) {
+                Logger.i(TAG, "Media session callback onPlayFromSearch(query = $query)");
+                _androidAuto.playFromSearch(query);
             }
         });
-        _mediaSession?.setMediaButtonReceiver(PendingIntent.getBroadcast(
+        session.setMediaButtonReceiver(PendingIntent.getBroadcast(
             this@MediaPlaybackService,
             0,
             Intent(Intent.ACTION_MEDIA_BUTTON).setClass(this@MediaPlaybackService, MediaButtonReceiver::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         ))
+        session.setPlaybackState(buildPlaybackState(PlaybackStateCompat.STATE_NONE, 0))
+        _mediaSession = session
+        _androidAuto = AndroidAutoBrowser(this, session)
+        if (sessionToken == null)
+            sessionToken = session.sessionToken
+        return session
     }
 
     override fun onCreate() {
         Logger.v(TAG, "onCreate");
         super.onCreate()
+        createMediaSession()
+        _browserInstance = this
     }
 
     override fun onDestroy() {
         Logger.v(TAG, "onDestroy");
         _instance = null;
+        _browserInstance = null
         MediaControlReceiver.onPauseReceived.emit();
+        _mediaSession?.release()
+        _mediaSession = null
         super.onDestroy();
     }
 
-    override fun onBind(p0: Intent?): IBinder? {
-        return null;
+    //Android Auto, see AndroidAutoBrowser
+    override fun onGetRoot(clientPackageName: String, clientUid: Int, rootHints: Bundle?): BrowserRoot? {
+        return _androidAuto.getRoot(clientPackageName);
+    }
+    override fun onLoadChildren(parentId: String, result: Result<MutableList<MediaBrowserCompat.MediaItem>>) {
+        _androidAuto.loadChildren(parentId, result);
+    }
+    override fun onSearch(query: String, extras: Bundle?, result: Result<MutableList<MediaBrowserCompat.MediaItem>>) {
+        _androidAuto.search(query, result);
     }
 
     fun closeMediaSession() {
@@ -215,13 +251,18 @@ class MediaPlaybackService : Service() {
         _notif_last_bitmap = null
 
         _mediaSession?.isActive = false
-        _mediaSession?.release()
-        _mediaSession = null
+        _mediaSession?.setPlaybackState(buildPlaybackState(PlaybackStateCompat.STATE_STOPPED, 0))
 
         if (_instance == this)
             _instance = null
 
         stopSelf()
+    }
+
+    //For Android Auto: keeps updateMediaSession(null) from putting the previous video back while a new one loads
+    fun forgetCurrentVideo() {
+        _notif_last_video = null
+        _notif_last_bitmap = null
     }
 
     fun updateMediaSession(videoUpdated: IPlatformVideo?) {
@@ -397,19 +438,25 @@ class MediaPlaybackService : Service() {
         _notif_last_bitmap = bitmap;
     }
 
+    fun buildPlaybackState(state: Int, pos: Long): PlaybackStateCompat {
+        return PlaybackStateCompat.Builder()
+            .setActions(
+                PlaybackStateCompat.ACTION_SEEK_TO or
+                        PlaybackStateCompat.ACTION_PLAY or
+                        PlaybackStateCompat.ACTION_PAUSE or
+                        PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS or
+                        PlaybackStateCompat.ACTION_SKIP_TO_NEXT or
+                        PlaybackStateCompat.ACTION_PLAY_PAUSE or
+                        AndroidAutoBrowser.ACTIONS
+            )
+            .setState(state, pos, 1f, SystemClock.elapsedRealtime())
+            .build()
+    }
+
     fun updateMediaSessionPlaybackState(state: Int, pos: Long) {
-        _mediaSession?.setPlaybackState(
-            PlaybackStateCompat.Builder()
-                .setActions(
-                    PlaybackStateCompat.ACTION_SEEK_TO or
-                            PlaybackStateCompat.ACTION_PLAY or
-                            PlaybackStateCompat.ACTION_PAUSE or
-                            PlaybackStateCompat.ACTION_SKIP_TO_PREVIOUS or
-                            PlaybackStateCompat.ACTION_SKIP_TO_NEXT or
-                            PlaybackStateCompat.ACTION_PLAY_PAUSE
-                )
-                .setState(state, pos, 1f, SystemClock.elapsedRealtime())
-                .build());
+        _mediaSession?.setPlaybackState(buildPlaybackState(_androidAuto.sessionState(state), pos));
+
+        _androidAuto.onPlaybackStateChanged(state);
 
         _playbackState = state;
         try {
@@ -532,6 +579,12 @@ class MediaPlaybackService : Service() {
         private const val TAG = "MediaPlaybackService";
         private var _ignore = false;
         private var _instance: MediaPlaybackService? = null;
+        private var _browserInstance: MediaPlaybackService? = null;
+
+        //Called once MainActivity is up, so Android Auto reloads lists it got while the app wasn't running
+        fun onAppStarted() {
+            _browserInstance?._androidAuto?.onAppStarted()
+        }
 
         private var _callOnStarted: ((MediaPlaybackService)->Unit)? = null;
 

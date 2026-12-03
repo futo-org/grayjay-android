@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- Declaring Android Auto support puts a Play Store app through Google's Android Auto review -->
+        <meta-data android:name="com.google.android.gms.car.application" tools:node="remove" />
+    </application>
 </manifest>

@@ -142,6 +142,7 @@
     <string name="start">Inizia</string>
     <string name="storage_space">Spazio di Archiviazione</string>
     <string name="downloads">Download</string>
+    <string name="android_auto_open_app">Apri prima Grayjay sul telefono</string>
     <string name="deselect_all">Deseleziona Tutto</string>
     <string name="select_all">Seleziona Tutto</string>
     <string name="add_casting_device">Aggiungi Dispositivo di Trasmissione</string>

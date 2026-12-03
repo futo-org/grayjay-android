@@ -157,6 +157,7 @@
     <string name="start">Başlat</string>
     <string name="storage_space">Yaddaş sahəsi</string>
     <string name="downloads">Yükləmələr</string>
+    <string name="android_auto_open_app">Əvvəlcə telefonunuzda Grayjay-i açın</string>
     <string name="deselect_all">Hamısının seçimini ləğv et</string>
     <string name="select_all">Hamısını seç</string>
     <string name="add_casting_device">Yayım cihazı əlavə et</string>
