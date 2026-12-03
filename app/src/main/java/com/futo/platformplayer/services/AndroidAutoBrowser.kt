@@ -33,6 +33,8 @@ import kotlinx.coroutines.withContext
  */
 class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val _session: MediaSessionCompat) {
     private var _pendingResume: Pair<String, Long>? = null
+    //True while the previous video still plays, when "playing" doesn't mean yet that the new one has started
+    private var _previousPlaying = false
     private var _connected = false
     //Query, results and time of the last search
     private var _lastSearch: Triple<String, List<IPlatformVideo>, Long>? = null
@@ -132,8 +134,10 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
 
     //Called by the service whenever the player reports its state
     fun onPlaybackStateChanged(state: Int) = safely {
-        val resume = _pendingResume
-        if (resume != null && state == PlaybackStateCompat.STATE_PLAYING && _service.currentVideoUrl == resume.first) {
+        val resume = _pendingResume ?: return@safely
+        if (state != PlaybackStateCompat.STATE_PLAYING)
+            _previousPlaying = false
+        else if (!_previousPlaying && _service.currentVideoUrl == resume.first) {
             _pendingResume = null
             MediaControlReceiver.onSeekToReceived.emit(resume.second * 1000)
         }
@@ -200,8 +204,11 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
             //Continue where it was left off, unless it was (nearly) finished; the seek happens once the player starts playing.
             //In the app this is the "Resume at" button, which would need a tap on the phone.
             val position = StateHistory.instance.getHistoryPosition(video.url)
-            if (!video.isLive && position > 10 && (video.duration <= 0 || position < video.duration - 30))
+            if (!video.isLive && position > 10 && (video.duration <= 0 || position < video.duration - 30)) {
                 _pendingResume = Pair(video.url, position)
+                //The player announces a video whose details are loaded already before it stops the previous one
+                _previousPlaying = _session.controller?.playbackState?.state == PlaybackStateCompat.STATE_PLAYING
+            }
 
             val playlist = if (parentId.startsWith(PLAYLIST_PREFIX)) StatePlaylists.instance.getPlaylist(parentId.removePrefix(PLAYLIST_PREFIX)) else null
             if (playlist != null)
