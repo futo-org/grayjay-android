@@ -12,7 +12,7 @@ import java.net.URI
 
 @Serializable
 internal data class AuthExchangeOptions(val url: String, val method: String = "POST", val authHeaders: Boolean? = null,
-    val headers: Map<String, String> = emptyMap(), val body: String? = null, val json: JsonElement? = null,
+    val headers: Map<String, String> = emptyMap(), val body: String? = null, val json: JsonElement? = null, val form: Map<String, String>? = null,
     val store: Map<String, AuthExchangeStore> = emptyMap(), val impersonateTarget: String? = null, val useBuiltInHeaders: Boolean? = null,
     val followRedirects: Boolean = false, val requireCookieChanges: List<AuthRequiredCookie> = emptyList())
 @Serializable
