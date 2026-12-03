@@ -543,6 +543,29 @@ class AuthCookieRefreshDeviceTests {
         }
     }
 
+    @Test fun missingOrNonFunctionCallbackLeavesAuthenticationAndBackoffUntouched() {
+        val reads = AtomicInteger()
+        for (definition in listOf("", "source.renewAuthentication = undefined;", "source.renewAuthentication = null;", "source.renewAuthentication = false;", "source.renewAuthentication = {};")) {
+            val descriptor = descriptor()
+            val encrypted = descriptor.authEncrypted
+            val backoff = descriptor.authRenewalNotBefore
+            val http = OkHttpClient.Builder().addInterceptor { error("Unexpected renewal request") }.build()
+            val client = JSHttpClient(null, descriptor.getAuth(), config = descriptor.config, authDescriptor = descriptor,
+                renewalClient = http, authCookieSource = com.futo.platformplayer.api.media.platforms.js.internal.AuthCookieSource { reads.incrementAndGet(); null })
+            val config = SourcePluginConfig(name = "Optional renewal", packages = listOf("Http"), allowUrls = listOf(domain))
+            val plugin = com.futo.platformplayer.engine.V8Plugin(InstrumentationRegistry.getInstrumentation().targetContext, config, "var source = {};\n" + definition, clientAuth = client)
+            try {
+                plugin.start()
+                assertEquals(false, plugin.executeBoolean("bridge.renewAuth()"))
+                assertEquals(true, plugin.executeBoolean("bridge.isLoggedIn()"))
+                assertEquals(encrypted, descriptor.authEncrypted)
+                assertEquals(backoff, descriptor.authRenewalNotBefore)
+                assertEquals(0, reads.get())
+                assertFalse(client.isAuthRenewalActive)
+            } finally { plugin.stop() }
+        }
+    }
+
     @Test fun ordinaryImpersonatedResponsesCannotExposeAuthCookiesWithFullHeaderAccessEnabled() {
         val descriptor = descriptor()
         val config = SourcePluginConfig(name = "Header filtering", packages = listOf("HttpImp"), allowAllHttpHeaderAccess = true)
