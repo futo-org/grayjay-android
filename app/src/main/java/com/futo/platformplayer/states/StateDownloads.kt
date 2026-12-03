@@ -280,7 +280,6 @@ class StateDownloads {
             }
             else {
                 Logger.v(TAG, "Offline playlist [${playlist.playlist.name}] is up to date");
-                syncPlaylistExport(playlist.playlist.id)
             }
         }
         val downloadWatchLater = getWatchLaterDescriptor();
@@ -374,7 +373,6 @@ class StateDownloads {
             }
             onDownloadsChanged.emit();
         }
-        syncPlaylistExport(playlist.id)
     }
     fun downloadWatchLater(targetPixelCount: Long?, targetBitrate: Long?) {
         val playlistDownload = PlaylistDownloadDescriptor(VideoDownload.GROUP_WATCHLATER, targetPixelCount, targetBitrate);
@@ -540,6 +538,10 @@ class StateDownloads {
         }
     }
 
+    fun resumePlaylistExports() {
+        _exportPlaylists.getItems().forEach { syncPlaylistExport(it.playlistId) }
+    }
+
     fun syncPlaylistExport(playlistId: String, notify: Boolean = false) {
         val descriptor = getExportPlaylist(playlistId) ?: return
         val context = StateApp.instance.contextOrNull?.applicationContext ?: return
@@ -550,12 +552,6 @@ class StateDownloads {
                 val playlist = StatePlaylists.instance.getPlaylist(playlistId) ?: return@withLock
                 var announcement: SessionAnnouncement? = null
                 try {
-                    announcement = SessionAnnouncement(UUID.randomUUID().toString(),
-                        context.getString(R.string.playlist_export_in_progress), playlist.name,
-                        AnnouncementType.ONGOING, category = "download").apply { setProgress(0.0) }
-                    withContext(Dispatchers.Main) {
-                        StateAnnouncement.instance.registerAnnouncementSession(announcement)
-                    }
                     var lastProgressTime = 0L
                     val videos = playlist.videos.toList()
                     val downloaded = getDownloadedVideos()
@@ -568,12 +564,20 @@ class StateDownloads {
                         },
                         onProgress = { progress ->
                             val now = System.currentTimeMillis()
-                            if (now - lastProgressTime >= 100 || progress == 1.0) {
+                            if (announcement != null && (now - lastProgressTime >= 100 || progress == 1.0)) {
                                 lastProgressTime = now
                                 scope.launch(Dispatchers.Main) {
                                     if (getExportPlaylist(playlistId) === descriptor)
                                         announcement?.let { it.setProgress(maxOf(it.progress ?: 0.0, progress)) }
                                 }
+                            }
+                        },
+                        onExportStarted = {
+                            announcement = SessionAnnouncement(UUID.randomUUID().toString(),
+                                context.getString(R.string.playlist_export_in_progress), playlist.name,
+                                AnnouncementType.ONGOING, category = "download").apply { setProgress(0.0) }
+                            withContext(Dispatchers.Main) {
+                                StateAnnouncement.instance.registerAnnouncementSession(announcement!!)
                             }
                         })
                     if (failures > 0) throw IllegalStateException("$failures file(s) could not be exported")

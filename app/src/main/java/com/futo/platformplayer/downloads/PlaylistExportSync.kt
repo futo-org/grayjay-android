@@ -19,11 +19,21 @@ class PlaylistExportSync(private val context: Context) {
         downloaded: List<VideoLocal>,
         isRegistered: () -> Boolean,
         save: () -> Unit,
-        onProgress: ((Double) -> Unit)? = null
+        onProgress: ((Double) -> Unit)? = null,
+        onExportStarted: suspend () -> Unit = {}
     ): Int {
         suspend fun checkActive() {
             currentCoroutineContext().ensureActive()
             if (!isRegistered()) throw CancellationException("Playlist export sync stopped")
+        }
+
+        var exportStarted = false
+        suspend fun startExport() {
+            checkActive()
+            if (!exportStarted) {
+                onExportStarted()
+                exportStarted = true
+            }
         }
 
         checkActive()
@@ -35,9 +45,12 @@ class PlaylistExportSync(private val context: Context) {
             ?: descriptor.pendingDirectoryName?.let { parent.findFile(it) }?.takeIf { it.isDirectory }
         val root = previous ?: parent.createDirectory(availableDirectoryName(parent, directoryName))
             ?: throw IOException("Could not create playlist export folder")
-        descriptor.directoryName = root.name ?: throw IOException("Missing playlist folder name")
-        descriptor.pendingDirectoryName = null
-        save()
+        val actualName = root.name ?: throw IOException("Missing playlist folder name")
+        if (descriptor.directoryName != actualName || descriptor.pendingDirectoryName != null) {
+            descriptor.directoryName = actualName
+            descriptor.pendingDirectoryName = null
+            save()
+        }
 
         if (root.name == PlaylistExportFormat.baseName(playlistName, descriptor.playlistId)) {
             val newName = availableDirectoryName(parent, directoryName)
@@ -68,6 +81,7 @@ class PlaylistExportSync(private val context: Context) {
                         audioOnly = descriptor.type != ExportType.NORMAL
                     }
                     var trackProgress = 0.0
+                    startExport()
                     file = exporter.export(context, documentRoot = root,
                         baseName = PlaylistExportFormat.baseName(video.name, key),
                         onProgress = { progress ->
@@ -96,14 +110,20 @@ class PlaylistExportSync(private val context: Context) {
         if (descriptor.type == ExportType.MUSIC_PLAYLIST) {
             // Store the provider's actual name: SAF providers may append or adjust extensions.
             val old = descriptor.playlistFileName?.let { files[it] }
-            val document = old ?: root.createFile("audio/x-mpegurl", "playlist.m3u")
-                ?: throw IOException("Could not create M3U playlist")
             val content = PlaylistExportFormat.m3u(tracks)
-            val stream = context.contentResolver.openOutputStream(document.uri, "wt")
-                ?: throw IOException("Could not write M3U playlist")
-            stream.bufferedWriter(Charsets.UTF_8).use { it.write(content) }
-            descriptor.playlistFileName = document.name ?: throw IOException("Missing playlist filename")
-            save()
+            val existingContent = old?.let {
+                context.contentResolver.openInputStream(it.uri)?.bufferedReader(Charsets.UTF_8)?.use { reader -> reader.readText() }
+            }
+            if (existingContent != content) {
+                startExport()
+                val document = old ?: root.createFile("audio/x-mpegurl", "playlist.m3u")
+                    ?: throw IOException("Could not create M3U playlist")
+                val stream = context.contentResolver.openOutputStream(document.uri, "wt")
+                    ?: throw IOException("Could not write M3U playlist")
+                stream.bufferedWriter(Charsets.UTF_8).use { it.write(content) }
+                descriptor.playlistFileName = document.name ?: throw IOException("Missing playlist filename")
+                save()
+            }
         }
 
         // Only remove files recorded by this sync, and keep failed tracks available for retry.
