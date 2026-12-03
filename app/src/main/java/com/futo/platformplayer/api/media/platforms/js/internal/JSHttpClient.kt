@@ -295,10 +295,10 @@ class JSHttpClient : ManagedHttpClient {
                 renewalFailed = false
             }
             val uri = java.net.URI(options.url)
-            require(isLoggedIn && !(options.body != null && options.json != null) && uri.scheme == "https" && uri.userInfo == null && uri.fragment == null && config.isUrlAllowed(options.url))
+            require(isLoggedIn && listOfNotNull(options.body, options.json, options.form).size <= 1 && uri.scheme == "https" && uri.userInfo == null && uri.fragment == null && config.isUrlAllowed(options.url))
             val auth = descriptor.getAuth() ?: return false
             val bindings = config.authentication?.credentials ?: emptyMap()
-            require(!options.followRedirects || (options.method == "GET" && options.body == null && options.json == null && approvedRedirectDestination(uri, auth)))
+            require(!options.followRedirects || (options.method == "GET" && options.body == null && options.json == null && options.form == null && approvedRedirectDestination(uri, auth)))
             require(options.requireCookieChanges.size <= 32)
             for (required in options.requireCookieChanges) {
                 val rule = config.authentication?.cookieRefresh?.get(required.domain) ?: error("Unapproved cookie")
@@ -307,11 +307,17 @@ class JSHttpClient : ManagedHttpClient {
             val used = mutableMapOf<String, String>()
             require(options.headers.keys.none { it.equals("cookie", true) })
             require(options.body?.contains("{{credential:") != true)
-            val body = options.json?.let { AuthExchange.substitute(it, auth, bindings, uri, used).toString() } ?: options.body
+            // Form values follow the JSON string rule: literal text or exactly one credential marker.
+            val body = options.json?.let { AuthExchange.substitute(it, auth, bindings, uri, used).toString() }
+                ?: options.form?.entries?.joinToString("&") { (name, value) ->
+                    java.net.URLEncoder.encode(name, "UTF-8") + "=" + java.net.URLEncoder.encode(AuthExchange.resolve(value, auth, bindings, uri, used), "UTF-8")
+                }
+                ?: options.body
             require((body?.toByteArray()?.size ?: 0) <= 1024 * 1024)
             val headers = options.headers.mapValues { AuthExchange.resolve(it.value, auth, bindings, uri, used) }.toMutableMap()
             require(headers.keys.map { it.lowercase() }.distinct().size == headers.size && headers.values.none { it.contains('\r') || it.contains('\n') })
             if (options.json != null && headers.keys.none { it.equals("content-type", true) }) headers["Content-Type"] = "application/json"
+            if (options.form != null && headers.keys.none { it.equals("content-type", true) }) headers["Content-Type"] = "application/x-www-form-urlencoded"
             stage = "target approval"
             for ((name, store) in options.store) {
                 val binding = bindings[name] ?: error("Unknown credential")
