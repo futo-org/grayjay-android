@@ -29,6 +29,10 @@ import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 import kotlin.random.Random
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import android.util.Base64
+import java.net.URI
 
 interface SabrSessionListener {
     fun onLiveMetadata(metadata: LiveMetadata)
@@ -43,13 +47,14 @@ interface SabrSessionListener {
 class SabrSession(
     private val httpClient: ManagedHttpClient,
     val serverAbrStreamingUrl: String,
-    private val ustreamerConfig: ByteArray,
+    private var ustreamerConfig: ByteArray,
     val videoId: String,
-    private val clientInfo: ClientInfo,
-    private val poTokenRaw: String?,
+    private var clientInfo: ClientInfo,
+    private var poTokenRaw: String?,
     val isLive: Boolean,
     val durationUs: Long,
-    private val ownsHttpClient: Boolean = false
+    private val ownsHttpClient: Boolean = false,
+    private var reloadSource: (suspend (String) -> SabrStreamSpec?)? = null
 ) {
     private class Demand(
         val format: SabrFormat,
@@ -58,6 +63,7 @@ class SabrSession(
         val alternates: List<SabrFormat> = listOf(format)
     )
 
+    private var reloadAttempts = 0
     private val serverChosen = ConcurrentHashMap<Int, SabrFormatKey>()
 
     private val adCuepoints = java.util.concurrent.ConcurrentSkipListMap<String, Long>()
@@ -447,6 +453,11 @@ class SabrSession(
                         synchronized(pumpLock) { buffers.values.forEach { it.clear() } }
                     continue
                 }
+                if (ex is SabrReloadRequiredException && reloadSource != null && reloadAttempts < 1) {
+                    try { if (reload(ex.context)) continue }
+                    catch (interrupted: InterruptedException) { if (released) return; fatalError = interrupted; listener?.onSessionError(interrupted); buffers.values.forEach { it.notifyChanged() }; return }
+                    catch (failure: Throwable) { if (released) return; fatalError = failure; listener?.onSessionError(failure); buffers.values.forEach { it.notifyChanged() }; return }
+                }
                 Logger.e(TAG, "SABR request failed", ex)
 
                 if (ex is SabrBlockedException) {
@@ -477,6 +488,50 @@ class SabrSession(
                 backoffUntilMs = maxOf(serverBackoffUntilMs, errorBackoffUntilMs)
             }
         }
+    }
+
+    private fun reload(context: ByteArray): Boolean {
+        reloadAttempts++
+        val refreshed = runBlocking { withTimeout(30000) { reloadSource!!(Base64.encodeToString(context, Base64.NO_WRAP)) } }
+        if (released || refreshed == null) return false
+        val uri = URI(refreshed.serverAbrStreamingUrl)
+        if (refreshed.videoId != videoId || refreshed.isLive != isLive || refreshed.ustreamerConfig.isEmpty() ||
+            !uri.isAbsolute || uri.scheme !in listOf("http", "https"))
+            throw SabrException("Reloaded stream does not match the current video")
+        synchronized(pumpLock) {
+            if (released) return false
+            for (demand in listOf(videoDemand, audioDemand)) {
+                if (demand == null) continue
+                if ((refreshed.videoFormats + refreshed.audioFormats).none {
+                    it.key == demand.format.key && it.mimeType == demand.format.mimeType && it.codecs == demand.format.codecs
+                }) {
+                    refreshed.requireSourceRebuild?.invoke()
+                    throw SabrFormatSubstitutedException("Reloaded stream changed the active format")
+                }
+            }
+            streamingUrl = refreshed.serverAbrStreamingUrl
+            ustreamerConfig = refreshed.ustreamerConfig
+            clientInfo = refreshed.buildClientInfo()
+            poTokenRaw = refreshed.poToken
+            poTokenDecoded = null
+            poTokenResolved = false
+            inheritedContexts = false
+            reloadSource = refreshed.reloadSource
+            playbackCookie = null
+            sabrContexts.clear()
+            activeSabrContexts.clear()
+            adCuepoints.clear()
+            formatNoProgress.clear()
+            emptyResponses = 0
+            substitutedResponses = 0
+            consecutiveRedirects = 0
+            consecutiveErrors = 0
+            serverBackoffUntilMs = 0
+            errorBackoffUntilMs = 0
+            backoffUntilMs = 0
+        }
+        sabrLog("Player response reloaded; continuing the current session")
+        return true
     }
 
     @Volatile private var mediaBytes = 0L
@@ -938,6 +993,7 @@ class SabrSession(
                                 if (tracked && segment.size > 0 && requestedKeys.contains(segment.formatKey)) {
                                     advanced = true
                                     if (!segment.isInit) {
+                                        reloadAttempts = 0
                                         adoptServerFormat(segment.formatKey)
                                         val clock = activeFormat(ROLE_VIDEO) ?: activeFormat(ROLE_AUDIO)
                                         if (clock?.key == segment.formatKey) mediaUsDelivered += segment.durationUs
@@ -1037,8 +1093,10 @@ class SabrSession(
                         throw SabrException("SABR error ${error.code} ${error.type}")
                     }
 
-                    UmpPartType.RELOAD_PLAYER_RESPONSE ->
-                        throw SabrReloadRequiredException("Server asked for a fresh player response")
+                    UmpPartType.RELOAD_PLAYER_RESPONSE -> {
+                        if (part.data.size > 65536) throw SabrException("Player reload context is too large")
+                        throw SabrReloadRequiredException("Server asked for a fresh player response", part.data)
+                    }
 
                     UmpPartType.SNACKBAR_MESSAGE -> {
                         sabrLog("Snackbar message id=${SnackbarMessage.parseFrom(part.data).id} (ignored)")
