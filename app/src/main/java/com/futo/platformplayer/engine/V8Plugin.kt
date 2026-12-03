@@ -234,6 +234,9 @@ class V8Plugin {
                     if(pack is PackageHttp) {
                         pack.cleanup();
                     }
+                    else if(pack is PackageHttpImp) {
+                        pack.cleanup();
+                    }
                     else if(pack is PackageBrowser) {
                         pack.deinitialize();
                     }

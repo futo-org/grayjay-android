@@ -98,6 +98,8 @@ class SourcePluginConfig(
     };
 
     fun isLowRiskUpdate(oldScript: String, newConfig: SourcePluginConfig, newScript: String): Boolean{
+        if (kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<Map<String, SourcePluginAuthConfig.CredentialBinding>>(), authentication?.credentials ?: emptyMap()) !=
+            kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.serializer<Map<String, SourcePluginAuthConfig.CredentialBinding>>(), newConfig.authentication?.credentials ?: emptyMap())) return false
         //New allow header access
         if(!allowAllHttpHeaderAccess && newConfig.allowAllHttpHeaderAccess)
             return false;

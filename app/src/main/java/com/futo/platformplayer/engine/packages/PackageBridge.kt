@@ -104,6 +104,9 @@ class PackageBridge : V8Package {
             add("HttpBatchClient");
             add("Async");
             add("AsyncHttp");
+            add("AsyncHttpImp");
+            add("AuthRenewal");
+            add("PrivateAuthExchange");
             add("UMPSource");
             if (isWidevineSupported()) {
                 add("HLSWidevineSource");
@@ -269,6 +272,20 @@ class PackageBridge : V8Package {
         if (_clientAuth is JSHttpClient)
             return _clientAuth.isLoggedIn;
         return false;
+    }
+
+    @V8Function
+    fun renewAuth(): Boolean {
+        val client = _clientAuth as? JSHttpClient ?: return false
+        if (client.isAuthRenewalActive) return false
+        return try {
+            if (_plugin.executeBoolean("typeof source.renewAuthentication === 'function'") != true) return false
+            client.renewAuth {
+                _plugin._runtime!!.getGuard(10000).use {
+                    _plugin.executeBoolean("(function() { const result = source.renewAuthentication(); if (result && typeof result.then === 'function') throw new Error('Authentication renewal must be synchronous'); return result === true; })()") == true
+                }
+            }
+        } catch (_: Exception) { false }
     }
 
     @V8Function

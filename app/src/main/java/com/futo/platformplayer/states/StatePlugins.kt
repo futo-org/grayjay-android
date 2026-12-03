@@ -633,6 +633,7 @@ class StatePlugins {
                 iconsDir.saveIconBinary(config.id, icon);
 
             val descriptor = SourcePluginDescriptor(config, existingAuth?.toEncrypted(), existingCaptcha?.toEncrypted(), flags);
+            descriptor.inheritAuthRenewalBackoff(existing)
             descriptor.settings = existing?.settings ?: descriptor.settings;
             descriptor.appSettings = existing?.appSettings ?: descriptor.appSettings;
             _plugins.save(descriptor);
@@ -706,6 +707,11 @@ class StatePlugins {
 
         if(auth != null)
             UIDialogs.appToast("Plugin ${descriptor?.config?.name} logged in");
+    }
+
+    internal fun saveRefreshedAuth(descriptor: SourcePluginDescriptor) {
+        if (descriptor.config.id != StateDeveloper.DEV_ID && getPlugin(descriptor.config.id) === descriptor)
+            _plugins.save(descriptor)
     }
 
     @Serializable
