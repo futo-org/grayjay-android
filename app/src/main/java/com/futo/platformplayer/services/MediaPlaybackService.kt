@@ -174,13 +174,15 @@ class MediaPlaybackService : MediaBrowserServiceCompat() {
             override fun onSkipToPrevious() {
                 super.onSkipToPrevious();
                 Logger.i(TAG, "Media session callback onSkipToPrevious()");
-                MediaControlReceiver.onPreviousReceived.emit();
+                if (!_androidAuto.skip(true))
+                    MediaControlReceiver.onPreviousReceived.emit();
             }
 
             override fun onSkipToNext() {
                 super.onSkipToNext()
                 Logger.i(TAG, "Media session callback onSkipToNext()");
-                MediaControlReceiver.onNextReceived.emit();
+                if (!_androidAuto.skip(false))
+                    MediaControlReceiver.onNextReceived.emit();
             }
 
             override fun onPlayFromMediaId(mediaId: String?, extras: Bundle?) {

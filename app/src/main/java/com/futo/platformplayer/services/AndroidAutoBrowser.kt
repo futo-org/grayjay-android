@@ -143,6 +143,33 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
         }
     }
 
+    //Next and previous from the car. Returns true when handled here, false for the player's normal behaviour.
+    //Previous restarts the video, as other players in a car do, and goes back one only in the video's first seconds.
+    //With a single video queued, the player would load that same video again: previous restarts it instead, and next does nothing.
+    fun skip(previous: Boolean): Boolean {
+        try {
+            if (!ENABLED || _session.currentControllerInfo.packageName != ANDROID_AUTO_PACKAGE)
+                return false
+            val single = StatePlayer.instance.queueSize <= 1
+            //Not while a video loads: the session then still has the position of the one before
+            val state = _session.controller?.playbackState
+            val started = when (state?.state) {
+                //The session gets the position with each state change, so add the time played since
+                PlaybackStateCompat.STATE_PLAYING -> state.position + SystemClock.elapsedRealtime() - state.lastPositionUpdateTime > RESTART_MS
+                PlaybackStateCompat.STATE_PAUSED -> state.position > RESTART_MS
+                else -> false
+            }
+            if (previous && (single || started)) {
+                MediaControlReceiver.onSeekToReceived.emit(0)
+                return true
+            }
+            return !previous && single && !StatePlayer.instance.autoplay
+        } catch (e: Throwable) {
+            Logger.e(TAG, "Android Auto failed", e)
+            return false
+        }
+    }
+
     //Called once MainActivity is up, so Android Auto reloads lists it got while the app wasn't running
     fun onAppStarted() = safely {
         if (_session.controller?.playbackState?.state == PlaybackStateCompat.STATE_ERROR)
@@ -310,5 +337,6 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
         private const val SEARCH_ID = "search"
         private const val MAX_ITEMS = 500
         private const val SEARCH_REUSE_MS = 10 * 60 * 1000L
+        private const val RESTART_MS = 5000L
     }
 }
