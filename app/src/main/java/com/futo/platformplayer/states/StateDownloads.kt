@@ -1,7 +1,9 @@
 package com.futo.platformplayer.states
 
 import android.content.ContentResolver
+import android.content.Intent
 import android.content.Context
+import android.net.Uri
 import android.os.StatFs
 import androidx.documentfile.provider.DocumentFile
 import com.futo.platformplayer.R
@@ -23,7 +25,10 @@ import com.futo.platformplayer.api.media.models.subtitles.ISubtitleSource
 import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.api.media.models.video.IPlatformVideoDetails
 import com.futo.platformplayer.constructs.Event0
+import com.futo.platformplayer.downloads.ExportType
 import com.futo.platformplayer.downloads.PlaylistDownloadDescriptor
+import com.futo.platformplayer.downloads.PlaylistExportSync
+import com.futo.platformplayer.downloads.PlaylistExportDescriptor
 import com.futo.platformplayer.downloads.VideoDownload
 import com.futo.platformplayer.downloads.VideoExport
 import com.futo.platformplayer.downloads.VideoLocal
@@ -35,6 +40,9 @@ import com.futo.platformplayer.services.DownloadService
 import com.futo.platformplayer.share
 import com.futo.platformplayer.stores.FragmentedStorage
 import com.futo.platformplayer.stores.v2.ManagedStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -69,6 +77,10 @@ class StateDownloads {
         };
     private val _downloadPlaylists = FragmentedStorage.storeJson<PlaylistDownloadDescriptor>("playlistDownloads")
         .load();
+    private val _exportPlaylists = FragmentedStorage.storeJson<PlaylistExportDescriptor>("playlistExports")
+        .load();
+
+    private val _exportMutex = Mutex()
 
     private lateinit var _downloadedSet: HashSet<PlatformID>;
 
@@ -94,6 +106,10 @@ class StateDownloads {
         Logger.i("StateDownloads", "Updating local video ${vid.name}");
         _downloaded.save(vid);
         onDownloadedChanged.emit();
+        for (descriptor in _exportPlaylists.getItems()) {
+            if (StatePlaylists.instance.getPlaylist(descriptor.playlistId)?.videos?.any { it.url == vid.url } == true)
+                syncPlaylistExport(descriptor.playlistId)
+        }
     }
     fun deleteCachedVideo(id: PlatformID) {
         Logger.i("StateDownloads", "Deleting local video ${id.value}");
@@ -137,6 +153,7 @@ class StateDownloads {
         }
     }
     fun deleteCachedPlaylist(id: String) {
+        removeExportPlaylist(id)
         val pdl = getPlaylistDownload(id);
         if(pdl != null)
             _downloadPlaylists.delete(pdl);
@@ -164,6 +181,18 @@ class StateDownloads {
 
     fun getDownloadPlaylists(): List<PlaylistDownloadDescriptor> {
         return _downloadPlaylists.getItems();
+    }
+
+    fun getExportPlaylist(id: String): PlaylistExportDescriptor? {
+        return _exportPlaylists.findItem { it.playlistId == id };
+    }
+    fun removeExportPlaylist(id: String): PlaylistExportDescriptor? {
+        val item = getExportPlaylist(id);
+        if (item != null) {
+            _exportPlaylists.delete(item)
+            onDownloadsChanged.emit()
+        }
+        return item;
     }
 
     fun isPlaylistCached(id: String): Boolean {
@@ -234,8 +263,10 @@ class StateDownloads {
                 continueDownload(playlistDownload, playlist.playlist);
                 hasChanged = true;
             }
-            else
+            else {
                 Logger.v(TAG, "Offline playlist [${playlist.playlist.name}] is up to date");
+                syncPlaylistExport(playlist.playlist.id)
+            }
         }
         val downloadWatchLater = getWatchLaterDescriptor();
         if(downloadWatchLater != null) {
@@ -328,6 +359,7 @@ class StateDownloads {
             }
             onDownloadsChanged.emit();
         }
+        syncPlaylistExport(playlist.id)
     }
     fun downloadWatchLater(targetPixelCount: Long?, targetBitrate: Long?) {
         val playlistDownload = PlaylistDownloadDescriptor(VideoDownload.GROUP_WATCHLATER, targetPixelCount, targetBitrate);
@@ -466,6 +498,67 @@ class StateDownloads {
         }
 
         return Pair(totalDeletedCount, totalDeleted);
+    }
+
+    fun registerPlaylistSync(context: Context, playlistId: String, targetPath: String?, exportType: ExportType) {
+        if (targetPath == null) {
+            if (context is IWithResultLauncher) {
+                StateApp.instance.requestDirectoryAccess(context, context.getString(R.string.playlist_export_select_folder),
+                    null, null, { uri ->
+                        if (uri != null) registerPlaylistSync(context, playlistId, uri.toString(), exportType)
+                    }, true)
+            }
+            return
+        }
+        try {
+            check(isPlaylistCached(playlistId)) { "Download the playlist before enabling export sync" }
+            if (getExportPlaylist(playlistId) != null) return
+            val uri = Uri.parse(targetPath)
+            context.contentResolver.takePersistableUriPermission(uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            check(DocumentFile.fromTreeUri(context, uri)?.canWrite() == true) { "Export folder is not writable" }
+            _exportPlaylists.save(PlaylistExportDescriptor(playlistId, targetPath, exportType))
+            onDownloadsChanged.emit()
+            syncPlaylistExport(playlistId, notify = true)
+        } catch (error: Exception) {
+            Logger.e(TAG, "Could not enable playlist export sync", error)
+            UIDialogs.toast(context.getString(R.string.playlist_export_failed, error.message))
+        }
+    }
+
+    fun syncPlaylistExport(playlistId: String, notify: Boolean = false) {
+        val descriptor = getExportPlaylist(playlistId) ?: return
+        val context = StateApp.instance.contextOrNull?.applicationContext ?: return
+        StateApp.instance.scopeOrNull?.launch(Dispatchers.IO) {
+            _exportMutex.withLock {
+                if (getExportPlaylist(playlistId) !== descriptor) return@withLock
+                val playlist = StatePlaylists.instance.getPlaylist(playlistId) ?: return@withLock
+                try {
+                    val failures = PlaylistExportSync(context).export(descriptor, playlist.name,
+                        playlist.videos.toList(), getDownloadedVideos(),
+                        isRegistered = { getExportPlaylist(playlistId) === descriptor },
+                        save = {
+                            // Removing sync must not let an in-flight export recreate its registration.
+                            _exportPlaylists.save(descriptor, onlyExisting = true)
+                        })
+                    if (failures > 0) throw IllegalStateException("$failures file(s) could not be synced; tap Sync now to retry")
+                    if (notify) withContext(Dispatchers.Main) {
+                        UIDialogs.toast(context.getString(R.string.playlist_export_finished))
+                    }
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    Logger.e(TAG, "Playlist export sync failed", error)
+                    withContext(Dispatchers.Main) {
+                        StateAnnouncement.instance.registerAnnouncement("playlist-export-$playlistId",
+                            context.getString(R.string.playlist_export_sync),
+                            context.getString(R.string.playlist_export_failed, error.message),
+                            AnnouncementType.SESSION)
+                        if (notify) UIDialogs.toast(context.getString(R.string.playlist_export_failed, error.message))
+                    }
+                }
+            }
+        }
     }
 
     fun getDownloadsDirectory(): File{

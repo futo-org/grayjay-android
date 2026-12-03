@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fontFamily="@font/inter_light"
+    android:paddingBottom="8dp"
+    android:text="@string/playlist_export_description"
+    android:textColor="@color/gray_ac"
+    android:textSize="13sp" />

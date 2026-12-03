@@ -301,6 +301,7 @@ class StatePlaylists {
     fun createOrUpdatePlaylist(playlist: Playlist, isUserInteraction: Boolean = true) {
         playlist.dateUpdate = OffsetDateTime.now();
         playlistStore.saveAsync(playlist, true);
+        StateDownloads.instance.syncPlaylistExport(playlist.id)
         if(playlist.id.isNotEmpty()) {
             if (StateDownloads.instance.isPlaylistCached(playlist.id)) {
                 StateDownloads.instance.checkForOutdatedPlaylistVideos(playlist.id);
@@ -319,6 +320,7 @@ class StatePlaylists {
             playlist.videos.add(SerializedPlatformVideo.fromVideo(video));
             playlist.dateUpdate = OffsetDateTime.now();
             playlistStore.saveAsync(playlist, true);
+            StateDownloads.instance.syncPlaylistExport(playlist.id)
 
             broadcastSyncPlaylist(playlist);
             return true;
@@ -340,6 +342,7 @@ class StatePlaylists {
     }
 
     fun removePlaylist(playlist: Playlist, isUserInteraction: Boolean = true) {
+        StateDownloads.instance.removeExportPlaylist(playlist.id)
         playlistStore.delete(playlist);
         if(StateDownloads.instance.isPlaylistCached(playlist.id)) {
             StateDownloads.instance.deleteCachedPlaylist(playlist.id);

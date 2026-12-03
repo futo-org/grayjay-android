@@ -32,6 +32,8 @@ class DescButton : LinearLayout {
         this.setOnClickListener { onClick.emit() }
     }
     constructor(context: Context, icon: Int, title: String, description: String) : super(context) {
+        inflate(context, R.layout.view_desc_button, this);
+
         imageIcon = findViewById(R.id.image_icon)
         textTitle = findViewById(R.id.text_title)
         textDescription = findViewById(R.id.text_description)

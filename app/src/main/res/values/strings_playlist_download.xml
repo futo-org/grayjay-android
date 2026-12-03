@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playlist_download_remove">Downloaded. Remove playlist downloads.</string>
+    <string name="playlist_download_cancel">Downloading. Cancel playlist downloads.</string>
+</resources>

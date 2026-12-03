@@ -38,10 +38,15 @@ abstract class VideoListEditorView : LinearLayout {
     private var _textMetadata: TextView;
     private var _loaderOverlay: FrameLayout;
     private var _imageLoader: ImageView;
+    private val _downloadButtonContainer: FrameLayout;
+    private val _downloadCompleteBadge: ImageView;
+    private val _syncButtonContainer: FrameLayout;
+    private val _syncEnabledBadge: ImageView;
     protected var overlayContainer: FrameLayout
         private set;
     protected var _buttonDownload: ImageButton;
     protected var _buttonExport: ImageButton;
+    protected var _buttonSync: ImageButton;
     private var _buttonShare: ImageButton;
     private var _buttonEdit: ImageButton;
     private var _buttonSearch: ImageButton;
@@ -71,10 +76,16 @@ abstract class VideoListEditorView : LinearLayout {
         val buttonPlayAll = findViewById<LinearLayout>(R.id.button_play_all);
         val buttonShuffle = findViewById<LinearLayout>(R.id.button_shuffle);
         _buttonEdit = findViewById(R.id.button_edit);
+        _downloadButtonContainer = findViewById(R.id.download_button_container);
+        _downloadCompleteBadge = findViewById(R.id.download_complete_badge);
         _buttonDownload = findViewById(R.id.button_download);
-        _buttonDownload.visibility = View.GONE;
+        setButtonDownloadVisible(false);
         _buttonExport = findViewById(R.id.button_export);
         _buttonExport.visibility = View.GONE;
+        _syncButtonContainer = findViewById(R.id.sync_button_container);
+        _syncEnabledBadge = findViewById(R.id.sync_enabled_badge);
+        _buttonSync = findViewById(R.id.button_sync)
+        setButtonSyncVisible(false);
         _buttonSearch = findViewById(R.id.button_search);
 
         _search = findViewById(R.id.search_bar);
@@ -111,6 +122,7 @@ abstract class VideoListEditorView : LinearLayout {
 
         _buttonEdit.setOnClickListener {  hideSearchKeyboard(); onEditClick(); };
         setButtonExportVisible(false);
+        setButtonSyncVisible(false);
         setButtonDownloadVisible(canEdit());
 
         videoListEditorView.onVideoOrderChanged.subscribe(::onVideoOrderChanged);
@@ -148,33 +160,44 @@ abstract class VideoListEditorView : LinearLayout {
 
         val dp10 = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 10f, resources.displayMetrics);
 
-        if(isDownloaded && !isDownloading)
-            _buttonDownload.setBackgroundResource(R.drawable.background_button_round_green);
-        else
-            _buttonDownload.setBackgroundResource(R.drawable.background_button_round);
+        _downloadCompleteBadge.isVisible = isDownloaded && !isDownloading;
+
+        val isSynced = StateDownloads.instance.getExportPlaylist(playlistId) != null;
+        _syncEnabledBadge.isVisible = isSynced;
+        _buttonSync.contentDescription = context.getString(
+            if (isSynced) R.string.playlist_export_sync_enabled else R.string.playlist_export_sync);
+        _buttonSync.setPadding(dp10.toInt());
 
         if(isDownloading) {
+            _buttonDownload.contentDescription = context.getString(R.string.playlist_download_cancel);
             setButtonExportVisible(false);
+            setButtonSyncVisible(groupType == VideoDownload.GROUP_PLAYLIST && isDownloaded);
             _buttonDownload.setImageResource(R.drawable.ic_loader_animated);
             _buttonDownload.drawable.assume<Animatable, Unit> { it.start() };
             _buttonDownload.setOnClickListener { hideSearchKeyboard();
                 UIDialogs.showConfirmationDialog(context, context.getString(R.string.are_you_sure_you_want_to_delete_the_downloaded_videos), {
                     StateDownloads.instance.deleteCachedPlaylist(playlistId);
+                    updateDownloadState(groupType, playlistId, onDownload);
                 });
             }
         }
         else if(isDownloaded) {
             setButtonExportVisible(true)
-            _buttonDownload.setImageResource(R.drawable.ic_download_off);
+            setButtonSyncVisible(groupType == VideoDownload.GROUP_PLAYLIST);
+            _buttonDownload.setImageResource(R.drawable.ic_download);
+            _buttonDownload.contentDescription = context.getString(R.string.playlist_download_remove);
             _buttonDownload.setOnClickListener { hideSearchKeyboard();
                 UIDialogs.showConfirmationDialog(context, context.getString(R.string.are_you_sure_you_want_to_delete_the_downloaded_videos), {
                     StateDownloads.instance.deleteCachedPlaylist(playlistId);
+                    updateDownloadState(groupType, playlistId, onDownload);
                 });
             }
         }
         else {
             setButtonExportVisible(false);
+            setButtonSyncVisible(false);
             _buttonDownload.setImageResource(R.drawable.ic_download);
+            _buttonDownload.contentDescription = context.getString(R.string.cd_button_download);
             _buttonDownload.setOnClickListener { hideSearchKeyboard();
                 onDownload();
                 //UISlideOverlays.showDownloadPlaylistOverlay(playlist, overlayContainer);
@@ -246,10 +269,15 @@ abstract class VideoListEditorView : LinearLayout {
     }
 
     protected fun setButtonDownloadVisible(isVisible: Boolean) {
+        _downloadButtonContainer.isVisible = isVisible;
         _buttonDownload.visibility = if (isVisible) View.VISIBLE else View.GONE;
     }
     protected fun setButtonExportVisible(isVisible: Boolean) {
         _buttonExport.visibility = if (isVisible) View.VISIBLE else View.GONE;
+    }
+    protected fun setButtonSyncVisible(isVisible: Boolean) {
+        _syncButtonContainer.isVisible = isVisible;
+        _buttonSync.visibility = if (isVisible) View.VISIBLE else View.GONE;
     }
 
     protected fun setButtonEditVisible(isVisible: Boolean) {
