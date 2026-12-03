@@ -6,6 +6,10 @@ import java.security.MessageDigest
 object PlaylistExportFormat {
     data class Entry(val duration: Long, val artist: String, val title: String, val fileName: String)
 
+    fun directoryName(title: String): String = title.sanitizeFileName(true)
+        .trimStart { it.isWhitespace() || it == '.' || it == '#' }.take(60)
+        .trimEnd { it.isWhitespace() || Character.isHighSurrogate(it) }.ifBlank { "playlist" }
+
     fun baseName(title: String, identity: String): String {
         val name = title.sanitizeFileName(true).trimStart('.', '#').take(60).trimEnd { Character.isHighSurrogate(it) }.ifBlank { "playlist" }
         val hash = MessageDigest.getInstance("SHA-256").digest(identity.toByteArray(Charsets.UTF_8))

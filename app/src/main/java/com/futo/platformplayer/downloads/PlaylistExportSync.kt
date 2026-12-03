@@ -3,6 +3,7 @@ package com.futo.platformplayer.downloads
 import android.content.Context
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
+import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.api.media.models.video.SerializedPlatformVideo
 import com.futo.platformplayer.logging.Logger
 import kotlinx.coroutines.CancellationException
@@ -17,7 +18,8 @@ class PlaylistExportSync(private val context: Context) {
         videos: List<SerializedPlatformVideo>,
         downloaded: List<VideoLocal>,
         isRegistered: () -> Boolean,
-        save: () -> Unit
+        save: () -> Unit,
+        onProgress: ((Double) -> Unit)? = null
     ): Int {
         suspend fun checkActive() {
             currentCoroutineContext().ensureActive()
@@ -28,20 +30,34 @@ class PlaylistExportSync(private val context: Context) {
         val parent = DocumentFile.fromTreeUri(context, Uri.parse(descriptor.url))
             ?.takeIf { it.isDirectory && it.canWrite() }
             ?: throw IOException("Export folder is unavailable. Select it again to restore access.")
-        val directoryName = descriptor.directoryName ?: PlaylistExportFormat.baseName(playlistName, descriptor.playlistId)
-        val root = parent.findFile(directoryName)?.takeIf { it.isDirectory }
-            ?: parent.createDirectory(directoryName)
+        val directoryName = PlaylistExportFormat.directoryName(playlistName)
+        val previous = descriptor.directoryName?.let { parent.findFile(it) }?.takeIf { it.isDirectory }
+            ?: descriptor.pendingDirectoryName?.let { parent.findFile(it) }?.takeIf { it.isDirectory }
+        val root = previous ?: parent.createDirectory(availableDirectoryName(parent, directoryName))
             ?: throw IOException("Could not create playlist export folder")
-        descriptor.directoryName = root.name ?: directoryName
+        descriptor.directoryName = root.name ?: throw IOException("Missing playlist folder name")
+        descriptor.pendingDirectoryName = null
         save()
+
+        if (root.name == PlaylistExportFormat.baseName(playlistName, descriptor.playlistId)) {
+            val newName = availableDirectoryName(parent, directoryName)
+            // Persist the destination before renaming so an interrupted rename can be recovered.
+            descriptor.pendingDirectoryName = newName
+            save()
+            checkActive()
+            if (root.renameTo(newName)) descriptor.directoryName = root.name ?: newName
+            descriptor.pendingDirectoryName = null
+            save()
+        }
 
         val files = root.listFiles().associateBy { it.name }.toMutableMap()
         val tracks = mutableListOf<PlaylistExportFormat.Entry>()
         val retained = mutableSetOf<String>()
         var failures = 0
-        for (video in videos) {
+        for ((index, video) in videos.withIndex()) {
             checkActive()
-            val local = downloaded.firstOrNull { it.url == video.url } ?: continue
+            onProgress?.invoke(0.99 * index / videos.size.coerceAtLeast(1))
+            val local = downloaded.firstOrNull { matchesDownload(video, it) } ?: continue
             val key = video.url
             val oldName = descriptor.files[key]
             var file = oldName?.let { files[it] }?.takeIf { it.isFile && it.length() > 0 }
@@ -51,8 +67,14 @@ class PlaylistExportSync(private val context: Context) {
                         local.audioSource.firstOrNull(), local.subtitlesSources.firstOrNull()).apply {
                         audioOnly = descriptor.type != ExportType.NORMAL
                     }
+                    var trackProgress = 0.0
                     file = exporter.export(context, documentRoot = root,
-                        baseName = PlaylistExportFormat.baseName(video.name, key))
+                        baseName = PlaylistExportFormat.baseName(video.name, key),
+                        onProgress = { progress ->
+                            trackProgress = maxOf(trackProgress, progress.coerceIn(0.0, 1.0))
+                            onProgress?.invoke(0.99 * (index + trackProgress) / videos.size.coerceAtLeast(1))
+                        })
+                    checkActive()
                     val name = file.name ?: throw IOException("Export provider did not return a filename")
                     descriptor.files = descriptor.files + (key to name)
                     files[name] = file
@@ -97,6 +119,20 @@ class PlaylistExportSync(private val context: Context) {
                 failures++
             }
         }
+        onProgress?.invoke(1.0)
         return failures
+    }
+
+    private fun availableDirectoryName(parent: DocumentFile, name: String): String {
+        val names = parent.listFiles().mapNotNull { it.name }.toSet()
+        var candidate = name
+        var suffix = 2
+        while (names.any { it.equals(candidate, ignoreCase = true) }) candidate = "$name (${suffix++})"
+        return candidate
+    }
+
+    companion object {
+        fun matchesDownload(video: IPlatformVideo, downloaded: VideoLocal): Boolean =
+            (!video.id.value.isNullOrBlank() && video.id == downloaded.id) || video.url == downloaded.url
     }
 }

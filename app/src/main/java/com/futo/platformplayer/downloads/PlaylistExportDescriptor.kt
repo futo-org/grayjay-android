@@ -10,7 +10,8 @@ class PlaylistExportDescriptor(
     val type: ExportType,
     var directoryName: String? = null,
     var files: Map<String, String> = emptyMap(),
-    var playlistFileName: String? = null
+    var playlistFileName: String? = null,
+    var pendingDirectoryName: String? = null
 )
 
 @Serializable

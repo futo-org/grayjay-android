@@ -11,6 +11,7 @@
     <string name="playlist_export_m3u">Audio + playlist</string>
     <string name="playlist_export_m3u_description">M4A audio and an M3U playlist.</string>
     <string name="playlist_export_stop_confirmation">Stop export sync for this playlist?</string>
+    <string name="playlist_export_in_progress">Exporting playlist</string>
     <string name="playlist_export_finished">Playlist export synced</string>
     <string name="playlist_export_failed">Playlist export failed: %1$s</string>
 </resources>

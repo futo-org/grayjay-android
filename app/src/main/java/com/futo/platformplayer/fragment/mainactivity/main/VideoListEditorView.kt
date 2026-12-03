@@ -163,9 +163,17 @@ abstract class VideoListEditorView : LinearLayout {
         _downloadCompleteBadge.isVisible = isDownloaded && !isDownloading;
 
         val isSynced = StateDownloads.instance.getExportPlaylist(playlistId) != null;
-        _syncEnabledBadge.isVisible = isSynced;
-        _buttonSync.contentDescription = context.getString(
-            if (isSynced) R.string.playlist_export_sync_enabled else R.string.playlist_export_sync);
+        val exportState = StateDownloads.instance.getPlaylistExportState(playlistId);
+        val isExporting = isSynced && exportState == StateDownloads.PlaylistExportState.EXPORTING;
+        (_syncEnabledBadge.drawable as? Animatable)?.stop();
+        _syncEnabledBadge.setImageResource(if (isExporting) R.drawable.ic_loader_animated else R.drawable.ic_check);
+        _syncEnabledBadge.isVisible = isSynced && (isExporting || exportState == StateDownloads.PlaylistExportState.SYNCED);
+        if (isExporting) (_syncEnabledBadge.drawable as? Animatable)?.start();
+        _buttonSync.contentDescription = context.getString(when {
+            isExporting -> R.string.playlist_export_in_progress
+            isSynced -> R.string.playlist_export_sync_enabled
+            else -> R.string.playlist_export_sync
+        });
         _buttonSync.setPadding(dp10.toInt());
 
         if(isDownloading) {

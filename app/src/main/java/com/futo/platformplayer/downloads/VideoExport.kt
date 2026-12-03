@@ -13,6 +13,9 @@ import com.futo.platformplayer.helpers.FileHelper.Companion.sanitizeFileName
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.toHumanBitrate
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -99,6 +102,7 @@ class VideoExport {
             } else {
                 throw IOException("No audio or video source to export")
             }
+            currentCoroutineContext().ensureActive()
             val file = root.createFile(mimeType, getFileName(baseName))
                 ?: throw IOException("Failed to create export file")
             outputFile = file
@@ -246,6 +250,7 @@ class VideoExport {
                 val buffer = ByteArray(bufferSize)
                 val totalBytes = srcFile.length()
                 var bytesCopied: Long = 0
+                var lastProgressTime = 0L
 
                 if (totalBytes == 0L) {
                     onProgress?.let {
@@ -258,16 +263,21 @@ class VideoExport {
 
                 var bytesRead: Int
                 while (inputStream.read(buffer).also { bytesRead = it } != -1) {
+                    currentCoroutineContext().ensureActive()
                     outputStream.write(buffer, 0, bytesRead)
                     bytesCopied += bytesRead.toLong()
 
-                    onProgress?.let {
+                    val now = System.currentTimeMillis()
+                    if (onProgress != null && (now - lastProgressTime >= 100 || bytesCopied == totalBytes)) {
+                        lastProgressTime = now
                         val progress = (bytesCopied / totalBytes.toDouble()).coerceIn(0.0, 1.0)
                         withContext(Dispatchers.Main) {
-                            it(progress)
+                            onProgress(progress)
                         }
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 throw IOException("Error occurred while copying file: ${e.message}", e)
             } finally {
