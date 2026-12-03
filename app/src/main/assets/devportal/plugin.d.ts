@@ -279,7 +279,6 @@ declare interface UMPSourceDef {
 }
 declare class UMPSource implements IVideoSource {
     constructor(obj: UMPSourceDef)
-    getReloadedSource?: (context: string) => UMPSource | null | Promise<UMPSource | null>;
 }
 
 declare interface IRequest {

@@ -32,8 +32,7 @@ abstract class JSSource {
     private val _requestModifier: JSRequest?;
 
     val hasRequestExecutor: Boolean;
-    private val _hasFallbackSource: Boolean;
-    open val hasFallbackSource: Boolean get() = _hasFallbackSource;
+    val hasFallbackSource: Boolean;
     private val _requestExecutor: JSRequest?;
 
     val requiresCustomDatasource: Boolean get() {
@@ -68,10 +67,10 @@ abstract class JSSource {
         hasRequestModifier = parsedHasRequestModifier;
         _requestExecutor = parsedRequestExecutor;
         hasRequestExecutor = parsedHasRequestExecutor;
-        _hasFallbackSource = plugin.busy { obj.has("getFallbackSource") };
+        hasFallbackSource = plugin.busy { obj.has("getFallbackSource") };
     }
 
-    open fun getFallbackSource(): IVideoSourceDescriptor? = _plugin.busy {
+    fun getFallbackSource(): IVideoSourceDescriptor? = _plugin.busy {
         if (!hasFallbackSource || _obj.isClosed)
             return@busy null;
 

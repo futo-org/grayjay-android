@@ -6,7 +6,7 @@ open class SabrException(message: String, cause: Throwable? = null) : IOExceptio
 
 class SabrBlockedException(message: String) : SabrException(message)
 
-class SabrReloadRequiredException(message: String, val context: ByteArray = byteArrayOf()) : SabrException(message)
+class SabrReloadRequiredException(message: String) : SabrException(message)
 
 class SabrFormatSubstitutedException(message: String) : SabrException(message)
 

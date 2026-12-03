@@ -1,7 +1,6 @@
 package com.futo.platformplayer.api.media.platforms.js.models.sources
 
 import android.util.Base64
-import com.caoccao.javet.values.V8Value
 import com.caoccao.javet.values.reference.V8ValueArray
 import com.caoccao.javet.values.reference.V8ValueObject
 import com.futo.platformplayer.api.http.ManagedHttpClient
@@ -11,10 +10,6 @@ import com.futo.platformplayer.getOrDefault
 import com.futo.platformplayer.getOrThrow
 import com.futo.platformplayer.getOrThrowList
 import com.futo.platformplayer.invokeV8
-import com.futo.platformplayer.invokeV8Async
-import com.futo.platformplayer.api.media.models.streams.IVideoSourceDescriptor
-import com.futo.platformplayer.api.media.models.streams.VideoMuxedSourceDescriptor
-import java.util.concurrent.atomic.AtomicReference
 import com.futo.platformplayer.requireSourcePlugin
 import com.futo.platformplayer.sabr.SabrFormat
 import com.futo.platformplayer.sabr.SabrStreamSpec
@@ -78,7 +73,6 @@ class JSUMPSource : JSSource, IVideoSource {
 
     private constructor(other: JSUMPSource, format: SabrFormat)
         : super(TYPE_UMP, other.getUnderlyingPlugin()!!, other.getUnderlyingObject()!!) {
-        loginGeneration = other.loginGeneration
         url = other.url
         poToken = other.poToken
         ustreamerConfig = other.ustreamerConfig
@@ -134,29 +128,7 @@ class JSUMPSource : JSSource, IVideoSource {
         }
     }
 
-    private val preparedReload = AtomicReference<JSUMPSource?>()
-    private var loginGeneration = _plugin.descriptor.authLoginGeneration
-    private val hasReloadedSource: Boolean get() = _plugin.busy { !_obj.isClosed && _obj.has("getReloadedSource") }
-    override val hasFallbackSource: Boolean get() = super.hasFallbackSource || hasReloadedSource
-
-    override fun getFallbackSource(): IVideoSourceDescriptor? {
-        val prepared = preparedReload.getAndSet(null)
-        if (_plugin.descriptor.authLoginGeneration != loginGeneration) return null
-        if (prepared == null) return super.getFallbackSource()
-        return object : VideoMuxedSourceDescriptor() {
-            override val videoSources: Array<IVideoSource> = arrayOf(prepared)
-        }
-    }
-
-    private suspend fun getReloadedSource(context: String): JSUMPSource? {
-        if (_plugin.descriptor.authLoginGeneration != loginGeneration) return null
-        val pending = _plugin.busy { _obj.invokeV8Async<V8Value>("getReloadedSource", context) }
-        val result = pending.await()
-        if (result !is V8ValueObject || _plugin.descriptor.authLoginGeneration != loginGeneration) { result.close(); return null }
-        return _plugin.busy { JSUMPSource(_plugin, result) }
-    }
-
-    fun toStreamSpec(httpClientFactory: () -> ManagedHttpClient, ownsClient: Boolean = false, reloadOwner: JSUMPSource = this): SabrStreamSpec {
+    fun toStreamSpec(httpClientFactory: () -> ManagedHttpClient, ownsClient: Boolean = false): SabrStreamSpec {
         val ustreamerBytes = decodeBase64Url(ustreamerConfig)
         return SabrStreamSpec(
             httpClientFactory = httpClientFactory,
@@ -172,16 +144,7 @@ class JSUMPSource : JSSource, IVideoSource {
             clientName = clientName,
             clientVersion = clientVersion,
             osName = osName,
-            osVersion = osVersion,
-            reloadSource = if (hasReloadedSource) { context ->
-                val updated = getReloadedSource(context)
-                updated?.toStreamSpec(httpClientFactory, ownsClient, reloadOwner)?.also {
-                    it.requireSourceRebuild = {
-                        if (reloadOwner._plugin.descriptor.authLoginGeneration == reloadOwner.loginGeneration && updated.loginGeneration == reloadOwner.loginGeneration)
-                            reloadOwner.preparedReload.set(updated)
-                    }
-                }
-            } else null
+            osVersion = osVersion
         )
     }
 
