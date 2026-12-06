@@ -1,6 +1,7 @@
 package com.futo.platformplayer.api.media.platforms.js.models.sources
 
 import android.util.Base64
+import com.caoccao.javet.values.V8Value
 import com.caoccao.javet.values.reference.V8ValueArray
 import com.caoccao.javet.values.reference.V8ValueObject
 import com.futo.platformplayer.api.http.ManagedHttpClient
@@ -10,6 +11,7 @@ import com.futo.platformplayer.getOrDefault
 import com.futo.platformplayer.getOrThrow
 import com.futo.platformplayer.getOrThrowList
 import com.futo.platformplayer.invokeV8
+import com.futo.platformplayer.invokeV8Async
 import com.futo.platformplayer.requireSourcePlugin
 import com.futo.platformplayer.sabr.SabrFormat
 import com.futo.platformplayer.sabr.SabrStreamSpec
@@ -73,6 +75,7 @@ class JSUMPSource : JSSource, IVideoSource {
 
     private constructor(other: JSUMPSource, format: SabrFormat)
         : super(TYPE_UMP, other.getUnderlyingPlugin()!!, other.getUnderlyingObject()!!) {
+        loginGeneration = other.loginGeneration
         url = other.url
         poToken = other.poToken
         ustreamerConfig = other.ustreamerConfig
@@ -128,6 +131,17 @@ class JSUMPSource : JSSource, IVideoSource {
         }
     }
 
+    private var loginGeneration = _plugin.descriptor.authLoginGeneration
+    private val hasReloadedSource: Boolean get() = _plugin.busy { !_obj.isClosed && _obj.has("getReloadedSource") }
+
+    private suspend fun getReloadedSource(context: String): JSUMPSource? {
+        if (_plugin.descriptor.authLoginGeneration != loginGeneration) return null
+        val pending = _plugin.busy { _obj.invokeV8Async<V8Value>("getReloadedSource", context) }
+        val result = pending.await()
+        if (result !is V8ValueObject || _plugin.descriptor.authLoginGeneration != loginGeneration) { result.close(); return null }
+        return _plugin.busy { JSUMPSource(_plugin, result) }
+    }
+
     fun toStreamSpec(httpClientFactory: () -> ManagedHttpClient, ownsClient: Boolean = false): SabrStreamSpec {
         val ustreamerBytes = decodeBase64Url(ustreamerConfig)
         return SabrStreamSpec(
@@ -144,7 +158,10 @@ class JSUMPSource : JSSource, IVideoSource {
             clientName = clientName,
             clientVersion = clientVersion,
             osName = osName,
-            osVersion = osVersion
+            osVersion = osVersion,
+            reloadSource = if (hasReloadedSource) { context ->
+                getReloadedSource(context)?.toStreamSpec(httpClientFactory, ownsClient)
+            } else null
         )
     }
 
