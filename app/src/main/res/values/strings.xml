@@ -304,6 +304,7 @@
     <string name="also_removes_any_data_related_plugin_like_login_or_settings">Also removes any data related plugin like login or settings</string>
     <string name="announcement">Announcement</string>
     <string name="notifications">Notifications</string>
+    <string name="tap_to_continue_playing">Tap to continue playing</string>
     <string name="check_disabled_plugin_updates">Check disabled plugins for updates</string>
     <string name="check_disabled_plugin_updates_description">Check disabled plugins for updates</string>
     <string name="planned_content_notifications">Planned Content Notifications</string>
