@@ -2413,7 +2413,7 @@ class VideoDetailView : ConstraintLayout {
         Logger.i(TAG, "nextVideo")
         checkAndRemoveWatchLater();
 
-        var next = StatePlayer.instance.nextQueueItem(withoutRemoval || _player.duration < 100 || (_player.position.toFloat() / _player.duration) < 0.9, bypassVideoLoop);
+        var next = StatePlayer.instance.nextQueueItem(withoutRemoval || _player.duration < 100 || (_player.position.toFloat() / _player.duration) < 0.9, bypassVideoLoop, video);
         Log.i(TAG, "next queue item ${next?.url} (${next?.name})")
 
         val autoplayVideo = _autoplayVideo
