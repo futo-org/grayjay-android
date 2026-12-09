@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="player_actions_more">More player controls</string>
-    <string name="player_actions_less">Collapse player controls</string>
-    <string name="player_actions_expanded">Expanded</string>
-    <string name="player_actions_collapsed">Collapsed</string>
-    <string name="player_action_on">On</string>
-    <string name="player_action_off">Off</string>
-</resources>

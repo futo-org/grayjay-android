@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.app.ShareCompat
+import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import com.futo.platformplayer.*
 import com.futo.platformplayer.activities.IWithResultLauncher
@@ -13,6 +14,7 @@ import com.futo.platformplayer.api.media.models.playlists.IPlatformPlaylist
 import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.api.media.models.video.SerializedPlatformVideo
 import com.futo.platformplayer.constructs.TaskHandler
+import com.futo.platformplayer.downloads.ExportType
 import com.futo.platformplayer.downloads.VideoDownload
 import com.futo.platformplayer.fragment.mainactivity.topbar.NavigationTopBarFragment
 import com.futo.platformplayer.logging.Logger
@@ -77,15 +79,54 @@ class PlaylistFragment : MainFragment() {
             val nameInput = SlideUpMenuTextInput(context, context.getString(R.string.name));
             val editPlaylistOverlay = SlideUpMenuOverlay(context, overlayContainer, context.getString(R.string.edit_playlist), context.getString(R.string.ok), false, nameInput);
 
-            _buttonExport.setOnClickListener {
-                _playlist?.let {
-                    val context = StateApp.instance.contextOrNull ?: return@let;
-                    if(context is IWithResultLauncher)
-                        StateDownloads.instance.exportPlaylist(context, it.id);
+            _buttonSync.setOnClickListener {
+                val playlist = _playlist ?: return@setOnClickListener
+                val activity = StateApp.instance.contextOrNull ?: return@setOnClickListener
+                if (StateDownloads.instance.getExportPlaylist(playlist.id) != null) {
+                    val dialog = UIDialogs.showDialog(activity, 0,
+                        context.getString(R.string.playlist_export_stop_confirmation), null, null, 0,
+                        UIDialogs.Action(context.getString(R.string.cancel), {},
+                            UIDialogs.ActionStyle.ACCENT, center = true),
+                        UIDialogs.Action(context.getString(R.string.confirm), {
+                            StateDownloads.instance.removeExportPlaylist(playlist.id)
+                            updateDownloadState(VideoDownload.GROUP_PLAYLIST, playlist.id, this@PlaylistView::download)
+                        }, UIDialogs.ActionStyle.DANGEROUS, center = true))
+                    dialog.findViewById<View>(R.id.dialog_icon).visibility = View.GONE
+                    dialog.findViewById<View>(R.id.dialog_text).updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                        topMargin = 0
+                    }
+                    return@setOnClickListener
                 }
+
+                fun action(icon: Int, title: Int, description: Int, onClick: () -> Unit): SlideUpMenuItem {
+                    return SlideUpMenuItem(context, icon, context.getString(title),
+                        description = context.getString(description), tag = null, call = onClick)
+                }
+                val actions = arrayOf(
+                    action(R.drawable.ic_export, R.string.playlist_export_files, R.string.playlist_export_files_description) {
+                        StateDownloads.instance.registerPlaylistSync(activity, playlist.id, null, ExportType.NORMAL)
+                    },
+                    action(R.drawable.ic_music, R.string.playlist_export_audio, R.string.playlist_export_audio_description) {
+                        StateDownloads.instance.registerPlaylistSync(activity, playlist.id, null, ExportType.MUSIC)
+                    },
+                    action(R.drawable.ic_playlist, R.string.playlist_export_m3u, R.string.playlist_export_m3u_description) {
+                        StateDownloads.instance.registerPlaylistSync(activity, playlist.id, null, ExportType.MUSIC_PLAYLIST)
+                    }
+                )
+                val description = inflater.inflate(R.layout.view_playlist_export_description, overlayContainer, false)
+                UISlideOverlays.showOverlay(overlayContainer,
+                    context.getString(R.string.playlist_export_sync), null, {}, description, *actions)
+            }
+            _buttonExport.setOnClickListener {
+                _playlist?.let { playlist ->
+                    val context = StateApp.instance.contextOrNull ?: return@let;
+                    if (context is IWithResultLauncher) {
+                        StateDownloads.instance.exportPlaylist(context, playlist.id);
+                    }
+                };
             };
 
-            _buttonDownload.visibility = View.VISIBLE;
+            setButtonDownloadVisible(true);
             editPlaylistOverlay.onOK.subscribe {
                 val text = nameInput.text;
                 if (text.isBlank()) {
@@ -165,6 +206,7 @@ class PlaylistFragment : MainFragment() {
 
         private fun savePlaylist(playlist: Playlist) {
             StatePlaylists.instance.playlistStore.save(playlist)
+            StateDownloads.instance.syncPlaylistExport(playlist.id)
             UIDialogs.toast("Playlist saved")
         }
 
@@ -194,6 +236,7 @@ class PlaylistFragment : MainFragment() {
                     setMetadata(parameter.videos.size, parameter.videos.sumOf { it.duration })
                     setButtonDownloadVisible(true)
                     setButtonExportVisible(false)
+                    setButtonSyncVisible(false);
                     setButtonEditVisible(true)
 
                     _fragment.topBar?.assume<NavigationTopBarFragment>()
@@ -241,6 +284,9 @@ class PlaylistFragment : MainFragment() {
         }
 
         fun onResume() {
+            _playlist?.let {
+                updateDownloadState(VideoDownload.GROUP_PLAYLIST, it.id, this@PlaylistView::download)
+            }
             StateDownloads.instance.onDownloadsChanged.subscribe(this) {
                 _fragment.lifecycleScope.launch(Dispatchers.Main) {
                     try {

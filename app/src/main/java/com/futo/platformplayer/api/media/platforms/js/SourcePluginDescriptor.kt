@@ -36,6 +36,28 @@ class SourcePluginDescriptor {
     @kotlinx.serialization.Transient
     val onCaptchaChanged = Event0();
 
+    @kotlinx.serialization.Transient
+    internal var authLoginGeneration = 0L
+        private set
+    @kotlinx.serialization.Transient
+    internal val authRefreshLock = Any()
+    @kotlinx.serialization.Transient
+    internal val authRenewalLock = Any()
+    internal var authRenewalNotBefore = 0L
+        private set
+
+    @Synchronized
+    internal fun deferAuthRenewal(delayMillis: Long): Boolean {
+        val deadline = System.currentTimeMillis() + delayMillis.coerceIn(60000, 86400000)
+        if (deadline <= authRenewalNotBefore) return false
+        authRenewalNotBefore = deadline
+        return true
+    }
+
+    internal fun inheritAuthRenewalBackoff(previous: SourcePluginDescriptor?) {
+        authRenewalNotBefore = previous?.authRenewalNotBefore ?: 0L
+    }
+
     constructor(config :SourcePluginConfig, authEncrypted: String? = null, captchaEncrypted: String? = null, settings: HashMap<String, String?>? = null) {
         this.config = config;
         this.authEncrypted = authEncrypted;
@@ -77,10 +99,13 @@ class SourcePluginDescriptor {
         }
     }
 
+    @Synchronized
     fun updateAuth(str: SourceAuth?) {
+        authLoginGeneration++
         authEncrypted = str?.toEncrypted();
         onAuthChanged.emit();
     }
+    @Synchronized
     fun getAuth(): SourceAuth? {
         try {
             return SourceAuth.fromEncrypted(authEncrypted);
@@ -92,6 +117,14 @@ class SourcePluginDescriptor {
                 "Something went wrong in the stored authentication, you'll have to login again", AnnouncementType.SESSION);
             return null;
         }
+    }
+
+    @Synchronized
+    internal fun refreshAuth(expected: String, updated: SourceAuth?, loginGeneration: Long? = null, apply: () -> Unit): Boolean {
+        if (authEncrypted != expected || (loginGeneration != null && loginGeneration != authLoginGeneration)) return false
+        if (updated != null) authEncrypted = updated.toEncrypted()
+        apply()
+        return true
     }
 
     @Serializable

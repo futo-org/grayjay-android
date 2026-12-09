@@ -630,6 +630,8 @@ class StateApp {
         if(StateSubscriptions.instance.shouldMigrate())
             StateSubscriptions.instance.tryMigrateIfNecessary();
 
+        StateDownloads.instance.resumePlaylistExports();
+
         if(Settings.instance.downloads.shouldDownload()) {
             Logger.i(TAG, "MainApp Started: Check [Downloads]");
             StateDownloads.instance.checkForOutdatedPlaylists();

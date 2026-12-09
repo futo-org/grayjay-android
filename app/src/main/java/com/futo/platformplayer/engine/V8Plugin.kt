@@ -97,6 +97,10 @@ class V8Plugin {
     val isBusy get() = _busyLock.isLocked;
 
     @Volatile
+    var promiseWaitCount: Long = 0
+        private set;
+
+    @Volatile
     private var _busyHolder: Thread? = null;
 
     var allowDevSubmit: Boolean = false
@@ -230,6 +234,9 @@ class V8Plugin {
                     if(pack is PackageHttp) {
                         pack.cleanup();
                     }
+                    else if(pack is PackageHttpImp) {
+                        pack.cleanup();
+                    }
                     else if(pack is PackageBrowser) {
                         pack.deinitialize();
                     }
@@ -289,6 +296,7 @@ class V8Plugin {
         if(!wasLocked)
             return handle();
         val lockCount = _busyLock.holdCount;
+        promiseWaitCount++;
         _busyHolder = null;
         for(i in 1..lockCount)
             _busyLock.unlock();

@@ -96,6 +96,8 @@ open class JSClient : IPlatformClient {
 
     private var _initialized: Boolean = false;
     private var _enabled: Boolean = false;
+    @Volatile private var _enabling: java.util.concurrent.CountDownLatch? = null;
+    @Volatile private var _enablingThread: Thread? = null;
 
     private val _auth: SourceAuth?;
     private val _captcha: SourceCaptchaData?;
@@ -284,25 +286,52 @@ open class JSClient : IPlatformClient {
         catch(ex: Throwable) { }
     }
     fun ensureEnabled() {
-        if(!_enabled)
-            enable();
+        if(_enabled)
+            return;
+        busy {
+            awaitPendingEnable();
+            if(!_enabled)
+                enable();
+        }
+    }
+
+    private fun awaitPendingEnable() {
+        val pending = _enabling ?: return;
+        if(_enablingThread == Thread.currentThread())
+            return;
+        _plugin.unbusy {
+            pending.await();
+        }
     }
 
     @JSDocs(0, "source.enable()", "Called when the plugin is enabled/started")
     fun enable() = isBusyWith("enable") {
-        if(!_initialized)
-            initialize();
-        for(toDeclare in declareOnEnable) {
-            plugin.execute("var ${toDeclare.key} = " + Json.encodeToString(toDeclare.value));
-        }
-        plugin.execute("source.enable(${Json.encodeToString(config)}, parseSettings(${Json.encodeToString(descriptor.getSettingsWithDefaults())}), ${Json.encodeToString(_injectedSaveState)})");
+        awaitPendingEnable();
+        if(_enablingThread == Thread.currentThread())
+            return@isBusyWith;
+        val latch = java.util.concurrent.CountDownLatch(1);
+        _enabling = latch;
+        _enablingThread = Thread.currentThread();
+        try {
+            if(!_initialized)
+                initialize();
+            for(toDeclare in declareOnEnable) {
+                plugin.execute("var ${toDeclare.key} = " + Json.encodeToString(toDeclare.value));
+            }
+            plugin.execute("source.enable(${Json.encodeToString(config)}, parseSettings(${Json.encodeToString(descriptor.getSettingsWithDefaults())}), ${Json.encodeToString(_injectedSaveState)})");
 
-        if(declareOnEnable.containsKey("__reloadData")) {
-            Logger.i(TAG, "Plugin [${config.name}] enabled with reload data: ${declareOnEnable["__reloadData"]}");
-            _usedReloadData = declareOnEnable["__reloadData"];
-            declareOnEnable.remove("__reloadData");
+            if(declareOnEnable.containsKey("__reloadData")) {
+                Logger.i(TAG, "Plugin [${config.name}] enabled with reload data: ${declareOnEnable["__reloadData"]}");
+                _usedReloadData = declareOnEnable["__reloadData"];
+                declareOnEnable.remove("__reloadData");
+            }
+            _enabled = true;
         }
-        _enabled = true;
+        finally {
+            _enabling = null;
+            _enablingThread = null;
+            latch.countDown();
+        }
     }
     @JSDocs(1, "source.saveState()", "Provide a string that is passed to enable for quicker startup of multiple instances")
     fun saveState(): String? = isBusyWith("saveState") {

@@ -1,5 +1,7 @@
 package com.futo.platformplayer.others
 
+import com.futo.platformplayer.api.media.platforms.js.internal.AuthLoginCookies
+import com.futo.platformplayer.api.media.platforms.js.internal.WebViewAuthCookieSource
 import android.net.Uri
 import android.webkit.CookieManager
 import android.webkit.WebResourceRequest
@@ -48,6 +50,7 @@ class LoginWebViewClient : WebViewClient {
 
     private val headersFoundMap: HashMap<String, HashMap<String, String>> = hashMapOf();
     private val cookiesFoundMap = hashMapOf<String, HashMap<String, String>>();
+    private val cookiesByHost = hashMapOf<String, HashMap<String, String>>();
     private var urlFound = false;
 
     override fun onPageFinished(view: WebView?, url: String?) {
@@ -128,10 +131,15 @@ class LoginWebViewClient : WebViewClient {
                         if (_authConfig.cookiesExclOthers && !cookiesToFind.contains(cookieKey))
                             continue;
 
-                        if (cookiesFoundMap.containsKey(cookieDomain))
-                            cookiesFoundMap[cookieDomain]!![cookieKey] = cookieVal;
+                        cookiesByHost.getOrPut(domain.lowercase()) { hashMapOf() }[cookieKey] = cookieVal
+                        val hostRule = _authConfig.cookieRefresh?.get(domain.lowercase())
+                        val exactHostCookie = cookieKey.startsWith("__Host-") ||
+                            hostRule?.let { cookieKey in it.identityCookies || cookieKey in it.cookies } == true
+                        val cookieScope = if (exactHostCookie) domain.lowercase() else cookieDomain
+                        if (cookiesFoundMap.containsKey(cookieScope))
+                            cookiesFoundMap[cookieScope]!![cookieKey] = cookieVal;
                         else
-                            cookiesFoundMap[cookieDomain] = hashMapOf(Pair(cookieKey, cookieVal));
+                            cookiesFoundMap[cookieScope] = hashMapOf(Pair(cookieKey, cookieVal));
                     }
                 };
         }
@@ -193,17 +201,21 @@ class LoginWebViewClient : WebViewClient {
         }
 
         if (urlFound && headersFound && domainHeadersFound && cookiesFound) {
-            onLogin.emit(SourceAuth(
-                cookieMap = cookiesFoundMap,
-                headers = headersFoundMap, /*.associate { headerToFind ->
-                    headerToFind to headersFoundMap.firstNotNullOf { requestHeader ->
-                        if (requestHeader.key.equals(headerToFind, ignoreCase = true))
-                            requestHeader.value
-                        else null;
-                    }
-                } ?: mapOf()*/
+            var captured = SourceAuth(
+                cookieMap = HashMap(cookiesFoundMap.mapValues { HashMap(it.value) }),
+                headers = headersFoundMap.mapValues { it.value.toMap() },
                 userAgent = _userAgent
-            ));
+            )
+            val config = _pluginConfig
+            if (config != null) try {
+                val byHost = cookiesByHost.mapValues { it.value.toMap() }
+                val scopes = AuthLoginCookies.snapshotDomains(config, captured, byHost)
+                if (scopes.isNotEmpty()) captured = AuthLoginCookies.enrich(config, captured,
+                    WebViewAuthCookieSource.readCookies(scopes), byHost)
+            } catch (_: Exception) {
+                Logger.i(TAG, "Login cookie snapshot unavailable; preserving captured credentials")
+            }
+            onLogin.emit(captured)
         }
 
         return super.shouldInterceptRequest(view, request);
