@@ -17,8 +17,9 @@ object PlaylistExportFormat {
         return "$name [$hash]"
     }
 
-    fun m3u(entries: List<Entry>): String = buildString {
+    fun m3u(entries: List<Entry>, playlistName: String): String = buildString {
         append("#EXTM3U\n")
+        append("#PLAYLIST:${singleLine(playlistName)}\n")
         for (entry in entries) {
             require(entry.fileName.isNotBlank() && entry.fileName.none { it == '\n' || it == '\r' || it == '/' || it == '\\' })
             require(!entry.fileName.startsWith('#') && entry.fileName != "." && entry.fileName != "..")
