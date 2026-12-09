@@ -94,41 +94,41 @@
     <string name="last_30_days">지난 30일</string>
     <string name="last_year">지난 해</string>
     <string name="all_time">전체 기간</string>
-    <string name="are_you_sure_delete_historical">これらの履歴エントリを削除してもよろしいですか？</string>
-    <string name="removed">削除されました</string>
-    <string name="add_source">ソースを追加</string>
-    <string name="repository_url">リポジトリURL</string>
-    <string name="script_url">スクリプトURL</string>
-    <string name="source_permissions_explanation">これはプラグインが機能するために必要な許可です</string>
-    <string name="source_explain_eval_access">プラグインはeval機能にアクセスできます</string>
-    <string name="source_explain_script_url">プラグインは以下のドメインにアクセスできます</string>
-    <string name="scan_qr">QRをスキャン</string>
-    <string name="scan_qr_explain">QRコードをスキャンしてインストール</string>
-    <string name="enter_url_explain">URLを入力してプラグインの設定をロードします。</string>
-    <string name="enter_url">URLを入力</string>
-    <string name="install">インストール</string>
-    <string name="no_devices_found_it_may_take_a_while_for_your_device_to_show_up_please_be_patient">デバイスが見つかりません。デバイスが表示されるまでに時間がかかる場合がありますので、お待ちください</string>
-    <string name="not_ready">準備ができていません</string>
-    <string name="connect">接続</string>
-    <string name="stop">停止</string>
-    <string name="start">開始</string>
-    <string name="storage_space">ストレージスペース</string>
-    <string name="downloads">ダウンロード</string>
-    <string name="deselect_all">すべて選択解除</string>
-    <string name="select_all">すべて選択</string>
-    <string name="add_casting_device">キャスティングデバイスを追加</string>
-    <string name="new_activity">新しいアクティビティ</string>
-    <string name="creator_is_on_neopass">クリエーターはNeoPass上です</string>
-    <string name="options">オプション</string>
-    <string name="export">エクスポート</string>
-    <string name="delete">削除</string>
-    <string name="loading_update">アップデートを読み込み中…</string>
-    <string name="polycentric_explanation">オンラインビデオを閲覧し、コメントを残したい場合は、Harborを試してみてください。新しいオンラインプレゼンスの管理方法で、使いやすく、ユーザーのニーズに焦点を当てています。Harborプロフィールを作成する理由は次のとおりです：\n\n 1. コントロール：Harborでは、データは単一の企業が管理する1か所に保存されません。代わりに、複数の場所に広がっており、オンラインプレゼンスに対するコントロールが増します。データが保存される場所を自由に選び、プロバイダーを簡単に切り替えたり新たに追加することができます。\n\n 2. プライバシーとセキュリティ：Harborは高度なセキュリティ手法を使用して情報を安全に保ちます。個人情報はよく保護されており、共有する相手だけがアクセスできます。\n\n 3. シームレスなネットワーキング：Harborを使用すると、単一のプラットフォームに縛られずに他のユーザーと接続し、コンテンツに対話できます。プロバイダーが信頼できなくなったり、アクセスをブロックしようとすると、Harborクライアントは自動的に他のソースから情報を見つけます。\n\n 4. スマート検索と推奨：Harborは検索と推奨に複数のソースを使用し、優れたパフォーマンスを提供しながら、単一のプロバイダーが結果に対して影響力を持ちすぎないようにします。\n\n 5. 適応性とオープン性：Harborは柔軟性があり、新しい開発にオープンです。そのため、ユーザーのニーズに適応した絶えず改善される新機能があります。\n\n 6. Harborプロフィールを作成することで、オンラインビデオにコメントを残し、よりパーソナライズされたオンライン体験を楽しむことができます。この使いやすいソリューションがデジタルライフをコントロールする方法を自分で確認してください。今日Harborにサインアップ！</string>
-    <string name="publish">公開</string>
-    <string name="usage">使用法</string>
-    <string name="enable_in_home">ホームで有効にする</string>
-    <string name="enable_in_search">検索で有効にする</string>
-    <string name="check">確認</string>
+    <string name="are_you_sure_delete_historical">이 기록 항목들을 삭제하시겠습니까?</string>
+    <string name="removed">삭제됨</string>
+    <string name="add_source">소스 추가</string>
+    <string name="repository_url">저장소 URL</string>
+    <string name="script_url">스크립트 URL</string>
+    <string name="source_permissions_explanation">플러그인이 작동하는 데 필요한 권한입니다</string>
+    <string name="source_explain_eval_access">플러그인이 eval 기능에 접근할 수 있습니다</string>
+    <string name="source_explain_script_url">플러그인이 다음 도메인에 접근할 수 있습니다</string>
+    <string name="scan_qr">QR 스캔</string>
+    <string name="scan_qr_explain">QR 코드를 스캔하여 설치</string>
+    <string name="enter_url_explain">플러그인 설정을 불러올 URL을 입력하세요.</string>
+    <string name="enter_url">URL 입력</string>
+    <string name="install">설치</string>
+    <string name="no_devices_found_it_may_take_a_while_for_your_device_to_show_up_please_be_patient">장치를 찾을 수 없습니다. 장치가 표시되기까지 시간이 걸릴 수 있으니 잠시 기다려 주세요</string>
+    <string name="not_ready">준비되지 않음</string>
+    <string name="connect">연결</string>
+    <string name="stop">중지</string>
+    <string name="start">시작</string>
+    <string name="storage_space">저장 공간</string>
+    <string name="downloads">다운로드</string>
+    <string name="deselect_all">모두 선택 해제</string>
+    <string name="select_all">모두 선택</string>
+    <string name="add_casting_device">캐스팅 장치 추가</string>
+    <string name="new_activity">새 활동</string>
+    <string name="creator_is_on_neopass">크리에이터가 NeoPass에 있습니다</string>
+    <string name="options">옵션</string>
+    <string name="export">내보내기</string>
+    <string name="delete">삭제</string>
+    <string name="loading_update">업데이트 불러오는 중…</string>
+    <string name="polycentric_explanation">온라인 비디오를 보다가 댓글을 남기고 싶다면 Harbor를 사용해 보세요. 사용하기 쉽고 사용자의 필요에 초점을 맞춘, 온라인 활동을 관리하는 새로운 방법입니다. Harbor 프로필을 만들면 좋은 이유는 다음과 같습니다:\n\n 1. 직접 관리: Harbor에서는 데이터가 한 회사가 관리하는 한 곳에 저장되지 않습니다. 대신 여러 위치에 분산되어 있어 온라인 활동을 더 잘 관리할 수 있습니다. 데이터를 저장할 위치를 직접 정하고, 제공자를 쉽게 바꾸거나 새로 추가할 수 있습니다.\n\n 2. 개인정보 보호와 보안: Harbor는 고급 보안 기술로 정보를 안전하게 지킵니다. 개인 정보는 잘 보호되며, 공유하기로 선택한 사람만 접근할 수 있습니다.\n\n 3. 자유로운 연결: Harbor를 사용하면 하나의 플랫폼에 묶이지 않고 다른 사람과 연결하고 그들의 콘텐츠와 상호작용할 수 있습니다. 제공자를 신뢰할 수 없게 되거나 접근을 차단하려고 하면, Harbor 클라이언트가 자동으로 다른 소스에서 정보를 찾아 연결을 유지합니다.\n\n 4. 스마트한 검색과 추천: Harbor는 검색과 추천에 여러 소스를 사용하여 뛰어난 성능을 제공하면서도, 하나의 제공자가 보이는 결과에 지나친 영향을 주지 않도록 합니다.\n\n 5. 유연하고 개방적: Harbor는 유연하고 새로운 발전에 열려 있도록 설계되어, 사용자의 필요에 맞춘 지속적인 개선과 새로운 기능이 가능합니다.\n\n 6. Harbor 프로필을 만들면 온라인 비디오에 댓글을 남기고 더 개인화된 온라인 경험을 즐길 수 있습니다. 사용하기 쉬운 이 솔루션으로 디지털 생활을 직접 관리하는 방법을 확인해 보세요. 지금 Harbor에 가입하세요!</string>
+    <string name="publish">게시</string>
+    <string name="usage">사용법</string>
+    <string name="enable_in_home">홈에서 사용</string>
+    <string name="enable_in_search">검색에서 사용</string>
+    <string name="check">확인</string>
     <string name="an_uncaught_exception_was_thrown_we_re_sorry_for_the_inconvenience">처리되지 않은 예외가 발생했습니다, 불편을 드려 죄송합니다.</string>
     <string name="to_help_us_solve_this_please_share_the_below_crash_report_with_us_and_perhaps_adds_some_context_on_what_you_were_doing">이 문제를 해결하기 위해 아래의 충돌 보고서를 공유해주시고, 어떤 작업을 하고 있었는지 추가적인 정보를 제공해 주시면 도움이 될 것입니다.</string>
     <string name="new_profile">새 프로필</string>
@@ -694,8 +694,8 @@
         <item>상세</item>
     </string-array>
     <string-array name="comments_sortby_array">
-        <item>Newest</item>
-        <item>Oldest</item>
+        <item>최신순</item>
+        <item>오래된 순</item>
     </string-array>
     <string-array name="app_languages">
         <item>시스템</item>
@@ -710,7 +710,527 @@
         <item>러시아어 (RU)</item>
         <item>아랍어 (AR)</item>
         <item>이탈리아어 (IT)</item>
-        <item>터키어 (TR)</item>
+        <item>튀르키예어 (TR)</item>
         <item>아제르바이잔어 (AZ)</item>
     </string-array>
+
+    <string name="add_to_history">시청 기록에 추가</string>
+    <string name="general">일반</string>
+    <string name="channel">채널</string>
+    <string name="sync_history">원격 기록 동기화</string>
+    <string name="sync_history_desc">시작 시 이 플랫폼의 계정 시청 기록을 동기화합니다</string>
+    <string name="progress_bar">진행 표시줄</string>
+    <string name="advanced_settings">고급 설정</string>
+    <string name="advanced_settings_description">사용 환경을 세부적으로 조정할 수 있는 추가 설정을 표시합니다.</string>
+    <string name="progress_bar_description">시청 기록의 재생 진행 표시줄을 표시할지 설정합니다</string>
+    <string name="hide_hidden_from_search">검색에서도 숨긴 콘텐츠 제외</string>
+    <string name="hide_hidden_from_search_description">홈에서 숨긴 비디오와 크리에이터를 검색 결과에서도 숨깁니다</string>
+    <string name="install_failed_device_installer_broken">시스템 설치 프로그램을 시작하지 못했습니다. 이 장치의 ROM은 자동 업데이트와 호환되지 않습니다.</string>
+    <string name="enable_daily_backup">일일 백업 관리</string>
+    <string name="automatic_backup_unencrypted_explanation">여기에서 자동 백업을 활성화하거나 비활성화할 수 있습니다</string>
+    <string name="continue_anyway">계속 진행</string>
+    <string name="automatic_backup_disabled">자동 백업 비활성화됨</string>
+    <string name="automatic_backup_enabled">자동 백업 활성화됨</string>
+    <string name="shorts">쇼츠</string>
+    <string name="privacy_mode">개인정보 보호 모드</string>
+    <string name="preferred_quality_description">비디오 시청 시 기본 화질</string>
+    <string name="refresh">피드 새로고침</string>
+    <string name="import_options">다음 가져오기 옵션 중 하나를 선택하세요.</string>
+    <string name="library">라이브러리</string>
+    <string name="keep_screen_on">화면 켜짐 유지</string>
+    <string name="keep_screen_on_while_casting">캐스팅 중 화면 켜짐 유지</string>
+    <string name="always_proxy_requests">항상 요청 프록시 사용</string>
+    <string name="always_proxy_requests_description">장치로 데이터를 캐스팅할 때 항상 요청을 프록시를 통해 전송합니다.</string>
+    <string name="allow_ipv6">IPv6 허용</string>
+    <string name="allow_ipv6_description">IPv6를 통한 캐스팅을 허용합니다. 일부 네트워크에서 문제가 발생할 수 있습니다</string>
+    <string name="allow_ipv4">링크 로컬 IPv4 허용</string>
+    <string name="allow_ipv4_description">링크 로컬 IPv4를 통한 캐스팅을 허용합니다. 일부 네트워크에서 문제가 발생할 수 있습니다</string>
+    <string name="experimental_cast">실험적 기능</string>
+    <string name="experimental_cast_description">실험적 캐스팅 백엔드 사용 (다시 시작 필요)</string>
+    <string name="these_creators_in_group">이 그룹에 표시되는 크리에이터입니다.</string>
+    <string name="these_creators_not_in_group">이 그룹에 속하지 않은 크리에이터입니다.</string>
+    <string name="no_results">표시할 항목이 없습니다</string>
+    <string name="no_results_shorts">활성화된 소스에 짧은 비디오 결과가 없습니다.</string>
+    <string name="do_not_ask_again">다시 묻지 않기</string>
+    <string name="comments_description">콘텐츠 아래에 표시되는 댓글 영역</string>
+    <string name="platform_url">플랫폼 URL</string>
+    <string name="config_url">설정 URL</string>
+    <string name="stop_casting">캐스팅 중지</string>
+    <string name="harbor">Harbor</string>
+    <string name="platform">플랫폼</string>
+    <string name="repeat_password">비밀번호 재입력</string>
+    <string name="available_devices">사용 가능한 장치</string>
+    <string name="unable_to_see_the_Device_youre_looking_for_try_add_the_device_manually">찾으시는 장치가 보이지 않나요? 장치를 수동으로 추가해 보세요.</string>
+    <string name="changelog_plugin_description">현재 및 이전 버전의 변경 내역을 표시합니다</string>
+    <string name="add_manually">수동으로 추가</string>
+    <string name="not_empty_close">작성 중인 댓글이 있습니다. 그래도 닫으시겠습니까?</string>
+    <string name="no_sources_installed">설치된 소스가 없습니다. 앱을 사용하려면 소스를 추가하세요.</string>
+    <string name="membership">멤버십</string>
+    <string name="vod_chat">VOD 채팅</string>
+    <string name="locked_content_description">잠긴 콘텐츠입니다</string>
+    <string name="dismiss_all">모두 지우기</string>
+    <string name="notifications">알림</string>
+    <string name="check_disabled_plugin_updates">비활성화된 플러그인 업데이트 확인</string>
+    <string name="check_disabled_plugin_updates_description">비활성화된 플러그인의 업데이트를 확인합니다</string>
+    <string name="planned_content_notifications">예정된 콘텐츠 알림</string>
+    <string name="planned_content_notifications_description">검색된 예정 콘텐츠에 대해 알림을 예약하여 더 정확한 알림을 제공합니다.</string>
+    <string name="always_allow_reverse_landscape_auto_rotate">항상 역방향 가로 화면 자동 회전 허용</string>
+    <string name="always_allow_reverse_landscape_auto_rotate_description">시스템 설정에서 자동 회전을 꺼도 전체 화면 모드에서 두 가로 방향 사이의 자동 회전이 항상 적용됩니다.</string>
+    <string name="simplify_sources">소스 간소화</string>
+    <string name="simplify_sources_description">해상도가 같은 소스를 정리하여 더 적합한 소스만 표시합니다.</string>
+    <string name="clear_external_downloads_directory">외부 다운로드 디렉터리 비우기</string>
+    <string name="link_handling">링크 처리</string>
+    <string name="allow_grayjay_to_handle_links">Grayjay에서 링크 열기 허용</string>
+    <string name="clear_the_external_storage_for_download_files">다운로드 파일의 외부 저장 공간을 비웁니다</string>
+    <string name="clear_cookies_after_login">로그인 후 쿠키 삭제</string>
+    <string name="clear_cookies_after_login_desc">로그인 후 WebView의 모든 쿠키를 삭제합니다. 일부 플러그인이 제대로 작동하려면 필요할 수 있습니다.</string>
+    <string name="test_background_worker">백그라운드 작업 테스트</string>
+    <string name="configure_sync_server">동기화 서버 설정</string>
+    <string name="configure_sync_server_description">동기화 서버를 직접 호스팅하는 서버로 변경할 수 있습니다.</string>
+    <string name="time_bar">시간 표시줄</string>
+    <string name="configure_if_historical_time_bar_should_be_shown">시청 기록 시간 표시줄을 표시할지 설정합니다</string>
+    <string name="use_downloaded_ca_bundle">다운로드한 CA 번들 사용</string>
+    <string name="use_downloaded_ca_bundle_description">루트 인증서가 오래된 장치에서 도움이 될 수 있습니다.</string>
+    <string name="import_data">데이터 가져오기</string>
+    <string name="import_data_description">가져올 파일을 선택합니다. 다양한 파일 형식을 지원합니다 (파일을 직접 여는 방법의 대안).</string>
+    <string name="language">언어</string>
+    <string name="app_language">앱 언어</string>
+    <string name="may_require_restart">다시 시작이 필요할 수 있습니다</string>
+    <string name="fetch_on_tab_opened">탭을 열 때 가져오기</string>
+    <string name="fetch_on_tab_opened_description">탭을 열 때 새 결과를 가져옵니다 (아직 결과가 없다면 문제가 있을 때를 제외하고 비활성화하지 않는 것이 좋습니다)</string>
+    <string name="always_reload_from_cache">항상 캐시에서 다시 불러오기</string>
+    <string name="always_reload_from_cache_description">권장하지 않지만 일부 문제의 해결 방법이 될 수 있습니다.</string>
+    <string name="peek_channel_contents">채널 콘텐츠 미리 확인</string>
+    <string name="peek_channel_contents_description">요청 횟수가 제한된 플러그인이 지원하는 경우 채널 콘텐츠를 미리 확인합니다. 구독 새로고침 시간이 늘어날 수 있습니다.</string>
+    <string name="networking">네트워크</string>
+    <string name="synchronization">동기화</string>
+    <string name="enabled_description">기능 활성화</string>
+    <string name="broadcast">mDNS 브로드캐스트</string>
+    <string name="broadcast_description">장치가 mDNS를 통해 자신의 존재를 알릴 수 있도록 허용합니다</string>
+    <string name="connect_discovered">mDNS 연결</string>
+    <string name="connect_discovered_description">장치가 mDNS를 통해 이미 페어링된 장치를 검색하고 연결할 수 있도록 허용합니다</string>
+    <string name="connect_last">마지막 연결 주소로 연결</string>
+    <string name="connect_last_description">장치가 마지막으로 알려진 연결 주소에 자동으로 연결하도록 허용합니다</string>
+    <string name="discover_through_relay">릴레이 사용</string>
+    <string name="discover_through_relay_description">장치 검색 및 연결 중계에 릴레이 서버를 사용하도록 허용합니다</string>
+    <string name="pair_through_relay">릴레이 페어링</string>
+    <string name="pair_through_relay_description">릴레이를 통해 장치를 페어링하도록 허용합니다</string>
+    <string name="connect_through_relay">릴레이 경유 연결</string>
+    <string name="connect_through_relay_description">릴레이를 경유하여 장치에 연결할 수 있도록 허용합니다</string>
+    <string name="connect_local_direct_through_relay">릴레이 정보로 직접 연결</string>
+    <string name="connect_local_direct_through_relay_description">릴레이가 제공하는 정보를 사용하여 장치에 직접 연결할 수 있도록 허용합니다</string>
+    <string name="local_connections">연결 수신 대기</string>
+    <string name="local_connections_description">다른 장치가 이 장치에 직접 연결할 수 있도록 허용합니다</string>
+    <string name="gesture_controls">제스처 제어</string>
+    <string name="volume_slider">볼륨 슬라이더</string>
+    <string name="volume_slider_descr">밀기 제스처로 볼륨 조절</string>
+    <string name="brightness_slider">밝기 슬라이더</string>
+    <string name="brightness_slider_descr">밀기 제스처로 밝기 조절</string>
+    <string name="toggle_full_screen">전체 화면 전환</string>
+    <string name="toggle_full_screen_descr">스와이프 제스처로 전체 화면 전환</string>
+    <string name="system_brightness">시스템 밝기</string>
+    <string name="system_brightness_descr">제스처로 시스템 밝기를 조절합니다</string>
+    <string name="restore_system_brightness">시스템 밝기 복원</string>
+    <string name="restore_system_brightness_descr">전체 화면을 종료할 때 시스템 밝기를 복원합니다</string>
+    <string name="zoom_option">확대/축소 활성화</string>
+    <string name="zoom_option_descr">두 손가락을 오므리거나 벌려 확대/축소하는 제스처 활성화</string>
+    <string name="pan_option">화면 이동 활성화</string>
+    <string name="pan_option_descr">두 손가락으로 화면을 이동하는 제스처 활성화</string>
+    <string name="system_volume">시스템 볼륨</string>
+    <string name="system_volume_descr">제스처로 시스템 볼륨을 조절합니다</string>
+    <string name="full_screen_portrait">세로 전체 화면</string>
+    <string name="reverse_portrait">역방향 세로 화면 허용</string>
+    <string name="reverse_portrait_description">앱을 역방향 세로 화면으로 회전할 수 있도록 허용합니다</string>
+    <string name="rotation_zone">회전 감지 범위</string>
+    <string name="rotation_zone_description">회전 감지 범위의 민감도를 지정합니다 (값을 낮추면 민감도가 낮아집니다)</string>
+    <string name="stability_threshold_time">안정화 기준 시간</string>
+    <string name="stability_threshold_time_description">화면 회전을 시작하기 전에 같은 방향을 유지해야 하는 시간을 지정합니다</string>
+    <string name="prefer_webm">WebM 비디오 코덱 우선 사용</string>
+    <string name="prefer_webm_description">MP4 코덱(H.264/AAC)보다 WebM 코덱(VP9/Opus)을 우선 사용합니다. 호환성이 떨어질 수 있습니다.</string>
+    <string name="full_autorotate_lock">자동 회전 완전 잠금</string>
+    <string name="full_autorotate_lock_description">회전 잠금이 설정된 동안 모든 회전을 방지합니다 (가로 화면과 역방향 가로 화면 간 전환 포함).</string>
+    <string name="prefer_webm_audio">WebM 오디오 코덱 우선 사용</string>
+    <string name="prefer_webm_audio_description">MP4 코덱(AAC)보다 WebM 코덱(Opus)을 우선 사용합니다. 호환성이 떨어질 수 있습니다.</string>
+    <string name="allow_under_cutout">화면 컷아웃 영역에 비디오 표시 허용</string>
+    <string name="allow_under_cutout_description">전체 화면에서 화면 컷아웃 영역까지 비디오를 표시합니다.\n다시 시작이 필요할 수 있습니다</string>
+    <string name="autoplay">다음 비디오 기본 자동 재생</string>
+    <string name="autoplay_description">비디오를 시청할 때 다음 비디오 자동 재생이 기본으로 활성화됩니다</string>
+    <string name="allow_full_screen_portrait">가로 비디오 시청 중 세로 전체 화면 허용</string>
+    <string name="delete_watchlist_on_finish">시청 완료 시 나중에 보기에서 삭제</string>
+    <string name="delete_watchlist_on_finish_description">비디오를 대부분 시청한 후 나가면 나중에 보기 목록에서 삭제됩니다.</string>
+    <string name="shorts_pregenerate">쇼츠 소스 미리 생성</string>
+    <string name="shorts_pregenerate_description">지원되는 경우 다음 쇼츠 비디오의 소스를 미리 생성합니다</string>
+    <string name="shorts_fit_video">쇼츠 비디오를 화면에 맞추기</string>
+    <string name="shorts_fit_video_description">화면을 채우는 대신 비디오 전체가 보이도록 크기를 조절합니다.</string>
+    <string name="shorts_fit_video_warning">이 설정을 적용하려면 Grayjay를 다시 시작해야 합니다.</string>
+    <string name="seek_offset">건너뛰기 간격</string>
+    <string name="min_playback_speed">최소 재생 속도</string>
+    <string name="min_playback_speed_description">선택 가능한 최소 속도</string>
+    <string name="max_playback_speed">최대 재생 속도</string>
+    <string name="max_playback_speed_description">선택 가능한 최대 속도</string>
+    <string name="hold_playback_speed">길게 누를 때 재생 속도</string>
+    <string name="hold_playback_speed_description">비디오를 길게 누르는 동안 적용되는 재생 속도</string>
+    <string name="step_playback_speed">재생 속도 조절 간격</string>
+    <string name="step_playback_speed_description">재생 속도의 조절 간격입니다. 높은 재생 속도에는 적용되지 않을 수 있습니다.</string>
+    <string name="seek_offset_description">빨리 감기 / 되감기 시간</string>
+    <string name="background_switch_audio">백그라운드에서 오디오로 전환</string>
+    <string name="subscription_group_menu">그룹</string>
+    <string name="show_subscription_group">구독 그룹 표시</string>
+    <string name="use_subscription_exchange">구독 교환 사용 (실험적 기능)</string>
+    <string name="use_subscription_exchange_description">중앙 크라우드소싱 서버를 사용해 구독에 필요한 요청 횟수를 크게 줄이며, 그 대가로 구독 목록을 서버에 제출합니다.</string>
+    <string name="show_subscription_group_description">구독을 필터링할 수 있도록 구독 목록 위에 구독 그룹을 표시합니다</string>
+    <string name="preview_feed_items">피드 항목 미리보기</string>
+    <string name="preview_feed_items_description">미리보기 피드 스타일을 사용할 때 스크롤 중 항목을 자동으로 미리 재생할지 설정합니다</string>
+    <string name="show_home_filters">홈 필터 표시</string>
+    <string name="show_home_filters_description">홈 화면 상단에 필터를 표시할지 설정합니다</string>
+    <string name="show_home_filters_plugin_names">홈 필터에 플러그인 이름 표시</string>
+    <string name="show_home_filters_plugin_names_description">홈 필터에 플러그인 전체 이름을 표시할지 아이콘만 표시할지 설정합니다</string>
+    <string name="license_status">라이선스 상태</string>
+    <string name="view_license_status">라이선스 상태 보기</string>
+    <string name="sync_grayjay">Grayjay 동기화</string>
+    <string name="sync_grayjay_description">여러 장치에서 데이터를 동기화합니다</string>
+    <string name="relay_server">동기화 릴레이 서버</string>
+    <string name="bypass_rotation_prevention">회전 제한 해제</string>
+    <string name="playlist_delete_confirmation">재생 목록 삭제 확인</string>
+    <string name="playlist_delete_confirmation_description">재생 목록에서 미디어를 삭제할 때 확인 대화상자를 표시합니다</string>
+    <string name="playlist_allow_dups">재생 목록에 중복 비디오 허용</string>
+    <string name="playlist_allow_dups_description">재생 목록에 같은 비디오를 여러 번 추가할 수 있도록 허용합니다</string>
+    <string name="watch_later_add_start">나중에 보기 목록 맨 앞에 새 비디오 추가</string>
+    <string name="watch_later_add_start_description">나중에 보기 목록에 추가할 때 맨 끝 대신 맨 앞에 추가합니다</string>
+    <string name="already_in_watch_later">이미 나중에 보기에 있습니다</string>
+    <string name="added_to_playlist">재생 목록 [%1$s]에 추가됨</string>
+    <string name="video_already_in_playlist">비디오가 이미 재생 목록 [%1$s]에 있습니다</string>
+    <string name="playlist_no_longer_exists">재생 목록 [%1$s]이(가) 더 이상 존재하지 않습니다</string>
+    <string name="enable_polycentric">Harbor 활성화</string>
+    <string name="can_be_disabled_when_you_are_experiencing_issues">문제가 발생하면 비활성화할 수 있습니다</string>
+    <string name="bypass_rotation_prevention_description">비디오 이외의 화면에서도 회전을 허용합니다.\n경고: 해당 화면은 회전을 고려하여 설계되지 않았습니다</string>
+    <string name="bypass_rotation_prevention_warning">예기치 않은 동작이 발생할 수 있으며 충분히 테스트되지 않았습니다.</string>
+    <string name="changing_this_field_requires_restart">이 항목을 변경하려면 앱을 다시 시작해야 합니다.</string>
+    <string name="preferred_casting_quality_description">외부 장치로 캐스팅할 때 기본 화질</string>
+    <string name="preferred_metered_quality_description">모바일 데이터 등 데이터 사용량이 측정되는 연결에서 기본 화질</string>
+    <string name="preferred_preview_quality_description">피드에서 비디오를 미리 볼 때 기본 화질</string>
+    <string name="sticky_subtitles">자막 설정 유지</string>
+    <string name="sticky_subtitles_description">자막 언어를 선택하면 새 비디오 재생 시 가장 적합한 자막을 찾습니다</string>
+    <string name="prefer_original_audio">원본 오디오 우선 사용</string>
+    <string name="prefer_original_audio_description">원본 오디오 언어를 알 수 있는 경우 선호 언어 대신 원본 오디오를 사용합니다</string>
+    <string name="default_comment_section">기본 댓글 영역</string>
+    <string name="hide_recommendations">추천 숨기기</string>
+    <string name="hide_recommendations_description">추천 탭을 완전히 숨깁니다.</string>
+    <string name="default_recommendations">추천을 기본으로 표시</string>
+    <string name="default_recommendations_description">댓글 대신 추천을 기본으로 표시합니다.</string>
+    <string name="bad_reputation_comments_fading">평판이 낮은 댓글 흐리게 표시</string>
+    <string name="bad_reputation_comments_fading_description">평판이 매우 낮은 댓글을 흐리게 표시할지 설정합니다. 비활성화하면 사용 환경이 저하될 수 있습니다.</string>
+    <string name="harbor_moderation">Harbor 댓글 관리</string>
+    <string name="harbor_moderation_description">관리자가 분류한 Harbor 댓글의 표시 방식을 선택합니다</string>
+    <string name="content_moderation">콘텐츠 관리</string>
+    <string name="content_moderation_blurb">관리자가 분류한 Harbor 댓글의 표시 방식을 선택하세요. 숨긴 댓글은 표시되지 않으며, 경고가 있는 댓글은 표시 버튼을 누를 때까지 가려집니다.</string>
+    <string name="moderation_level_hide">숨기기</string>
+    <string name="moderation_level_warn">경고</string>
+    <string name="moderation_level_show">표시</string>
+    <string name="moderation_label_hate">혐오</string>
+    <string name="moderation_label_hate_description">집단에 대한 혐오 발언 또는 선동</string>
+    <string name="moderation_label_self_harm">자해</string>
+    <string name="moderation_label_self_harm_description">자해, 섭식 장애, 자살</string>
+    <string name="moderation_label_sexually_suggestive">성적 암시</string>
+    <string name="moderation_label_sexually_suggestive_description">성적 암시 또는 암시적인 성행위</string>
+    <string name="moderation_label_sexually_explicit">노골적인 성적 콘텐츠</string>
+    <string name="moderation_label_sexually_explicit_description">음란물 또는 노골적인 성행위</string>
+    <string name="moderation_label_violence">폭력</string>
+    <string name="moderation_label_violence_description">폭력 행위, 잔혹한 장면, 부상 또는 테러</string>
+    <string name="content_warning_labels">콘텐츠 경고: %1$s</string>
+    <string name="applied_by">%1$s 님이 적용함</string>
+    <string name="the_author">작성자</string>
+    <string name="clear_hidden">숨김 해제</string>
+    <string name="clear_hidden_description">숨긴 모든 크리에이터와 비디오를 다시 표시합니다</string>
+    <string name="restart_after_audio_focus_loss">오디오 포커스 상실 후 재생 재개</string>
+    <string name="restart_playback_when_gaining_audio_focus_after_a_loss">오디오 포커스를 잃었다가 되찾으면 재생을 재개합니다</string>
+    <string name="restart_after_connectivity_loss">연결 끊김 후 재생 재개</string>
+    <string name="restart_playback_when_gaining_connectivity_after_a_loss">끊어진 연결이 복구되면 재생을 재개합니다</string>
+    <string name="chapter_update_fps_title">챕터 업데이트 FPS</string>
+    <string name="chapter_update_fps_description">챕터 업데이트 정확도를 조정합니다. 값이 높을수록 성능에 더 큰 영향을 줄 수 있습니다</string>
+    <string name="clear_channel_cache">채널 캐시 지우기</string>
+    <string name="clear_channel_cache_description">구독 채널 캐시에서 모든 콘텐츠를 삭제합니다</string>
+    <string name="track_playtime_locally">재생 시간 로컬 기록</string>
+    <string name="track_playtime_locally_description">구독 콘텐츠의 재생 시간을 장치에 기록하여 구독 정렬과 로컬 크리에이터 추천에 사용합니다.</string>
+    <string name="show_watch_metrics">시청 지표 표시</string>
+    <string name="show_watch_metrics_description">크리에이터 탭에 각 크리에이터의 시청 시간과 조회수를 표시합니다</string>
+    <string name="dev_info_channel_cache_size">채널 캐시 크기 (시작 시)</string>
+    <string name="allow_all_certificates">모든 인증서 허용</string>
+    <string name="allow_all_certificates_warning">Grayjay의 모든 네트워크 트래픽이 노출될 위험이 있습니다.</string>
+    <string name="cache">캐시</string>
+    <string name="test_playback">재생 테스트</string>
+    <string name="test_playback_desc">비디오를 계속 재생합니다</string>
+    <string name="subscriptions_cache_5000">구독 캐시 5000</string>
+    <string name="history_cache_100">시청 기록 캐시 100</string>
+    <string name="sync">동기화</string>
+    <string name="sync_desc">플랫폼 데이터 동기화</string>
+    <string name="check_for_updates_setting">업데이트 확인</string>
+    <string name="check_for_updates_setting_description">시작 시 플러그인 업데이트를 확인할지 설정합니다</string>
+    <string name="automatic_update_setting">자동 업데이트</string>
+    <string name="automatic_update_setting_description">플러그인이 활성화되어 있고 권한 변경이 없으면 시작 시 자동으로 업데이트합니다</string>
+    <string name="allow_developer_submit">개발자 서버로 데이터 전송 허용</string>
+    <string name="allow_developer_submit_description">개발자가 자신의 서버로 데이터를 전송할 수 있도록 허용합니다. 민감한 데이터가 포함될 수 있으니 주의하세요.</string>
+    <string name="allow_developer_submit_warning">신뢰할 수 있는 개발자인지 확인하세요. 개발자가 민감한 데이터에 접근할 수 있습니다. 개발자의 버그 수정을 돕는 경우에만 활성화하세요.</string>
+    <string name="ratelimit">요청 빈도 제한</string>
+    <string name="ratelimit_description">이 플러그인의 요청 횟수 제한 관련 설정</string>
+    <string name="ratelimit_sub_setting">구독 요청 횟수 제한</string>
+    <string name="ratelimit_sub_setting_description">구독 요청 횟수를 제한합니다</string>
+    <string name="show_content_in_shorts_tab">쇼츠 탭에 콘텐츠 표시</string>
+    <string name="failed_to_parse_text_file">텍스트 파일을 분석하지 못했습니다</string>
+    <string name="copy_details">세부 정보 복사</string>
+    <string name="details_copied">세부 정보가 복사되었습니다</string>
+    <string name="failed_to_delete_profile">프로필을 삭제하지 못했습니다.</string>
+    <string name="failed_to_log_out">로그아웃하지 못했습니다.</string>
+    <string name="failed_to_switch_identity">이 아이덴티티로 로그인하지 못했습니다.</string>
+    <string name="name_is_too_long">이름이 너무 깁니다</string>
+    <string name="name_is_invalid">유효하지 않은 이름입니다</string>
+    <string name="send_to_device">비디오 동기화</string>
+    <string name="hide_creator_from_home">홈에서 크리에이터 숨기기</string>
+    <string name="already_queued">이미 대기열에 있습니다</string>
+    <string name="create_new_subgroup">새 그룹 만들기</string>
+    <string name="chapters">챕터</string>
+    <string name="login_required">로그인 필요</string>
+    <string name="watched">시청 완료</string>
+    <string name="drm_content_cannot_be_cast">DRM으로 보호된 콘텐츠는 캐스팅할 수 없습니다.</string>
+    <string name="automatic_backup_found_no_password">자동 백업을 찾았습니다. 복원에 비밀번호가 필요하지 않습니다.</string>
+    <string name="checking_backup">백업 확인 중…</string>
+    <string name="backup_password_length_error">비밀번호는 4~32바이트여야 합니다.</string>
+    <string name="restoring">복원 중…</string>
+    <string name="please_use_at_least_1_character">한 글자 이상 입력하세요</string>
+    <string name="update_available_exclamation">업데이트가 있습니다!</string>
+    <string name="failed_to_set_rating">평가를 설정하지 못했습니다:</string>
+    <string name="failed_to_delete_comment">댓글을 삭제하지 못했습니다:</string>
+    <string name="load_more">더 불러오기</string>
+    <string name="stopped_after_requestcount_to_avoid_rate_limit_click_load_more_to_load_more">요청 횟수 제한을 피하기 위해 {requestCount}회 요청 후 중지했습니다. 더 불러오기를 눌러 계속하세요.</string>
+    <string name="plus_tax">" + 세금"</string>
+    <string name="new_playlist">새 재생 목록</string>
+    <string name="add_to_new_playlist">새 재생 목록에 추가</string>
+    <string name="url_handling">URL 처리</string>
+    <string name="allow_grayjay_to_handle_specific_urls">Grayjay에서 특정 URL을 열도록 허용하시겠습니까?</string>
+    <string name="allow_grayjay_to_handle_specific_urls_please_set_it_as_default_in_the_app_settings">예를 누르면 Grayjay 앱 설정이 열립니다.\n\n다음 항목으로 이동하세요:\n1. \"기본으로 열기\" 또는 \"기본으로 설정\" 항목\n장치에 따라 이 옵션이 바로 표시되거나 \'고급\' 설정에 있을 수 있습니다.\n\n2. Grayjay에서 \'지원되는 링크 열기\'를 선택하세요.\n\n(일부 장치에서는 기기 설정의 \'기본 앱\'에서 해당 범주의 Grayjay를 선택해야 합니다)</string>
+    <string name="failed_to_show_settings">설정을 표시하지 못했습니다</string>
+    <string name="play_store_version_does_not_support_default_url_handling">Play 스토어 버전은 기본 URL 처리를 지원하지 않습니다.</string>
+    <string name="these_are_all_commentcount_comments_you_have_made_in_grayjay">Grayjay에서 작성한 댓글 {commentCount}개입니다.</string>
+    <string name="tutorial">튜토리얼</string>
+    <string name="go_back_to_casting_add_dialog">캐스팅 장치 추가 대화상자로 돌아가기</string>
+    <string name="view_a_video_about_how_to_cast">캐스팅 방법 비디오 보기</string>
+    <string name="view_the_fcast_technical_documentation">FCast 기술 문서 보기</string>
+    <string name="guide">가이드</string>
+    <string name="how_to_use_fcast_guide">FCast 사용 가이드</string>
+    <string name="fcast">FCast</string>
+    <string name="open_the_fcast_website">FCast 웹사이트 열기</string>
+    <string name="fcast_website">FCast 웹사이트</string>
+    <string name="fcast_technical_documentation">FCast 기술 문서</string>
+    <string name="login_to_view_your_comments">댓글을 보려면 로그인하세요</string>
+    <string name="polycentric_is_disabled">Harbor가 비활성화되어 있습니다</string>
+    <string name="polycentric_migration_complete">Polycentric 프로필이 Harbor로 이전되었습니다. 프로필 사진을 다시 업로드해야 합니다.</string>
+    <string name="polycentric_migration_complete_multiple">Polycentric 프로필들이 Harbor로 이전되었습니다. 프로필 사진을 다시 업로드해야 합니다.</string>
+    <string name="polycentric_migration_failed">Polycentric 프로필을 Harbor로 이전하지 못했습니다</string>
+    <string name="polycentric_migration_not_found">이 프로필에 해당하는 Harbor 계정을 찾을 수 없습니다.</string>
+    <string name="polycentric_migration_already_claimed">다른 장치에서 이미 이전했기 때문에 Polycentric 프로필을 Harbor로 이전할 수 없습니다. 대신 해당 장치에서 이 장치를 페어링하세요.</string>
+    <string name="polycentric_migration_create_new">새로 만들기</string>
+    <string name="import_polycentric_profile">Polycentric 프로필 가져오기</string>
+    <string name="import_polycentric_profile_description">Polycentric에서 내보낸 프로필을 Harbor로 이전합니다</string>
+    <string name="choose_an_import_option">가져오기 옵션 선택</string>
+    <string name="harbor_moderation_settings">댓글 관리 설정</string>
+    <string name="harbor_moderation_settings_description">Harbor 댓글 관리 방식을 설정합니다</string>
+    <string name="harbor_servers">서버</string>
+    <string name="harbor_servers_configure">서버 설정</string>
+    <string name="harbor_servers_view">서버 보기</string>
+    <string name="harbor_servers_empty">설정된 서버가 없습니다</string>
+    <string name="harbor_servers_load_failed">서버를 불러오지 못했습니다</string>
+    <string name="harbor_server_url_placeholder">https://server.example.com</string>
+    <string name="harbor_server_add">서버 추가</string>
+    <string name="harbor_server_added">서버가 추가되었습니다</string>
+    <string name="harbor_server_already_added">이미 추가된 서버입니다</string>
+    <string name="harbor_server_add_failed">서버를 추가하지 못했습니다</string>
+    <string name="harbor_server_add_failed_inline">서버를 추가하지 못했습니다.</string>
+    <string name="harbor_server_remove_message">%1$s을(를) 제거하시겠습니까?</string>
+    <string name="harbor_server_removed">서버가 제거되었습니다</string>
+    <string name="harbor_server_remove_failed">서버를 제거하지 못했습니다</string>
+    <string name="harbor_server_last_required">서버가 하나 이상 필요합니다</string>
+    <string name="show_logs">로그 표시</string>
+    <string name="hide_logs">로그 숨기기</string>
+    <string name="pairing_pair_with_existing_device">기존 장치와 페어링</string>
+    <string name="pairing_pair_with_existing_device_description">다른 장치의 아이덴티티로 로그인합니다</string>
+    <string name="pairing_pair_a_device">장치 페어링</string>
+    <string name="pairing_pair_a_device_description">다른 장치에서 이 아이덴티티로 로그인합니다</string>
+    <string name="pairing_cannot_issue_description">이 장치는 관리 권한 없이 추가되었으므로 다른 장치를 페어링할 수 없습니다</string>
+    <string name="pairing_entry_instructions">다른 장치에서 설정 → 아이덴티티 페어링으로 이동하세요. 표시되는 QR 코드를 스캔하거나 페어링 링크를 복사하여 여기에 붙여넣으세요.</string>
+    <string name="pairing_scan_qr_code">QR 코드 스캔</string>
+    <string name="pairing_paste_link">페어링 링크 붙여넣기</string>
+    <string name="pairing_continue">계속</string>
+    <string name="pairing_invalid_link">유효하지 않은 페어링 링크입니다.</string>
+    <string name="pairing_loading_session">페어링 세션 불러오는 중…</string>
+    <string name="pairing_joining_session">페어링 세션 참가 중…</string>
+    <string name="pairing_creating_session">페어링 세션 생성 중…</string>
+    <string name="pairing_is_this_you">본인이 맞습니까?</string>
+    <string name="pairing_pair">페어링</string>
+    <string name="pairing_your_matching_code">일치 확인 코드</string>
+    <string name="pairing_waiting_for_approval">다른 장치의 승인 대기 중</string>
+    <string name="pairing_check_other_device">다른 장치를 확인하세요</string>
+    <string name="pairing_completing_setup">승인되었습니다! 설정 완료 중…</string>
+    <string name="pairing_claimer_success">페어링 성공!</string>
+    <string name="pairing_failed">페어링에 실패했습니다.</string>
+    <string name="pairing_expired">페어링 링크가 만료되었습니다.</string>
+    <string name="pairing_expired_waiting">이 장치가 승인되기 전에 페어링 링크가 만료되었습니다.</string>
+    <string name="pairing_expired_waiting_details">다른 장치에서 이 장치를 승인했다면 다시 페어링해 보세요.</string>
+    <string name="pairing_poll_failed_retrying">승인 여부를 확인하지 못했습니다. 다시 시도 중…</string>
+    <string name="pairing_poll_claimers_failed_retrying">장치를 확인하지 못했습니다. 다시 시도 중…</string>
+    <string name="pairing_identity_exists">이 아이덴티티는 이미 이 장치에 있습니다.</string>
+    <string name="pairing_go_back">뒤로</string>
+    <string name="pairing_issuer_instructions">다른 장치에서 \"기존 장치와 페어링\"을 선택하세요. 여기에 표시된 QR 코드를 스캔하거나 페어링 링크를 복사하여 붙여넣을 수 있습니다.</string>
+    <string name="pairing_copy_link">페어링 링크 복사</string>
+    <string name="pairing_link_copied">페어링 링크가 복사되었습니다</string>
+    <string name="pairing_valid_for">%1$s 동안 유효</string>
+    <string name="pairing_pending_approval">승인 대기 중</string>
+    <string name="pairing_pending_approval_description">이 이모지가 다른 장치에 표시된 이모지와 일치하는 경우에만 승인하세요.</string>
+    <string name="pairing_approve">승인</string>
+    <string name="pairing_deny">거부</string>
+    <string name="pairing_add_as_rotation_key">키 교체용 키로 추가</string>
+    <string name="pairing_add_as_rotation_key_description">이 장치에 관리 권한을 부여합니다.</string>
+    <string name="pairing_issuer_success">페어링되었습니다.</string>
+    <string name="pairing_profile_cta">Harbor를 설치한 후 장치 페어링 버튼으로 해당 앱에서 이 프로필에 로그인할 수 있습니다.</string>
+    <string name="pairing_issuer_success_details">곧 다른 장치에 승인이 표시됩니다.</string>
+    <string name="play_pause">재생/일시정지</string>
+    <string name="position">위치</string>
+    <string name="tutorials">튜토리얼</string>
+    <string name="do_you_want_to_see_the_tutorials_you_can_find_them_at_any_time_through_the_more_button">튜토리얼을 보시겠습니까? 더 보기 버튼을 통해 언제든지 볼 수 있습니다.</string>
+    <string name="add_creator">크리에이터 추가</string>
+    <string name="select">선택</string>
+    <string name="zoom">확대/축소</string>
+    <string name="check_to_see_if_an_update_is_available">사용 가능한 업데이트가 있는지 확인합니다.</string>
+    <string name="scroll_to_top">맨 위로 스크롤</string>
+    <string name="disable_battery_optimization">배터리 최적화 비활성화</string>
+    <string name="click_to_go_to_battery_optimization_settings_disabling_battery_optimization_will_prevent_the_os_from_killing_media_sessions">눌러서 배터리 최적화 설정으로 이동하세요. 배터리 최적화를 비활성화하면 운영체제가 미디어 세션을 종료하는 것을 방지할 수 있습니다.</string>
+    <string name="contribute_personal_subscriptions_list">개인 구독 목록 제공</string>
+    <string name="contribute_personal_subscriptions_list_description">\n현재 구독 중인 크리에이터 목록을 FUTO에 제공하시겠습니까?\n\n데이터는 Grayjay 개인정보 처리방침에 따라 처리됩니다. 목록은 익명화되며 크리에이터 목록의 소유자를 식별할 수 있는 정보 없이 저장됩니다.\n\nGrayjay와 FUTO는 이 데이터를 사용하여 여러 플랫폼에 걸쳐 크리에이터를 추천하는 시스템을 구축하고, Grayjay에서 관심 있는 새 크리에이터를 더 쉽게 찾을 수 있도록 하고자 합니다.</string>
+    <string name="cd_cast_button">캐스팅 버튼</string>
+    <string name="cd_incognito_button">시크릿 모드 버튼</string>
+    <string name="cd_creator_thumbnail">크리에이터 썸네일</string>
+    <string name="cd_button_clear_search">검색 지우기</string>
+    <string name="cd_button_search">검색</string>
+    <string name="cd_button_notifs">알림</string>
+    <string name="cd_search_icon">검색 아이콘</string>
+    <string name="cd_button_back">뒤로 버튼</string>
+    <string name="cd_app_icon">앱 아이콘</string>
+    <string name="cd_icon_history">시청 기록 아이콘</string>
+    <string name="cd_button_create_playlist">재생 목록 만들기</string>
+    <string name="cd_button_share">공유</string>
+    <string name="cd_button_filter">필터</string>
+    <string name="cd_button_delete">삭제</string>
+    <string name="cd_button_settings">설정</string>
+    <string name="cd_image_group">그룹 이미지</string>
+    <string name="cd_button_edit">편집</string>
+    <string name="cd_button_download">다운로드</string>
+    <string name="cd_minimize_close">닫기</string>
+    <string name="cd_minimize_pause">일시정지</string>
+    <string name="cd_minimize_play">재생</string>
+    <string name="cd_donation_amount">후원 금액</string>
+    <string name="cd_button_replies">답글</string>
+    <string name="cd_image_like_icon">좋아요</string>
+    <string name="cd_image_dislike_icon">싫어요</string>
+    <string name="cd_button_subscribe">구독</string>
+    <string name="cd_platform_indicator">플랫폼 표시</string>
+    <string name="cd_image_device">장치 아이콘</string>
+    <string name="cd_image_loader">로딩 표시</string>
+    <string name="cd_donation_author_image">후원자 이미지</string>
+    <string name="cd_edit_image">이미지 편집</string>
+    <string name="cd_button_add">추가</string>
+    <string name="cd_download_indicator">다운로드 표시</string>
+    <string name="cd_drag_drop">끌어서 놓기</string>
+    <string name="cd_button_add_to_watch_later">나중에 보기에 추가</string>
+    <string name="cd_button_close">닫기</string>
+    <string name="cd_thumbnail_player_unmute">음소거 해제</string>
+    <string name="cd_button_minimize">최소화</string>
+    <string name="cd_button_rotate_lock">회전 잠금</string>
+    <string name="cd_button_loop">반복 재생</string>
+    <string name="cd_button_previous">이전</string>
+    <string name="cd_button_next">다음</string>
+    <string name="cd_button_fullscreen">전체 화면</string>
+    <string name="cd_button_autoplay">자동 재생</string>
+    <string name="cd_update_spinner">업데이트 진행 표시</string>
+    <string name="cd_button_play">재생</string>
+    <string name="cd_button_pause">일시정지</string>
+    <string name="cd_button_stop">중지</string>
+    <string name="cd_button_scan_qr">QR 코드 스캔</string>
+    <string name="cd_button_help">도움말</string>
+    <string name="cd_image_polycentric">Harbor 프로필 사진 변경</string>
+    <string-array name="downloads_sortby_array">
+        <item>이름 (오름차순)</item>
+        <item>이름 (내림차순)</item>
+        <item>다운로드 날짜 (오래된 순)</item>
+        <item>다운로드 날짜 (최신순)</item>
+        <item>공개 날짜 (오래된 순)</item>
+        <item>공개 날짜 (최신순)</item>
+        <item>크기 (작은 순)</item>
+        <item>크기 (큰 순)</item>
+        <item>유형 (오디오만)</item>
+        <item>유형 (비디오)</item>
+    </string-array>
+    <string-array name="playlists_sortby_array">
+        <item>이름 (오름차순)</item>
+        <item>이름 (내림차순)</item>
+        <item>수정 날짜 (오래된 순)</item>
+        <item>수정 날짜 (최신순)</item>
+        <item>생성 날짜 (오래된 순)</item>
+        <item>생성 날짜 (최신순)</item>
+        <item>재생 날짜 (오래된 순)</item>
+        <item>재생 날짜 (최신순)</item>
+    </string-array>
+    <string-array name="comment_sections">
+        <item>Harbor</item>
+        <item>플랫폼</item>
+        <item>마지막 선택 항목</item>
+    </string-array>
+    <string-array name="audio_languages">
+        <item>영어</item>
+        <item>스페인어</item>
+        <item>독일어</item>
+        <item>프랑스어</item>
+        <item>일본어</item>
+        <item>한국어</item>
+        <item>태국어</item>
+        <item>베트남어</item>
+        <item>인도네시아어</item>
+        <item>힌디어</item>
+        <item>아랍어</item>
+        <item>튀르키예어</item>
+        <item>러시아어</item>
+        <item>포르투갈어</item>
+        <item>중국어</item>
+        <item>이탈리아어</item>
+        <item>아제르바이잔어</item>
+    </string-array>
+    <string-array name="restart_playback_after_loss">
+        <item>안 함</item>
+        <item>끊긴 후 10초 이내</item>
+        <item>끊긴 후 30초 이내</item>
+        <item>항상</item>
+    </string-array>
+    <string-array name="seek_offset_duration">
+        <item>3초</item>
+        <item>5초</item>
+        <item>10초</item>
+        <item>20초</item>
+        <item>30초</item>
+        <item>60초</item>
+    </string-array>
+    <string-array name="hold_playback_speeds">
+        <item>비활성화</item>
+        <item>1.25</item>
+        <item>1.5</item>
+        <item>1.75</item>
+        <item>2.0</item>
+        <item>2.25</item>
+        <item>2.5</item>
+        <item>2.75</item>
+        <item>3.0</item>
+    </string-array>
+    <string name="qr_code_too_large_use_file_export">파일로 내보내거나 백업 코드 복사</string>
+    <string name="tap_qr_code_for_fullscreen">QR 코드를 눌러 전체 화면으로 보기</string>
+    <string name="export_to_file">파일로 내보내기</string>
+    <string name="import_from_file">파일에서 가져오기</string>
+    <string name="save_profile_to_file_for_sharing">공유할 프로필을 파일로 저장</string>
+    <string name="profile_saved_successfully">프로필이 저장되었습니다</string>
 </resources>
