@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playlist_export_sync">Sincronizar exportação</string>
+    <string name="playlist_export_sync_enabled">Sincronização de exportação ativada. Parar sincronização de exportação.</string>
+    <string name="playlist_export_description">Exporta automaticamente os downloads da playlist para uma pasta que outros aplicativos podem acessar.</string>
+    <string name="playlist_export_select_folder">Selecionar pasta de exportação da playlist</string>
+    <string name="playlist_export_files">Original</string>
+    <string name="playlist_export_files_description">Manter o formato de áudio ou vídeo baixado.</string>
+    <string name="playlist_export_audio">Somente áudio</string>
+    <string name="playlist_export_audio_description">Arquivos de áudio M4A, sem arquivo de playlist.</string>
+    <string name="playlist_export_m3u">Áudio + playlist</string>
+    <string name="playlist_export_m3u_description">Áudio M4A e uma playlist M3U.</string>
+    <string name="playlist_export_stop_confirmation">Parar a sincronização de exportação desta playlist?</string>
+    <string name="playlist_export_in_progress">Exportando playlist</string>
+    <string name="playlist_export_finished">Exportação da playlist sincronizada</string>
+    <string name="playlist_export_failed">Falha ao exportar a playlist: %1$s</string>
+</resources>

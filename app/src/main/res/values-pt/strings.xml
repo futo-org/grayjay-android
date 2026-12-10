@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="cast">Elenco</string>
+    <string name="cast">Transmitir</string>
     <string name="search">Pesquisar</string>
     <string name="add_to_query">Adicionar à consulta</string>
     <string name="thumbnail">Miniatura</string>
@@ -21,7 +21,7 @@
     <string name="sources">Fontes</string>
     <string name="buy">Comprar</string>
     <string name="faq">FAQ</string>
-    <string name="the_top_source_will_be_considered_primary">A fonte principal será a mais alta</string>
+    <string name="the_top_source_will_be_considered_primary">A fonte no topo será considerada a principal</string>
     <string name="defaults">Padrões</string>
     <string name="home_screen">Tela inicial</string>
     <string name="preferred_quality">Qualidade preferida</string>
@@ -49,7 +49,7 @@
     <string name="sort_by">Ordenar por</string>
     <string name="subscribe">Inscrever-se</string>
     <string name="unsubscribe">Cancelar inscrição</string>
-    <string name="background">Fundo</string>
+    <string name="background">Segundo plano</string>
     <string name="background_revert">Vídeo</string>
     <string name="add">Adicionar</string>
     <string name="download">Baixar</string>
@@ -126,7 +126,7 @@
     <string name="polycentric_explanation">Ao navegar por vídeos online e querer deixar um comentário, considere experimentar o Harbor, uma nova forma de gerenciar sua presença online que é fácil de usar e focada nas suas necessidades. Eis por que criar um perfil Harbor é uma ótima escolha:\n\n1. Você está no controle: Com o Harbor, seus dados não são armazenados em um único local controlado por uma única empresa. Em vez disso, estão distribuídos em vários locais, dando a você mais controle sobre sua presença online. Você decide onde seus dados são armazenados e pode facilmente alternar entre provedores ou adicionar novos.\n\n2. Privacidade e Segurança: O Harbor mantém suas informações seguras, usando técnicas de segurança avançadas. Você pode confiar que seus dados pessoais estão bem protegidos e acessíveis apenas por aqueles com quem você escolhe compartilhá-los.\n\n3. Rede contínua: O Harbor permite que você se conecte com outras pessoas e interaja com o conteúdo delas sem estar vinculado a uma única plataforma. Se um provedor se tornar pouco confiável ou tentar bloquear o acesso, seu cliente Harbor encontrará automaticamente informações de outras fontes, mantendo você conectado.\n\n4. Pesquisa Inteligente e Recomendações: O Harbor usa várias fontes para pesquisa e recomendações, oferecendo desempenho de primeira enquanto garante que nenhum provedor único tenha muita influência sobre os resultados que você vê.\n\n5. Adaptável e Aberto: O Harbor é projetado para ser flexível e aberto a novos desenvolvimentos, permitindo melhorias constantes e novos recursos que se adaptam às necessidades de seus usuários.\n\n6. Ao criar um perfil Harbor, você pode deixar comentários em vídeos online e desfrutar de uma experiência online mais personalizada. Veja por si mesmo como essa solução fácil de usar coloca você no controle de sua vida digital. Inscreva-se no Harbor hoje!</string>
     <string name="publish">Publicar</string>
     <string name="usage">Uso</string>
-    <string name="enable_in_home">Habilitar em casa</string>
+    <string name="enable_in_home">Ativar no Início</string>
     <string name="enable_in_search">Habilitar na pesquisa</string>
     <string name="check">Verificar</string>
     <string name="buy_text">O Grayjay não é um aplicativo fácil ou barato de construir e manter. Temos engenheiros em tempo integral trabalhando no aplicativo e seus sistemas adjacentes. E provavelmente não recuperará seu dinheiro tão cedo, se é que vai recuperar.\n\nA missão da FUTO é fazer com que o software de código aberto e as práticas comerciais de software não maliciosas se tornem uma fonte de renda sustentável para projetos e seus desenvolvedores. Por isso, somos a favor de os usuários realmente pagarem pelo software.\n\nÉ por isso que o Grayjay quer que você pague pelo software.</string>
@@ -148,12 +148,12 @@
     <string name="send_your_identity_to_another_app">Enviar sua identidade para outro aplicativo</string>
     <string name="copy">Copiar</string>
     <string name="copy_your_identity_to_clipboard">Copiar sua identidade para a área de transferência</string>
-    <string name="polycentric">Policêntrico</string>
+    <string name="polycentric">Harbor</string>
     <string name="profile_name">Nome do Perfil</string>
     <string name="this_will_be_visible_to_other_users">Isso será visível para outros usuários</string>
     <string name="create_profile">Criar Perfil</string>
     <string name="or_capitalized">OU</string>
-    <string name="paste_profile_here_polycentric">Cole o perfil aqui policêntrico://…</string>
+    <string name="paste_profile_here_polycentric">Cole o perfil aqui polycentric://…</string>
     <string name="import_profile">Importar Perfil</string>
     <string name="you_re_apparantly_a_developer">Você aparentemente é um desenvolvedor</string>
     <string name="developer_settings">Configurações de Desenvolvedor</string>
@@ -180,7 +180,7 @@
     <string name="comment">Comentário</string>
     <string name="str_import">Importar</string>
     <string name="my_playlist_name">Nome da Minha Lista de Reprodução</string>
-    <string name="do_you_want_to_import_this_store">Você quer importar esta loja?</string>
+    <string name="do_you_want_to_import_this_store">Deseja importar estes dados?</string>
     <string name="sources_required_need_to_be_enabled">Fontes necessárias precisam ser ativadas</string>
     <string name="items_require_migration_or_are_corrupted_would_you_like_to_restore_them_from_backup_now">Itens requerem migração ou estão corrompidos, você gostaria de restaurá-los a partir do backup agora?</string>
     <string name="if_ignored_you_will_be_asked_again_next_startup">Se ignorado, você será perguntado novamente no próximo início.</string>
@@ -196,7 +196,7 @@
     <string name="remove">Remover</string>
     <string name="space_videos">Vídeos</string>
     <string name="playlist">Playlist</string>
-    <string name="neopass_channel">Canal policêntrico</string>
+    <string name="neopass_channel">Canal do Harbor</string>
     <string name="enable">Ativar</string>
     <string name="under_construction">Em construção</string>
     <string name="under">EM</string>
@@ -208,7 +208,7 @@
     <string name="missing_plugin">Plugin ausente</string>
     <string name="viewers_are_raiding">Os espectadores estão invadindo</string>
     <string name="go_now">Ir agora</string>
-    <string name="prevent">Prevenir</string>
+    <string name="prevent">Impedir</string>
     <string name="recently_used_playlist">Playlist usada recentemente</string>
     <string name="license_email">Email de licença</string>
     <string name="required_to_send_the_license_key">Necessário para enviar a chave de licença</string>
@@ -273,7 +273,7 @@
     <string name="configure_daily_backup_in_case_of_catastrophic_failure">Configurar backup diário em caso de falha catastrófica</string>
     <string name="configure_downloading_of_videos">Configurar download de vídeos</string>
     <string name="configure_how_your_home_tab_works_and_feels">Configurar como a aba Início funciona e se sente</string>
-    <string name="configure_how_your_subscriptions_works_and_feels">Configurar como suas Assinaturas funcionam e se sentem</string>
+    <string name="configure_how_your_subscriptions_works_and_feels">Configure como suas inscrições funcionam</string>
     <string name="configure_if_background_download_should_be_used">Configurar se o download em segundo plano deve ser utilizado</string>
     <string name="configure_the_auto_updater">Configurar o atualizador automático</string>
     <string name="configure_when_updates_should_be_downloaded">Configurar quando as atualizações devem ser baixadas</string>
@@ -286,7 +286,7 @@
     <string name="download_when">Baixar quando</string>
     <string name="enable_video_cache">Habilitar Cache de Vídeo</string>
     <string name="enable_casting">Habilitar Transmissão</string>
-    <string name="experimental_background_update_for_subscriptions_cache">Atualização em segundo plano experimental para cache de assinaturas</string>
+    <string name="experimental_background_update_for_subscriptions_cache">Atualização experimental em segundo plano do cache de inscrições</string>
     <string name="export_data">Exportar Dados</string>
     <string name="external_storage">Armazenamento Externo</string>
     <string name="feed_style">Estilo do Feed</string>
@@ -297,8 +297,8 @@
     <string name="live_chat_webview">Chat ao Vivo em Webview</string>
     <string name="log_level">Nível de Log</string>
     <string name="logging">Registros</string>
-    <string name="manage_polycentric_identity">Gerenciar Identidade Policêntrica</string>
-    <string name="manage_your_polycentric_identity">Gerencie sua Identidade Policêntrica</string>
+    <string name="manage_polycentric_identity">Gerenciar identidade do Harbor</string>
+    <string name="manage_your_polycentric_identity">Gerencie sua identidade do Harbor</string>
     <string name="manual_check">Verificação Manual</string>
     <string name="manually_check_for_updates">Verificar atualizações manualmente</string>
     <string name="number_of_concurrent_threads_to_multiply_download_speeds_from_throttled_sources">Número de threads simultâneas para multiplicar velocidades de download de fontes limitadas</string>
@@ -316,20 +316,20 @@
     <string name="reset_announcements">Redefinir Anúncios</string>
     <string name="reset_hidden_announcements">Redefinir Anúncios Ocultos</string>
     <string name="restore_automatic_backup">Restaurar Backup Automático</string>
-    <string name="shortly_after_opening_the_app_start_fetching_subscriptions">Logo após abrir o aplicativo, comece a buscar assinaturas</string>
+    <string name="shortly_after_opening_the_app_start_fetching_subscriptions">Logo após abrir o aplicativo, começar a buscar as inscrições</string>
     <string name="show_faq">Mostrar FAQ</string>
     <string name="show_issues">Mostrar Problemas</string>
     <string name="specify_how_many_threads_are_used_to_fetch_channels">Especifique quantas threads são usadas para buscar canais</string>
     <string name="submit_feedback">Enviar feedback</string>
     <string name="submit_logs">Enviar registros</string>
     <string name="submit_logs_to_help_us_narrow_down_issues">Envie registros para nos ajudar a identificar problemas</string>
-    <string name="subscription_concurrency">Concorrência de Assinaturas</string>
+    <string name="subscription_concurrency">Concorrência das inscrições</string>
     <string name="this_prevents_the_device_from_rotating_within_the_given_amount_of_degrees">Isso evita que o dispositivo gire dentro da quantidade dada de graus</string>
     <string name="use_the_live_chat_web_window_when_available_over_native_implementation">Use a janela de chat ao vivo da web quando disponível, em vez da implementação nativa</string>
     <string name="version_code">Código da Versão</string>
     <string name="version_name">Nome da Versão</string>
     <string name="version_type">Tipo de Versão</string>
-    <string name="when_watching_a_video_in_preview_mode_resume_at_the_position_when_opening_the_video_code">Ao assistir um vídeo em modo de pré-visualização, retome na posição ao abrir o código do vídeo</string>
+    <string name="when_watching_a_video_in_preview_mode_resume_at_the_position_when_opening_the_video_code">Ao assistir um vídeo em modo de pré-visualização, retomar dessa posição ao abrir o vídeo</string>
     <string name="please_enable_logging_to_submit_logs">Por favor, ative os registros para enviá-los</string>
     <string name="embedded_plugins_reinstalled_a_reboot_is_recommended">Plugins incorporados reinstalados, um reinício é recomendado</string>
     <string name="announcements_reset">Anúncios redefinidos.</string>
@@ -339,11 +339,11 @@
     <string name="not_paid">Não Pago</string>
     <string name="licenses_cleared_might_require_app_restart">Licenças limpas, pode ser necessário reiniciar o aplicativo</string>
     <string name="attempts_to_fetch_2_pages_from_getHome">Tentativas de buscar 2 páginas do getHome</string>
-    <string name="background_subscription_testing">Teste de Assinatura em Segundo Plano</string>
+    <string name="background_subscription_testing">Teste de inscrições em segundo plano</string>
     <string name="clear_all_downloaded">Limpar Todos os Downloads</string>
     <string name="clear_downloads">Limpar Downloads</string>
     <string name="clear_all_cookies_from_the_cookieManager">Limpar todos os cookies do CookieManager</string>
-    <string name="crash_me">Me Faça Cair</string>
+    <string name="crash_me">Forçar falha</string>
     <string name="crashes_the_application_on_purpose">Derruba o aplicativo de propósito</string>
     <string name="delete_announcements">Excluir Anúncios</string>
     <string name="delete_unresolved">Excluir Não Resolvidos</string>
@@ -359,7 +359,7 @@
     <string name="injects_a_test_source_config_local_into_v8">Injeta uma configuração de fonte de teste (local) no V8</string>
     <string name="other">Outro</string>
     <string name="others_ellipsis">Outros…</string>
-    <string name="removes_all_subscriptions">Remove todas as assinaturas</string>
+    <string name="removes_all_subscriptions">Remove todas as inscrições</string>
     <string name="settings_related_to_development_server_be_careful_as_it_may_open_your_phone_to_security_vulnerabilities">Configurações relacionadas ao servidor de desenvolvimento, tenha cuidado pois pode expor seu telefone a vulnerabilidades de segurança</string>
     <string name="start_server">Iniciar Servidor</string>
     <string name="start_server_on_boot">Iniciar Servidor na Inicialização</string>
@@ -403,7 +403,7 @@
     <string name="invalid_license_format">Formato de licença inválido</string>
     <string name="unknown_content_format">Formato de conteúdo desconhecido</string>
     <string name="unknown_file_format">Formato de arquivo desconhecido</string>
-    <string name="unknown_polycentric_format">Formato policêntrico desconhecido</string>
+    <string name="unknown_polycentric_format">Formato do Harbor desconhecido</string>
     <string name="unknown_url_format">Formato de URL desconhecido</string>
     <string name="failed_to_handle_file">Falha ao manipular o arquivo</string>
     <string name="unknown_reconstruction_type">Tipo de reconstrução desconhecido</string>
@@ -453,14 +453,14 @@
     <string name="failed_to_load_next_page">Falha ao carregar a próxima página</string>
     <string name="plugin_pluginname_failed_message">Plugin {pluginName} falhou:\n{message}</string>
     <string name="failed_to_get_home_plugin">Falha ao obter Home\nPlugin</string>
-    <string name="failed_to_get_home">Falha ao obter Home</string>
-    <string name="no_home_available">Nenhum home disponível</string>
+    <string name="failed_to_get_home">Falha ao carregar o Início</string>
+    <string name="no_home_available">Início indisponível</string>
     <string name="no_home_page_is_available_please_check_if_you_are_connected_to_the_internet_and_refresh">Nenhuma página inicial disponível, por favor verifique se você está conectado à internet e atualize.</string>
     <string name="import_playlists">Importar Playlists</string>
     <string name="playlists_imported">playlists importadas.</string>
     <string name="index_out_of_size_selected">{index} de {size} selecionados</string>
-    <string name="import_subscriptions">Importar Assinaturas</string>
-    <string name="subscriptions_imported">assinaturas importadas.</string>
+    <string name="import_subscriptions">Importar inscrições</string>
+    <string name="subscriptions_imported">inscrições importadas.</string>
     <string name="edit_playlist">Editar playlist</string>
     <string name="share_as_text">Compartilhar como Texto</string>
     <string name="share_as_a_list_of_video_urls">Compartilhar como uma lista de URLs de vídeo</string>
@@ -483,7 +483,7 @@
     <string name="checks_for_new_versions_of_the_source">Verifica novas versões da fonte</string>
     <string name="authentication">Autenticação</string>
     <string name="sign_out_of_the_platform">Sair da plataforma</string>
-    <string name="import_your_subscriptions_from_this_source">Importar suas assinaturas desta fonte</string>
+    <string name="import_your_subscriptions_from_this_source">Importar suas inscrições desta fonte</string>
     <string name="import_your_playlists_from_this_source">Importar suas playlists desta fonte</string>
     <string name="login">Entrar</string>
     <string name="sign_into_the_platform_of_this_source">Entrar na plataforma desta fonte</string>
@@ -493,15 +493,15 @@
     <string name="delete_captcha">Excluir Captcha</string>
     <string name="deletes_stored_captcha_answer_for_this_plugin">Exclui resposta de captcha armazenada para este plugin</string>
     <string name="failed_to_retrieve_playlists">Falha ao recuperar playlists.</string>
-    <string name="subscriptioncount_user_subscriptions_retrieved">{subscriptionCount} assinaturas de usuário recuperadas.</string>
-    <string name="failed_to_retrieve_subscriptions">Falha ao recuperar assinaturas.</string>
+    <string name="subscriptioncount_user_subscriptions_retrieved">{subscriptionCount} inscrições do usuário recuperadas.</string>
+    <string name="failed_to_retrieve_subscriptions">Falha ao recuperar as inscrições.</string>
     <string name="are_you_sure_you_want_to_uninstall">Tem certeza de que deseja desinstalar</string>
     <string name="uninstalled">Desinstalado </string>
     <string name="failed_to_check_for_updates">Falha ao verificar atualizações</string>
     <string name="plugin_is_fully_up_to_date">O plugin está totalmente atualizado</string>
     <string name="rate_limit_warning">Aviso de Limite de Taxa</string>
-    <string name="this_is_a_temporary_measure_to_prevent_people_from_hitting_rate_limit_until_we_have_better_support_for_lots_of_subscriptions">Esta é uma medida temporária para evitar que as pessoas atinjam o limite de taxa até termos um melhor suporte para muitas assinaturas.</string>
-    <string name="you_have_too_many_subscriptions_for_the_following_plugins">\n\nVocê tem muitas assinaturas para os seguintes plugins:\n</string>
+    <string name="this_is_a_temporary_measure_to_prevent_people_from_hitting_rate_limit_until_we_have_better_support_for_lots_of_subscriptions">Esta é uma medida temporária para evitar que as pessoas atinjam o limite de taxa até termos um melhor suporte para muitas inscrições.</string>
+    <string name="you_have_too_many_subscriptions_for_the_following_plugins">\n\nVocê tem muitas inscrições nos seguintes plugins:\n</string>
     <string name="posts">Postagens</string>
     <string name="planned">Planejado</string>
     <string name="no_results_found_swipe_down_to_refresh">Nenhum resultado encontrado\nDeslize para baixo para atualizar</string>
@@ -601,7 +601,7 @@
     <string name="plugin_failed_due_to">Falha no plugin devido a:</string>
     <string-array name="home_screen_array">
         <item>Recomendações</item>
-        <item>Assinaturas</item>
+        <item>Inscrições</item>
     </string-array>
     <string-array name="preferred_quality_array">
         <item>Automático (720p)</item>
@@ -626,13 +626,13 @@
         <item>144p</item>
     </string-array>
     <string-array name="thread_count">
-        <item>1 Threads</item>
-        <item>2 Threads</item>
-        <item>4 Threads</item>
-        <item>6 Threads</item>
-        <item>8 Threads</item>
-        <item>10 Threads</item>
-        <item>15 Threads</item>
+        <item>1 thread</item>
+        <item>2 threads</item>
+        <item>4 threads</item>
+        <item>6 threads</item>
+        <item>8 threads</item>
+        <item>10 threads</item>
+        <item>15 threads</item>
     </string-array>
     <string-array name="background_interval">
         <item>Nunca</item>
@@ -694,8 +694,8 @@
         <item>Detalhado</item>
     </string-array>
     <string-array name="comments_sortby_array">
-        <item>Newest</item>
-        <item>Oldest</item>
+        <item>Mais recentes</item>
+        <item>Mais antigos</item>
     </string-array>
     <string-array name="app_languages">
         <item>Sistema</item>
@@ -713,4 +713,524 @@
         <item>Turco (TR)</item>
         <item>Azerbaijano (AZ)</item>
     </string-array>
+    <string name="add_to_history">Adicionar ao histórico</string>
+    <string name="general">Geral</string>
+    <string name="channel">Canal</string>
+    <string name="sync_history">Sincronizar histórico remoto</string>
+    <string name="sync_history_desc">Sincronizar o histórico da conta desta plataforma ao iniciar</string>
+    <string name="progress_bar">Barra de progresso</string>
+    <string name="advanced_settings">Configurações avançadas</string>
+    <string name="advanced_settings_description">Exibe configurações adicionais para ajustar sua experiência.</string>
+    <string name="progress_bar_description">Se uma barra de progresso do histórico deve ser exibida</string>
+    <string name="hide_hidden_from_search">Ocultar na pesquisa o que foi ocultado do início</string>
+    <string name="hide_hidden_from_search_description">Ocultar também nos resultados da pesquisa os vídeos e criadores ocultados do início</string>
+    <string name="install_failed_device_installer_broken">Falha ao iniciar o instalador do sistema. A ROM do seu dispositivo não é compatível com atualizações automáticas.</string>
+    <string name="enable_daily_backup">Gerenciar backup diário</string>
+    <string name="automatic_backup_unencrypted_explanation">Ative ou desative seus backups automáticos aqui</string>
+    <string name="continue_anyway">Continuar mesmo assim</string>
+    <string name="automatic_backup_disabled">Backup automático desativado</string>
+    <string name="automatic_backup_enabled">Backup automático ativado</string>
+    <string name="shorts">Shorts</string>
+    <string name="privacy_mode">Modo de privacidade</string>
+    <string name="preferred_quality_description">Qualidade padrão para assistir a um vídeo</string>
+    <string name="refresh">Atualizar feed</string>
+    <string name="import_options">Selecione uma das opções de importação disponíveis abaixo.</string>
+    <string name="library">Biblioteca</string>
+    <string name="keep_screen_on">Manter a tela ligada</string>
+    <string name="keep_screen_on_while_casting">Manter a tela ligada durante a transmissão</string>
+    <string name="always_proxy_requests">Sempre usar proxy nas requisições</string>
+    <string name="always_proxy_requests_description">Sempre usar proxy nas requisições ao transmitir dados pelo dispositivo.</string>
+    <string name="allow_ipv6">Permitir IPv6</string>
+    <string name="allow_ipv6_description">Se a transmissão via IPv6 deve ser permitida. Pode causar problemas em algumas redes</string>
+    <string name="allow_ipv4">Permitir IPv4 link-local</string>
+    <string name="allow_ipv4_description">Se a transmissão via IPv4 link-local deve ser permitida. Pode causar problemas em algumas redes</string>
+    <string name="experimental_cast">Experimental</string>
+    <string name="experimental_cast_description">Usar o backend experimental de transmissão (requer reinício)</string>
+    <string name="these_creators_in_group">Estes são os criadores visíveis neste grupo.</string>
+    <string name="these_creators_not_in_group">Estes criadores não estão neste grupo.</string>
+    <string name="no_results">Nada para ver aqui</string>
+    <string name="no_results_shorts">As fontes ativadas não têm resultados de vídeos curtos.</string>
+    <string name="do_not_ask_again">Não perguntar novamente</string>
+    <string name="comments_description">A seção de comentários abaixo do conteúdo</string>
+    <string name="platform_url">URL da plataforma</string>
+    <string name="config_url">URL de configuração</string>
+    <string name="stop_casting">Parar transmissão</string>
+    <string name="harbor">Harbor</string>
+    <string name="platform">Plataforma</string>
+    <string name="repeat_password">Repetir senha</string>
+    <string name="available_devices">Dispositivos disponíveis</string>
+    <string name="unable_to_see_the_Device_youre_looking_for_try_add_the_device_manually">Não encontrou o dispositivo que procura? Tente adicioná-lo manualmente.</string>
+    <string name="changelog_plugin_description">Mostra os changelogs disponíveis da versão atual e das anteriores</string>
+    <string name="add_manually">Adicionar manualmente</string>
+    <string name="not_empty_close">O comentário não está vazio. Fechar mesmo assim?</string>
+    <string name="no_sources_installed">Você não tem fontes instaladas. Adicione fontes para usar o aplicativo como esperado.</string>
+    <string name="membership">Seja membro</string>
+    <string name="vod_chat">Chat do VOD</string>
+    <string name="locked_content_description">Este conteúdo está bloqueado</string>
+    <string name="dismiss_all">Dispensar tudo</string>
+    <string name="notifications">Notificações</string>
+    <string name="check_disabled_plugin_updates">Verificar atualizações de plugins desativados</string>
+    <string name="check_disabled_plugin_updates_description">Verificar se há atualizações para plugins desativados</string>
+    <string name="planned_content_notifications">Notificações de conteúdo agendado</string>
+    <string name="planned_content_notifications_description">Agenda notificações para o conteúdo agendado encontrado, tornando as notificações desse conteúdo mais precisas.</string>
+    <string name="always_allow_reverse_landscape_auto_rotate">Sempre permitir rotação automática entre orientações horizontais</string>
+    <string name="always_allow_reverse_landscape_auto_rotate_description">Em tela cheia, a rotação automática entre as duas orientações horizontais sempre funcionará, mesmo com a rotação automática desativada nas configurações do sistema.</string>
+    <string name="simplify_sources">Simplificar fontes</string>
+    <string name="simplify_sources_description">Remove fontes duplicadas por resolução, para que apenas as mais relevantes fiquem visíveis.</string>
+    <string name="clear_external_downloads_directory">Limpar pasta externa de downloads</string>
+    <string name="link_handling">Abertura de links</string>
+    <string name="allow_grayjay_to_handle_links">Permitir que o Grayjay abra links</string>
+    <string name="clear_the_external_storage_for_download_files">Limpar o armazenamento externo de arquivos baixados</string>
+    <string name="clear_cookies_after_login">Limpar cookies após login</string>
+    <string name="clear_cookies_after_login_desc">Exclui todos os cookies do webview após o login. Pode ser necessário para que alguns plugins funcionem corretamente.</string>
+    <string name="test_background_worker">Testar tarefa em segundo plano</string>
+    <string name="test_background_worker_description"></string>
+    <string name="configure_sync_server">Configurar servidor de sincronização</string>
+    <string name="configure_sync_server_description">Permite trocar o servidor de sincronização por um auto-hospedado.</string>
+    <string name="time_bar">Barra de tempo</string>
+    <string name="configure_if_historical_time_bar_should_be_shown">Configurar se as barras de tempo do histórico devem ser exibidas</string>
+    <string name="use_downloaded_ca_bundle">Usar pacote de CA baixado</string>
+    <string name="use_downloaded_ca_bundle_description">Pode ajudar em dispositivos com certificados raiz desatualizados.</string>
+    <string name="import_data">Importar dados</string>
+    <string name="import_data_description">Selecione um arquivo para importar. Vários tipos de arquivo são suportados (alternativa a abri-los diretamente)</string>
+    <string name="language">Idioma</string>
+    <string name="app_language">Idioma do aplicativo</string>
+    <string name="may_require_restart">Pode exigir reinício</string>
+    <string name="fetch_on_tab_opened">Buscar ao abrir a aba</string>
+    <string name="fetch_on_tab_opened_description">Buscar novos resultados ao abrir a aba (se ainda não houver resultados; não é recomendado desativar, a menos que você tenha problemas)</string>
+    <string name="always_reload_from_cache">Sempre recarregar do cache</string>
+    <string name="always_reload_from_cache_description">Não é recomendado, mas pode contornar alguns problemas.</string>
+    <string name="peek_channel_contents">Espiar conteúdo do canal</string>
+    <string name="peek_channel_contents_description">Espia o conteúdo do canal se o plugin oferecer suporte a chamadas com limite de taxa. Pode aumentar o tempo de atualização das inscrições.</string>
+    <string name="networking">Rede</string>
+    <string name="synchronization">Sincronização</string>
+    <string name="enabled_description">Ativar recurso</string>
+    <string name="broadcast">Anúncio mDNS</string>
+    <string name="broadcast_description">Permitir que o dispositivo anuncie sua presença via mDNS</string>
+    <string name="connect_discovered">Conexão mDNS</string>
+    <string name="connect_discovered_description">Permitir que o dispositivo procure e se conecte a dispositivos pareados conhecidos via mDNS</string>
+    <string name="connect_last">Conectar ao último conhecido</string>
+    <string name="connect_last_description">Permitir que o dispositivo se conecte automaticamente aos últimos endereços conhecidos</string>
+    <string name="discover_through_relay">Ativar relay</string>
+    <string name="discover_through_relay_description">Permitir que o dispositivo use um relay para descoberta e retransmissão de conexões</string>
+    <string name="pair_through_relay">Pareamento via relay</string>
+    <string name="pair_through_relay_description">Permitir que o dispositivo seja pareado através do relay</string>
+    <string name="connect_through_relay">Conexão via relay</string>
+    <string name="connect_through_relay_description">Permitir conexões ao dispositivo retransmitidas pelo relay</string>
+    <string name="connect_local_direct_through_relay">Conexão direta via relay</string>
+    <string name="connect_local_direct_through_relay_description">Permitir conexões diretas ao dispositivo usando informações publicadas pelo relay</string>
+    <string name="local_connections">Escutar conexões</string>
+    <string name="local_connections_description">Permitir conexões diretas ao dispositivo</string>
+    <string name="gesture_controls">Controles por gestos</string>
+    <string name="volume_slider">Controle de volume</string>
+    <string name="volume_slider_descr">Ativar gesto de deslizar para alterar o volume</string>
+    <string name="brightness_slider">Controle de brilho</string>
+    <string name="brightness_slider_descr">Ativar gesto de deslizar para alterar o brilho</string>
+    <string name="toggle_full_screen">Alternar tela cheia</string>
+    <string name="toggle_full_screen_descr">Ativar gesto de deslizar para alternar a tela cheia</string>
+    <string name="system_brightness">Brilho do sistema</string>
+    <string name="system_brightness_descr">Os gestos ajustam o brilho do sistema</string>
+    <string name="restore_system_brightness">Restaurar brilho do sistema</string>
+    <string name="restore_system_brightness_descr">Restaurar o brilho do sistema ao sair da tela cheia</string>
+    <string name="zoom_option">Ativar zoom</string>
+    <string name="zoom_option_descr">Ativar gesto de pinça com dois dedos para zoom</string>
+    <string name="pan_option">Ativar movimentação</string>
+    <string name="pan_option_descr">Ativar gesto de arrastar com dois dedos para mover a imagem</string>
+    <string name="system_volume">Volume do sistema</string>
+    <string name="system_volume_descr">Os gestos ajustam o volume do sistema</string>
+    <string name="full_screen_portrait">Tela cheia em retrato</string>
+    <string name="reverse_portrait">Permitir retrato invertido</string>
+    <string name="reverse_portrait_description">Permitir que o aplicativo gire para retrato invertido</string>
+    <string name="rotation_zone">Zona de rotação</string>
+    <string name="rotation_zone_description">Define a sensibilidade das zonas de rotação (diminua para deixar menos sensível)</string>
+    <string name="stability_threshold_time">Tempo de estabilidade</string>
+    <string name="stability_threshold_time_description">Define por quanto tempo a orientação precisa se manter para acionar uma rotação</string>
+    <string name="prefer_webm">Preferir codecs de vídeo WebM</string>
+    <string name="prefer_webm_description">Se o player deve preferir codecs WebM (vp9/opus) aos codecs mp4 (h264/AAC). Pode reduzir a compatibilidade.</string>
+    <string name="full_autorotate_lock">Bloqueio total de rotação</string>
+    <string name="full_autorotate_lock_description">Impede qualquer rotação enquanto o bloqueio de rotação estiver ativo (inclusive entre paisagem e paisagem invertida).</string>
+    <string name="prefer_webm_audio">Preferir codecs de áudio WebM</string>
+    <string name="prefer_webm_audio_description">Se o player deve preferir codecs WebM (opus) aos codecs mp4 (AAC). Pode reduzir a compatibilidade.</string>
+    <string name="allow_under_cutout">Permitir vídeo sob o recorte da tela</string>
+    <string name="allow_under_cutout_description">Permitir que o vídeo ocupe a área do recorte da tela em tela cheia.\nPode exigir reinício</string>
+    <string name="autoplay">Reproduzir próximo vídeo automaticamente por padrão</string>
+    <string name="autoplay_description">A reprodução automática do próximo vídeo será ativada por padrão sempre que você assistir a um vídeo</string>
+    <string name="allow_full_screen_portrait">Permitir tela cheia em retrato ao assistir vídeos horizontais</string>
+    <string name="delete_watchlist_on_finish">Remover de Assistir mais tarde ao terminar</string>
+    <string name="delete_watchlist_on_finish_description">Ao sair de um vídeo que você assistiu quase todo, ele será removido de Assistir mais tarde.</string>
+    <string name="shorts_pregenerate">Pré-gerar fontes dos shorts</string>
+    <string name="shorts_pregenerate_description">Gera as fontes dos shorts (quando aplicável) com um vídeo de antecedência</string>
+    <string name="shorts_fit_video">Ajustar vídeo dos Shorts</string>
+    <string name="shorts_fit_video_description">Redimensiona o vídeo para caber na área de exibição, em vez de preenchê-la.</string>
+    <string name="shorts_fit_video_warning">Esta configuração exige reiniciar o Grayjay.</string>
+    <string name="seek_offset">Duração do salto</string>
+    <string name="min_playback_speed">Velocidade mínima de reprodução</string>
+    <string name="min_playback_speed_description">Velocidade mínima disponível</string>
+    <string name="max_playback_speed">Velocidade máxima de reprodução</string>
+    <string name="max_playback_speed_description">Velocidade máxima disponível</string>
+    <string name="hold_playback_speed">Velocidade ao segurar</string>
+    <string name="hold_playback_speed_description">Velocidade de reprodução ao manter o dedo pressionado no vídeo</string>
+    <string name="step_playback_speed">Incremento de velocidade</string>
+    <string name="step_playback_speed_description">O incremento entre as velocidades de reprodução. Pode não afetar as velocidades mais altas.</string>
+    <string name="seek_offset_description">Duração do avanço / retrocesso rápido</string>
+    <string name="background_switch_audio">Mudar para áudio em segundo plano</string>
+    <string name="subscription_group_menu">Grupos</string>
+    <string name="show_subscription_group">Mostrar grupos de inscrições</string>
+    <string name="use_subscription_exchange">Usar troca de inscrições (experimental)</string>
+    <string name="use_subscription_exchange_description">Usa um servidor centralizado e colaborativo para reduzir bastante as requisições necessárias para as inscrições. Em troca, você envia suas inscrições ao servidor.</string>
+    <string name="show_subscription_group_description">Se os grupos de inscrições devem ser exibidos acima das inscrições para filtrá-las</string>
+    <string name="preview_feed_items">Pré-visualizar itens do feed</string>
+    <string name="preview_feed_items_description">No estilo de feed com pré-visualização, se os itens devem ser pré-visualizados automaticamente ao rolar sobre eles</string>
+    <string name="show_home_filters">Mostrar filtros do início</string>
+    <string name="show_home_filters_description">Se os filtros devem ser exibidos acima do início</string>
+    <string name="show_home_filters_plugin_names">Nomes dos plugins nos filtros do início</string>
+    <string name="show_home_filters_plugin_names_description">Se os filtros do início devem mostrar o nome completo dos plugins ou apenas os ícones</string>
+    <string name="license_status">Status da licença</string>
+    <string name="view_license_status">Ver status da licença</string>
+    <string name="sync_grayjay">Sincronizar o Grayjay</string>
+    <string name="sync_grayjay_description">Sincronize seus dados entre vários dispositivos</string>
+    <string name="relay_server">Servidor relay de sincronização</string>
+    <string name="bypass_rotation_prevention">Ignorar bloqueio de rotação</string>
+    <string name="playlist_delete_confirmation">Confirmação de exclusão da playlist</string>
+    <string name="playlist_delete_confirmation_description">Mostrar uma confirmação ao excluir mídias de uma playlist</string>
+    <string name="playlist_allow_dups">Permitir vídeos duplicados em playlists</string>
+    <string name="playlist_allow_dups_description">Permitir adicionar vídeos duplicados às playlists</string>
+    <string name="watch_later_add_start">Adicionar novos vídeos no início de Assistir mais tarde</string>
+    <string name="watch_later_add_start_description">Ao adicionar vídeos a Assistir mais tarde, colocá-los no início da lista em vez do final</string>
+    <string name="already_in_watch_later">Já está em Assistir mais tarde</string>
+    <string name="added_to_playlist">Adicionado à playlist [%1$s]</string>
+    <string name="video_already_in_playlist">O vídeo já está na playlist [%1$s]</string>
+    <string name="playlist_no_longer_exists">A playlist [%1$s] não existe mais</string>
+    <string name="enable_polycentric">Ativar Harbor</string>
+    <string name="can_be_disabled_when_you_are_experiencing_issues">Pode ser desativado se você estiver tendo problemas</string>
+    <string name="bypass_rotation_prevention_description">Permite a rotação em telas que não são de vídeo.\nAVISO: não foi projetado para isso</string>
+    <string name="bypass_rotation_prevention_warning">Isso pode causar comportamentos inesperados e quase não foi testado.</string>
+    <string name="changing_this_field_requires_restart">Alterar este campo exige reiniciar o aplicativo.</string>
+    <string name="preferred_casting_quality_description">Qualidade padrão ao transmitir para um dispositivo externo</string>
+    <string name="preferred_metered_quality_description">Qualidade padrão em conexões com uso de dados medido, como dados móveis</string>
+    <string name="preferred_preview_quality_description">Qualidade padrão ao pré-visualizar um vídeo no feed</string>
+    <string name="sticky_subtitles">Manter legendas</string>
+    <string name="sticky_subtitles_description">Depois de escolher um idioma de legenda, procurar a melhor correspondência ao reproduzir um novo vídeo</string>
+    <string name="prefer_original_audio">Preferir áudio original</string>
+    <string name="prefer_original_audio_description">Usar o áudio original em vez do idioma preferido, quando ele for conhecido</string>
+    <string name="default_comment_section">Seção de comentários padrão</string>
+    <string name="hide_recommendations">Ocultar recomendações</string>
+    <string name="hide_recommendations_description">Ocultar completamente a aba de recomendações.</string>
+    <string name="default_recommendations">Recomendações por padrão</string>
+    <string name="default_recommendations_description">Mostrar as recomendações por padrão, em vez dos comentários.</string>
+    <string name="bad_reputation_comments_fading">Esmaecer comentários com má reputação</string>
+    <string name="bad_reputation_comments_fading_description">Se comentários com reputação muito ruim devem ficar esmaecidos. Desativar pode piorar a experiência.</string>
+    <string name="harbor_moderation">Moderação do Harbor</string>
+    <string name="harbor_moderation_description">Escolha como aparecem os comentários do Harbor marcados por moderadores</string>
+    <string name="content_moderation">Moderação de conteúdo</string>
+    <string name="content_moderation_blurb">Escolha como aparecem os comentários do Harbor marcados por moderadores. Comentários ocultos não são exibidos; comentários com aviso ficam cobertos até você tocar em Mostrar.</string>
+    <string name="moderation_level_hide">Ocultar</string>
+    <string name="moderation_level_warn">Avisar</string>
+    <string name="moderation_level_show">Mostrar</string>
+    <string name="moderation_label_hate">Ódio</string>
+    <string name="moderation_label_hate_description">Discurso de ódio ou incitação contra grupos</string>
+    <string name="moderation_label_self_harm">Automutilação</string>
+    <string name="moderation_label_self_harm_description">Automutilação, transtornos alimentares, suicídio</string>
+    <string name="moderation_label_sexually_suggestive">Sexualmente sugestivo</string>
+    <string name="moderation_label_sexually_suggestive_description">Insinuações ou atos sexuais implícitos</string>
+    <string name="moderation_label_sexually_explicit">Sexualmente explícito</string>
+    <string name="moderation_label_sexually_explicit_description">Pornografia ou atos sexuais explícitos</string>
+    <string name="moderation_label_violence">Violência</string>
+    <string name="moderation_label_violence_description">Atos violentos, conteúdo sangrento, ferimentos ou terrorismo</string>
+    <string name="content_warning_labels">Aviso de conteúdo: %1$s</string>
+    <string name="applied_by">Aplicado por %1$s</string>
+    <string name="the_author">o autor</string>
+    <string name="clear_hidden">Limpar ocultos</string>
+    <string name="clear_hidden_description">Remove todos os criadores e vídeos ocultos, exibindo-os novamente</string>
+    <string name="restart_after_audio_focus_loss">Retomar após perda do foco de áudio</string>
+    <string name="restart_playback_when_gaining_audio_focus_after_a_loss">Retomar a reprodução ao recuperar o foco de áudio após uma perda</string>
+    <string name="restart_after_connectivity_loss">Retomar após perda de conexão</string>
+    <string name="restart_playback_when_gaining_connectivity_after_a_loss">Retomar a reprodução ao recuperar a conexão após uma perda</string>
+    <string name="chapter_update_fps_title">FPS de atualização dos capítulos</string>
+    <string name="chapter_update_fps_description">Altera a precisão da atualização dos capítulos. Valores mais altos podem exigir mais desempenho</string>
+    <string name="clear_channel_cache">Limpar cache de canais</string>
+    <string name="clear_channel_cache_description">Exclui todo o conteúdo do cache de canais das inscrições</string>
+    <string name="track_playtime_locally">Registrar tempo assistido localmente</string>
+    <string name="track_playtime_locally_description">Registra localmente o tempo assistido das inscrições, usado para ordenar as inscrições e para recomendações locais de criadores.</string>
+    <string name="show_watch_metrics">Mostrar métricas de visualização</string>
+    <string name="show_watch_metrics_description">Mostra o tempo assistido e as visualizações de cada criador na aba de criadores</string>
+    <string name="dev_info_channel_cache_size">Tamanho do cache de canais (inicialização)</string>
+    <string name="allow_all_certificates">Permitir todos os certificados</string>
+    <string name="allow_all_certificates_warning">Isso pode expor todo o tráfego de rede do Grayjay.</string>
+    <string name="cache">Cache</string>
+    <string name="test_playback">Testar reprodução</string>
+    <string name="test_playback_desc">Continua reproduzindo vídeos</string>
+    <string name="subscriptions_cache_5000">Cache de inscrições 5000</string>
+    <string name="history_cache_100">Cache de histórico 100</string>
+    <string name="sync">Sincronização</string>
+    <string name="sync_desc">Sincronização de dados da plataforma</string>
+    <string name="check_for_updates_setting">Verificar atualizações</string>
+    <string name="check_for_updates_setting_description">Se o plugin deve ser verificado quanto a atualizações ao iniciar</string>
+    <string name="automatic_update_setting">Atualização automática</string>
+    <string name="automatic_update_setting_description">Atualizar automaticamente ao iniciar se nenhuma permissão tiver mudado e o plugin estiver ativado</string>
+    <string name="allow_developer_submit">Permitir envio de dados pelo desenvolvedor</string>
+    <string name="allow_developer_submit_description">Permite que o desenvolvedor envie dados para o servidor dele. Cuidado, pois isso pode incluir dados sensíveis.</string>
+    <string name="allow_developer_submit_warning">Certifique-se de que confia no desenvolvedor. Ele pode obter acesso a dados sensíveis. Ative isto apenas se estiver ajudando o desenvolvedor a corrigir um bug.</string>
+    <string name="ratelimit">Limite de taxa</string>
+    <string name="ratelimit_description">Configurações relacionadas ao limite de taxa deste plugin</string>
+    <string name="ratelimit_sub_setting">Limitar taxa das inscrições</string>
+    <string name="ratelimit_sub_setting_description">Limita a quantidade de requisições feitas para as inscrições</string>
+    <string name="show_content_in_shorts_tab">Mostrar conteúdo na aba de shorts</string>
+    <string name="failed_to_parse_text_file">Falha ao analisar o arquivo de texto</string>
+    <string name="copy_details">Copiar detalhes</string>
+    <string name="details_copied">Detalhes copiados</string>
+    <string name="failed_to_delete_profile">Falha ao excluir o perfil.</string>
+    <string name="failed_to_log_out">Falha ao sair.</string>
+    <string name="failed_to_switch_identity">Falha ao entrar com esta identidade.</string>
+    <string name="name_is_too_long">O nome é muito longo</string>
+    <string name="name_is_invalid">O nome é inválido</string>
+    <string name="send_to_device">Sincronizar vídeo</string>
+    <string name="hide_creator_from_home">Ocultar criador do início</string>
+    <string name="already_queued">Já está na fila</string>
+    <string name="create_new_subgroup">Criar novo grupo</string>
+    <string name="chapters">Capítulos</string>
+    <string name="login_required">Login necessário</string>
+    <string name="watched">Assistido</string>
+    <string name="drm_content_cannot_be_cast">Conteúdo protegido por DRM não pode ser transmitido.</string>
+    <string name="automatic_backup_found_no_password">Backup automático encontrado. Nenhuma senha é necessária para restaurar.</string>
+    <string name="checking_backup">Verificando backup...</string>
+    <string name="backup_password_length_error">A senha deve ter de 4 a 32 bytes.</string>
+    <string name="restoring">Restaurando...</string>
+    <string name="please_use_at_least_1_character">Use pelo menos 1 caractere</string>
+    <string name="update_available_exclamation">Atualização disponível!</string>
+    <string name="failed_to_set_rating">Falha ao definir a avaliação:</string>
+    <string name="failed_to_delete_comment">Falha ao excluir o comentário:</string>
+    <string name="load_more">Carregar mais</string>
+    <string name="stopped_after_requestcount_to_avoid_rate_limit_click_load_more_to_load_more">Interrompido após {requestCount} requisições para evitar o limite de taxa. Toque em Carregar mais para continuar.</string>
+    <string name="plus_tax">" + impostos"</string>
+    <string name="new_playlist">Nova playlist</string>
+    <string name="add_to_new_playlist">Adicionar a uma nova playlist</string>
+    <string name="url_handling">Abertura de URLs</string>
+    <string name="allow_grayjay_to_handle_specific_urls">Permitir que o Grayjay abra URLs específicas?</string>
+    <string name="allow_grayjay_to_handle_specific_urls_please_set_it_as_default_in_the_app_settings">Ao tocar em \'Sim\', as configurações do aplicativo Grayjay serão abertas.\n\nLá, acesse:\n1. A seção \"Abrir por padrão\" ou \"Definir como padrão\".\nDependendo do dispositivo, essa opção pode estar visível diretamente ou em \'Avançado\'.\n\n2. Escolha \'Abrir links compatíveis\' para o Grayjay.\n\n(em alguns dispositivos, isso fica em \'Apps padrão\' nas configurações do sistema, onde você seleciona o Grayjay nas categorias relevantes)</string>
+    <string name="failed_to_show_settings">Falha ao abrir as configurações</string>
+    <string name="play_store_version_does_not_support_default_url_handling">A versão da Play Store não permite abrir URLs por padrão.</string>
+    <string name="these_are_all_commentcount_comments_you_have_made_in_grayjay">Estes são todos os {commentCount} comentários que você fez no Grayjay.</string>
+    <string name="tutorial">Tutorial</string>
+    <string name="go_back_to_casting_add_dialog">Voltar para a janela de adicionar dispositivo de transmissão</string>
+    <string name="view_a_video_about_how_to_cast">Ver um vídeo sobre como transmitir</string>
+    <string name="view_the_fcast_technical_documentation">Ver a documentação técnica do FCast</string>
+    <string name="guide">Guia</string>
+    <string name="how_to_use_fcast_guide">Guia de como usar o FCast</string>
+    <string name="fcast">FCast</string>
+    <string name="open_the_fcast_website">Abrir o site do FCast</string>
+    <string name="fcast_website">Site do FCast</string>
+    <string name="fcast_technical_documentation">Documentação técnica do FCast</string>
+    <string name="login_to_view_your_comments">Entre para ver seus comentários</string>
+    <string name="polycentric_is_disabled">O Harbor está desativado</string>
+    <string name="polycentric_migration_complete">Seu perfil do Polycentric foi movido para o Harbor. Você precisará enviar sua foto de perfil novamente.</string>
+    <string name="polycentric_migration_complete_multiple">Seus perfis do Polycentric foram movidos para o Harbor. Você precisará enviar suas fotos de perfil novamente.</string>
+    <string name="polycentric_migration_failed">Não foi possível mover seu perfil do Polycentric para o Harbor</string>
+    <string name="polycentric_migration_not_found">Nenhuma conta do Harbor foi encontrada para este perfil.</string>
+    <string name="polycentric_migration_already_claimed">Não foi possível mover seu perfil do Polycentric para o Harbor porque ele já foi movido em outro dispositivo. Em vez disso, pareie este dispositivo a partir daquele.</string>
+    <string name="polycentric_migration_create_new">Criar novo</string>
+    <string name="import_polycentric_profile">Importar perfil do Polycentric</string>
+    <string name="import_polycentric_profile_description">Mover para o Harbor um perfil exportado do Polycentric</string>
+    <string name="choose_an_import_option">Escolha uma opção de importação</string>
+    <string name="harbor_moderation_settings">Configurações de moderação</string>
+    <string name="harbor_moderation_settings_description">Definir as configurações de moderação dos comentários do Harbor</string>
+    <string name="harbor_servers">Servidores</string>
+    <string name="harbor_servers_configure">Configurar servidores</string>
+    <string name="harbor_servers_view">Ver servidores</string>
+    <string name="harbor_servers_empty">Nenhum servidor configurado</string>
+    <string name="harbor_servers_load_failed">Não foi possível carregar os servidores</string>
+    <string name="harbor_server_url_placeholder">https://server.example.com</string>
+    <string name="harbor_server_add">Adicionar servidor</string>
+    <string name="harbor_server_added">Servidor adicionado</string>
+    <string name="harbor_server_already_added">Servidor já adicionado</string>
+    <string name="harbor_server_add_failed">Não foi possível adicionar o servidor</string>
+    <string name="harbor_server_add_failed_inline">Não foi possível adicionar o servidor.</string>
+    <string name="harbor_server_remove_message">Remover %1$s?</string>
+    <string name="harbor_server_removed">Servidor removido</string>
+    <string name="harbor_server_remove_failed">Não foi possível remover o servidor</string>
+    <string name="harbor_server_last_required">É necessário pelo menos um servidor</string>
+    <string name="show_logs">Mostrar logs</string>
+    <string name="hide_logs">Ocultar logs</string>
+    <string name="pairing_pair_with_existing_device">Parear com dispositivo existente</string>
+    <string name="pairing_pair_with_existing_device_description">Entrar com uma identidade de outro dispositivo</string>
+    <string name="pairing_pair_a_device">Parear um dispositivo</string>
+    <string name="pairing_pair_a_device_description">Entrar com esta identidade em outro dispositivo</string>
+    <string name="pairing_cannot_issue_description">Este dispositivo foi adicionado sem acesso de gerenciamento, então não pode parear outros dispositivos</string>
+    <string name="pairing_entry_instructions">No seu outro dispositivo, vá em Configurações → Parear identidade. Depois, escaneie o código QR exibido ou copie o link de pareamento e cole-o aqui.</string>
+    <string name="pairing_scan_qr_code">Escanear código QR</string>
+    <string name="pairing_paste_link">Colar link de pareamento</string>
+    <string name="pairing_continue">Continuar</string>
+    <string name="pairing_invalid_link">Link de pareamento inválido.</string>
+    <string name="pairing_loading_session">Carregando sessão de pareamento…</string>
+    <string name="pairing_joining_session">Entrando na sessão de pareamento…</string>
+    <string name="pairing_creating_session">Criando sessão de pareamento…</string>
+    <string name="pairing_is_this_you">É você?</string>
+    <string name="pairing_pair">Parear</string>
+    <string name="pairing_your_matching_code">Seu código de verificação</string>
+    <string name="pairing_waiting_for_approval">Aguardando aprovação do outro dispositivo</string>
+    <string name="pairing_check_other_device">Verifique seu outro dispositivo</string>
+    <string name="pairing_completing_setup">Aprovado! Concluindo a configuração…</string>
+    <string name="pairing_claimer_success">Pareamento concluído!</string>
+    <string name="pairing_failed">Falha no pareamento.</string>
+    <string name="pairing_expired">O link de pareamento expirou.</string>
+    <string name="pairing_expired_waiting">O link de pareamento expirou antes de este dispositivo ser aprovado.</string>
+    <string name="pairing_expired_waiting_details">Se você aprovou este dispositivo no seu outro dispositivo, tente parear novamente.</string>
+    <string name="pairing_poll_failed_retrying">Não foi possível verificar a aprovação. Tentando novamente…</string>
+    <string name="pairing_poll_claimers_failed_retrying">Não foi possível procurar dispositivos. Tentando novamente…</string>
+    <string name="pairing_identity_exists">Esta identidade já está neste dispositivo.</string>
+    <string name="pairing_go_back">Voltar</string>
+    <string name="pairing_issuer_instructions">No seu outro dispositivo, escolha \"Parear com dispositivo existente\". Lá, você pode escanear o código QR exibido aqui ou colar o link de pareamento depois de copiá-lo.</string>
+    <string name="pairing_copy_link">Copiar link de pareamento</string>
+    <string name="pairing_link_copied">Link de pareamento copiado</string>
+    <string name="pairing_valid_for">Válido por %1$s</string>
+    <string name="pairing_pending_approval">Aprovação pendente</string>
+    <string name="pairing_pending_approval_description">Aprove apenas se estes emojis forem iguais aos do seu outro dispositivo.</string>
+    <string name="pairing_approve">Aprovar</string>
+    <string name="pairing_deny">Recusar</string>
+    <string name="pairing_add_as_rotation_key">Adicionar como chave de rotação</string>
+    <string name="pairing_add_as_rotation_key_description">Dá a este dispositivo acesso de gerenciamento.</string>
+    <string name="pairing_issuer_success">Pareamento concluído.</string>
+    <string name="pairing_profile_cta">Depois de instalar o Harbor, você pode entrar com este perfil nele usando o botão Parear um dispositivo.</string>
+    <string name="pairing_issuer_success_details">Seu outro dispositivo deve receber a aprovação em breve.</string>
+    <string name="play_pause">Reproduzir/Pausar</string>
+    <string name="position">Posição</string>
+    <string name="tutorials">Tutoriais</string>
+    <string name="do_you_want_to_see_the_tutorials_you_can_find_them_at_any_time_through_the_more_button">Quer ver os tutoriais? Você pode encontrá-los a qualquer momento pelo botão Mais.</string>
+    <string name="add_creator">Adicionar criadores</string>
+    <string name="select">Selecionar</string>
+    <string name="zoom">Zoom</string>
+    <string name="check_to_see_if_an_update_is_available">Verificar se há uma atualização disponível.</string>
+    <string name="scroll_to_top">Rolar para o topo</string>
+    <string name="disable_battery_optimization">Desativar otimização de bateria</string>
+    <string name="click_to_go_to_battery_optimization_settings_disabling_battery_optimization_will_prevent_the_os_from_killing_media_sessions">Toque para abrir as configurações de otimização de bateria. Desativar a otimização de bateria impede que o sistema encerre as sessões de mídia.</string>
+    <string name="contribute_personal_subscriptions_list">Contribuir com a lista pessoal de inscrições</string>
+    <string name="contribute_personal_subscriptions_list_description">\nGostaria de contribuir com sua lista atual de inscrições em criadores para a FUTO?\n\nOs dados serão tratados de acordo com a política de privacidade do Grayjay. Ou seja, a lista será anonimizada e armazenada sem nenhuma referência a quem ela pertencia.\n\nO objetivo é que o Grayjay e a FUTO usem esses dados para criar um sistema de recomendação de criadores entre plataformas, facilitando encontrar, dentro do Grayjay, novos criadores de que você possa gostar.</string>
+    <string name="cd_cast_button">Botão de transmissão</string>
+    <string name="cd_incognito_button">Botão do modo de privacidade</string>
+    <string name="cd_creator_thumbnail">Miniatura do criador</string>
+    <string name="cd_button_clear_search">Limpar pesquisa</string>
+    <string name="cd_button_search">Pesquisar</string>
+    <string name="cd_button_notifs">Notificações</string>
+    <string name="cd_search_icon">Ícone de pesquisa</string>
+    <string name="cd_button_back">Botão voltar</string>
+    <string name="cd_app_icon">Ícone do aplicativo</string>
+    <string name="cd_icon_history">Ícone de histórico</string>
+    <string name="cd_button_create_playlist">Criar playlist</string>
+    <string name="cd_button_share">Compartilhar</string>
+    <string name="cd_button_filter">Filtrar</string>
+    <string name="cd_button_delete">Excluir</string>
+    <string name="cd_button_settings">Configurações</string>
+    <string name="cd_image_group">Imagem do grupo</string>
+    <string name="cd_button_edit">Editar</string>
+    <string name="cd_button_download">Baixar</string>
+    <string name="cd_minimize_close">Fechar</string>
+    <string name="cd_minimize_pause">Pausar</string>
+    <string name="cd_minimize_play">Reproduzir</string>
+    <string name="cd_donation_amount">Valor da doação</string>
+    <string name="cd_button_replies">Respostas</string>
+    <string name="cd_image_like_icon">Gostei</string>
+    <string name="cd_image_dislike_icon">Não gostei</string>
+    <string name="cd_button_subscribe">Inscrever-se</string>
+    <string name="cd_platform_indicator">Indicador de plataforma</string>
+    <string name="cd_image_device">Ícone do dispositivo</string>
+    <string name="cd_image_loader">Carregando</string>
+    <string name="cd_donation_author_image">Imagem do autor da doação</string>
+    <string name="cd_edit_image">Editar imagem</string>
+    <string name="cd_button_add">Adicionar</string>
+    <string name="cd_download_indicator">Indicador de download</string>
+    <string name="cd_drag_drop">Arrastar e soltar</string>
+    <string name="cd_button_add_to_watch_later">Adicionar a Assistir mais tarde</string>
+    <string name="cd_button_close">Fechar</string>
+    <string name="cd_thumbnail_player_unmute">Ativar som</string>
+    <string name="cd_button_minimize">Minimizar</string>
+    <string name="cd_button_rotate_lock">Bloquear rotação</string>
+    <string name="cd_button_loop">Repetir</string>
+    <string name="cd_button_previous">Anterior</string>
+    <string name="cd_button_next">Próximo</string>
+    <string name="cd_button_fullscreen">Tela cheia</string>
+    <string name="cd_button_autoplay">Reprodução automática</string>
+    <string name="cd_update_spinner">Indicador de atualização</string>
+    <string name="cd_button_play">Reproduzir</string>
+    <string name="cd_button_pause">Pausar</string>
+    <string name="cd_button_stop">Parar</string>
+    <string name="cd_button_scan_qr">Escanear código QR</string>
+    <string name="cd_button_help">Ajuda</string>
+    <string name="cd_image_polycentric">Alterar foto de perfil do Harbor</string>
+    <string-array name="downloads_sortby_array">
+        <item>Nome (A–Z)</item>
+        <item>Nome (Z–A)</item>
+        <item>Data do download (mais antigos)</item>
+        <item>Data do download (mais recentes)</item>
+        <item>Data de lançamento (mais antigos)</item>
+        <item>Data de lançamento (mais recentes)</item>
+        <item>Tamanho (menores)</item>
+        <item>Tamanho (maiores)</item>
+        <item>Tipo (somente áudio)</item>
+        <item>Tipo (vídeo)</item>
+    </string-array>
+    <string-array name="playlists_sortby_array">
+        <item>Nome (A–Z)</item>
+        <item>Nome (Z–A)</item>
+        <item>Data de modificação (mais antigas)</item>
+        <item>Data de modificação (mais recentes)</item>
+        <item>Data de criação (mais antigas)</item>
+        <item>Data de criação (mais recentes)</item>
+        <item>Data de reprodução (mais antigas)</item>
+        <item>Data de reprodução (mais recentes)</item>
+    </string-array>
+    <string-array name="comment_sections">
+        <item>Harbor</item>
+        <item>Plataforma</item>
+        <item>Última selecionada</item>
+    </string-array>
+    <string-array name="audio_languages">
+        <item>Inglês</item>
+        <item>Espanhol</item>
+        <item>Alemão</item>
+        <item>Francês</item>
+        <item>Japonês</item>
+        <item>Coreano</item>
+        <item>Tailandês</item>
+        <item>Vietnamita</item>
+        <item>Indonésio</item>
+        <item>Hindi</item>
+        <item>Árabe</item>
+        <item>Turco</item>
+        <item>Russo</item>
+        <item>Português</item>
+        <item>Chinês</item>
+        <item>Italiano</item>
+        <item>Azerbaijano</item>
+    </string-array>
+    <string-array name="restart_playback_after_loss">
+        <item>Nunca</item>
+        <item>Até 10 segundos após a perda</item>
+        <item>Até 30 segundos após a perda</item>
+        <item>Sempre</item>
+    </string-array>
+    <string-array name="seek_offset_duration">
+        <item>3 segundos</item>
+        <item>5 segundos</item>
+        <item>10 segundos</item>
+        <item>20 segundos</item>
+        <item>30 segundos</item>
+        <item>60 segundos</item>
+    </string-array>
+    <string-array name="hold_playback_speeds">
+        <item>Desativado</item>
+        <item>1.25</item>
+        <item>1.5</item>
+        <item>1.75</item>
+        <item>2.0</item>
+        <item>2.25</item>
+        <item>2.5</item>
+        <item>2.75</item>
+        <item>3.0</item>
+    </string-array>
+    <string name="qr_code_too_large_use_file_export">Exporte para um arquivo ou copie o código de backup</string>
+    <string name="tap_qr_code_for_fullscreen">Toque no código QR para vê-lo em tela cheia</string>
+    <string name="export_to_file">Exportar para arquivo</string>
+    <string name="import_from_file">Importar de arquivo</string>
+    <string name="save_profile_to_file_for_sharing">Salvar perfil em arquivo para compartilhar</string>
+    <string name="profile_saved_successfully">Perfil salvo com sucesso</string>
 </resources>
