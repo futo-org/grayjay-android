@@ -384,11 +384,22 @@ class StatePlayer {
             if(_queue.isEmpty()) {
                 _queue.add(video);
             } else {
-                _queue.add(_queuePosition.coerceAtLeast(0).coerceAtMost(_queue.size - 1), video);
+                val currentPosition = if (queueShuffle) _queue.indexOf(getCurrentQueueItem())
+                    else _queuePosition.coerceAtLeast(0);
+                val position = if (playNow)
+                    _queuePosition.coerceAtLeast(0).coerceAtMost(_queue.size - 1)
+                else
+                    (currentPosition + 1).coerceAtMost(_queue.size);
+                _queue.add(position, video);
             }
 
             if (queueShuffle) {
-                addToShuffledQueue(video);
+                if (playNow)
+                    addToShuffledQueue(video);
+                else
+                    _queueShuffled?.let {
+                        it.add((_queuePosition.coerceAtLeast(0) + 1).coerceAtMost(it.size), video);
+                    }
             }
 
             if (_queuePosition < 0) {

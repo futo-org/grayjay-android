@@ -1,11 +1,13 @@
 package com.futo.platformplayer.downloads
 
 import android.content.Context
+import android.graphics.Bitmap
 import androidx.documentfile.provider.DocumentFile
 import com.arthenica.ffmpegkit.FFmpegKit
 import com.arthenica.ffmpegkit.LogCallback
 import com.arthenica.ffmpegkit.ReturnCode
 import com.arthenica.ffmpegkit.StatisticsCallback
+import com.bumptech.glide.Glide
 import com.futo.platformplayer.api.media.models.streams.sources.LocalAudioSource
 import com.futo.platformplayer.api.media.models.streams.sources.LocalSubtitleSource
 import com.futo.platformplayer.api.media.models.streams.sources.LocalVideoSource
@@ -20,6 +22,7 @@ import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -27,6 +30,7 @@ import java.io.FileInputStream
 import java.io.IOException
 import java.io.OutputStream
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resumeWithException
 
 @kotlinx.serialization.Serializable
@@ -78,12 +82,7 @@ class VideoExport {
                     ?: throw IOException("No audio or video source to export")
                 val temp = createAudioTemporaryFile(context)
                 temporaryFile = temp
-                // The bundled FFmpeg has an AAC encoder, but no MP3 encoder.
-                val command = "-y -i ${ffmpegArg(input)} -map 0:a:0 -vn -c:a aac -b:a 192k" +
-                    " -metadata title=${ffmpegArg(videoLocal.name)}" +
-                    " -metadata artist=${ffmpegArg(videoLocal.author.name)}" +
-                    " ${ffmpegArg(temp.absolutePath)}"
-                executeFfmpeg(command, videoLocal.duration.toDouble(), onProgress)
+                exportAudio(context, input, temp, onProgress)
                 sourcePath = temp.absolutePath
                 mimeType = "audio/mp4"
             } else if (listOfNotNull(v, a, s).size > 1) {
@@ -115,6 +114,60 @@ class VideoExport {
             throw error
         } finally {
             temporaryFile?.delete()
+        }
+    }
+
+    private suspend fun exportAudio(context: Context, input: String, output: File, onProgress: ((Double) -> Unit)?) = withContext(Dispatchers.IO) {
+        var artwork: File? = null
+        suspend fun convert(cover: File?) {
+            val streams = if (cover != null)
+                " -i ${ffmpegArg(cover.absolutePath)} -map 0:a:0 -map 1:v:0 -c:v copy -disposition:v:0 attached_pic"
+            else " -map 0:a:0 -vn"
+            // The bundled FFmpeg has an AAC encoder, but no MP3 encoder.
+            val command = "-y -i ${ffmpegArg(input)}$streams -c:a aac -b:a 192k" +
+                " -metadata title=${ffmpegArg(videoLocal.name)}" +
+                " -metadata artist=${ffmpegArg(videoLocal.author.name)}" +
+                " ${ffmpegArg(output.absolutePath)}"
+            executeFfmpeg(command, videoLocal.duration.toDouble(), onProgress)
+        }
+        try {
+            try {
+                videoLocal.thumbnails.getHQThumbnail()?.let { url ->
+                    val glide = Glide.with(context.applicationContext)
+                    val request = glide.asBitmap().load(url).disallowHardwareConfig()
+                        .fitCenter().submit(1024, 1024)
+                    try {
+                        val bitmap = runInterruptible { request.get(10, TimeUnit.SECONDS) }
+                        val file = File.createTempFile("playlist-audio-", ".jpg", context.cacheDir)
+                        artwork = file
+                        file.outputStream().use {
+                            if (!bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it))
+                                throw IOException("Could not prepare export artwork")
+                        }
+                    } finally {
+                        glide.clear(request)
+                    }
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Logger.w(TAG, "Could not load export artwork; exporting audio without it", error)
+                artwork?.delete()
+                artwork = null
+            }
+            if (artwork != null) {
+                try {
+                    convert(artwork)
+                    return@withContext
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    Logger.w(TAG, "Could not embed export artwork; retrying audio without it", error)
+                }
+            }
+            convert(null)
+        } finally {
+            artwork?.delete()
         }
     }
 
@@ -324,7 +377,7 @@ class VideoExport {
             // A killed process cannot run finally; remove its abandoned conversions once per process.
             if (!audioCacheCleaned) {
                 context.cacheDir.listFiles { file ->
-                    file.isFile && file.name.startsWith("playlist-audio-") && file.extension == "m4a"
+                    file.isFile && file.name.startsWith("playlist-audio-") && file.extension in setOf("m4a", "jpg")
                 }?.forEach { it.delete() }
                 audioCacheCleaned = true
             }
