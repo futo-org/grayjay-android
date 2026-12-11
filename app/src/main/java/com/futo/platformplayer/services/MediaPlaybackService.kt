@@ -425,7 +425,7 @@ class MediaPlaybackService : Service() {
             return
         }
 
-        if (_hasFocus || _isTransientLoss) {
+        if (_hasFocus || (_isTransientLoss && _playbackState != PlaybackStateCompat.STATE_PLAYING)) {
             return;
         }
 
@@ -437,6 +437,8 @@ class MediaPlaybackService : Service() {
             Log.v(TAG, "Skipped trying to get audio focus because gaining audio focus was recently attempted.");
             return
         }
+
+        _audioFocusLossTime_ms = null
 
         if (_focusRequest == null) {
             val focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
