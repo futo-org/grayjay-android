@@ -10,6 +10,8 @@ import android.widget.LinearLayout
 import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.futo.platformplayer.getCountString
+import com.futo.platformplayer.R
 import com.futo.platformplayer.UISlideOverlays
 import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.api.media.structures.AdhocPager
@@ -106,7 +108,7 @@ class LibraryAlbumFragment : MainFragment() {
             val tracks = album.getTracks();
             _album = album;
             _tracks = tracks;
-            _header.setMetadata("${tracks.size} tracks" +  if(tracks.size > 0) (" • " + tracks.sumOf { it.duration }.toHumanDuration(false)) else "");
+            _header.setMetadata(resources.getCountString(R.plurals.library_track_count, R.string.no_tracks, tracks.size) +  if(tracks.size > 0) (" • " + tracks.sumOf { it.duration }.toHumanDuration(false)) else "");
             setPager(AdhocPager({listOf()}, tracks));
         }
 

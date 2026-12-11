@@ -97,13 +97,13 @@ class LibraryFragment : MainFragment() {
             }
             ActivityCompat.shouldShowRequestPermissionRationale(requireActivity(), android.Manifest.permission.READ_MEDIA_AUDIO) -> {
                 UIDialogs.showDialog(requireContext(), R.drawable.ic_library,
-                    "Music permissions", "We require permissions to see your on-device music, denying this will hide the option to see local music.", null, 1,
-                    UIDialogs.Action("Ok", {
+                    requireContext().getString(R.string.music_permissions), requireContext().getString(R.string.music_permissions_description), null, 1,
+                    UIDialogs.Action(requireContext().getString(R.string.ok), {
                         StateApp?.instance?.activity?.requestPermissionAudio {
                             setPermissionResultAudio(it);
                         }
                     }, UIDialogs.ActionStyle.PRIMARY),
-                    UIDialogs.Action("Cancel", {
+                    UIDialogs.Action(requireContext().getString(R.string.cancel), {
 
                     }, UIDialogs.ActionStyle.NONE));
             }
@@ -121,13 +121,13 @@ class LibraryFragment : MainFragment() {
             }
             ActivityCompat.shouldShowRequestPermissionRationale(requireActivity(), android.Manifest.permission.READ_MEDIA_VIDEO) -> {
                 UIDialogs.showDialog(requireContext(), R.drawable.ic_library, false,
-                    "Videos permissions", "We require permissions to see your on-device videos, denying this will hide the option to see local videos.", null, 1,
-                    UIDialogs.Action("Ok", {
+                    requireContext().getString(R.string.video_permissions), requireContext().getString(R.string.video_permissions_description), null, 1,
+                    UIDialogs.Action(requireContext().getString(R.string.ok), {
                         StateApp?.instance?.activity?.requestPermissionVideo {
                             setPermissionResultVideo(it);
                         }
                     }, UIDialogs.ActionStyle.PRIMARY),
-                    UIDialogs.Action("Cancel", {
+                    UIDialogs.Action(requireContext().getString(R.string.cancel), {
 
                     }, UIDialogs.ActionStyle.NONE));
             }
@@ -184,7 +184,7 @@ class LibraryFragment : MainFragment() {
             sectionFiles.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 40.dp(resources)).apply {
                 this.setMargins(0,0, 0, 0);
             }
-            sectionFiles.setSection("Directories") {
+            sectionFiles.setSection(context.getString(R.string.directories)) {
                 StateLibrary.instance.addFileDirectory({
                     reloadFiles();
                 }, true)
@@ -193,20 +193,20 @@ class LibraryFragment : MainFragment() {
             //buttonFiles = findViewById<BigButton>(R.id.button_files);
             //metaInfo = findViewById(R.id.meta_info);
 
-            noContent = NoResultsView(context, "No directories", "No directories have been added.\nAdd them using the (+) icon.", -1, listOf());
+            noContent = NoResultsView(context, context.getString(R.string.no_directories), context.getString(R.string.no_directories_have_been_added), -1, listOf());
             noContent.isVisible = false;
 
             this.allowMusic = allowMusic ?: false;
             this.allowVideo = allowVideo ?: false;
 
-            sectionArtists.setSection("Artists", {
+            sectionArtists.setSection(context.getString(R.string.artists), {
                 if(this.allowMusic)
                     fragment.navigate<LibraryArtistsFragment>();
                 else
                     fragment.requestPermissionMusic();
             });
 
-            sectionAlbums.setSection("Albums", {
+            sectionAlbums.setSection(context.getString(R.string.albums), {
                 if(this.allowMusic)
                     fragment.navigate<LibraryAlbumsFragment>();
                 else
@@ -214,7 +214,7 @@ class LibraryFragment : MainFragment() {
             });
 
 
-            sectionVideos.setSection("Videos", {
+            sectionVideos.setSection(context.getString(R.string.videos), {
                 if(this.allowVideo)
                     fragment.navigate<LibraryVideosFragment>();
                 else
@@ -269,8 +269,8 @@ class LibraryFragment : MainFragment() {
                 adapterArtists.setData(artists);
                 if (artists.size == 0)
                     sectionArtists.setEmpty(
-                        "No artists",
-                        "No artists were found on your device",
+                        context.getString(R.string.no_artists),
+                        context.getString(R.string.no_artists_were_found_on_your_device),
                         -1
                     );
                 else
@@ -281,8 +281,8 @@ class LibraryFragment : MainFragment() {
             }
             else {
                 sectionArtists.setEmpty(
-                    "No Music Permissions",
-                    "You have not granted music access permissions to Grayjay",
+                    context.getString(R.string.no_music_permissions),
+                    context.getString(R.string.you_have_not_granted_music_access_permissions_to_grayjay),
                     -1
                 );
             }
@@ -291,7 +291,7 @@ class LibraryFragment : MainFragment() {
                 val albums = StateLibrary.instance.getAlbums()
                 adapterAlbums.setData(albums);
                 if (albums.size == 0)
-                    sectionAlbums.setEmpty("No albums", "No albums were found on your device", -1);
+                    sectionAlbums.setEmpty(context.getString(R.string.no_albums), context.getString(R.string.no_albums_were_found_on_your_device), -1);
                 else
                     sectionAlbums.clearEmpty();
             }
@@ -300,8 +300,8 @@ class LibraryFragment : MainFragment() {
             }
             else {
                 sectionAlbums.setEmpty(
-                    "No Music Permissions",
-                    "You have not granted music access permissions to Grayjay",
+                    context.getString(R.string.no_music_permissions),
+                    context.getString(R.string.you_have_not_granted_music_access_permissions_to_grayjay),
                     -1
                 );
             }
@@ -310,7 +310,7 @@ class LibraryFragment : MainFragment() {
                 val videos = StateLibrary.instance.getRecentVideos(null, 20);
                 adapterVideos.setData(videos);
                 if (videos.size == 0)
-                    sectionVideos.setEmpty("No videos", "No videos were found on your device", -1);
+                    sectionVideos.setEmpty(context.getString(R.string.no_videos), context.getString(R.string.no_videos_were_found_on_your_device), -1);
                 else
                     sectionVideos.clearEmpty();
             }
@@ -319,8 +319,8 @@ class LibraryFragment : MainFragment() {
             }
             else {
                 sectionVideos.setEmpty(
-                    "No Video Permissions",
-                    "You have not granted video access permissions to Grayjay",
+                    context.getString(R.string.no_video_permissions),
+                    context.getString(R.string.you_have_not_granted_video_access_permissions_to_grayjay),
                     -1
                 );
             }
@@ -352,8 +352,8 @@ class LibraryFragment : MainFragment() {
 
         fun setMusicPermissions(access: Boolean) {
             allowMusic = access;
-            sectionAlbums.setContentEmptyMessage(R.drawable.ic_library, "No mediastore permissions");
-            sectionArtists.setContentEmptyMessage(R.drawable.ic_library, "No mediastore permissions");
+            sectionAlbums.setContentEmptyMessage(R.drawable.ic_library, context.getString(R.string.no_mediastore_permissions));
+            sectionArtists.setContentEmptyMessage(R.drawable.ic_library, context.getString(R.string.no_mediastore_permissions));
             //buttonArtists.setButtonEnabled(access);
             //metaInfo.text = listOf(
             //    if(!allowMusic) "You did not give access to local music, so these options are disabled" else null,
@@ -366,7 +366,7 @@ class LibraryFragment : MainFragment() {
         }
         fun setVideoPermissions(access: Boolean) {
             allowVideo = access;
-            sectionVideos.setContentEmptyMessage(R.drawable.ic_library, "No video permissions");
+            sectionVideos.setContentEmptyMessage(R.drawable.ic_library, context.getString(R.string.no_video_permissions_message));
             //metaInfo.text = listOf(
             //    if(!allowMusic) "You did not give access to local music, so these options are disabled" else null,
             //    if(!allowVideo) "You did not give access to local videos, so these options are disabled" else null
@@ -382,7 +382,7 @@ class LibraryFragment : MainFragment() {
             if(didShowAlpha)
                return;
             didShowAlpha = true;
-            UIDialogs.appToast("Library is in alpha\nImprovements are coming to local media playback.")
+            UIDialogs.appToast(context.getString(R.string.library_is_in_alpha))
         }
         companion object {
             var didShowAlpha: Boolean = false;
