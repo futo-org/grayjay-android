@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.futo.platformplayer.getCountString
 import com.futo.platformplayer.R
 import com.futo.platformplayer.UISlideOverlays
 import com.futo.platformplayer.api.media.models.PlatformAuthorLink
@@ -202,14 +203,14 @@ class LibrarySearchFragment : MainFragment() {
                     StateLibrary.instance.searchArtists(str)
                 else listOf();
                 adapterArtists.setData(data);
-                textMetadata.text = "${data.size} artists";
+                textMetadata.text = resources.getCountString(R.plurals.library_artist_count, R.string.no_artists, data.size);
             }
             else if(recycler.adapter == adapterAlbums.adapter.adapter) {
                 val data = if(!str.isNullOrBlank())
                     StateLibrary.instance.searchAlbums(str)
                 else listOf();
                 adapterAlbums.setData(data);
-                textMetadata.text = "${data.size} albums";
+                textMetadata.text = resources.getCountString(R.plurals.library_album_count, R.string.no_albums, data.size);
             }
             else if(recycler.adapter == adapterSongs.adapter.adapter) {
                 val data = if(!str.isNullOrBlank())
@@ -217,7 +218,7 @@ class LibrarySearchFragment : MainFragment() {
                 else listOf();
 
                 adapterSongs.setData(data);
-                textMetadata.text = "${data.size} songs";
+                textMetadata.text = resources.getCountString(R.plurals.library_song_count, R.string.no_songs, data.size);
             }
         }
 

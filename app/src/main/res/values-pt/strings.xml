@@ -7,6 +7,7 @@
     <string name="channel_image">Imagem do canal</string>
     <string name="add_to">Adicionar a</string>
     <string name="add_to_queue">Adicionar à fila</string>
+    <string name="play_next">Reproduzir em seguida</string>
     <string name="home">Início</string>
     <string name="recommendations">Recomendações</string>
     <string name="more">Mais</string>
@@ -113,7 +114,7 @@
     <string name="stop">Parar</string>
     <string name="start">Iniciar</string>
     <string name="storage_space">Espaço de Armazenamento</string>
-    <string name="downloads">Downloads</string>
+    <string name="downloads">Baixados</string>
     <string name="deselect_all">Desmarcar Todos</string>
     <string name="select_all">Selecionar Todos</string>
     <string name="add_casting_device">Adicionar Dispositivo de Transmissão</string>
@@ -452,7 +453,7 @@
     <string name="available">Disponível</string>
     <string name="failed_to_load_next_page">Falha ao carregar a próxima página</string>
     <string name="plugin_pluginname_failed_message">Plugin {pluginName} falhou:\n{message}</string>
-    <string name="failed_to_get_home_plugin">Falha ao obter Home\nPlugin</string>
+    <string name="failed_to_get_home_plugin">Falha ao carregar o Início\ndo plugin</string>
     <string name="failed_to_get_home">Falha ao carregar o Início</string>
     <string name="no_home_available">Início indisponível</string>
     <string name="no_home_page_is_available_please_check_if_you_are_connected_to_the_internet_and_refresh">Nenhuma página inicial disponível, por favor verifique se você está conectado à internet e atualize.</string>
@@ -1233,4 +1234,79 @@
     <string name="import_from_file">Importar de arquivo</string>
     <string name="save_profile_to_file_for_sharing">Salvar perfil em arquivo para compartilhar</string>
     <string name="profile_saved_successfully">Perfil salvo com sucesso</string>
+    <string name="no_enabled_sources">Nenhuma fonte ativada</string>
+    <string name="enable_or_install_some_sources">Ative ou instale algumas fontes</string>
+    <string name="this_grayjay_version_comes_without_any_sources">Esta versão do Grayjay não inclui nenhuma fonte. Instale fontes externamente ou usando o botão abaixo.</string>
+    <string name="browse_online_sources">Explorar fontes online</string>
+    <string name="view_official_sources_online">Ver as fontes oficiais online</string>
+    <string name="go_to_the_sources_tab">Ir para a aba de fontes</string>
+    <string name="the_enabled_sources_do_not_have_any_results">As fontes ativadas não têm nenhum resultado.</string>
+    <string name="you_have_no_subscriptions">Você não tem inscrições</string>
+    <string name="subscribe_to_some_creators_or_import_them_from_elsewhere">Inscreva-se em alguns criadores ou importe suas inscrições de outro lugar.</string>
+    <string name="search_for_creators_in_your_enabled_plugins">Pesquisar criadores nos plugins ativados</string>
+    <string name="import_your_subscriptions_from_another_format">Importar suas inscrições de outro formato</string>
+    <string name="no_directories_added">Nenhuma pasta adicionada</string>
+    <string name="to_see_files_in_grayjay_you_have_to_add_directories_to_view">Para ver arquivos no Grayjay, adicione as pastas que deseja ver</string>
+    <string name="add_directory">Adicionar pasta</string>
+    <string name="select_a_directory_to_add">Selecione uma pasta para adicionar</string>
+    <string name="no_directories">Nenhuma pasta</string>
+    <string name="no_directories_have_been_added">Nenhuma pasta foi adicionada.\nAdicione-as usando o ícone (+).</string>
+    <string name="you_dont_have_any_notifications">Você não tem nenhuma notificação</string>
+    <string name="directories">Pastas</string>
+    <string name="artists">Artistas</string>
+    <string name="albums">Álbuns</string>
+    <string name="music_permissions">Permissões de música</string>
+    <string name="music_permissions_description">Precisamos de permissão para ver as músicas do seu dispositivo. Se você negar, a opção de ver músicas locais ficará oculta.</string>
+    <string name="video_permissions">Permissões de vídeo</string>
+    <string name="video_permissions_description">Precisamos de permissão para ver os vídeos do seu dispositivo. Se você negar, a opção de ver vídeos locais ficará oculta.</string>
+    <string name="no_artists">Nenhum artista</string>
+    <string name="no_artists_were_found_on_your_device">Nenhum artista foi encontrado no seu dispositivo</string>
+    <string name="no_albums">Nenhum álbum</string>
+    <string name="no_albums_were_found_on_your_device">Nenhum álbum foi encontrado no seu dispositivo</string>
+    <string name="no_videos">Nenhum vídeo</string>
+    <string name="no_videos_were_found_on_your_device">Nenhum vídeo foi encontrado no seu dispositivo</string>
+    <string name="no_music_permissions">Sem permissão de música</string>
+    <string name="you_have_not_granted_music_access_permissions_to_grayjay">Você não concedeu ao Grayjay permissão de acesso às músicas</string>
+    <string name="no_video_permissions">Sem permissão de vídeo</string>
+    <string name="you_have_not_granted_video_access_permissions_to_grayjay">Você não concedeu ao Grayjay permissão de acesso aos vídeos</string>
+    <string name="no_mediastore_permissions">Sem permissão de acesso à mídia</string>
+    <string name="library_is_in_alpha">A biblioteca está em versão alfa\nMelhorias na reprodução de mídia local estão a caminho.</string>
+    <string name="no_tracks_found">Nenhuma faixa encontrada</string>
+    <string name="added_to_watch_later_name">Adicionado a Assistir mais tarde\n[%1$s]</string>
+    <string name="select_at_least_1_bucket">Selecione pelo menos 1 pasta</string>
+    <string name="select_directory">Selecionar pasta</string>
+    <string name="select_a_directory_you_would_like_to_make_accessible_to_grayjay">Selecione uma pasta que você quer tornar acessível ao Grayjay</string>
+    <string name="no_tracks">Nenhuma faixa</string>
+    <string name="no_songs">Nenhuma música</string>
+    <string name="no_video_permissions_message">Sem permissão de vídeo</string>
+    <string name="home_needs_at_least_1_plugin_active">O Início precisa de pelo menos 1 plugin ativo</string>
+    <string name="today">Hoje</string>
+    <string name="unwatched">Não assistidos</string>
+    <string name="visible_home_filters">Filtros visíveis no Início</string>
+    <string name="visible_home_filters_description">Selecione os filtros que deseja ver, na ordem em que devem aparecer. Você também pode ocultar filtros nas configurações do Grayjay.</string>
+    <plurals name="library_track_count">
+        <item quantity="one">%d faixa</item>
+        <item quantity="many">%d faixas</item>
+        <item quantity="other">%d faixas</item>
+    </plurals>
+    <plurals name="library_album_count">
+        <item quantity="one">%d álbum</item>
+        <item quantity="many">%d álbuns</item>
+        <item quantity="other">%d álbuns</item>
+    </plurals>
+    <plurals name="library_artist_count">
+        <item quantity="one">%d artista</item>
+        <item quantity="many">%d artistas</item>
+        <item quantity="other">%d artistas</item>
+    </plurals>
+    <plurals name="library_song_count">
+        <item quantity="one">%d música</item>
+        <item quantity="many">%d músicas</item>
+        <item quantity="other">%d músicas</item>
+    </plurals>
+    <plurals name="active_download_video_count">
+        <item quantity="one">(%d vídeo)</item>
+        <item quantity="many">(%d vídeos)</item>
+        <item quantity="other">(%d vídeos)</item>
+    </plurals>
 </resources>
