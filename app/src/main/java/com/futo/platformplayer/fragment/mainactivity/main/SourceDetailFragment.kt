@@ -126,9 +126,14 @@ class SourceDetailFragment : MainFragment() {
             }
             if(_settingsChanged && _settings != null) {
                 _settingsChanged = false;
-                StatePlugins.instance.setPluginSettings(id, _settings!!);
-                shouldReload = true;
-                UIDialogs.toast(context.getString(R.string.plugin_settings_saved), false);
+                val warning = _settingsForm.getValidationWarning();
+                if (warning != null) {
+                    UIDialogs.toast(context.getString(R.string.plugin_invalid_settings, warning), false);
+                } else {
+                    StatePlugins.instance.setPluginSettings(id, _settings!!);
+                    shouldReload = true;
+                    UIDialogs.toast(context.getString(R.string.plugin_settings_saved), false);
+                }
             }
             if(shouldReload)
                 reloadSource(id);
@@ -141,7 +146,7 @@ class SourceDetailFragment : MainFragment() {
                 try {
                     val settings = config.settings;
                     val source = StatePlatform.instance.getClient(config.id) as JSClient;
-                    val settingValues = source.settings;
+                    val settingValues = HashMap(source.settings);
 
                     fragment.lifecycleScope.launch(Dispatchers.Main) {
 

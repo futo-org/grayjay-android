@@ -25,7 +25,9 @@ internal data class TvSourceInfo(
     val search: Boolean = true,
     val loggedIn: Boolean = false,
     val values: Map<String, String?> = emptyMap(),
-    val bundled: Boolean = false
+    val bundled: Boolean = false,
+    val template: Boolean = false,
+    val platformName: String? = null
 )
 
 internal data class TvSourceUpdate(
@@ -83,10 +85,16 @@ internal interface TvSourcesStore {
                             search = js?.enableInSearch ?: true,
                             loggedIn = js?.isLoggedIn ?: false,
                             values = js?.descriptor?.getSettingsWithDefaults().orEmpty(),
-                            bundled = client.id in embedded)
+                            bundled = client.id in embedded,
+                            platformName = js?.descriptor?.templateName
+                                ?: js?.descriptor?.templateId?.let { plugins.getPlugin(it)?.config?.name })
                     }
+                    val templates = plugins.getPlugins().filter { it.isTemplate }.map {
+                        TvSourceInfo(it.config.id, it.config.name, false,
+                            plugins.getPluginIconOrNull(it.config.id) ?: ImageVariable(it.config.absoluteIconUrl), it.config, template = true);
+                    };
                     val bundled = embedded
-                        .filterKeys { id -> installed.none { it.id == id } }
+                        .filterKeys { id -> (installed + templates).none { it.id == id } }
                         .mapNotNull { (id, path) ->
                             plugins.getEmbeddedPluginConfig(app, path)?.let { config ->
                                 val icon = config.iconUrl?.let {
@@ -98,7 +106,8 @@ internal interface TvSourcesStore {
                                 TvSourceInfo(id, config.name, false, icon, config, installed = false, bundled = true)
                             }
                         }
-                    return installed + bundled.sortedBy { it.name }
+                    return installed.filter { it.enabled } +
+                        (installed.filter { !it.enabled } + templates + bundled).sortedBy { it.name.lowercase() }
                 }
 
                 override suspend fun enable(id: String, enabled: Boolean) {
@@ -118,7 +127,7 @@ internal interface TvSourcesStore {
                     val path = checkNotNull(plugins.getEmbeddedSources(app)[id])
                     check(plugins.installEmbeddedPlugin(app, path, id))
                     platform.updateAvailableClients(app)
-                    enable(id, true)
+                    if (plugins.getPlugin(id)?.isTemplate != true) enable(id, true)
                 }
 
                 override suspend fun remove(id: String) {
@@ -159,10 +168,11 @@ internal interface TvSourcesStore {
                 }
 
                 override suspend fun checkUpdate(id: String): TvSourceUpdate? {
-                    val current = checkNotNull(plugins.getPlugin(id)).config
+                    val descriptor = checkNotNull(plugins.getPlugin(id));
+                    val current = descriptor.templateId?.let { checkNotNull(plugins.getPlugin(it)).config } ?: descriptor.config
                     val url = checkNotNull(current.sourceUrl)
                     val config = SourcePluginConfig.fromJson(download(url), url)
-                    check(config.id == id) { "Update belongs to a different source" }
+                    check(config.id == current.id) { "Update belongs to a different source" }
                     if (config.version <= current.version) return null
                     val script = download(config.absoluteScriptUrl)
                     if (!config.scriptSignature.isNullOrBlank())

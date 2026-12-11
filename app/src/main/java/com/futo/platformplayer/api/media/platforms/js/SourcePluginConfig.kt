@@ -38,6 +38,7 @@ class SourcePluginConfig(
     override val packagesOptional: List<String> = listOf(),
 
     val settings: List<Setting> = listOf(),
+    val setup: SourcePluginSetup? = null,
 
     var captcha: SourcePluginCaptchaConfig? = null,
     val authentication: SourcePluginAuthConfig? = null,
@@ -83,12 +84,14 @@ class SourcePluginConfig(
         }
     }
 
+    @kotlinx.serialization.Transient
     private var _allowAnywhereVal: Boolean? = null;
     private val _allowAnywhere: Boolean get() {
         if(_allowAnywhereVal == null)
             _allowAnywhereVal = allowUrls.any { it.lowercase() == "everywhere" };
         return _allowAnywhereVal!!;
     };
+    @kotlinx.serialization.Transient
     private var _allowUrlsLowerVal: List<String>? = null;
     private val _allowUrlsLower: List<String> get() {
         if(_allowUrlsLowerVal == null)
@@ -171,7 +174,7 @@ class SourcePluginConfig(
             list.add(Pair(
                 "Eval Access",
                 "Eval allows injection of unsure code, and should be avoided when possible."));
-        if(allowUrls.any { it == "everywhere" })
+        if(allowUrls.any { it.equals("everywhere", true) })
             list.add(Pair(
                 "Unrestricted Web Access",
                 "This plugin requires access to all URLs, this may include malicious URLs."));
@@ -209,7 +212,21 @@ class SourcePluginConfig(
             return true;
         val uri = Uri.parse(url);
         val host = uri.host?.lowercase() ?: "";
-        return _allowUrlsLower.any { it == host || (it.length > 0 && it[0] == '.' && host.matchesDomain(it)) };
+        return _allowUrlsLower.any { it == host || (it.startsWith(".") && host.matchesDomain(it)) } ||
+            allowUrls.filter { it.contains("://") }.any { rule ->
+                try {
+                    val allowed = Uri.parse(rule);
+                    fun port(value: Uri) = if (value.port != -1) value.port else if (value.scheme.equals("https", true)) 443 else 80;
+                    fun path(value: Uri) = java.net.URI(null, null, value.path.orEmpty().ifEmpty { "/" }, null).normalize().path;
+                    val prefix = path(allowed).trimEnd('/');
+                    val requested = path(uri);
+                    allowed.scheme?.lowercase() in listOf("http", "https") &&
+                        allowed.scheme.equals(uri.scheme, true) && !allowed.host.isNullOrBlank() &&
+                        allowed.host.equals(uri.host, true) && port(allowed) == port(uri) &&
+                        (requested == prefix || requested.startsWith("$prefix/")) &&
+                        (allowed.encodedQuery == null || allowed.encodedQuery == uri.encodedQuery)
+                } catch (_: Exception) { false }
+            };
     }
 
     fun getChangelogString(version: String): String?{
@@ -242,15 +259,23 @@ class SourcePluginConfig(
     @kotlinx.serialization.Serializable
     data class Setting(
         val name: String,
-        val description: String,
+        val description: String = "",
         val type: String,
         val default: String? = null,
         val variable: String? = null,
         val dependency: String? = null,
         val warningDialog: String? = null,
         val options: List<String>? = null,
-        val isAdvanced: Boolean? = null
+        val isAdvanced: Boolean? = null,
+        val regex: String? = null,
+        val regexWarning: String? = null
     ) {
         val variableOrName: String get() = variable ?: name;
+
+        fun hasValidFormat(value: String): Boolean = regex == null || try {
+            Regex(regex).matches(value)
+        } catch (_: IllegalArgumentException) {
+            false
+        };
     }
 }

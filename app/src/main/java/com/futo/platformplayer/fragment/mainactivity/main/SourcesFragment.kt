@@ -182,27 +182,30 @@ class SourcesFragment : MainFragment() {
             _adapterSourcesEnabled.notifyDataSetChanged();
             setCanRemove(enabledSources.size > 1);
             updateDisabledSources();
-
-            if(_didCreateView) {
-                _containerEnabled.visibility = if (enabledSources.isNotEmpty()) { View.VISIBLE } else { View.GONE };
-                _containerDisabled.visibility = if (disabledSources.isNotEmpty()) { View.VISIBLE } else { View.GONE };
-            }
+            val hasTemplates = StatePlugins.instance.getPlugins().any { it.isTemplate };
+            findViewById<LinearLayout>(R.id.no_sources).isVisible = enabledSources.isEmpty() && disabledSources.isEmpty() && !hasTemplates;
+            if (_didCreateView) updateContainerVisibility();
         }
         private fun updateDisabledSources() {
             _containerDisabledViews.removeAllViews();
-            disabledSources.toList().let {
-                for(source in disabledSources) {
-                    _containerDisabledViews.addView(DisabledSourceView(context, source).apply {
-                        this.onAdd.subscribe {
-                            enableSource(it)
-                        };
-                        this.onClick.subscribe {
-                            if (source is JSClient)
-                                _fragment.navigate<SourceDetailFragment>(source.config);
-                        }
-                    });
+            val templates = StatePlugins.instance.getPlugins().filter { it.isTemplate };
+            val rows = disabledSources.map { source ->
+                source.name to DisabledSourceView(context, source).apply {
+                    onAdd.subscribe { enableSource(it) };
+                    onClick.subscribe {
+                        if (source is JSClient)
+                            _fragment.navigate<SourceDetailFragment>(source.config);
+                    };
+                }
+            } + templates.map { template ->
+                template.config.name to DisabledSourceView(context, template).apply {
+                    onClick.subscribe { _fragment.navigate<PluginSetupFragment>(template.config.id); };
                 }
             };
+            rows.sortedBy { it.first.lowercase() }.forEach { _containerDisabledViews.addView(it.second); };
+            findViewById<android.widget.TextView>(R.id.text_sources_available).setText(
+                if (templates.isNotEmpty()) R.string.available else R.string.disabled);
+            findViewById<View>(R.id.text_sources_disabled_description).isVisible = templates.isEmpty();
         }
 
         private fun enableSource(client: IPlatformClient) {
@@ -246,7 +249,7 @@ class SourcesFragment : MainFragment() {
 
         fun updateContainerVisibility() {
             _containerEnabled.visibility = if (enabledSources.isNotEmpty()) { View.VISIBLE } else { View.GONE };
-            _containerDisabled.visibility = if (disabledSources.isNotEmpty()) { View.VISIBLE } else { View.GONE };
+            _containerDisabled.visibility = if (disabledSources.isNotEmpty() || StatePlugins.instance.getPlugins().any { it.isTemplate }) { View.VISIBLE } else { View.GONE };
         };
     }
 }

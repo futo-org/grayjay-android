@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plugin_create_source_hint">Create a named source</string>
+    <string name="plugin_template_description">Create a source with its own setup, settings, and login.</string>
+    <string name="plugin_create_instance_title">Create %1$s instance</string>
+    <string name="plugin_instance_name">Instance name</string>
+    <string name="plugin_instance_name_required">Enter an instance name.</string>
+    <string name="plugin_create_instance">Create instance</string>
+    <string name="plugin_creating_instance">Creating instance…</string>
+    <string name="plugin_instance_name_hint">Choose a name to identify this source.</string>
+    <string name="plugin_template_unavailable">This template is no longer installed.</string>
+    <string name="plugin_instance_creation_failed">Could not create the instance. Try again.</string>
+    <string name="plugin_field_required">%1$s is required.</string>
+    <string name="plugin_setup">Setup</string>
+    <string name="plugin_setup_required">Required</string>
+    <string name="plugin_incorrect_format">Incorrect format</string>
+    <string name="plugin_invalid_settings">Plugin settings were not saved: %1$s</string>
+    <string name="plugin_review_install">Review installation</string>
+    <string name="plugin_authentication_urls">Authentication URLs</string>
+    <string name="plugin_template_changed">The template changed. Review setup again before installing.</string>
+    <string name="plugin_url_access_description">The plugin will have access to the following URLs or domains.</string>
+</resources>

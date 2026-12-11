@@ -86,6 +86,17 @@ class FieldForm : LinearLayout {
         }
     }
 
+    fun getValidationWarning(): String? {
+        fun warning(fields: List<IField>): String? = fields.firstNotNullOfOrNull {
+            when (it) {
+                is StringField -> it.validationWarning.takeIf { _ -> !it.isValid }
+                is GroupField -> warning(it.getFields())
+                else -> null
+            }
+        }
+        return warning(_fields)
+    }
+
     fun setShowAdvancedSettings(show: Boolean, allowEmptyGroups: Boolean = false) {
         _showAdvancedSettings = show;
         updateSettingsVisibility(null, allowEmptyGroups);
@@ -266,6 +277,12 @@ class FieldForm : LinearLayout {
                             values[setting.variableOrName] = _json.encodeToString (v == 1 || v == true);
                         }
                         field.isAdvanced = (setting.isAdvanced ?: false);
+                        field;
+                    }
+                    "string" -> {
+                        val field = StringField(context).withValue(setting.name, setting.description, value.orEmpty(), setting.regex, setting.regexWarning);
+                        field.onChanged.subscribe { _, v, _ -> values[setting.variableOrName] = v.toString(); };
+                        field.isAdvanced = setting.isAdvanced ?: false;
                         field;
                     }
                     "dropdown" -> {

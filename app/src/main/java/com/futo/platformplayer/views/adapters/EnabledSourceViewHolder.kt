@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.futo.platformplayer.R
@@ -61,12 +62,21 @@ class EnabledSourceViewHolder : ViewHolder {
         client.icon?.setImageView(_imageSource);
 
         _textSource.text = client.name
+        val descriptor = (client as? JSClient)?.descriptor;
+        val platformName = descriptor?.templateName
+            ?: descriptor?.templateId?.let { StatePlugins.instance.getPlugin(it)?.config?.name };
+        itemView.findViewById<TextView>(R.id.text_source_platform_tag).apply {
+            text = platformName;
+            isVisible = !platformName.isNullOrBlank();
+        };
 
         if (client is JSClient && StatePlugins.instance.hasUpdateAvailable(client.config)) {
+            _textSourceSubtitle.isVisible = true
             _textSourceSubtitle.text = itemView.context.getString(R.string.update_available_exclamation)
             _textSourceSubtitle.setTextColor(itemView.context.getColor(R.color.light_blue_400))
             _textSourceSubtitle.typeface = itemView.resources.getFont(R.font.inter_regular)
         } else {
+            _textSourceSubtitle.isVisible = platformName.isNullOrBlank()
             _textSourceSubtitle.text = itemView.context.getString(R.string.tap_to_open)
             _textSourceSubtitle.setTextColor(itemView.context.getColor(R.color.gray_ac))
             _textSourceSubtitle.typeface = itemView.resources.getFont(R.font.inter_extra_light)

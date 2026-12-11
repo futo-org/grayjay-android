@@ -17,6 +17,7 @@ import com.futo.platformplayer.tv.TvActivity
 import com.futo.platformplayer.tv.sources.*
 import com.futo.platformplayer.tv.views.TvMenuDialog
 import com.futo.platformplayer.tv.views.TvPlayerPanel
+import com.futo.platformplayer.tv.views.TvTextEditor
 import com.futo.platformplayer.tv.views.TvUi
 import com.futo.platformplayer.tv.views.TvUi.dp
 import com.futo.platformplayer.tv.views.TvUi.lines
@@ -103,6 +104,12 @@ class TvSourceDetailsFragment : Fragment() {
                 textSize = 30f
                 lines(2)
             })
+        source?.platformName?.let { name ->
+            identity.addView(TvUi.text(c, name, 13f, true).apply {
+                setBackgroundResource(R.drawable.background_2e_round_4dp)
+                setPadding(c.dp(8), c.dp(2), c.dp(8), c.dp(2))
+            }, LinearLayout.LayoutParams(-2, -2).apply { topMargin = c.dp(10) })
+        }
         source?.let {
             identity.addView(
                 TvUi.text(
@@ -165,6 +172,7 @@ class TvSourceDetailsFragment : Fragment() {
     }
 
     private fun render(focus: String? = null) {
+        identity.visibility = View.VISIBLE
         val source = item ?: return
         panel.title(
             getString(
@@ -214,10 +222,12 @@ class TvSourceDetailsFragment : Fragment() {
                                         setPadding(context.dp(12), context.dp(20), 0, context.dp(12))
                                     })
                             "boolean",
+                            "string",
                             "dropdown" -> {
                                 val value = source.values[setting.variableOrName] ?: setting.default
                                 val label = if (setting.type.equals("boolean", true))
                                     getString(if (truth(value)) R.string.tv_enabled else R.string.tv_disabled)
+                                else if (setting.type.equals("string", true)) value.orEmpty()
                                 else setting.options?.getOrNull(value?.toIntOrNull() ?: 0).orEmpty()
                                 menu.addView(
                                     panel.option(setting.name, label) { setting(setting) }
@@ -285,7 +295,13 @@ class TvSourceDetailsFragment : Fragment() {
                     menu.addView(TvUi.text(requireContext(), getString(R.string.tv_source_login_hint), 14f, true))
             }
             else -> {
-                if (!source.installed)
+                if (source.template)
+                    option(R.string.create, getString(R.string.plugin_create_source_hint), tag = "create") {
+                        host.navigate(TvPluginSetupFragment().apply {
+                            arguments = Bundle().apply { putString("templateId", source.id) }
+                        })
+                    }
+                else if (!source.installed)
                     option(R.string.tv_source_add, getString(R.string.tv_source_bundled), tag = "add") {
                         load("enabled") { checkNotNull(store).install(sourceId) }
                     }.id = R.id.tv_source_add
@@ -417,6 +433,15 @@ class TvSourceDetailsFragment : Fragment() {
             if (!setting.warningDialog.isNullOrBlank() && truth(value))
                 confirm(setting.name, setting.warningDialog, getString(R.string.ok), action)
             else action()
+        }
+        if (setting.type.equals("string", true)) {
+            identity.visibility = View.GONE
+            panel.title(setting.name, true)
+            panel.onBack = { render(setting.variableOrName); true }
+            val editor = TvTextEditor(requireContext(), setting.name, setting.description, current.orEmpty(), regex = setting.regex, regexWarning = setting.regexWarning) { save(it) }
+            panel.menu().addView(editor)
+            editor.focusKeyboard()
+            return
         }
         dialog = TvMenuDialog(requireContext()).also { d ->
             d.panel.title(setting.name)

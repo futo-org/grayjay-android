@@ -64,6 +64,7 @@ class ToggleField : TableRow, IField {
     fun withValue(title: String, description: String?, value: Boolean): ToggleField {
 
         _title.text = title;
+        _toggle.contentDescription = title;
         _description.text = description;
         if(!description.isNullOrEmpty())
             _description.visibility = View.VISIBLE;

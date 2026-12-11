@@ -794,10 +794,10 @@ class StateApp {
             withContext(Dispatchers.Main) {
                 val toNotify = mutableListOf<Pair<SourcePluginConfig, SourcePluginConfig>>();
                 for(update in updateAvailable) {
-                    if(!StatePlatform.instance.isClientEnabled(update.first.id))
+                    if(!StatePlatform.instance.isClientEnabled(update.first.id) &&
+                        StatePlugins.instance.getPlugins().none { it.templateId == update.first.id && StatePlatform.instance.isClientEnabled(it.config.id) })
                         continue;
-                    val descriptor = StatePlugins.instance.getPlugin(update.first.id);
-                    if(descriptor?.appSettings?.automaticUpdate == true)
+                    if(StatePlugins.instance.canAutomaticallyUpdate(update.first.id))
                         StateAnnouncement.instance.tryAutoUpdatePlugin(update.first, update.second);
                     else
                         toNotify.add(update);

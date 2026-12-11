@@ -83,7 +83,11 @@ class TvSourcesFragment : Fragment() {
             { item ->
                 selectedId = item.id
                 restore = true
-                host.navigate(
+                if (item.template) {
+                    host.navigate(TvPluginSetupFragment().apply {
+                        arguments = Bundle().apply { putString("templateId", item.id) }
+                    })
+                } else host.navigate(
                     TvSourceDetailsFragment().apply {
                         store = this@TvSourcesFragment.store
                         arguments = Bundle().apply {

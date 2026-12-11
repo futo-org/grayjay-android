@@ -187,3 +187,97 @@ Make sure the signature is correctly generated and added. Also, ensure the versi
 If you have any issues or need further assistance, feel free to reach out to us at:
 
 https://chat.futo.org/login/
+
+## Plugin templates and setup
+
+A config with `setup` installs as a template. Its Sources row has a Create action
+instead of Enable. Enter an instance name, fill in its setup form, and review the
+resolved permissions and warnings on the install page. Confirm Install to create
+the instance; canceling review returns to the form without installing. Instances
+appear under the chosen name with the platform icon and a platform-name tag,
+and have independent IDs, settings, and logins.
+Enable the created instance like any other source. The template itself is not a
+content source.
+
+```json
+{
+  "setup": {
+    "description": "Choose the PeerTube server for this source.",
+    "properties": [
+      {
+        "variable": "serverAddress",
+        "name": "Server address",
+        "description": "The full HTTPS address of your server.",
+        "type": "String",
+        "default": "https://peertube.example",
+        "regex": "https://[a-z0-9.-]+(:[0-9]+)?",
+        "regexWarning": "Enter a full HTTPS server address."
+      },
+      {
+        "variable": "authChannels",
+        "name": "Use login for channels",
+        "type": "Boolean",
+        "default": "false"
+      }
+    ]
+  }
+}
+```
+
+Setup properties use the settings schema and controls, including Boolean,
+Dropdown, String, descriptions, defaults, dependencies, and warning dialogs.
+All setup values must be nonempty, regardless of `mandatory`. False and dropdown
+index zero are valid values. Headers are display-only. String defaults and stored
+string settings are plain text, without an extra JSON quoting layer.
+
+String properties can specify `regex`, a full-value regular expression (Android/Java
+regex syntax). Use `regexWarning` to provide a specific message when validation
+fails, for example “Enter a full HTTPS server address.” If omitted or blank, the
+message defaults to **Incorrect format**. This applies to setup and regular plugin
+settings on mobile and TV. Invalid setup values block
+review and creation; invalid regular settings are not saved. Omit `regex` for
+unrestricted text. Setup values remain required even if the regex accepts an empty value.
+
+Use `{{setup:variableName}}` in `allowUrls` and authentication `loginUrl` and
+`completionUrl`. Authentication `allowedDomains` entries and `domainHeadersToFind`
+keys also support substitution; those fields still expect domain names, not full URLs.
+Substitution uses the instance's resolved setup values, including defaults, and is
+reapplied when the template updates. Unknown variables reject instance creation.
+Prefixes and suffixes are preserved, and a string can contain multiple placeholders.
+The original template stays unchanged.
+
+```json
+{
+  "allowUrls": ["{{setup:serverAddress}}/api", "{{setup:serverAddress}}/login"],
+  "authentication": {
+    "loginUrl": "{{setup:serverAddress}}/login",
+    "completionUrl": "{{setup:serverAddress}}/login/complete",
+    "cookiesToFind": ["session"]
+  }
+}
+```
+
+Existing domain rules, `.example.org` subdomain rules, and `everywhere` keep their
+meaning. An HTTP(S) URL rule allows that origin (scheme, host, and effective port)
+and the specified path or its descendants. Paths are case-sensitive; `/api`
+does not allow `/api-other`. A query in the rule must match exactly; an omitted
+query permits any query. The install review displays the substituted URLs and
+warnings. If the template or script changes before confirmation, review must be
+repeated before installation.
+
+The runtime provides `_setup` before evaluating the plugin script, with Boolean
+and Dropdown values converted to booleans and numeric indices. The same object
+is available as `plugin.setup`:
+
+```js
+source.enable = function (config, settings, savedState) {
+    const server = _setup.serverAddress;
+    const useLogin = _setup.authChannels;
+};
+```
+
+Setup is fixed when an instance is created. Install a template update once to
+update its instances while retaining their IDs, names, setup, settings, and login.
+Automatic updates require every instance to allow automatic updates.
+An update requiring a new setup value must provide a default; otherwise it is
+rejected before changing the installed template or its instances.
