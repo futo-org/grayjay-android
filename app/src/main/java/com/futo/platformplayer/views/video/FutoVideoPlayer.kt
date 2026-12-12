@@ -957,7 +957,9 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
 
         val thumbnail = video?.thumbnails?.getHQThumbnail()
         if (!thumbnail.isNullOrBlank()) {
-            Glide.with(context).asBitmap().load(thumbnail).withMaxSizePx()
+            //The application context, so the request also runs while the activity is stopped (e.g. started from Android Auto).
+            //Otherwise it waits and can replace a later video's thumbnail once the app is opened again.
+            Glide.with(context.applicationContext).asBitmap().load(thumbnail).withMaxSizePx()
                 .into(object : CustomTarget<Bitmap>() {
                     override fun onResourceReady(
                         resource: Bitmap,

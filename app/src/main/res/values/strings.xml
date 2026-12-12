@@ -158,6 +158,7 @@
     <string name="start">Start</string>
     <string name="storage_space">Storage Space</string>
     <string name="downloads">Downloads</string>
+    <string name="android_auto_open_app">Open Grayjay on your phone first</string>
     <string name="deselect_all">Deselect All</string>
     <string name="select_all">Select All</string>
     <string name="add_casting_device">Add Casting Device</string>

@@ -114,6 +114,7 @@
     <string name="start">시작</string>
     <string name="storage_space">저장 공간</string>
     <string name="downloads">다운로드</string>
+    <string name="android_auto_open_app">먼저 휴대전화에서 Grayjay를 열어 주세요</string>
     <string name="deselect_all">모두 선택 해제</string>
     <string name="select_all">모두 선택</string>
     <string name="add_casting_device">캐스팅 장치 추가</string>
