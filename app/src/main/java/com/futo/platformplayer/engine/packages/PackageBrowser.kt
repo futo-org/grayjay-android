@@ -65,6 +65,7 @@ class PackageBrowser: V8Package {
     private var _readySemaphore: Semaphore? = null;
     @Transient
     private val _callbacks = mutableMapOf<String, (String?)->Unit>();
+    private val _callbackFunctions = mutableMapOf<String, V8ValueFunction>();
     @Transient
     private var _browser: WebView? = null;
     private val browser: WebView get() {
@@ -223,44 +224,10 @@ class PackageBrowser: V8Package {
             }
         }
 
-        val bootstrap = """
-            (() => {
-              try {
-                if (window.__GJ) return;
-            
-                const PREFIX = ${CONSOLE_BRIDGE_PREFIX.quoteForJs()};
-                const emit = (obj) => {
-                  try {
-                    console.info(PREFIX + JSON.stringify(obj));
-                  } catch (_) {}
-                };
-            
-                Object.defineProperty(window, "__GJ", {
-                  value: {
-                    callback: (id, result) => {
-                      try {
-                        const r = (typeof result === "string")
-                          ? result
-                          : (() => { try { return JSON.stringify(result); } catch (_) { return String(result); } })();
-                        emit({ t: "cb", id: String(id), result: r });
-                      } catch (_) {}
-                    },
-                    log: (msg) => {
-                      try { emit({ t: "log", msg: String(msg) }); } catch (_) {}
-                    }
-                  },
-                  enumerable: false,
-                  configurable: false,
-                  writable: false
-                });
-              } catch (_) {}
-            })();
-            """.trimIndent()
-
-        addScriptOnLoad(bootstrap)
     }
     @V8Function
     fun deinitialize() {
+        clearCallbacks()
         StateApp.instance.scopeOrNull?.launch(Dispatchers.Main) {
             _browser?.destroy();
         }
@@ -300,6 +267,7 @@ class PackageBrowser: V8Package {
 
     @V8Function
     fun load(url: String) {
+        clearCallbacks()
         Logger.i("PackageBrowser", "Browser loading url [$url]")
         val token = UUID.randomUUID().toString()
         _loadToken = token
@@ -325,15 +293,21 @@ class PackageBrowser: V8Package {
     @V8Function
     fun run(js: String, callbackId: String? = null, callback: V8ValueFunction? = null) {
         waitTillLoaded();
-        val funcClone = callback?.toClone<V8ValueFunction>()
+        val script = if (callbackId != null && callback != null)
+            callbackScopePrefix + js.replace("window.__GJ", "__GJ") + "\n})();"
+        else js
         if(callbackId != null && callback != null) {
+            val funcClone = callback.toClone<V8ValueFunction>()
             synchronized(_callbacks) {
+                _callbackFunctions.put(callbackId, funcClone)?.let { JavetResourceUtils.safeClose(it) }
                 _callbacks.put(callbackId, {
-                    _plugin.busy {
-                        funcClone?.callVoid(null, arrayOf(it));
+                    val fn = synchronized(_callbacks) {
+                        if (_callbackFunctions[callbackId] === funcClone) _callbackFunctions.remove(callbackId) else null
                     }
-                    if (!_plugin.isStopped)
-                        JavetResourceUtils.safeClose(funcClone);
+                    _plugin.busy {
+                        try { fn?.callVoid(null, arrayOf(it)) }
+                        finally { JavetResourceUtils.safeClose(fn) }
+                    }
                 });
             }
         }
@@ -341,7 +315,7 @@ class PackageBrowser: V8Package {
             try {
                 try {
                     Logger.i("PackageBrowser", "Browser running JS with callback [${callbackId}]\n${(if(js.length > 200) (js.substring(0, 200) + "...") else js)})");
-                    browser.evaluateJavascript(js, object : ValueCallback<String> {
+                    browser.evaluateJavascript(script, object : ValueCallback<String> {
                         override fun onReceiveValue(value: String?) {
                             Logger.i("PackageBrowser", "Browser run finished");
                         }
@@ -356,6 +330,16 @@ class PackageBrowser: V8Package {
             }
         }
     }
+
+    private fun clearCallbacks() {
+        val functions = synchronized(_callbacks) {
+            _callbacks.clear()
+            _callbackFunctions.values.toList().also { _callbackFunctions.clear() }
+        }
+        if (!_plugin.isStopped) _plugin.busy {
+            functions.forEach { JavetResourceUtils.safeClose(it) }
+        }
+    }
     @V8Function
     fun runWithReturn(js: String, callback: V8ValueFunction? = null) {
         waitTillLoaded();
@@ -365,19 +349,23 @@ class PackageBrowser: V8Package {
                 Logger.i("PackageBrowser", "Browser running JS with callback [sync]\n${(if(js.length > 200) (js.substring(0, 200) + "...") else js)})");
                 browser.evaluateJavascript(js, object : ValueCallback<String> {
                     override fun onReceiveValue(value: String?) {
-                        Logger.i("PackageBrowser", "Browser run returned: " + (value ?: ""));
+                        Logger.i("PackageBrowser", "Browser run returned");
                         StateApp.instance.scopeOrNull?.launch(Dispatchers.IO) {
                             Logger.i("PackageBrowser", "Invoking V8 with result (${funcClone != null})");
                             try {
                                 _plugin.busy {
-                                    if (value != null) {
-                                        val json = _json.decodeFromString<String>(value);
-                                        funcClone?.callVoid(null, arrayOf(json));
-                                    } else
-                                        funcClone?.callVoid(null, arrayOf((null as String?)));
+                                    try {
+                                        if (value != null) {
+                                            val json = _json.decodeFromString<String>(value);
+                                            funcClone?.callVoid(null, arrayOf(json));
+                                        } else
+                                            funcClone?.callVoid(null, arrayOf((null as String?)));
+                                    }
+                                    finally {
+                                        if (!_plugin.isStopped)
+                                            JavetResourceUtils.safeClose(funcClone);
+                                    }
                                 }
-                                if (!_plugin.isStopped)
-                                    JavetResourceUtils.safeClose(funcClone);
                             }
                             catch(ex: Throwable) {
                                 Logger.e("PackageBrowser", "Browser Failed to callback: " + ex.message, ex);
@@ -506,7 +494,6 @@ class PackageBrowser: V8Package {
 
 
     private fun handleConsoleBridgeMessage(payload: String): Boolean {
-        Logger.i("PackageBrowser", "handleConsoleBridgeMessage: " + payload)
 
         val parsed = runCatching { _json.decodeFromString<ConsoleBridgeMsg>(payload) }.getOrNull()
             ?: return false
@@ -540,6 +527,24 @@ class PackageBrowser: V8Package {
 
     private companion object {
         private const val CONSOLE_BRIDGE_PREFIX = "__GJ__:"
+        private val callbackScopePrefix = """
+            (() => {
+            const __GJ = (() => {
+              const PREFIX = ${CONSOLE_BRIDGE_PREFIX.quoteForJs()};
+              const emit = (obj) => { try { console.info(PREFIX + JSON.stringify(obj)); } catch (_) {} };
+              return {
+                callback: (id, result) => {
+                  try {
+                    const r = (typeof result === "string")
+                      ? result
+                      : (() => { try { return JSON.stringify(result); } catch (_) { return String(result); } })();
+                    emit({ t: "cb", id: String(id), result: r });
+                  } catch (_) {}
+                },
+                log: (msg) => { try { emit({ t: "log", msg: String(msg) }); } catch (_) {} }
+              };
+            })();
+            """.trimIndent() + "\n"
         private const val TAG = "PackageBrowser"
 
         private fun String.quoteForJs(): String {

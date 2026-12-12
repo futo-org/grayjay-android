@@ -72,6 +72,10 @@ class MediaPlaybackService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         Logger.v(TAG, "onStartCommand");
 
+        if(!promoteToForeground()) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
 
         if(!FragmentedStorage.isInitialized) {
             Logger.i(TAG, "Attempted to start MediaPlaybackService without initialized files");
@@ -94,6 +98,30 @@ class MediaPlaybackService : Service() {
         }
 
         return START_STICKY;
+    }
+
+    private fun promoteToForeground(): Boolean {
+        return try {
+            val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager;
+            notificationManager.createNotificationChannel(NotificationChannel(MEDIA_NOTIF_CHANNEL_ID, MEDIA_NOTIF_CHANNEL_NAME, NotificationManager.IMPORTANCE_HIGH).apply {
+                this.enableVibration(false);
+                this.setSound(null, null);
+            });
+            val notif = NotificationCompat.Builder(this, MEDIA_NOTIF_CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_play_white_nopad)
+                .setOngoing(true)
+                .setSilent(true)
+                .build();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+                startForeground(MEDIA_NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+            else
+                startForeground(MEDIA_NOTIF_ID, notif);
+            true;
+        }
+        catch(ex: Throwable) {
+            Logger.e(TAG, "Failed to start foreground media playback service", ex);
+            false;
+        }
     }
 
     fun setupNotificationRequirements() {
@@ -354,10 +382,16 @@ class MediaPlaybackService : Service() {
 
         Logger.i(TAG, "Updating notification bitmap=${if (bitmap != null) "yes" else "no."} channelId=${channel.id} icon=${icon} video=${video?.name ?: ""} playWhenReady=${playWhenReady} session.sessionToken=${session.sessionToken}");
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(MEDIA_NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
-        } else {
-            startForeground(MEDIA_NOTIF_ID, notif);
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(MEDIA_NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+            } else {
+                startForeground(MEDIA_NOTIF_ID, notif);
+            }
+        }
+        catch(ex: Throwable) {
+            Logger.w(TAG, "Failed to update foreground notification, posting it instead", ex);
+            try { _notificationManager?.notify(MEDIA_NOTIF_ID, notif); } catch(_: Throwable) {}
         }
 
         _notif_last_bitmap = bitmap;
@@ -506,7 +540,13 @@ class MediaPlaybackService : Service() {
             if(_instance == null) {
                 _callOnStarted = handle;
                 val intent = Intent(context, MediaPlaybackService::class.java);
-                context.startForegroundService(intent);
+                try {
+                    context.startForegroundService(intent);
+                }
+                catch(ex: Throwable) {
+                    _callOnStarted = null;
+                    Logger.e(TAG, "Failed to start media playback service", ex);
+                }
             }
             else _instance?.let {
                 handle(it);

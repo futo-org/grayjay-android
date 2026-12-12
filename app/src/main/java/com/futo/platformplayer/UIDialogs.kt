@@ -73,11 +73,15 @@ class UIDialogs {
         }
 
         fun dismissAllDialogs() {
-            for (openDialog in _openDialogs) {
-                openDialog.dismiss();
-            }
-
+            val dialogs = _openDialogs.toList();
             _openDialogs.clear();
+            for (openDialog in dialogs) {
+                try {
+                    openDialog.dismiss();
+                } catch (e: Throwable) {
+                    Logger.w(TAG, "Failed to dismiss dialog", e);
+                }
+            }
         }
 
         fun showDialogProgress(context: Context, handler: ((ProgressDialog)->Unit)) {
@@ -228,6 +232,7 @@ class UIDialogs {
             val builder = AlertDialog.Builder(context);
             val view = LayoutInflater.from(context).inflate(R.layout.dialog_multi_button, null);
             builder.setView(view);
+            com.futo.platformplayer.tv.TvFocusNavigation.attach(view)
             builder.setCancelable(defaultCloseAction > -2);
             val dialog = builder.create();
             registerDialogOpened(dialog);

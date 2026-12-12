@@ -1,10 +1,12 @@
 package com.futo.platformplayer.api.media
 
+import android.os.Looper
 import com.futo.platformplayer.UIDialogs
 import com.futo.platformplayer.api.media.models.contents.IPlatformContent
 import com.futo.platformplayer.api.media.platforms.js.JSClient
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.constructs.Event2
+import com.futo.platformplayer.engine.V8Plugin
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.states.StateApp
 
@@ -53,22 +55,36 @@ class PlatformClientPool {
             onDead.emit(_parent, this);
         }
 
-        synchronized(_pool) {
-            val free = _pool.keys.firstOrNull { !it.isBusy };
-            if(free != null) {
-                _poolCounter++;
-                _pool[free] = _poolCounter;
-                return free;
+        val canWait = Looper.myLooper() != Looper.getMainLooper();
+        val started = System.currentTimeMillis();
+        var freeWaitStarted = started;
+        while(true) {
+            synchronized(_pool) {
+                val free = _pool.keys.firstOrNull { !it.isBusy };
+                if(free != null) {
+                    _poolCounter++;
+                    _pool[free] = _poolCounter;
+                    return free;
+                }
+                val now = System.currentTimeMillis();
+                if(_inFlight > 0)
+                    freeWaitStarted = now;
+                val withinLimit = if(_inFlight > 0) now - started < ASYNC_WAIT_FOR_CREATION_MS else now - freeWaitStarted < ASYNC_WAIT_FOR_FREE_MS;
+                val shouldWait = canWait && !isDead && (_inFlight > 0 || _pool.isNotEmpty()) && withinLimit && isAsyncPool(parentPlugin);
+                if(!shouldWait) {
+                    if(_pool.size + _inFlight < capacity || _pool.isEmpty()) {
+                        _inFlight++;
+                    }
+                    else {
+                        _poolCounter++;
+                        val lru = _pool.entries.toList().sortedBy { it.value }.first().key;
+                        _pool[lru] = _poolCounter;
+                        return lru;
+                    }
+                    break;
+                }
             }
-            if(_pool.size + _inFlight < capacity || _pool.isEmpty()) {
-                _inFlight++;
-            }
-            else {
-                _poolCounter++;
-                val lru = _pool.entries.toList().sortedBy { it.value }.first().key;
-                _pool[lru] = _poolCounter;
-                return lru;
-            }
+            Thread.sleep(ASYNC_WAIT_POLL_MS);
         }
 
         val created: JSClient;
@@ -102,7 +118,14 @@ class PlatformClientPool {
     }
 
 
+    private fun isAsyncPool(parentPlugin: V8Plugin): Boolean {
+        return parentPlugin.promiseWaitCount > 0 || _pool.keys.any { it.getUnderlyingPlugin().promiseWaitCount > 0 };
+    }
+
     companion object {
         val TAG = "PlatformClientPool";
+        private const val ASYNC_WAIT_FOR_FREE_MS = 300L;
+        private const val ASYNC_WAIT_FOR_CREATION_MS = 5000L;
+        private const val ASYNC_WAIT_POLL_MS = 10L;
     }
 }

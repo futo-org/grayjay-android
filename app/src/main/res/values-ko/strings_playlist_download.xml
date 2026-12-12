@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playlist_download_remove">다운로드 완료. 재생 목록 다운로드 삭제.</string>
+    <string name="playlist_download_cancel">다운로드 중. 재생 목록 다운로드 취소.</string>
+</resources>
