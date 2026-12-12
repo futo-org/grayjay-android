@@ -1,5 +1,6 @@
 package com.futo.platformplayer
 
+import android.content.res.Resources
 import android.text.Html
 import android.text.Spanned
 import androidx.core.text.HtmlCompat
@@ -40,6 +41,14 @@ val decimalDigits2 = DecimalFormat("#.##");
 val countInKbit = 1000;
 val countInMbit = countInKbit * 1000;
 val countInGbit = countInMbit * 1000;
+
+// Zero gets its own string because some plural rules (e.g. pt) select the singular form for 0.
+fun Resources.getCountString(pluralsId: Int, noneId: Int, count: Int): String {
+    if (count == 0) {
+        return getString(noneId)
+    }
+    return getQuantityString(pluralsId, count, count)
+}
 
 fun String.toLanguageDisplayName(): String {
     val locale = Locale.forLanguageTag(this.replace('_', '-'))

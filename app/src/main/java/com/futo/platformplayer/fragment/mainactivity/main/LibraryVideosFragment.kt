@@ -125,7 +125,7 @@ class LibraryVideosFragment : MainFragment() {
                                         if(availableAfterDisable > 0)
                                             fragment._toggleBuckets.add(bucket.name);
                                         else {
-                                            UIDialogs.appToast("Select atleast 1 bucket");
+                                            UIDialogs.appToast(context.getString(R.string.select_at_least_1_bucket));
                                             dontSwap = true;
                                         }
                                     }

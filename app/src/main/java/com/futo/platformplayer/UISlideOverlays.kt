@@ -1265,6 +1265,13 @@ class UISlideOverlays {
                         call = { StatePlayer.instance.addToQueue(video); }),
                     SlideUpMenuItem(
                         container.context,
+                        R.drawable.ic_skip_next,
+                        container.context.getString(R.string.play_next),
+                        "",
+                        tag = "play_next",
+                        call = { StatePlayer.instance.insertToQueue(video); }),
+                    SlideUpMenuItem(
+                        container.context,
                         R.drawable.ic_watchlist_add,
                         "${container.context.getString(R.string.add_to)} " + StatePlayer.TYPE_WATCHLATER + "",
                         "${watchLater.size} " + container.context.getString(R.string.videos),

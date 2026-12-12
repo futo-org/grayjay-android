@@ -110,7 +110,7 @@ class PlaylistExportSync(private val context: Context) {
         if (descriptor.type == ExportType.MUSIC_PLAYLIST) {
             // Store the provider's actual name: SAF providers may append or adjust extensions.
             val old = descriptor.playlistFileName?.let { files[it] }
-            val content = PlaylistExportFormat.m3u(tracks)
+            val content = PlaylistExportFormat.m3u(tracks, playlistName)
             val existingContent = old?.let {
                 context.contentResolver.openInputStream(it.uri)?.bufferedReader(Charsets.UTF_8)?.use { reader -> reader.readText() }
             }
