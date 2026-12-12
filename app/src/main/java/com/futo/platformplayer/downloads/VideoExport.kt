@@ -78,7 +78,7 @@ class VideoExport {
             val sourcePath: String
             val mimeType: String
             if (audioOnly) {
-                val input = a?.filePath ?: v?.filePath
+                val input = a?.absoluteFilePath ?: v?.absoluteFilePath
                     ?: throw IOException("No audio or video source to export")
                 val temp = createAudioTemporaryFile(context)
                 temporaryFile = temp
@@ -88,15 +88,15 @@ class VideoExport {
             } else if (listOfNotNull(v, a, s).size > 1) {
                 val temp = File.createTempFile("video-export-", ".mp4", context.cacheDir)
                 temporaryFile = temp
-                combine(a?.filePath, v?.filePath, s?.filePath, temp.absolutePath,
+                combine(a?.absoluteFilePath, v?.absoluteFilePath, s?.absoluteFilePath, temp.absolutePath,
                     videoLocal.duration.toDouble(), onProgress)
                 sourcePath = temp.absolutePath
                 mimeType = "video/mp4"
             } else if (v != null) {
-                sourcePath = v.filePath
+                sourcePath = v.absoluteFilePath
                 mimeType = if (v.container == "application/vnd.apple.mpegurl") "video/mp4" else v.container
             } else if (a != null) {
-                sourcePath = a.filePath
+                sourcePath = a.absoluteFilePath
                 mimeType = if (a.container == "application/vnd.apple.mpegurl") "audio/mp4" else a.container
             } else {
                 throw IOException("No audio or video source to export")
