@@ -228,6 +228,7 @@ open class ManagedHttpClient {
         for (pair in request.headers.entries)
             requestBuilder.header(pair.key, pair.value);
 
+        request.authHeaders?.let { requestBuilder.tag(AuthHeadersOption::class.java, AuthHeadersOption(it)) }
         val response: okhttp3.Response;
         val resp: Response;
 
@@ -264,6 +265,8 @@ open class ManagedHttpClient {
     }
 
 
+    data class AuthHeadersOption(val apply: Boolean)
+
     class Request
     {
         val url : String;
@@ -271,6 +274,7 @@ open class ManagedHttpClient {
         val body : ByteArray?;
         val headers : MutableMap<String, String>;
 
+        var authHeaders: Boolean? = null
         val onCallCreated = Event1<Call>();
 
         constructor(url : String, method : String, body : ByteArray?, headers : MutableMap<String, String> = HashMap<String, String>()) {

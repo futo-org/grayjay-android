@@ -1,5 +1,6 @@
 package com.futo.platformplayer.activities
 
+import android.content.ActivityNotFoundException
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.app.UiModeManager
@@ -16,6 +17,7 @@ import android.os.StrictMode
 import android.os.StrictMode.VmPolicy
 import android.util.Log
 import android.util.TypedValue
+import android.view.KeyEvent
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -24,7 +26,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.OptIn
 import androidx.appcompat.app.AppCompatActivity
-import androidx.constraintlayout.motion.widget.MotionLayout
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -112,9 +114,11 @@ import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.states.StatePlaylists
 import com.futo.platformplayer.states.StateSubscriptions
 import com.futo.platformplayer.stores.FragmentedStorage
+import com.futo.platformplayer.services.DownloadService
 import com.futo.platformplayer.stores.StringStorage
 import com.futo.platformplayer.stores.SubscriptionStorage
 import com.futo.platformplayer.stores.v2.ManagedStore
+import com.futo.platformplayer.tv.TvPlayback
 import com.futo.platformplayer.views.ToastView
 import com.futo.platformplayer.views.notification.NotificationOverlayView
 import com.google.gson.JsonParser
@@ -146,7 +150,7 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
     private val HEIGHT_VIDEO_MINIMIZED_DP = 60f;
 
     //Containers
-    lateinit var rootView: MotionLayout;
+    lateinit var rootView: ConstraintLayout;
 
     private lateinit var _overlayContainer: FrameLayout;
     private lateinit var _toastView: ToastView;
@@ -311,6 +315,7 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         StateApp.instance.setGlobalContext(this, lifecycleScope, mainId);
         StateApp.instance.mainAppStarting(this);
 
+        stripFragmentState(savedInstanceState);
         super.onCreate(savedInstanceState);
         registerStorageMountReceiver();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -568,7 +573,6 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         fragCurrent?.onShown(null, false);
 
         //Other stuff
-        rootView.progress = 0f;
 
         handleIntent(intent);
 
@@ -755,6 +759,13 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         super.onResume();
         Logger.w(TAG, "onResume [$mainId]")
         _isVisible = true;
+
+        try {
+            if (FragmentedStorage.isInitialized && Settings.instance.downloads.shouldDownload() && DownloadService.getService() == null)
+                DownloadService.getOrCreateService(this);
+        } catch (e: Throwable) {
+            Logger.e(TAG, "Failed to resume downloads", e);
+        }
     }
 
     override fun onPause() {
@@ -1174,6 +1185,12 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         return data;
     }
 
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (::_fragVideoDetail.isInitialized && TvPlayback.dispatchKeyEvent(_fragVideoDetail, event))
+            return true
+        return super.dispatchKeyEvent(event)
+    }
+
     override fun onBackPressed() {
         Logger.i(TAG, "onBackPressed")
 
@@ -1202,7 +1219,14 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState);
-        outState.remove(FRAGMENTS_TAG);
+        stripFragmentState(outState);
+    }
+
+    private fun stripFragmentState(state: Bundle?) {
+        if (state == null)
+            return;
+        state.remove(FRAGMENTS_TAG);
+        state.getBundle(SAVED_STATE_REGISTRY_TAG)?.remove(FRAGMENTS_TAG);
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
@@ -1321,13 +1345,13 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
                     if (fragCurrent?.hasBottomBar ?: false)
                         transaction = transaction.hide(_fragBotBarMenu);
                 }
-                transaction.commitNow();
+                transaction.commitNowAllowingStateLoss();
             } else {
 
                 if (!segment.hasBottomBar) {
                     supportFragmentManager.beginTransaction()
                         .hide(_fragBotBarMenu)
-                        .commitNow();
+                        .commitNowAllowingStateLoss();
                 }
             }
 
@@ -1585,12 +1609,22 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
             resultLauncherMap[code] = handler;
         }
         requestCode = code;
-        resultLauncher.launch(intent);
+        try {
+            resultLauncher.launch(intent);
+        }
+        catch (ex: ActivityNotFoundException) {
+            synchronized(resultLauncherMap) {
+                resultLauncherMap.remove(code);
+            }
+            Logger.e(TAG, "No activity found for intent ${intent.action}", ex);
+            UIDialogs.toast(this, "No app found on this device to handle this action");
+        }
     }
 
     companion object {
         private val TAG = "MainActivity"
         private const val FRAGMENTS_TAG = "android:support:fragments"
+        private const val SAVED_STATE_REGISTRY_TAG = "androidx.lifecycle.BundlableSavedStateRegistry.key"
 
         fun getTabIntent(context: Context, tab: String): Intent {
             val sourcesIntent = Intent(context, MainActivity::class.java);

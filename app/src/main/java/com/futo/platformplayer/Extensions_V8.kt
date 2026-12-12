@@ -7,6 +7,7 @@ import com.caoccao.javet.values.reference.V8ValueArray
 import com.caoccao.javet.values.reference.V8ValueError
 import com.caoccao.javet.values.reference.V8ValueObject
 import com.caoccao.javet.values.reference.V8ValuePromise
+import com.caoccao.javet.values.reference.V8ValueReference
 import com.futo.platformplayer.api.media.platforms.js.JSClient
 import com.futo.platformplayer.api.media.structures.IPager
 import com.futo.platformplayer.engine.IV8PluginConfig
@@ -204,6 +205,9 @@ fun V8ObjectToHashMap(obj: V8ValueObject?): HashMap<String, String> {
     return map;
 }
 
+private fun V8Value?.retainPromiseResult(): V8Value? =
+    if(this is V8ValueReference && !this.isClosed) this.toClone<V8Value>(true) else this;
+
 fun <T: V8Value> V8ValuePromise.toV8ValueBlocking(plugin: V8Plugin): T {
     val latch = CountDownLatch(1);
     var promiseResult: T? = null;
@@ -214,11 +218,8 @@ fun <T: V8Value> V8ValuePromise.toV8ValueBlocking(plugin: V8Plugin): T {
                 plugin.busy {
                     if(p0 is V8ValueError)
                         promiseException = ScriptExecutionException(plugin.config, p0.message);
-                    else {
-                        if(p0 is V8ValueObject)
-                            p0.setWeak();
-                        promiseResult = p0 as T;
-                    }
+                    else
+                        promiseResult = p0.retainPromiseResult() as T;
                 }
                 latch.countDown();
             }
@@ -285,7 +286,7 @@ fun <T: V8Value> V8ValuePromise.toV8ValueAsync(plugin: V8Plugin): V8Deferred<T> 
             override fun onFulfilled(p0: V8Value?) {
                 plugin.busy {
                     plugin.resolvePromise(promise);
-                    underlyingDef.complete(p0 as T);
+                    underlyingDef.complete(p0.retainPromiseResult() as T);
                 }
             }
             override fun onRejected(p0: V8Value?) {
@@ -315,6 +316,24 @@ fun <T: V8Value> V8ValuePromise.toV8ValueAsync(plugin: V8Plugin): V8Deferred<T> 
             }
         });
     }
+    val settled = plugin.busy {
+        if(promise.isPending)
+            return@busy false;
+        try {
+            if(promise.isFulfilled)
+                underlyingDef.complete(promise.getResult<V8Value>().retainPromiseResult() as T);
+            else {
+                val exceptionFound = promise.getResult<V8Value>().toException(plugin.config);
+                underlyingDef.completeExceptionally(CancellationException(exceptionFound.message, exceptionFound));
+            }
+        }
+        catch(ex: Throwable) {
+            underlyingDef.completeExceptionally(ex);
+        }
+        return@busy true;
+    }
+    if(settled)
+        return def;
     plugin.registerPromise(promise) {
         if(def.isActive)
             def.cancel("Cancelled by system");

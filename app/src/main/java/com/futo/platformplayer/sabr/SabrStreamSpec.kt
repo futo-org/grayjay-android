@@ -18,7 +18,8 @@ class SabrStreamSpec(
     val clientName: Int,
     val clientVersion: String,
     val osName: String,
-    val osVersion: String
+    val osVersion: String,
+    val reloadSource: (suspend (String) -> SabrStreamSpec?)? = null
 ) {
     fun buildClientInfo(): ClientInfo = ClientInfo.newBuilder()
         .setClientName(clientName)
@@ -36,6 +37,6 @@ class SabrStreamSpec(
         poToken,
         isLive,
         durationUs,
-        ownsHttpClient
+        ownsHttpClient, reloadSource
     )
 }

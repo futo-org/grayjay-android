@@ -151,12 +151,12 @@ class LibraryFilesFragment : MainFragment() {
             if(allSongs.any()) {
                 _bottomContentView.addView(ButtonsContainer(context,
                     listOf(
-                        ButtonsContainer.Button("Play All", R.drawable.background_button_primary) {
+                        ButtonsContainer.Button(context.getString(R.string.play_all), R.drawable.background_button_primary) {
                             StatePlayer.instance.setPlaylist(Playlist(stack.path.toUri().lastPathSegment ?: "", allSongs.map {
                                 SerializedPlatformVideo.fromVideo(LocalVideoDetails.fromContent(it.path))
                             }), focus = true, shuffle = false)
                         },
-                        ButtonsContainer.Button("Shuffle", R.drawable.background_button_accent) {
+                        ButtonsContainer.Button(context.getString(R.string.shuffle), R.drawable.background_button_accent) {
                             StatePlayer.instance.setPlaylist(Playlist(stack.path.toUri().lastPathSegment ?: "", allSongs.map {
                                 SerializedPlatformVideo.fromVideo(LocalVideoDetails.fromContent(it.path))
                             }), focus = true, shuffle = true)
@@ -185,10 +185,10 @@ class LibraryFilesFragment : MainFragment() {
         }
 
         override fun getEmptyPagerView(): View? {
-            return NoResultsView(context, "No Directories Added",
-                "To see files in Grayjay you have to add directories to view",
+            return NoResultsView(context, context.getString(R.string.no_directories_added),
+                context.getString(R.string.to_see_files_in_grayjay_you_have_to_add_directories_to_view),
                 R.drawable.ic_library, listOf(
-                    BigButton(context, "Add Directory", "Select a directory to add", R.drawable.ic_add, {
+                    BigButton(context, context.getString(R.string.add_directory), context.getString(R.string.select_a_directory_to_add), R.drawable.ic_add, {
                         StateLibrary.instance.addFileDirectory({
                             loadTop();
                         }, true);

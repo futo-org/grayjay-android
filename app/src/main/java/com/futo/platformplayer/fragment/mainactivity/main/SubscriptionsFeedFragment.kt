@@ -360,18 +360,27 @@ class SubscriptionsFeedFragment : MainFragment() {
 
         private fun loadCache() {
             fragment.lifecycleScope.launch(Dispatchers.IO) {
-                val cachePager: IPager<IPlatformContent>;
+                var cachePager: IPager<IPlatformContent>? = null;
                 Logger.i(TAG, "Subscriptions retrieving cache");
                 val time = measureTimeMillis {
-                    cachePager = StateCache.instance.getSubscriptionCachePager();
+                    try {
+                        cachePager = StateCache.instance.getSubscriptionCachePager();
+                    }
+                    catch (ex: CancellationException) {
+                        throw ex;
+                    }
+                    catch (ex: Throwable) {
+                        Logger.e(TAG, "Failed to retrieve subscription cache", ex);
+                    }
                 }
+                val pager = cachePager ?: return@launch;
                 Logger.i(TAG, "Subscriptions retrieved cache (${time}ms)");
 
                 withContext(Dispatchers.Main) {
-                    val results = cachePager.getResults();
+                    val results = pager.getResults();
                     Logger.i(TAG, "Subscriptions show cache (${results.size})");
                     setEmptyPager(results.isEmpty());
-                    setPager(cachePager);
+                    setPager(pager);
                 }
             }
         }
@@ -411,11 +420,11 @@ class SubscriptionsFeedFragment : MainFragment() {
             val dp10 = 10.dp(resources);
             val dp30 = 30.dp(resources);
             if(StateSubscriptions.instance.getSubscriptions().isEmpty())
-                return NoResultsView(context, "You have no subscriptions", "Subscribe to some creators or import them from elsewhere.", R.drawable.ic_explore, listOf(
-                    BigButton(context, "Search", "Search for creators in your enabled plugins", R.drawable.ic_creators) {
+                return NoResultsView(context, context.getString(R.string.you_have_no_subscriptions), context.getString(R.string.subscribe_to_some_creators_or_import_them_from_elsewhere), R.drawable.ic_explore, listOf(
+                    BigButton(context, context.getString(R.string.search), context.getString(R.string.search_for_creators_in_your_enabled_plugins), R.drawable.ic_creators) {
                         fragment.navigate<SuggestionsFragment>(SuggestionsFragmentData("", SearchType.CREATOR));
                     }.withMargin(dp10, dp30),
-                    BigButton(context, "Import", "Import your subscriptions from another format", R.drawable.ic_move_up) {
+                    BigButton(context, context.getString(R.string.str_import), context.getString(R.string.import_your_subscriptions_from_another_format), R.drawable.ic_move_up) {
                         val activity = StateApp.instance.context;
                         if(activity is MainActivity)
                             UIDialogs.showImportOptionsDialog(activity);

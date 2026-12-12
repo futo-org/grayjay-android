@@ -15,6 +15,7 @@ import androidx.core.database.getStringOrNull
 import androidx.core.net.toFile
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
+import com.futo.platformplayer.R
 import com.futo.platformplayer.activities.MainActivity
 import com.futo.platformplayer.api.media.PlatformID
 import com.futo.platformplayer.api.media.models.PlatformAuthorLink
@@ -76,8 +77,8 @@ class StateLibrary {
             return false;
         val mainActivity = StateApp.instance.contextOrNull as MainActivity? ?: return false;
 
-        StateApp.instance.requestDirectoryAccess(mainActivity, "Select Directory",
-                "Select a directory you would like to make accessible to Grayjay", null, {
+        StateApp.instance.requestDirectoryAccess(mainActivity, mainActivity.getString(R.string.select_directory),
+                mainActivity.getString(R.string.select_a_directory_you_would_like_to_make_accessible_to_grayjay), null, {
                     if(it != null) {
                         mainActivity.contentResolver.takePersistableUriPermission(it, Intent.FLAG_GRANT_WRITE_URI_PERMISSION.or(Intent.FLAG_GRANT_READ_URI_PERMISSION));
                         try {
