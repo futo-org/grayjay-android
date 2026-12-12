@@ -7,6 +7,7 @@
     <string name="add_to">Əlavə et:</string>
     <string name="lorem_ipsum" translatable="false">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</string>
     <string name="add_to_queue">Növbəyə əlavə et</string>
+    <string name="play_next">Növbətini oynat</string>
     <string name="add_to_history">Tarixçəyə əlavə et</string>
     <string name="general">Ümumi</string>
     <string name="channel">Kanal</string>
@@ -191,7 +192,7 @@
     <string name="send_your_identity_to_another_app">Kimliyinizi başqa tətbiqə göndərin</string>
     <string name="copy">Kopyala</string>
     <string name="copy_your_identity_to_clipboard">Kimliyinizi mübadilə buferinə kopyalayın</string>
-    <string name="polycentric">Polycentric</string>
+    <string name="polycentric">Harbor</string>
     <string name="harbor">Harbor</string>
     <string name="platform">Platforma</string>
     <string name="profile_name">Profil adı</string>
@@ -490,6 +491,9 @@
     <string name="watch_later_add_start">Yeni videoları Daha sonra izlə siyahısının əvvəlinə əlavə et</string>
     <string name="watch_later_add_start_description">Daha sonra izlə siyahısına videolar əlavə edərkən onları sonuna deyil, siyahının əvvəlinə əlavə edin</string>
     <string name="already_in_watch_later">Artıq daha sonra izlə siyahısındadır</string>
+    <string name="added_to_playlist">Pleylistə əlavə edildi [%1$s]</string>
+    <string name="video_already_in_playlist">Video artıq pleylistdədir [%1$s]</string>
+    <string name="playlist_no_longer_exists">Pleylist [%1$s] artıq mövcud deyil</string>
     <string name="enable_polycentric">Harbor-u aktivləşdir</string>
     <string name="can_be_disabled_when_you_are_experiencing_issues">Problemlərlə qarşılaşdıqda bağlana bilər</string>
     <string name="bypass_rotation_prevention_description">Video olmayan görünüşlərdə fırlanmaya icazə verir.\nXƏBƏRDARLIQ: Bunun üçün nəzərdə tutulmayıb</string>
@@ -537,6 +541,7 @@
     <string name="the_author">müəllif</string>
     <string name="reinstall_embedded_plugins">Yerləşdirilmiş plaginləri yenidən quraşdır</string>
     <string name="remove_cached_version">Keşlənmiş versiyanı sil</string>
+    <string name="remove_the_last_downloaded_version">Son yüklənilmiş versiyanı sil</string>
     <string name="clear_hidden">Gizliləri təmizlə</string>
     <string name="clear_hidden_description">Bütün gizli yaradıcıları və videoları silir, onları yenidən göstərir</string>
     <string name="reset_announcements">Elanları sıfırla</string>
@@ -564,7 +569,7 @@
     <string name="subscription_concurrency">Abunəlik eyniliyi</string>
     <string name="track_playtime_locally">Oynatma vaxtını yerli olaraq izlə</string>
     <string name="track_playtime_locally_description">Abunəliklərin sıralanması və yerli yaradıcı tövsiyələri üçün istifadə olunan abunəliklərin oynatma vaxtını yerli olaraq izləyin.</string>
-    <string name="show_watch_metrics">İzləmə metrikalarını göstər</string>
+    <string name="show_watch_metrics">İzləmə göstəricilərini göstər</string>
     <string name="show_watch_metrics_description">Yaradıcılar vərəqində hər bir yaradıcının izləmə vaxtını və baxışlarını göstərir</string>
     <string name="this_prevents_the_device_from_rotating_within_the_given_amount_of_degrees">Bu, cihazın verilən dərəcə miqdarında fırlanmasının qarşısını alır</string>
     <string name="use_the_live_chat_web_window_when_available_over_native_implementation">Mövcud olduqda yerli tətbiq əvəzinə canlı söhbət veb pəncərəsindən istifadə edin</string>
@@ -676,6 +681,8 @@
     <string name="failed_to_generate_qr_code">QR kod yaradılmadı</string>
     <string name="share_text">Mətni paylaş</string>
     <string name="copied_text">Kopyalanmış mətn</string>
+    <string name="copy_details">Təfərrüatları kopyala</string>
+    <string name="details_copied">Təfərrüatlar kopyalandı</string>
     <string name="must_be_at_least_3_characters_long">Ən azı 3 simvol uzunluğunda olmalıdır.</string>
     <string name="failed_to_create_profile">Profil yaradılmadı.</string>
     <string name="failed_to_delete_profile">Profil silinmədi.</string>
@@ -691,6 +698,8 @@
     <string name="are_you_sure_you_want_to_remove_this_profile">Bu profili silmək istədiyinizə əminsinizmi?</string>
     <string name="no_process_handle_set">Heç bir proses dəstəyi təyin edilməyib</string>
     <string name="name_must_be_at_least_3_characters_long">Ad ən azı 3 simvol uzunluğunda olmalıdır</string>
+    <string name="name_is_too_long">Ad çox uzundur</string>
+    <string name="name_is_invalid">Ad yanlışdır</string>
     <string name="process_handle_unset">Proses dəstəyi təyin edilməyib</string>
     <string name="failed_to_read_image">Şəkil oxunmadı</string>
     <string name="changes_have_been_saved">Dəyişikliklər saxlanıldı</string>
@@ -906,6 +915,11 @@
     <string name="polycentric_migration_complete_multiple">Polycentric profilləriniz Harbor-a köçürüldü. Profil şəkillərinizi yenidən yükləməli olacaqsınız.</string>
     <string name="polycentric_migration_failed">Polycentric profiliniz Harbor-a köçürülə bilmədi</string>
     <string name="polycentric_migration_not_found">Bu profil üçün heç bir Harbor hesabı tapılmadı.</string>
+    <string name="polycentric_migration_already_claimed">Polycentric profiliniz başqa cihazda köçürüldüyü üçün Harbor-a köçürülə bilmədi. Bunun əvəzinə bu cihazı həmin cihazdan cütləşdirin.</string>
+    <string name="polycentric_migration_create_new">Yeni yarat</string>
+    <string name="import_polycentric_profile">Polycentric profilini idxal et</string>
+    <string name="import_polycentric_profile_description">Polycentric-dən ixrac edilmiş profili Harbor-a köçür</string>
+    <string name="choose_an_import_option">İdxal seçimi seçin</string>
     <string name="harbor_moderation_settings">Moderasiya tənzimləmələri</string>
     <string name="harbor_moderation_settings_description">Polycentric şərhləri üçün moderasiya tənzimləmələrini təyin edin</string>
     <string name="harbor_servers">Serverlər</string>
@@ -1276,4 +1290,74 @@
     <string name="import_from_file">Fayldan idxal et</string>
     <string name="save_profile_to_file_for_sharing">Paylaşmaq üçün profili fayla saxla</string>
     <string name="profile_saved_successfully">Profil uğurla saxlanıldı</string>
+    <string name="no_enabled_sources">Aktiv mənbə yoxdur</string>
+    <string name="enable_or_install_some_sources">Bəzi mənbələri aktivləşdirin və ya quraşdırın</string>
+    <string name="this_grayjay_version_comes_without_any_sources">Bu Grayjay versiyası heç bir mənbə olmadan gəlir, mənbələri kənardan və ya aşağıdakı düymədən istifadə edərək quraşdırın.</string>
+    <string name="browse_online_sources">Onlayn mənbələrə bax</string>
+    <string name="view_official_sources_online">Rəsmi mənbələrə onlayn baxın</string>
+    <string name="go_to_the_sources_tab">Mənbələr vərəqinə keçin</string>
+    <string name="the_enabled_sources_do_not_have_any_results">Aktiv edilmiş mənbələrdə heç bir nəticə yoxdur.</string>
+    <string name="you_have_no_subscriptions">Abunəliyiniz yoxdur</string>
+    <string name="subscribe_to_some_creators_or_import_them_from_elsewhere">Bəzi yaradıcılara abunə olun və ya onları başqa yerdən idxal edin.</string>
+    <string name="search_for_creators_in_your_enabled_plugins">Aktiv edilmiş plaginlərinizdə yaradıcıları axtarın</string>
+    <string name="import_your_subscriptions_from_another_format">Abunəliklərinizi başqa formatdan idxal edin</string>
+    <string name="no_directories_added">Qovluq əlavə edilməyib</string>
+    <string name="to_see_files_in_grayjay_you_have_to_add_directories_to_view">Grayjay-də faylları görmək üçün baxılacaq qovluqları əlavə etməlisiniz</string>
+    <string name="add_directory">Qovluq əlavə et</string>
+    <string name="select_a_directory_to_add">Əlavə etmək üçün qovluq seçin</string>
+    <string name="no_directories">Qovluq yoxdur</string>
+    <string name="no_directories_have_been_added">Heç bir qovluq əlavə edilməyib.\n(+) işarəsindən istifadə edərək onları əlavə edin.</string>
+    <string name="you_dont_have_any_notifications">Bildirişiniz yoxdur</string>
+    <string name="directories">Qovluqlar</string>
+    <string name="artists">İfaçılar</string>
+    <string name="albums">Albomlar</string>
+    <string name="music_permissions">Musiqi icazələri</string>
+    <string name="music_permissions_description">Cihazınızdakı musiqiləri görmək üçün icazə tələb olunur, bundan imtina etmək yerli musiqiləri görmək seçimini gizlədəcək.</string>
+    <string name="video_permissions">Video icazələri</string>
+    <string name="video_permissions_description">Cihazınızdakı videoları görmək üçün icazə tələb olunur, bundan imtina etmək yerli videoları görmək seçimini gizlədəcək.</string>
+    <string name="no_artists">İfaçı yoxdur</string>
+    <string name="no_artists_were_found_on_your_device">Cihazınızda heç bir ifaçı tapılmadı</string>
+    <string name="no_albums">Albom yoxdur</string>
+    <string name="no_albums_were_found_on_your_device">Cihazınızda heç bir albom tapılmadı</string>
+    <string name="no_videos">Video yoxdur</string>
+    <string name="no_videos_were_found_on_your_device">Cihazınızda heç bir video tapılmadı</string>
+    <string name="no_music_permissions">Musiqi icazəsi yoxdur</string>
+    <string name="you_have_not_granted_music_access_permissions_to_grayjay">Grayjay-ə musiqiyə giriş icazəsi verməmisiniz</string>
+    <string name="no_video_permissions">Video icazəsi yoxdur</string>
+    <string name="you_have_not_granted_video_access_permissions_to_grayjay">Grayjay-ə videolara giriş icazəsi verməmisiniz</string>
+    <string name="no_mediastore_permissions">MediaStore icazəsi yoxdur</string>
+    <string name="library_is_in_alpha">Kitabxana alfa mərhələsindədir\nYerli medianın oynadılması ilə bağlı təkmilləşdirmələr gəlir.</string>
+    <string name="no_tracks_found">Trek tapılmadı</string>
+    <string name="added_to_watch_later_name">Sonra izlə siyahısına əlavə edildi\n[%1$s]</string>
+    <string name="select_at_least_1_bucket">Ən azı 1 bölmə seçin</string>
+    <string name="select_directory">Qovluq seçin</string>
+    <string name="select_a_directory_you_would_like_to_make_accessible_to_grayjay">Grayjay üçün əlçatan etmək istədiyiniz qovluğu seçin</string>
+    <string name="no_tracks">Trek yoxdur</string>
+    <string name="no_songs">Mahnı yoxdur</string>
+    <string name="no_video_permissions_message">Video icazəsi yoxdur</string>
+    <string name="home_needs_at_least_1_plugin_active">Əsas səhifə üçün ən azı 1 aktiv plagin lazımdır</string>
+    <string name="today">Bu gün</string>
+    <string name="unwatched">İzlənilməmiş</string>
+    <string name="visible_home_filters">Görünən Əsas səhifə filtrləri</string>
+    <string name="visible_home_filters_description">Hansı keçidləri ardıcıllıqla görmək istədiyinizi seçin. Həmçinin Grayjay Tənzimləmələrində filtrləri gizlətməyi seçə bilərsiniz</string>
+    <plurals name="library_track_count">
+        <item quantity="one">%d trek</item>
+        <item quantity="other">%d trek</item>
+    </plurals>
+    <plurals name="library_album_count">
+        <item quantity="one">%d albom</item>
+        <item quantity="other">%d albom</item>
+    </plurals>
+    <plurals name="library_artist_count">
+        <item quantity="one">%d ifaçı</item>
+        <item quantity="other">%d ifaçı</item>
+    </plurals>
+    <plurals name="library_song_count">
+        <item quantity="one">%d mahnı</item>
+        <item quantity="other">%d mahnı</item>
+    </plurals>
+    <plurals name="active_download_video_count">
+        <item quantity="one">(%d video)</item>
+        <item quantity="other">(%d video)</item>
+    </plurals>
 </resources>
