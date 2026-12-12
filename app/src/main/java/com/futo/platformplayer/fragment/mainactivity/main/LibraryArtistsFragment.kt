@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.futo.platformplayer.getCountString
 import com.futo.platformplayer.R
 import com.futo.platformplayer.UISlideOverlays
 import com.futo.platformplayer.api.media.models.PlatformAuthorLink
@@ -110,7 +111,7 @@ class LibraryArtistsFragment : MainFragment() {
                 val intialArtists = StateLibrary.instance.getArtists(ArtistOrdering.Alphabethic);
                 Logger.i(TAG, "Initial album count: " + intialArtists.size);
 
-                libraryTypeHeader.setMetadata("${intialArtists.size} artists");
+                libraryTypeHeader.setMetadata(resources.getCountString(R.plurals.library_artist_count, R.string.no_artists, intialArtists.size));
                 setPager(AdhocPager<Artist>({ listOf(); }, intialArtists));
             }
             finally {
@@ -188,8 +189,8 @@ class LibraryArtistsFragment : MainFragment() {
             _textName.text = artist.name;
 
             val metaComps = listOf(
-                artist.countTracks?.let { "${it} tracks" },
-                artist.countAlbums?.let { "${it} albums" }
+                artist.countTracks.takeIf { it >= 0 }?.let { _view.resources.getCountString(R.plurals.library_track_count, R.string.no_tracks, it) },
+                artist.countAlbums.takeIf { it >= 0 }?.let { _view.resources.getCountString(R.plurals.library_album_count, R.string.no_albums, it) }
             ).filterNotNull();
 
             _textMetadata.text = metaComps.joinToString(", ");
