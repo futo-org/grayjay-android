@@ -16,10 +16,12 @@ import androidx.core.view.setPadding
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy
 import com.futo.platformplayer.R
+import com.futo.platformplayer.Settings
 import com.futo.platformplayer.UIDialogs
 import com.futo.platformplayer.UISlideOverlays
 import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.assume
+import com.futo.platformplayer.downloads.PlaylistDownloadState
 import com.futo.platformplayer.downloads.VideoDownload
 import com.futo.platformplayer.images.GlideHelper
 import com.futo.platformplayer.images.GlideHelper.Companion.crossfade
@@ -54,6 +56,10 @@ abstract class VideoListEditorView : LinearLayout {
     private var _search: SearchView;
 
     private var _onShare: (()->Unit)? = null;
+
+    private var _metadataText: String = "";
+    /** Per-video download count, for example "3/5 downloaded". */
+    private var _downloadSummary: String? = null;
 
     private var _loadedVideos: List<IPlatformVideo>? = null;
     private var _loadedVideosCanEdit: Boolean = false;
@@ -154,13 +160,17 @@ abstract class VideoListEditorView : LinearLayout {
     }
 
     protected fun updateDownloadState(groupType: String, playlistId: String, onDownload: ()->Unit) {
-        //val playlist = _playlist ?: return;
-        val isDownloading = StateDownloads.instance.getDownloading().any { it.groupType == groupType && it.groupID == playlistId };
-        val isDownloaded = StateDownloads.instance.isPlaylistCached(playlistId);
-
+        val state = StateDownloads.instance.getPlaylistDownloadState(groupType, playlistId);
         val dp10 = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 10f, resources.displayMetrics);
 
-        _downloadCompleteBadge.isVisible = isDownloaded && !isDownloading;
+        _downloadSummary = state.summary;
+        renderMetadata();
+
+        val isPlaylistCached = StateDownloads.instance.isPlaylistCached(playlistId);
+        val canSync = groupType == VideoDownload.GROUP_PLAYLIST && isPlaylistCached;
+
+        _buttonDownload.setBackgroundResource(if (state.kind == PlaylistDownloadState.Kind.PARTIAL) R.drawable.background_button_round_partial else R.drawable.background_button_round);
+        _downloadCompleteBadge.isVisible = state.kind == PlaylistDownloadState.Kind.COMPLETE;
 
         val isSynced = StateDownloads.instance.getExportPlaylist(playlistId) != null;
         val exportState = StateDownloads.instance.getPlaylistExportState(playlistId);
@@ -176,42 +186,80 @@ abstract class VideoListEditorView : LinearLayout {
         });
         _buttonSync.setPadding(dp10.toInt());
 
-        if(isDownloading) {
-            _buttonDownload.contentDescription = context.getString(R.string.playlist_download_cancel);
-            setButtonExportVisible(false);
-            setButtonSyncVisible(groupType == VideoDownload.GROUP_PLAYLIST && isDownloaded);
-            _buttonDownload.setImageResource(R.drawable.ic_loader_animated);
-            _buttonDownload.drawable.assume<Animatable, Unit> { it.start() };
-            _buttonDownload.setOnClickListener { hideSearchKeyboard();
-                UIDialogs.showConfirmationDialog(context, context.getString(R.string.are_you_sure_you_want_to_delete_the_downloaded_videos), {
-                    StateDownloads.instance.deleteCachedPlaylist(playlistId);
-                    updateDownloadState(groupType, playlistId, onDownload);
-                });
+        when (state.kind) {
+            PlaylistDownloadState.Kind.DOWNLOADING -> {
+                _buttonDownload.contentDescription = context.getString(R.string.playlist_download_cancel);
+                setButtonExportVisible(false);
+                setButtonSyncVisible(canSync);
+                _buttonDownload.setImageResource(R.drawable.ic_loader_animated);
+                _buttonDownload.drawable.assume<Animatable, Unit> { it.start() };
+                _buttonDownload.setOnClickListener { hideSearchKeyboard();
+                    //Same choices as a partial playlist: "Download missing" also starts queued videos that stopped on an error.
+                    if (StateDownloads.instance.getPlaylistDownload(playlistId) != null)
+                        showDownloadMissingDialog(groupType, playlistId, onDownload);
+                    else
+                        UIDialogs.showConfirmationDialog(context, context.getString(R.string.are_you_sure_you_want_to_delete_the_downloaded_videos), {
+                            StateDownloads.instance.deleteCachedPlaylist(playlistId);
+                            updateDownloadState(groupType, playlistId, onDownload);
+                        });
+                }
             }
-        }
-        else if(isDownloaded) {
-            setButtonExportVisible(true)
-            setButtonSyncVisible(groupType == VideoDownload.GROUP_PLAYLIST);
-            _buttonDownload.setImageResource(R.drawable.ic_download);
-            _buttonDownload.contentDescription = context.getString(R.string.playlist_download_remove);
-            _buttonDownload.setOnClickListener { hideSearchKeyboard();
-                UIDialogs.showConfirmationDialog(context, context.getString(R.string.are_you_sure_you_want_to_delete_the_downloaded_videos), {
-                    StateDownloads.instance.deleteCachedPlaylist(playlistId);
-                    updateDownloadState(groupType, playlistId, onDownload);
-                });
+            PlaylistDownloadState.Kind.COMPLETE -> {
+                setButtonExportVisible(true)
+                setButtonSyncVisible(canSync);
+                _buttonDownload.setImageResource(R.drawable.ic_download);
+                _buttonDownload.contentDescription = context.getString(R.string.playlist_download_remove);
+                _buttonDownload.setOnClickListener { hideSearchKeyboard();
+                    UIDialogs.showConfirmationDialog(context, context.getString(R.string.are_you_sure_you_want_to_delete_the_downloaded_videos), {
+                        StateDownloads.instance.deleteCachedPlaylist(playlistId);
+                        updateDownloadState(groupType, playlistId, onDownload);
+                    });
+                }
             }
-        }
-        else {
-            setButtonExportVisible(false);
-            setButtonSyncVisible(false);
-            _buttonDownload.setImageResource(R.drawable.ic_download);
-            _buttonDownload.contentDescription = context.getString(R.string.cd_button_download);
-            _buttonDownload.setOnClickListener { hideSearchKeyboard();
-                onDownload();
-                //UISlideOverlays.showDownloadPlaylistOverlay(playlist, overlayContainer);
+            PlaylistDownloadState.Kind.PARTIAL -> {
+                setButtonExportVisible(state.downloadedCount > 0);
+                setButtonSyncVisible(canSync);
+                _buttonDownload.setImageResource(R.drawable.ic_download);
+                _buttonDownload.contentDescription = context.getString(R.string.download_missing);
+                _buttonDownload.setOnClickListener { hideSearchKeyboard();
+                    if (StateDownloads.instance.getPlaylistDownload(playlistId) == null)
+                        onDownload(); //Videos downloaded one by one: ask the quality once, then only the missing videos download.
+                    else
+                        showDownloadMissingDialog(groupType, playlistId, onDownload);
+                }
+            }
+            PlaylistDownloadState.Kind.NONE -> {
+                setButtonExportVisible(false);
+                setButtonSyncVisible(false);
+                _buttonDownload.setImageResource(R.drawable.ic_download);
+                _buttonDownload.contentDescription = context.getString(R.string.cd_button_download);
+                _buttonDownload.setOnClickListener { hideSearchKeyboard();
+                    onDownload();
+                }
             }
         }
         _buttonDownload.setPadding(dp10.toInt());
+    }
+
+    private fun showDownloadMissingDialog(groupType: String, playlistId: String, onDownload: ()->Unit) {
+        val state = StateDownloads.instance.getPlaylistDownloadState(groupType, playlistId);
+        val missing = state.missing.size;
+        UIDialogs.showDialog(context, R.drawable.ic_download,
+            context.getString(R.string.playlist_downloaded_count, state.downloadedCount, state.total),
+            context.resources.getQuantityString(R.plurals.playlist_missing_videos, missing, missing), null, 0,
+            UIDialogs.Action(context.getString(R.string.delete_downloads), {
+                UIDialogs.showConfirmationDialog(context, context.getString(R.string.are_you_sure_you_want_to_delete_the_downloaded_videos), {
+                    StateDownloads.instance.deleteCachedPlaylist(playlistId);
+                    updateDownloadState(groupType, playlistId, onDownload);
+                });
+            }, UIDialogs.ActionStyle.DANGEROUS),
+            UIDialogs.Action(context.getString(R.string.cancel), {}, UIDialogs.ActionStyle.NONE),
+            UIDialogs.Action(context.getString(R.string.download_missing), {
+                StateDownloads.instance.downloadMissing(groupType, playlistId);
+                if (!Settings.instance.downloads.shouldDownload())
+                    UIDialogs.toast(context.getString(R.string.download_missing_registered));
+            }, UIDialogs.ActionStyle.PRIMARY)
+        );
     }
 
     protected fun setName(name: String?) {
@@ -225,7 +273,13 @@ abstract class VideoListEditorView : LinearLayout {
         if(duration > 0)
             parts.add("${duration.toHumanDuration(false)} ");
 
-        _textMetadata.text = parts.joinToString(" • ");
+        _metadataText = parts.joinToString(" • ");
+        _downloadSummary = null; //updateDownloadState sets it again for a playlist that can download.
+        renderMetadata();
+    }
+
+    private fun renderMetadata() {
+        _textMetadata.text = listOfNotNull(_metadataText.takeIf { it.isNotBlank() }?.trim(), _downloadSummary).joinToString(" • ");
     }
 
     protected fun setVideos(videos: List<IPlatformVideo>?, canEdit: Boolean, thumbnail: String? = null) {

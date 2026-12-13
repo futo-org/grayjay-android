@@ -134,7 +134,8 @@ class VideoListEditorViewHolder : ViewHolder {
 
         _textMetadata.text = metadata;
 
-        _layoutDownloaded.visibility = if (StateDownloads.instance.isDownloaded(v.id)) View.VISIBLE else View.GONE;
+        //The icon shows only when the files are on disk, not when only a download record is left.
+        _layoutDownloaded.visibility = if (StateDownloads.instance.isVideoOnDisk(v.id)) View.VISIBLE else View.GONE;
         video = v;
     }
 }
