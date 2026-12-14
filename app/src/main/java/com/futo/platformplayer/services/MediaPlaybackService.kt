@@ -186,12 +186,12 @@ class MediaPlaybackService : MediaBrowserServiceCompat() {
             }
 
             override fun onPlayFromMediaId(mediaId: String?, extras: Bundle?) {
-                Logger.i(TAG, "Media session callback onPlayFromMediaId(mediaId = $mediaId)");
+                Logger.i(TAG, "Media session callback onPlayFromMediaId()");
                 _androidAuto.playFromMediaId(mediaId);
             }
 
             override fun onPlayFromSearch(query: String?, extras: Bundle?) {
-                Logger.i(TAG, "Media session callback onPlayFromSearch(query = $query)");
+                Logger.i(TAG, "Media session callback onPlayFromSearch()");
                 _androidAuto.playFromSearch(query);
             }
         });
@@ -220,6 +220,7 @@ class MediaPlaybackService : MediaBrowserServiceCompat() {
         Logger.v(TAG, "onDestroy");
         _instance = null;
         _browserInstance = null
+        _androidAuto.onDestroy()
         MediaControlReceiver.onPauseReceived.emit();
         _mediaSession?.release()
         _mediaSession = null

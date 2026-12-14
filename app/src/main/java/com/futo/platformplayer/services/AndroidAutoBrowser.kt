@@ -9,8 +9,11 @@ import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import androidx.media.MediaBrowserServiceCompat
 import androidx.media.utils.MediaConstants
+import com.futo.platformplayer.BuildConfig
 import com.futo.platformplayer.R
+import com.futo.platformplayer.api.media.models.contents.IPlatformContent
 import com.futo.platformplayer.api.media.models.video.IPlatformVideo
+import com.futo.platformplayer.api.media.structures.IPager
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.receivers.MediaControlReceiver
 import com.futo.platformplayer.states.StateApp
@@ -21,21 +24,27 @@ import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.states.StatePlaylists
 import com.futo.platformplayer.stores.FragmentedStorage
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Android Auto support for MediaPlaybackService: the browse tree, search, and starting playback from the car.
  * Playback goes through the app's normal queue and player, so it needs MainActivity to be running.
- * To turn Android Auto off, set ENABLED to false.
+ * Off in the Play Store build. To turn it off everywhere, set ENABLED to false.
  */
 class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val _session: MediaSessionCompat) {
     private var _pendingResume: Pair<String, Long>? = null
     //True while the previous video still plays, when "playing" doesn't mean yet that the new one has started
     private var _previousPlaying = false
     private var _connected = false
+    //Counts the selections from the car, so one that loads slowly can't replace a later one
+    private var _request = 0
     //Query, results and time of the last search
     private var _lastSearch: Triple<String, List<IPlatformVideo>, Long>? = null
 
@@ -96,11 +105,12 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
 
     fun playFromMediaId(mediaId: String?) = safely {
         if (!ENABLED || mediaId == null || !isAppReady()) return@safely
+        val request = ++_request
         val parentId = mediaId.substringBefore(MEDIA_ID_SEPARATOR)
         val url = mediaId.substringAfter(MEDIA_ID_SEPARATOR)
         //Search and subscription results change between loads, so these play from the URL instead of a list position
         if (parentId == SEARCH_ID || parentId == SUBSCRIPTIONS_ID) {
-            playUrl(url)
+            playUrl(url, request)
             return@safely
         }
         val videos = getVideos(parentId) ?: return@safely
@@ -111,13 +121,14 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
 
     fun playFromSearch(query: String?) = safely {
         if (!ENABLED) return@safely
+        val request = ++_request
         if (query.isNullOrBlank()) {
             MediaControlReceiver.onPlayReceived.emit();
             return@safely
         }
         if (!isAppReady()) return@safely
         search(query) { videos ->
-            if (videos.isNotEmpty())
+            if (request == _request && videos.isNotEmpty())
                 play(SEARCH_ID, videos, 0)
         }
     }
@@ -168,6 +179,11 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
             Logger.e(TAG, "Android Auto failed", e)
             return false
         }
+    }
+
+    //A selection still loading when the service ends doesn't start playing afterwards
+    fun onDestroy() {
+        _request++
     }
 
     //Called once MainActivity is up, so Android Auto reloads lists it got while the app wasn't running
@@ -221,13 +237,9 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
 
     private fun play(parentId: String, videos: List<IPlatformVideo>, index: Int) {
         val video = videos[index]
+        val playing = _service.currentVideoUrl == video.url
         _pendingResume = null
-        if (_service.currentVideoUrl == video.url) {
-            //The player ignores loading the video it already has, so just resume it and put its title back
-            _service.updateMediaSession(null)
-            MediaControlReceiver.onPlayReceived.emit();
-        }
-        else {
+        if (!playing) {
             //Continue where it was left off, unless it was (nearly) finished; the seek happens once the player starts playing.
             //In the app this is the "Resume at" button, which would need a tap on the phone.
             val position = StateHistory.instance.getHistoryPosition(video.url)
@@ -236,34 +248,44 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
                 //The player announces a video whose details are loaded already before it stops the previous one
                 _previousPlaying = _session.controller?.playbackState?.state == PlaybackStateCompat.STATE_PLAYING
             }
+        }
 
-            val playlist = if (parentId.startsWith(PLAYLIST_PREFIX)) StatePlaylists.instance.getPlaylist(parentId.removePrefix(PLAYLIST_PREFIX)) else null
-            if (playlist != null)
-                StatePlayer.instance.setPlaylist(playlist, index)
-            else
-                StatePlayer.instance.setQueueWithPosition(videos, if (parentId == WATCH_LATER_ID) StatePlayer.TYPE_WATCHLATER else StatePlayer.TYPE_QUEUE, index)
-            //After the queue change, because during it the player reports the previous video once more.
-            //Skipped when the player has the new video already (downloads load at once).
-            if (_service.currentVideoUrl != video.url) {
-                _service.forgetCurrentVideo()
-                setLoading(video)
-            }
+        //Also when the video already plays, so next and previous move through the list it was picked from.
+        //MainActivity doesn't load it again then.
+        val playlist = if (parentId.startsWith(PLAYLIST_PREFIX)) StatePlaylists.instance.getPlaylist(parentId.removePrefix(PLAYLIST_PREFIX)) else null
+        if (playlist != null)
+            StatePlayer.instance.setPlaylist(playlist, index)
+        else
+            StatePlayer.instance.setQueueWithPosition(videos, if (parentId == WATCH_LATER_ID) StatePlayer.TYPE_WATCHLATER else StatePlayer.TYPE_QUEUE, index)
+
+        if (playing) {
+            //The player ignores loading the video it already has, so just resume it and put its title back
+            _service.updateMediaSession(null)
+            MediaControlReceiver.onPlayReceived.emit();
+        }
+        //After the queue change, because during it the player reports the previous video once more.
+        //Skipped when the player has the new video already (downloads load at once).
+        else if (_service.currentVideoUrl != video.url) {
+            _service.forgetCurrentVideo()
+            setLoading(video)
         }
         //Same as the player's Background button: audio only, and keeps playing while the app is in the background
         MediaControlReceiver.onBackgroundReceived.emit();
     }
 
-    private fun playUrl(url: String) {
+    private fun playUrl(url: String, request: Int) {
         setLoading(null)
         StateApp.instance.scope.launch(Dispatchers.IO) {
             val video = try {
                 StatePlatform.instance.getContentDetails(url).await() as? IPlatformVideo
             } catch (e: Throwable) {
-                Logger.e(TAG, "Failed to load $url", e)
+                Logger.e(TAG, "Failed to load a video from the car", e)
                 null
             }
             withContext(Dispatchers.Main) {
                 safely {
+                    if (request != _request)
+                        return@safely
                     if (video != null)
                         play(SEARCH_ID, listOf(video), 0)
                     else
@@ -281,15 +303,27 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
             return
         }
         StateApp.instance.scope.launch(Dispatchers.IO) {
+            //Waits for every plugin, but at most SEARCH_TIMEOUT_MS: Android Auto gives up after about 10 seconds.
+            //Plugins still searching then are left out, and a search that hangs in a plugin isn't waited for.
+            val plugins = CoroutineScope(Dispatchers.IO)
+            var complete = false
             val videos = try {
-                //coroutineScope returns once every plugin's search has finished, so the list has all plugins' results
-                coroutineScope { StatePlatform.instance.searchRefresh(this, query) }.getResults().filterIsInstance<IPlatformVideo>()
+                var pager: IPager<IPlatformContent>? = null
+                complete = withTimeoutOrNull(SEARCH_TIMEOUT_MS) {
+                    pager = StatePlatform.instance.searchRefresh(plugins, query)
+                    plugins.coroutineContext.job.children.toList().joinAll()
+                } != null
+                pager?.getResults()?.filterIsInstance<IPlatformVideo>() ?: listOf()
             } catch (e: Throwable) {
-                Logger.e(TAG, "Search failed", e)
+                Logger.e(TAG, "Search from the car failed", e)
                 listOf()
+            } finally {
+                plugins.cancel()
             }
+            Logger.i(TAG, "Search from the car: ${videos.size} videos, complete: $complete")
             withContext(Dispatchers.Main) {
-                if (videos.isNotEmpty())
+                //Only complete results, so a search that hit the time limit is done again next time
+                if (complete && videos.isNotEmpty())
                     _lastSearch = Triple(query, videos, SystemClock.elapsedRealtime())
                 safely { onResult(videos) }
             }
@@ -322,8 +356,9 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
 
     companion object {
         private const val TAG = "AndroidAutoBrowser"
-        //Set to false to switch Android Auto off: it can then no longer browse or start anything
-        const val ENABLED = true
+        //Off in the Play Store build, where Android Auto support would need Google's review.
+        //Set to false to switch Android Auto off everywhere: it can then no longer browse or start anything.
+        val ENABLED = !BuildConfig.IS_PLAYSTORE_BUILD
         //The session actions only Android Auto uses
         val ACTIONS = if (ENABLED) PlaybackStateCompat.ACTION_PLAY_FROM_MEDIA_ID or PlaybackStateCompat.ACTION_PLAY_FROM_SEARCH else 0L
         private const val ANDROID_AUTO_PACKAGE = "com.google.android.projection.gearhead"
@@ -337,6 +372,7 @@ class AndroidAutoBrowser(private val _service: MediaPlaybackService, private val
         private const val SEARCH_ID = "search"
         private const val MAX_ITEMS = 500
         private const val SEARCH_REUSE_MS = 10 * 60 * 1000L
+        private const val SEARCH_TIMEOUT_MS = 8000L
         private const val RESTART_MS = 5000L
     }
 }
