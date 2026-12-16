@@ -110,19 +110,27 @@ class CastingDevice(val device: RsCastingDevice) {
         var onSpeedChanged = Event1<Double>()
         var onMediaItemEnd = Event0()
 
-        override fun connectionStateChanged(state: DeviceConnectionState) {
+        private inline fun guarded(callbackName: String, block: () -> Unit) {
+            try {
+                block()
+            } catch (e: Throwable) {
+                Logger.e(TAG, "Unhandled exception in $callbackName", e)
+            }
+        }
+
+        override fun connectionStateChanged(state: DeviceConnectionState) = guarded("connectionStateChanged") {
             onConnectionStateChanged.emit(state)
         }
 
-        override fun volumeChanged(volume: Double) {
+        override fun volumeChanged(volume: Double) = guarded("volumeChanged") {
             onVolumeChanged.emit(volume)
         }
 
-        override fun timeChanged(time: Double) {
+        override fun timeChanged(time: Double) = guarded("timeChanged") {
             onTimeChanged.emit(time)
         }
 
-        override fun playbackStateChanged(state: PlaybackState) {
+        override fun playbackStateChanged(state: PlaybackState) = guarded("playbackStateChanged") {
             if (state == PlaybackState.ENDED) {
                 onMediaItemEnd.emit()
             } else {
@@ -130,11 +138,11 @@ class CastingDevice(val device: RsCastingDevice) {
             }
         }
 
-        override fun durationChanged(duration: Double) {
+        override fun durationChanged(duration: Double) = guarded("durationChanged") {
             onDurationChanged.emit(duration)
         }
 
-        override fun speedChanged(speed: Double) {
+        override fun speedChanged(speed: Double) = guarded("speedChanged") {
             onSpeedChanged.emit(speed)
         }
 
@@ -194,7 +202,13 @@ class CastingDevice(val device: RsCastingDevice) {
     fun resumePlayback() = device.resumePlayback()
     fun pausePlayback() = device.pausePlayback()
     fun stopPlayback() = device.stopPlayback()
-    fun seekTo(timeSeconds: Double) = device.seek(timeSeconds)
+    fun seekTo(timeSeconds: Double) {
+        if (!timeSeconds.isFinite()) {
+            Logger.w(TAG, "Ignoring seek to invalid position $timeSeconds")
+            return
+        }
+        device.seek(timeSeconds.coerceAtLeast(0.0))
+    }
     fun changeVolume(newVolume: Double) {
         device.changeVolume(newVolume)
         volume = newVolume
