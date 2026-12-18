@@ -281,6 +281,7 @@ class VideoDetailView : ConstraintLayout {
     private val _overlayContainer: FrameLayout;
     private val _overlay_quality_container: FrameLayout;
     private var _overlay_quality_selector: SlideUpMenuOverlay? = null;
+    private var _sleepTimerTitle: SlideUpMenuTitle? = null;
 
     //Bottom Containers
     private val _container_content: FrameLayout;
@@ -655,6 +656,11 @@ class VideoDetailView : ConstraintLayout {
                 searchVideo?.let { StatePlaylists.instance.removeFromWatchLater(it) };
             }
 
+            if (StatePlayer.instance.consumeSleepTimerEndOfVideo()) {
+                Logger.i(TAG, "Not continuing to next video because the sleep timer was set to end of video");
+                return@subscribe
+            }
+
             nextVideo();
         };
         _player.onDatasourceError.subscribe(::onDataSourceError);
@@ -732,6 +738,10 @@ class VideoDetailView : ConstraintLayout {
             StateCasting.instance.onActiveDeviceMediaItemEnd.subscribe(this) {
                 val activeDevice = StateCasting.instance.activeDevice;
                 if (activeDevice != null) {
+                    if (StatePlayer.instance.consumeSleepTimerEndOfVideo()) {
+                        Logger.i(TAG, "Not continuing to next cast video because the sleep timer was set to end of video");
+                        return@subscribe
+                    }
                     Log.i(TAG, "Next video (loop?)")
                     nextVideo();
                 }
@@ -771,6 +781,17 @@ class VideoDetailView : ConstraintLayout {
         };
         StatePlayer.instance.onVideoChanging.subscribe(this) {
             setVideoOverview(it);
+        };
+        StatePlayer.instance.onSleepTimerExpired.subscribe(this) {
+            if (_destroyed)
+                return@subscribe;
+            Logger.i(TAG, "Sleep timer expired, pausing playback");
+            handlePause();
+            UIDialogs.appToast(context.getString(R.string.sleep_timer_playback_paused));
+        };
+        StatePlayer.instance.onSleepTimerChanged.subscribe(this) {
+            if (!_destroyed)
+                updateSleepTimerMenu();
         };
 
         var hadDevice = false;
@@ -1250,6 +1271,8 @@ class VideoDetailView : ConstraintLayout {
         StateApp.instance.preventPictureInPicture.remove(this);
         StatePlayer.instance.onQueueChanged.remove(this);
         StatePlayer.instance.onVideoChanging.remove(this);
+        StatePlayer.instance.onSleepTimerExpired.remove(this);
+        StatePlayer.instance.onSleepTimerChanged.remove(this);
         StateSync.instance.deviceUpdatedOrAdded.remove(this);
         StateSync.instance.deviceRemoved.remove(this);
         MediaControlReceiver.onLowerVolumeReceived.remove(this);
@@ -2394,6 +2417,7 @@ class VideoDetailView : ConstraintLayout {
             (it as SlideUpMenuButtonList).setSelected(currentPlaybackRate.toString())
         };
 
+        updateSleepTimerMenu();
         _overlay_quality_selector?.show();
         _slideUpOverlay = _overlay_quality_selector;
     }
@@ -2611,6 +2635,21 @@ class VideoDetailView : ConstraintLayout {
                     }
                 };
             } else null,
+            SlideUpMenuTitle(this.context).apply {
+                _sleepTimerTitle = this;
+                setTitle(getSleepTimerTitle());
+            },
+            SlideUpMenuButtonList(this.context, null, SLEEP_TIMER_MENU_ID).apply {
+                setButtons(getSleepTimerLabels(), getSelectedSleepTimerLabel());
+                onClick.subscribe { label ->
+                    val minutes = SLEEP_TIMER_MINUTES.firstOrNull { sleepTimerMinutesLabel(it) == label };
+                    when {
+                        minutes != null -> StatePlayer.instance.setSleepTimer(minutes);
+                        label == context.getString(R.string.sleep_timer_end_of_video_short) -> StatePlayer.instance.setSleepTimerEndOfVideo();
+                        else -> StatePlayer.instance.cancelSleepTimer();
+                    }
+                };
+            },
 
             if(localVideoSources?.isNotEmpty() == true)
                 SlideUpMenuGroup(this.context, context.getString(R.string.offline_video), "video",
@@ -2734,6 +2773,47 @@ class VideoDetailView : ConstraintLayout {
                                 call = { handleSelectSubtitleTrack(it) })
                         }.toList().toTypedArray())
             else null);
+    }
+
+    //Sleep Timer
+    private fun sleepTimerMinutesLabel(minutes: Int): String {
+        return context.getString(R.string.sleep_timer_minutes_short, minutes);
+    }
+
+    private fun getSleepTimerLabels(): List<String> {
+        return listOf(context.getString(R.string.sleep_timer_off)) +
+            SLEEP_TIMER_MINUTES.map { sleepTimerMinutesLabel(it) } +
+            context.getString(R.string.sleep_timer_end_of_video_short);
+    }
+
+    private fun getSelectedSleepTimerLabel(): String {
+        val state = StatePlayer.instance;
+        val minutes = state.sleepTimerMinutes;
+        return when {
+            state.sleepTimerEndOfVideo -> context.getString(R.string.sleep_timer_end_of_video_short);
+            minutes != null -> sleepTimerMinutesLabel(minutes);
+            else -> context.getString(R.string.sleep_timer_off);
+        };
+    }
+
+    private fun getSleepTimerTitle(): String {
+        val state = StatePlayer.instance;
+        val title = context.getString(R.string.sleep_timer);
+        val remainingMs = state.getSleepTimerRemainingMs();
+        return when {
+            state.sleepTimerEndOfVideo -> "$title (${context.getString(R.string.sleep_timer_end_of_video)})";
+            remainingMs != null -> {
+                val remainingMinutes = Math.ceil(remainingMs / 60_000.0).toInt().coerceAtLeast(1);
+                "$title (${context.getString(R.string.sleep_timer_minutes_remaining, remainingMinutes)})";
+            }
+            else -> title;
+        };
+    }
+
+    private fun updateSleepTimerMenu() {
+        _sleepTimerTitle?.setTitle(getSleepTimerTitle());
+        (_overlay_quality_selector?.groupItems?.firstOrNull { it is SlideUpMenuButtonList && it.id == SLEEP_TIMER_MENU_ID } as SlideUpMenuButtonList?)
+            ?.setSelected(getSelectedSleepTimerLabel());
     }
 
     private fun updateQueueState() {
@@ -3691,6 +3771,8 @@ class VideoDetailView : ConstraintLayout {
 
     companion object {
         private const val CAST_MAX_RELOADS = 3;
+        private const val SLEEP_TIMER_MENU_ID = "sleep_timer";
+        private val SLEEP_TIMER_MINUTES = listOf(15, 30, 45, 60, 90);
         const val TAG_ADD = "add";
         const val TAG_BACKGROUND = "background";
         const val TAG_DOWNLOAD = "download";

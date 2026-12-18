@@ -486,6 +486,13 @@
     <string name="media_error">Error de medios</string>
     <string name="the_media_source_encountered_an_unauthorized_error_this_might_be_solved_by_a_plugin_reload_would_you_like_to_reload_experimental">La fuente de medios encontró un error no autorizado.\nEsto podría resolverse con una recarga del complemento.\n¿Le gustaría recargar?\n(Experimental)</string>
     <string name="playback_rate">Velocidad de reproducción</string>
+    <string name="sleep_timer">Temporizador de apagado</string>
+    <string name="sleep_timer_off">No</string>
+    <string name="sleep_timer_minutes_short">%1$dm</string>
+    <string name="sleep_timer_end_of_video_short">Fin</string>
+    <string name="sleep_timer_end_of_video">al final del vídeo</string>
+    <string name="sleep_timer_minutes_remaining">quedan %1$d min</string>
+    <string name="sleep_timer_playback_paused">Temporizador finalizado, reproducción pausada</string>
     <string name="quality">Calidad</string>
     <string name="offline_video">Video sin conexión</string>
     <string name="offline_audio">Audio sin conexión</string>

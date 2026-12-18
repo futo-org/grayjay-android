@@ -806,6 +806,13 @@
     <string name="media_error">Media Error</string>
     <string name="the_media_source_encountered_an_unauthorized_error_this_might_be_solved_by_a_plugin_reload_would_you_like_to_reload_experimental">The media source encountered an unauthorized error.\nThis might be solved by a plugin reload.\nWould you like to reload?\n(Experimental)</string>
     <string name="playback_rate">Playback Rate</string>
+    <string name="sleep_timer">Sleep Timer</string>
+    <string name="sleep_timer_off">Off</string>
+    <string name="sleep_timer_minutes_short">%1$dm</string>
+    <string name="sleep_timer_end_of_video_short">End</string>
+    <string name="sleep_timer_end_of_video">end of video</string>
+    <string name="sleep_timer_minutes_remaining">%1$d min left</string>
+    <string name="sleep_timer_playback_paused">Sleep timer expired, playback paused</string>
     <string name="quality">Quality</string>
     <string name="offline_video">Offline Video</string>
     <string name="offline_audio">Offline Audio</string>

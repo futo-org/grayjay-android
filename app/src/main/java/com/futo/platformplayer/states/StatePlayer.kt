@@ -1,6 +1,7 @@
 package com.futo.platformplayer.states
 
 import android.content.Context
+import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.annotation.OptIn
@@ -148,8 +149,84 @@ class StatePlayer {
         setCurrentlyPlaying(null);
         isOpen = false;
         clearQueue();
+        cancelSleepTimer();
         onPlayerClosed.emit();
         closeMediaSession();
+    }
+
+    //Sleep Timer
+    private val _sleepTimerHandler = Handler(Looper.getMainLooper());
+    private val _sleepTimerRunnable = Runnable {
+        Logger.i(TAG, "Sleep timer expired");
+        sleepTimerEndTime = null;
+        sleepTimerMinutes = null;
+        onSleepTimerChanged.emit();
+        onSleepTimerExpired.emit();
+    };
+
+    /** Wall clock time (System.currentTimeMillis) at which playback should be paused, or null if no time based sleep timer is active. */
+    var sleepTimerEndTime: Long? = null
+        private set;
+    /** When true, playback will stop once the currently playing video ends instead of continuing to the next one. */
+    var sleepTimerEndOfVideo: Boolean = false
+        private set;
+    /** The duration in minutes the active time based sleep timer was started with, or null. */
+    var sleepTimerMinutes: Int? = null
+        private set;
+    val isSleepTimerActive: Boolean get() = sleepTimerEndTime != null || sleepTimerEndOfVideo;
+
+    val onSleepTimerChanged = Event0();
+    val onSleepTimerExpired = Event0();
+
+    fun getSleepTimerRemainingMs(): Long? {
+        val endTime = sleepTimerEndTime ?: return null;
+        return (endTime - System.currentTimeMillis()).coerceAtLeast(0);
+    }
+
+    fun setSleepTimer(minutes: Int) {
+        Logger.i(TAG, "Sleep timer set to $minutes minutes");
+        _sleepTimerHandler.removeCallbacks(_sleepTimerRunnable);
+        sleepTimerEndOfVideo = false;
+        val durationMs = minutes * 60_000L;
+        sleepTimerMinutes = minutes;
+        sleepTimerEndTime = System.currentTimeMillis() + durationMs;
+        _sleepTimerHandler.postDelayed(_sleepTimerRunnable, durationMs);
+        onSleepTimerChanged.emit();
+    }
+
+    fun setSleepTimerEndOfVideo() {
+        Logger.i(TAG, "Sleep timer set to end of video");
+        _sleepTimerHandler.removeCallbacks(_sleepTimerRunnable);
+        sleepTimerEndTime = null;
+        sleepTimerMinutes = null;
+        sleepTimerEndOfVideo = true;
+        onSleepTimerChanged.emit();
+    }
+
+    fun cancelSleepTimer() {
+        val wasActive = isSleepTimerActive;
+        _sleepTimerHandler.removeCallbacks(_sleepTimerRunnable);
+        sleepTimerEndTime = null;
+        sleepTimerMinutes = null;
+        sleepTimerEndOfVideo = false;
+        if (wasActive) {
+            Logger.i(TAG, "Sleep timer cancelled");
+            onSleepTimerChanged.emit();
+        }
+    }
+
+    /**
+     * Called when the current video finished playing.
+     * Returns true if an "end of video" sleep timer was active, in which case playback should not continue to the next video.
+     */
+    fun consumeSleepTimerEndOfVideo(): Boolean {
+        if (!sleepTimerEndOfVideo)
+            return false;
+        Logger.i(TAG, "Sleep timer (end of video) triggered");
+        sleepTimerEndOfVideo = false;
+        onSleepTimerChanged.emit();
+        onSleepTimerExpired.emit();
+        return true;
     }
 
     fun saveQueueAsPlaylist(name: String){
@@ -752,6 +829,7 @@ class StatePlayer {
     }
 
     fun dispose(){
+        _sleepTimerHandler.removeCallbacks(_sleepTimerRunnable);
         val player = _exoplayer;
         val thumbPlayer = _thumbnailExoPlayer;
         val shortPlayer = _shortExoPlayer
