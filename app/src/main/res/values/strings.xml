@@ -813,6 +813,13 @@
     <string name="sleep_timer_end_of_video">end of video</string>
     <string name="sleep_timer_minutes_remaining">%1$d min left</string>
     <string name="sleep_timer_playback_paused">Sleep timer expired, playback paused</string>
+    <string name="sleep_timer_custom_short">Custom</string>
+    <string name="sleep_timer_custom_title">Custom sleep timer</string>
+    <string name="sleep_timer_hours">h</string>
+    <string name="sleep_timer_minutes">min</string>
+    <string name="sleep_timer_hours_minutes_remaining">%1$dh %2$02dm left</string>
+    <string name="sleep_timer_custom_invalid">Enter 0 to %1$d hours and 0 to 59 minutes</string>
+    <string name="sleep_timer_custom_zero">The timer must be at least 1 minute</string>
     <string name="quality">Quality</string>
     <string name="offline_video">Offline Video</string>
     <string name="offline_audio">Offline Audio</string>

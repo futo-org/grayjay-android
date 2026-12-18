@@ -2646,6 +2646,9 @@ class VideoDetailView : ConstraintLayout {
                     when {
                         minutes != null -> StatePlayer.instance.setSleepTimer(minutes);
                         label == context.getString(R.string.sleep_timer_end_of_video_short) -> StatePlayer.instance.setSleepTimerEndOfVideo();
+                        label == context.getString(R.string.sleep_timer_custom_short) -> UIDialogs.showSleepTimerCustomDialog(context, StatePlayer.instance.sleepTimerMinutes) { customMinutes ->
+                            StatePlayer.instance.setSleepTimer(customMinutes);
+                        };
                         else -> StatePlayer.instance.cancelSleepTimer();
                     }
                 };
@@ -2783,6 +2786,7 @@ class VideoDetailView : ConstraintLayout {
     private fun getSleepTimerLabels(): List<String> {
         return listOf(context.getString(R.string.sleep_timer_off)) +
             SLEEP_TIMER_MINUTES.map { sleepTimerMinutesLabel(it) } +
+            context.getString(R.string.sleep_timer_custom_short) +
             context.getString(R.string.sleep_timer_end_of_video_short);
     }
 
@@ -2791,7 +2795,8 @@ class VideoDetailView : ConstraintLayout {
         val minutes = state.sleepTimerMinutes;
         return when {
             state.sleepTimerEndOfVideo -> context.getString(R.string.sleep_timer_end_of_video_short);
-            minutes != null -> sleepTimerMinutesLabel(minutes);
+            minutes != null && SLEEP_TIMER_MINUTES.contains(minutes) -> sleepTimerMinutesLabel(minutes);
+            minutes != null -> context.getString(R.string.sleep_timer_custom_short);
             else -> context.getString(R.string.sleep_timer_off);
         };
     }
@@ -2804,7 +2809,11 @@ class VideoDetailView : ConstraintLayout {
             state.sleepTimerEndOfVideo -> "$title (${context.getString(R.string.sleep_timer_end_of_video)})";
             remainingMs != null -> {
                 val remainingMinutes = Math.ceil(remainingMs / 60_000.0).toInt().coerceAtLeast(1);
-                "$title (${context.getString(R.string.sleep_timer_minutes_remaining, remainingMinutes)})";
+                val remaining = if (remainingMinutes >= 60)
+                    context.getString(R.string.sleep_timer_hours_minutes_remaining, remainingMinutes / 60, remainingMinutes % 60)
+                else
+                    context.getString(R.string.sleep_timer_minutes_remaining, remainingMinutes);
+                "$title ($remaining)";
             }
             else -> title;
         };

@@ -493,6 +493,13 @@
     <string name="sleep_timer_end_of_video">al final del vídeo</string>
     <string name="sleep_timer_minutes_remaining">quedan %1$d min</string>
     <string name="sleep_timer_playback_paused">Temporizador finalizado, reproducción pausada</string>
+    <string name="sleep_timer_custom_short">Otro</string>
+    <string name="sleep_timer_custom_title">Temporizador personalizado</string>
+    <string name="sleep_timer_hours">h</string>
+    <string name="sleep_timer_minutes">min</string>
+    <string name="sleep_timer_hours_minutes_remaining">quedan %1$dh %2$02dm</string>
+    <string name="sleep_timer_custom_invalid">Introduce de 0 a %1$d horas y de 0 a 59 minutos</string>
+    <string name="sleep_timer_custom_zero">El temporizador debe ser de al menos 1 minuto</string>
     <string name="quality">Calidad</string>
     <string name="offline_video">Video sin conexión</string>
     <string name="offline_audio">Audio sin conexión</string>
