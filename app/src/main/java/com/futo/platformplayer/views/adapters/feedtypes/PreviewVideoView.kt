@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.futo.platformplayer.R
+import com.futo.platformplayer.Settings
 import com.futo.platformplayer.api.media.PlatformID
 import com.futo.platformplayer.api.media.models.PlatformAuthorLink
 import com.futo.platformplayer.api.media.models.contents.IPlatformContent
@@ -64,6 +65,9 @@ open class PreviewVideoView : LinearLayout {
 
     val onVideoClicked = Event2<IPlatformVideo, Long>();
     val onLongPress = Event1<IPlatformVideo>();
+    // Optional (Settings > Browsing): a double tap on a card plays the whole feed as a queue.
+    val onDoubleTap = Event1<IPlatformVideo>();
+    private var _pendingSingleTap: Runnable? = null;
     val onChannelClicked = Event1<PlatformAuthorLink>();
     val onAddToClicked = Event1<IPlatformVideo>();
     val onAddToQueueClicked = Event1<IPlatformVideo>();
@@ -104,7 +108,24 @@ open class PreviewVideoView : LinearLayout {
             true
         };
         setOnClickListener {
-            onOpenClicked()
+            if (!Settings.instance.browsing.feedDoubleTapPlayAll) {
+                onOpenClicked();
+                return@setOnClickListener;
+            }
+            val pending = _pendingSingleTap;
+            if (pending != null) {
+                // Second tap in time: a double tap, so the single tap is dropped.
+                removeCallbacks(pending);
+                _pendingSingleTap = null;
+                currentVideo?.let { onDoubleTap.emit(it) };
+            } else {
+                val single = Runnable {
+                    _pendingSingleTap = null;
+                    onOpenClicked();
+                };
+                _pendingSingleTap = single;
+                postDelayed(single, DOUBLE_TAP_TIMEOUT_MS);
+            }
         };
 
         _imageChannel.setOnClickListener { currentVideo?.let { onChannelClicked.emit(it.author) }  };
@@ -146,6 +167,8 @@ open class PreviewVideoView : LinearLayout {
 
     open fun bind(content: IPlatformContent) {
         isClickable = true;
+        _pendingSingleTap?.let { removeCallbacks(it) };
+        _pendingSingleTap = null;
 
         val isPlanned = (content.datetime?.getNowDiffSeconds() ?: 0) < 0;
 
@@ -315,5 +338,6 @@ open class PreviewVideoView : LinearLayout {
 
     companion object {
         private val TAG = "VideoPreviewViewHolder"
+        private const val DOUBLE_TAP_TIMEOUT_MS = 300L
     }
 }

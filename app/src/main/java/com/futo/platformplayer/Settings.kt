@@ -714,6 +714,10 @@ class Settings : FragmentedStorageFileJson() {
         @FormField(R.string.use_downloaded_ca_bundle, FieldForm.TOGGLE, R.string.use_downloaded_ca_bundle_description, 1)
         @Serializable(with = FlexibleBooleanSerializer::class)
         var useDownloadedCABundle: Boolean = false;
+
+        @FormField(R.string.feed_double_tap_play_all, FieldForm.TOGGLE, R.string.feed_double_tap_play_all_description, 3)
+        @Serializable(with = FlexibleBooleanSerializer::class)
+        var feedDoubleTapPlayAll: Boolean = false;
     }
 
     @FormField(R.string.casting, "group", R.string.configure_casting, 9)
