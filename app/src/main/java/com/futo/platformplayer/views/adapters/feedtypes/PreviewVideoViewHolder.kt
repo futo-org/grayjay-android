@@ -20,6 +20,7 @@ class PreviewVideoViewHolder : ContentPreviewViewHolder {
     val onAddToQueueClicked = Event1<IPlatformVideo>();
     val onAddToWatchLaterClicked = Event1<IPlatformVideo>();
     val onLongPress = Event1<IPlatformVideo>();
+    val onDoubleTap = Event1<IPlatformVideo>();
 
     //val context: Context;
     val currentVideo: IPlatformVideo? get() = view.currentVideo;
@@ -37,6 +38,7 @@ class PreviewVideoViewHolder : ContentPreviewViewHolder {
         view.onAddToQueueClicked.subscribe(onAddToQueueClicked::emit);
         view.onAddToWatchLaterClicked.subscribe(onAddToWatchLaterClicked::emit);
         view.onLongPress.subscribe(onLongPress::emit);
+        view.onDoubleTap.subscribe(onDoubleTap::emit);
     }
 
 

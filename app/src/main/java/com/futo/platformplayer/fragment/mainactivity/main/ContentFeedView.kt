@@ -55,6 +55,16 @@ abstract class ContentFeedView<TFragment> : FeedView<TFragment, IPlatformContent
 
     constructor(fragment: TFragment, inflater: LayoutInflater, cachedRecyclerData: RecyclerData<InsertedViewAdapterWithLoader<ContentPreviewViewHolder>, GridLayoutManager, IPager<IPlatformContent>, IPlatformContent, IPlatformContent, InsertedViewHolder<ContentPreviewViewHolder>>? = null) : super(fragment, inflater, cachedRecyclerData)
 
+    // Play every video in the feed, in order, from the top.
+    protected fun playFeedAsQueue() {
+        val videos = recyclerData.results.filterIsInstance<IPlatformVideo>();
+        if (videos.isEmpty()) {
+            UIDialogs.toast(context.getString(R.string.no_videos_to_play));
+            return;
+        }
+        StatePlayer.instance.setQueue(videos, StatePlayer.TYPE_QUEUE, "Feed Queue", focus = true, shuffle = false);
+    }
+
     override fun filterResults(results: List<IPlatformContent>): List<IPlatformContent> {
         return results;
     }
@@ -100,6 +110,7 @@ abstract class ContentFeedView<TFragment> : FeedView<TFragment, IPlatformContent
                 showVideoOptionsOverlay(it)
             }
         };
+        adapter.onDoubleTap.subscribe(this) { playFeedAsQueue() };
     }
 
     fun onBackPressed(): Boolean {
@@ -163,6 +174,7 @@ abstract class ContentFeedView<TFragment> : FeedView<TFragment, IPlatformContent
         adapter.onAddToQueueClicked.remove(this);
         adapter.onAddToWatchLaterClicked.remove(this);
         adapter.onLongPress.remove(this);
+        adapter.onDoubleTap.remove(this);
     }
 
     override fun onRestoreCachedData(cachedData: RecyclerData<InsertedViewAdapterWithLoader<ContentPreviewViewHolder>, GridLayoutManager, IPager<IPlatformContent>, IPlatformContent, IPlatformContent, InsertedViewHolder<ContentPreviewViewHolder>>) {

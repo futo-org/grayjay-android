@@ -36,6 +36,7 @@ class SubscriptionBar : LinearLayout {
     val onClickChannel = Event1<SerializedChannel>();
     val onToggleGroup = Event1<SubscriptionGroup?>();
     val onHoldGroup = Event1<SubscriptionGroup>();
+    val onPlayGroup = Event1<SubscriptionGroup>();
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow();
@@ -65,6 +66,14 @@ class SubscriptionBar : LinearLayout {
             it.onClick.subscribe(::groupClicked);
             it.onClickLong.subscribe { g ->
                 onHoldGroup.emit(g);
+            }
+            it.onDoubleClick.subscribe { g ->
+                if (g is SubscriptionGroup.Add)
+                    return@subscribe;
+                // The first tap of the two may have unselected the group: select it again.
+                if (_group != g)
+                    groupClicked(g);
+                onPlayGroup.emit(g);
             }
         }
         _subGroupsExplore = findViewById(R.id.subgroup_explore);
