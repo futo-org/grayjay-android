@@ -584,10 +584,11 @@ class StatePlayer {
      * Triggers the next queue item, removing it depending on the queue type, should ONLY be used if you're directly consuming this item
      * @param withoutRemoval Prevents the removal behavior of certain playlists, should be true for manual user actions like next
      * @param bypassVideoLoop Bypasses any single-video-looping behavior, should be true for manual user actions like next
+     * @param playingVideo The video in the player, looped when looping is on (currentVideo is cleared when a video ends without a next item)
      */
-    fun nextQueueItem(withoutRemoval: Boolean = false, bypassVideoLoop: Boolean = false) : IPlatformVideo? {
+    fun nextQueueItem(withoutRemoval: Boolean = false, bypassVideoLoop: Boolean = false, playingVideo: IPlatformVideo? = null) : IPlatformVideo? {
         if(loopVideo && !bypassVideoLoop) {
-            return currentVideo;
+            return playingVideo ?: currentVideo;
         }
 
         synchronized(_queue) {

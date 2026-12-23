@@ -200,7 +200,7 @@ class DownloadsFragment : MainFragment() {
                 _listActiveDownloadsContainer.visibility = GONE;
             else {
                 _listActiveDownloadsContainer.visibility = VISIBLE;
-                _listActiveDownloadsMeta.text = "(${activeDownloads.size} videos)";
+                _listActiveDownloadsMeta.text = resources.getQuantityString(R.plurals.active_download_video_count, activeDownloads.size, activeDownloads.size);
 
                 _listActiveDownloads.removeAllViews();
                 for(view in activeDownloads.take(4).map { ActiveDownloadItem(context, it, _frag.lifecycleScope) })
@@ -218,7 +218,7 @@ class DownloadsFragment : MainFragment() {
 
                 _listPlaylists.removeAllViews();
                 if(watchLaterDownload != null) {
-                    val pdView = PlaylistDownloadItem(context, "Watch Later", watchLater.firstOrNull()?.thumbnails?.getHQThumbnail(), "WATCHLATER");
+                    val pdView = PlaylistDownloadItem(context, context.getString(R.string.watch_later), watchLater.firstOrNull()?.thumbnails?.getHQThumbnail(), "WATCHLATER");
                     pdView.setOnClickListener {
                         _frag.navigate<WatchLaterFragment>();
                     }

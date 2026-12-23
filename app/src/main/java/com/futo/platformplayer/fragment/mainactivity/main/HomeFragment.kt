@@ -201,10 +201,10 @@ class HomeFragment : MainFragment() {
             val pluginsExist = StatePlatform.instance.getAvailableClients().isNotEmpty();
             if(StatePlatform.instance.getEnabledClients().isEmpty())
                 //Initial setup
-                return NoResultsView(context, "No enabled sources", if(pluginsExist)
-                        "Enable or install some sources"
-                    else "This Grayjay version comes without any sources, install sources externally or using the button below.", R.drawable.ic_sources,
-                    listOf(BigButton(context, "Browse Online Sources", "View official sources online", R.drawable.ic_explore) {
+                return NoResultsView(context, context.getString(R.string.no_enabled_sources), if(pluginsExist)
+                        context.getString(R.string.enable_or_install_some_sources)
+                    else context.getString(R.string.this_grayjay_version_comes_without_any_sources), R.drawable.ic_sources,
+                    listOf(BigButton(context, context.getString(R.string.browse_online_sources), context.getString(R.string.view_official_sources_online), R.drawable.ic_explore) {
                         fragment.navigate<BrowserFragment>(BrowserFragment.NavigateOptions("https://plugins.grayjay.app/phone.html", mapOf(
                             Pair("grayjay") { req ->
                                 StateApp.instance.contextOrNull?.let {
@@ -217,13 +217,13 @@ class HomeFragment : MainFragment() {
                             }
                         )));
                     }.withMargin(dp10, dp30),
-                    if(pluginsExist) BigButton(context, "Sources", "Go to the sources tab", R.drawable.ic_creators) {
+                    if(pluginsExist) BigButton(context, context.getString(R.string.sources), context.getString(R.string.go_to_the_sources_tab), R.drawable.ic_creators) {
                         fragment.navigate<SourcesFragment>();
                     }.withMargin(dp10, dp30) else null).filterNotNull()
                 );
             else
-                return NoResultsView(context, "Nothing to see here", "The enabled sources do not have any results.", R.drawable.ic_help,
-                    listOf(BigButton(context, "Sources", "Go to the sources tab", R.drawable.ic_creators) {
+                return NoResultsView(context, context.getString(R.string.no_results), context.getString(R.string.the_enabled_sources_do_not_have_any_results), R.drawable.ic_help,
+                    listOf(BigButton(context, context.getString(R.string.sources), context.getString(R.string.go_to_the_sources_tab), R.drawable.ic_creators) {
                         fragment.navigate<SourcesFragment>();
                     }.withMargin(dp10, dp30))
                 )
@@ -268,7 +268,7 @@ class HomeFragment : MainFragment() {
                                             if(availableAfterDisable > 0)
                                                 fragment._togglePluginsDisabled.add(plugin.id);
                                             else {
-                                                UIDialogs.appToast("Home needs atleast 1 plugin active");
+                                                UIDialogs.appToast(context.getString(R.string.home_needs_at_least_1_plugin_active));
                                                 dontSwap = true;
                                             }
                                         }
@@ -291,12 +291,12 @@ class HomeFragment : MainFragment() {
                     else listOf())
                     val buttons = (listOf<ToggleBar.Toggle?>(
                         (if (_togglesConfig.contains("today"))
-                            ToggleBar.Toggle("Today", fragment._toggleRecent) { view, active ->
+                            ToggleBar.Toggle(context.getString(R.string.today), fragment._toggleRecent) { view, active ->
                                 fragment._toggleRecent = active; reloadForFilters()
                             }
                                 .withTag("today") else null),
                         (if (_togglesConfig.contains("watched"))
-                            ToggleBar.Toggle("Unwatched", fragment._toggleWatched) { view, active ->
+                            ToggleBar.Toggle(context.getString(R.string.unwatched), fragment._toggleWatched) { view, active ->
                                 fragment._toggleWatched = active; reloadForFilters()
                             }
                                 .withTag("watched") else null),
@@ -305,11 +305,11 @@ class HomeFragment : MainFragment() {
 
                     val buttonSettings = ToggleBar.Toggle("", R.drawable.ic_settings, true, { view, active ->
                         showOrderOverlay(_overlayContainer,
-                            "Visible home filters",
+                            context.getString(R.string.visible_home_filters),
                             listOf(
-                                Pair("Plugins", "plugins"),
-                                Pair("Today", "today"),
-                                Pair("Watched", "watched")
+                                Pair(context.getString(R.string.plugins), "plugins"),
+                                Pair(context.getString(R.string.today), "today"),
+                                Pair(context.getString(R.string.unwatched), "watched")
                             ),
                             {
                                 val newArray = it.map { it.toString() }.toTypedArray();
@@ -317,7 +317,7 @@ class HomeFragment : MainFragment() {
                                 _togglesConfig.save();
                                 initializeToolbarContent();
                             },
-                            "Select which toggles you want to see in order. You can also choose to hide filters in the Grayjay Settings"
+                            context.getString(R.string.visible_home_filters_description)
                         );
                     }).asButton();
 

@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.futo.platformplayer.getCountString
 import com.futo.platformplayer.R
 import com.futo.platformplayer.UISlideOverlays
 import com.futo.platformplayer.api.media.models.PlatformAuthorLink
@@ -101,7 +102,7 @@ class LibraryAlbumsFragment : MainFragment() {
             val initialAlbums = StateLibrary.instance.getAlbums();
             Logger.i(TAG, "Initial album count: " + initialAlbums.size);
 
-            libraryTypeHeader.setMetadata("${initialAlbums.size} albums");
+            libraryTypeHeader.setMetadata(resources.getCountString(R.plurals.library_album_count, R.string.no_albums, initialAlbums.size));
             setPager(AdhocPager<Album>({ listOf(); }, initialAlbums));
         }
 

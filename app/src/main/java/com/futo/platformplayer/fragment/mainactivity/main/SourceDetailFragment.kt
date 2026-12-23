@@ -408,7 +408,8 @@ class SourceDetailFragment : MainFragment() {
                     },
                     if(clientIfExists?.captchaEncrypted != null)
                         BigButton(c, context.getString(R.string.delete_captcha), context.getString(R.string.deletes_stored_captcha_answer_for_this_plugin), R.drawable.ic_block) {
-                            clientIfExists.updateCaptcha(null);
+                            StatePlugins.instance.setPluginCaptcha(config.id, null);
+                            reloadSource(config.id);
                             updateButtons();
                             UIDialogs.toast(context, "Captcha data deleted");
                         }.apply {
