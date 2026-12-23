@@ -824,9 +824,9 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
 
             "VIDEO" -> {
                 val url = intent.getStringExtra("VIDEO");
-                //navigateWhenReady(_fragVideoDetail, url);
+                val timeSeconds = intent.getLongExtra("TIME", 0);
                 url?.let {
-                    openExternalVideo(it);
+                    openExternalVideo(it, timeSeconds.coerceAtLeast(0));
                 }
             }
 
@@ -1612,10 +1612,12 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
             return sourcesIntent;
         }
 
-        fun getVideoIntent(context: Context, videoUrl: String): Intent {
+        fun getVideoIntent(context: Context, videoUrl: String, timeSeconds: Long = 0): Intent {
             val sourcesIntent = Intent(context, MainActivity::class.java);
             sourcesIntent.action = "VIDEO";
             sourcesIntent.putExtra("VIDEO", videoUrl);
+            if (timeSeconds > 0)
+                sourcesIntent.putExtra("TIME", timeSeconds);
             sourcesIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
             return sourcesIntent;
         }
