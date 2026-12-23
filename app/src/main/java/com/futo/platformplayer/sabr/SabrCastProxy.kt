@@ -702,7 +702,7 @@ class SabrCastProxy(
         val lm = session.liveMetadata ?: return false
         val minScale = lm.minSeekableTimescale
         if (minScale <= 0) return false
-        val windowStartUs = lm.minSeekableTimeTicks * 1_000_000L / minScale
+        val windowStartUs = SabrSession.ticksToUs(lm.minSeekableTimeTicks, minScale)
 
         return playhead < windowStartUs
     }
