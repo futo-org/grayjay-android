@@ -99,17 +99,18 @@ class StatePlugins {
     suspend fun checkForUpdates(): List<Pair<SourcePluginConfig, SourcePluginConfig>> = withContext(Dispatchers.IO) {
         var configs = mutableListOf<Pair<SourcePluginConfig, SourcePluginConfig>>()
         val updatesAvailableFor = hashSetOf<String>()
-        for (availableClient in StatePlatform.instance.getAvailableClients().filter { it is JSClient && it.descriptor.appSettings.checkForUpdates }) {
-            if (availableClient !is JSClient) {
-                continue
-            }
-            if(!Settings.instance.plugins.checkDisabledPluginsForUpdates && !StatePlatform.instance.isClientEnabled(availableClient.id))
+        val plugins = getPlugins();
+        for (plugin in plugins.filter { it.templateId == null && it.appSettings.checkForUpdates }) {
+            val instances = plugins.filter { it.templateId == plugin.config.id };
+            if (instances.isNotEmpty() && instances.none { it.appSettings.checkForUpdates }) continue;
+            val instanceEnabled = instances.any { it.appSettings.checkForUpdates && StatePlatform.instance.isClientEnabled(it.config.id) };
+            if (!Settings.instance.plugins.checkDisabledPluginsForUpdates &&
+                !StatePlatform.instance.isClientEnabled(plugin.config.id) && !instanceEnabled)
                 continue;
-
-            val newConfig = checkForUpdates(availableClient.config);
+            val newConfig = checkForUpdates(plugin.config);
             if (newConfig != null) {
-                configs.add(Pair(availableClient.config, newConfig));
-                updatesAvailableFor.add(availableClient.config.id)
+                configs.add(Pair(plugin.config, newConfig));
+                updatesAvailableFor.add(plugin.config.id);
             }
         }
 
@@ -133,7 +134,9 @@ class StatePlugins {
             val configJson = response.body.string();
             Logger.i(TAG, "Downloaded source config ($sourceUrl):\n${configJson}");
 
-            val config = SourcePluginConfig.fromJson(configJson);
+            val config = SourcePluginConfig.fromJson(configJson, sourceUrl);
+            val expectedId = getPlugin(c.id)?.templateId ?: c.id;
+            require(config.id == expectedId) { "Update belongs to a different source" };
             if (config.version <= c.version) {
                 return@withContext null;
             }
@@ -171,16 +174,23 @@ class StatePlugins {
         return "${config.name} version ${config.version} requires a newer version of Grayjay (build ${config.getRequiredAppVersion()} or newer, you have ${SourcePluginConfig.getAppVersion()}). Please update Grayjay first.";
     }
 
+    fun canAutomaticallyUpdate(id: String): Boolean {
+        val plugin = getPlugin(id) ?: return false;
+        val template = plugin.templateId?.let { getPlugin(it) } ?: plugin;
+        return template.appSettings.automaticUpdate && getPlugins()
+            .filter { it.templateId == template.config.id }.all { it.appSettings.automaticUpdate };
+    }
+
     fun hasUpdateAvailable(c: SourcePluginConfig): Boolean {
         val updatesAvailableMap = _updatesAvailableMap
         synchronized(updatesAvailableMap) {
-            return updatesAvailableMap.contains(c.id)
+            return updatesAvailableMap.contains(getPlugin(c.id)?.templateId ?: c.id)
         }
     }
     fun clearUpdateAvailable(c: SourcePluginConfig) {
         val updatesAvailableMap = _updatesAvailableMap
         synchronized(updatesAvailableMap) {
-            updatesAvailableMap.remove(c.id)
+            updatesAvailableMap.remove(getPlugin(c.id)?.templateId ?: c.id)
         }
     }
 
@@ -445,9 +455,7 @@ class StatePlugins {
                             it.setProgress(0.25);
                         }
 
-                        val tempDescriptor = SourcePluginDescriptor(config);
-                        val plugin = JSClient(context, tempDescriptor, null, script);
-                        plugin.validate();
+                        validatePlugin(context, config, script);
 
                         withContext(Dispatchers.Main) {
                             it.setText("Downloading Icon...");
@@ -502,11 +510,11 @@ class StatePlugins {
             };
         }
         fun verifyCanInstall() {
-            val installed = StatePlatform.instance.getClientOrNull(config.id);
+            val installed = getPlugin(config.id);
             if(installed != null)
                 UIDialogs.showDialog(context, R.drawable.ic_security_pred,
                     "A plugin with this id already exists named:\n" +
-                            "${installed.name}\n[${config.id}]\n\n" +
+                            "${installed.config.name}\n[${config.id}]\n\n" +
                             "Would you like to reinstall it?", null, null,
                     1,
                     UIDialogs.Action("Reinstall", { doInstall(true) }, UIDialogs.ActionStyle.DANGEROUS_TEXT),
@@ -547,9 +555,7 @@ class StatePlugins {
                         onProgress.invoke("Validating script", 0.25);
                     }
 
-                    val tempDescriptor = SourcePluginDescriptor(config);
-                    val plugin = JSClient(context, tempDescriptor, null, script);
-                    plugin.validate();
+                    validatePlugin(context, config, script);
 
                     withContext(Dispatchers.Main) {
                         onProgress.invoke("Downloading Icon", 0.5);
@@ -584,6 +590,13 @@ class StatePlugins {
         }
     }
 
+    private fun validatePlugin(context: Context, config: SourcePluginConfig, script: String) {
+        val descriptors = if (config.setup == null) listOf(SourcePluginDescriptor(config))
+            else getPlugins().filter { it.templateId == config.id }.map { it.withTemplateConfig(config) };
+        for (descriptor in descriptors)
+            JSClient(context, descriptor, null, script).validate();
+    }
+
     fun getPlugin(id: String): SourcePluginDescriptor? {
         if(id == StateDeveloper.DEV_ID)
             throw IllegalStateException("Attempted to retrieve a persistent developer plugin, this is not allowed");
@@ -616,7 +629,10 @@ class StatePlugins {
                     throw SecurityException("Script signature is invalid. Possible tampering");
             }
 
-            val existing = getPlugin(config.id)
+            val existing = getPlugin(config.id);
+            val instances = getPlugins().filter { it.templateId == config.id };
+            require(instances.isEmpty() || config.setup != null) { "A template with instances must keep its setup" };
+            val updatedInstances = instances.map { it.withTemplateConfig(config) };
             val existingAuth = existing?.getAuth();
             val existingCaptcha = existing?.getCaptchaData();
             if (existing != null) {
@@ -636,13 +652,47 @@ class StatePlugins {
             descriptor.inheritAuthRenewalBackoff(existing)
             descriptor.settings = existing?.settings ?: descriptor.settings;
             descriptor.appSettings = existing?.appSettings ?: descriptor.appSettings;
+            descriptor.templateId = existing?.templateId;
+            descriptor.templateName = existing?.templateName;
+            descriptor.setup = existing?.setup ?: hashMapOf();
             _plugins.save(descriptor);
+            for (instance in updatedInstances) {
+                _pluginScripts.setScript(instance.config.id, script);
+                if (icon != null) iconsDir.saveIconBinary(instance.config.id, icon);
+                _plugins.save(instance);
+                instances.firstOrNull { it.config.id == instance.config.id }?.let { _plugins.delete(it); };
+            }
             return null;
         }
         catch(ex: Throwable) {
             deletePlugin(config.id);
             return ex;
         }
+    }
+
+    fun createPluginInstance(context: Context, templateId: String, name: String, values: Map<String, String?>,
+        reviewedTemplate: SourcePluginConfig? = null, reviewedScript: String? = null): SourcePluginDescriptor {
+        val template = getPlugin(templateId) ?: throw IllegalArgumentException("Template is no longer installed");
+        val script = getScript(templateId) ?: throw IllegalStateException("Template script is missing");
+        if (reviewedTemplate != null) {
+            val json = com.futo.platformplayer.api.media.Serializer.json;
+            require(json.encodeToJsonElement(SourcePluginConfig.serializer(), template.config) ==
+                json.encodeToJsonElement(SourcePluginConfig.serializer(), reviewedTemplate) && script == reviewedScript) {
+                context.getString(R.string.plugin_template_changed)
+            };
+        }
+        val instance = template.createInstance(name, values);
+        JSClient(context, instance, null, script).validate();
+        try {
+            _pluginScripts.setScript(instance.config.id, script);
+            if (iconsDir.hasIcon(templateId))
+                iconsDir.saveIconBinary(instance.config.id, iconsDir.getFileOrThrow(templateId).readBytes());
+            _plugins.save(instance);
+        } catch (ex: Throwable) {
+            deletePlugin(instance.config.id);
+            throw ex;
+        }
+        return instance;
     }
 
     fun getScript(pluginId: String) : String? {

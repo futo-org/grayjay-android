@@ -82,6 +82,8 @@ import com.futo.platformplayer.fragment.mainactivity.main.SettingsFragment
 import com.futo.platformplayer.fragment.mainactivity.main.ShortsFragment
 import com.futo.platformplayer.fragment.mainactivity.main.SourceDetailFragment
 import com.futo.platformplayer.fragment.mainactivity.main.SourcesFragment
+import com.futo.platformplayer.fragment.mainactivity.main.PluginSetupFragment
+import com.futo.platformplayer.fragment.mainactivity.main.PluginInstallFragment
 import com.futo.platformplayer.fragment.mainactivity.main.SubscriptionGroupFragment
 import com.futo.platformplayer.fragment.mainactivity.main.SubscriptionGroupListFragment
 import com.futo.platformplayer.fragment.mainactivity.main.SubscriptionsFeedFragment
@@ -197,6 +199,8 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
     lateinit var _fragHistory: HistoryFragment;
     lateinit var _fragShorts: ShortsFragment;
     lateinit var _fragSourceDetail: SourceDetailFragment;
+    lateinit var _fragPluginSetup: PluginSetupFragment;
+    lateinit var _fragPluginInstall: PluginInstallFragment;
     lateinit var _fragDownloads: DownloadsFragment;
     lateinit var _fragImportSubscriptions: ImportSubscriptionsFragment;
     lateinit var _fragImportPlaylists: ImportPlaylistsFragment;
@@ -386,6 +390,8 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         _fragHistory = HistoryFragment.newInstance();
         _fragShorts = ShortsFragment.newInstance();
         _fragSourceDetail = SourceDetailFragment.newInstance();
+        _fragPluginSetup = PluginSetupFragment();
+        _fragPluginInstall = PluginInstallFragment();
         _fragDownloads = DownloadsFragment();
         _fragImportSubscriptions = ImportSubscriptionsFragment.newInstance();
         _fragImportPlaylists = ImportPlaylistsFragment.newInstance();
@@ -536,6 +542,8 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         _fragWatchlist.topBar = _fragTopBarNavigation;
         _fragHistory.topBar = _fragTopBarNavigation;
         _fragSourceDetail.topBar = _fragTopBarNavigation;
+        _fragPluginSetup.topBar = _fragTopBarNavigation;
+        _fragPluginInstall.topBar = _fragTopBarNavigation;
         _fragDownloads.topBar = _fragTopBarGeneral;
         _fragImportSubscriptions.topBar = _fragTopBarImport;
         _fragImportPlaylists.topBar = _fragTopBarImport;
@@ -1436,6 +1444,8 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
             HistoryFragment::class -> _fragHistory as T;
             ShortsFragment::class -> _fragShorts as T;
             SourceDetailFragment::class -> _fragSourceDetail as T;
+            PluginSetupFragment::class -> _fragPluginSetup as T;
+            PluginInstallFragment::class -> _fragPluginInstall as T;
             DownloadsFragment::class -> _fragDownloads as T;
             ImportSubscriptionsFragment::class -> _fragImportSubscriptions as T;
             ImportPlaylistsFragment::class -> _fragImportPlaylists as T;

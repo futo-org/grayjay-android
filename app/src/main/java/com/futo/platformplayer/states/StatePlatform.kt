@@ -205,7 +205,7 @@ class StatePlatform {
                 StatePlugins.instance.updateEmbeddedPlugins(context);
                 StatePlugins.instance.installMissingEmbeddedPlugins(context);
 
-                for (plugin in StatePlugins.instance.getPlugins()) {
+                for (plugin in StatePlugins.instance.getPlugins().filter { !it.isTemplate }) {
                     try {
                         val reused = reusableByDescriptor[plugin];
                         val isReused = reused != null && reused.descriptor === plugin;

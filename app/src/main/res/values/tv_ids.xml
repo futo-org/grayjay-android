@@ -68,6 +68,7 @@
     <item name="tv_sources_all" type="id" />
     <item name="tv_sources_enabled" type="id" />
     <item name="tv_sources_available" type="id" />
+    <item name="tv_sources_templates" type="id" />
     <item name="tv_sources_retry" type="id" />
     <item name="tv_source_enabled" type="id" />
     <item name="tv_source_home" type="id" />
