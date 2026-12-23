@@ -19,11 +19,13 @@ import androidx.media3.exoplayer.upstream.Allocator
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import com.futo.platformplayer.logging.Logger
+import com.futo.platformplayer.sabr.SabrException
 import com.futo.platformplayer.sabr.SabrSession
 import com.futo.platformplayer.sabr.SabrSessionListener
 import com.futo.platformplayer.sabr.SabrStreamSpec
 import com.futo.platformplayer.sabr.proto.FormatInitializationMetadata
 import com.futo.platformplayer.sabr.proto.LiveMetadata
+import java.io.IOException
 
 @UnstableApi
 class SabrMediaSource(
@@ -100,14 +102,18 @@ class SabrMediaSource(
         }
 
         val existing = session?.takeIf { !it.isReleased && it.fatalError == null }
-        val restored = if (existing != null || claimed) null else claimInitialState?.invoke()
+        val restored = when {
+            existing != null -> null
+            claimed -> session?.takeIf { it.fatalError is IOException && it.fatalError !is SabrException }?.exportTransferable()
+            else -> claimInitialState?.invoke()
+        }
         claimed = true
         val current = existing ?: spec.createSession().also { fresh ->
             fresh.viewportWidth = viewportWidth
             fresh.viewportHeight = viewportHeight
             fresh.initialBandwidthBytesPerSec = initialBandwidthBytesPerSec
             restored?.let {
-                Logger.i(TAG, "Continuing the playback casting left behind")
+                Logger.i(TAG, "Continuing the previous playback")
                 fresh.restore(it)
             }
         }
@@ -239,7 +245,7 @@ class SabrMediaSource(
             true,
             true,
             true,
-            null,
+            session?.let { it.mediaBaseUs / 1_000L },
             mediaItem
         )
     }

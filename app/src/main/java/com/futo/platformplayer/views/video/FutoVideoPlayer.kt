@@ -3,6 +3,7 @@ package com.futo.platformplayer.views.video
 import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -15,6 +16,7 @@ import android.util.AttributeSet
 import android.util.Log
 import android.util.TypedValue
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -25,6 +27,7 @@ import androidx.annotation.MainThread
 import androidx.annotation.OptIn
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.core.view.setMargins
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.VideoSize
@@ -103,6 +106,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
     private val _control_chapter: TextView;
     private val _control_time: TextView;
     private val _control_duration: TextView;
+    private val _control_divider: TextView;
+    private val _control_live: TextView;
     private val _time_bar: TimeBar;
     private val _buttonPrevious: ImageButton;
     private val _buttonNext: ImageButton;
@@ -122,6 +127,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
     private val _buttonNext_fullscreen: ImageButton;
     private val _control_time_fullscreen: TextView;
     private val _control_duration_fullscreen: TextView;
+    private val _control_divider_fullscreen: TextView;
+    private val _control_live_fullscreen: TextView;
     private val _control_pause_fullscreen: ImageButton;
 
     private val _title_fullscreen: TextView;
@@ -204,6 +211,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         _buttonPrevious = videoControls.findViewById(R.id.button_previous);
         _control_time = videoControls.findViewById(R.id.text_position);
         _control_duration = videoControls.findViewById(R.id.text_duration);
+        _control_divider = videoControls.findViewById(R.id.text_divider);
+        _control_live = videoControls.findViewById(R.id.text_live);
 
         _videoControls_fullscreen = findViewById(R.id.video_player_controller_fullscreen);
         _control_autoplay_fullscreen = _videoControls_fullscreen.findViewById(R.id.button_autoplay);
@@ -220,6 +229,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         _buttonNext_fullscreen = _videoControls_fullscreen.findViewById(R.id.button_next);
         _control_time_fullscreen = _videoControls_fullscreen.findViewById(R.id.text_position);
         _control_duration_fullscreen = _videoControls_fullscreen.findViewById(R.id.text_duration);
+        _control_divider_fullscreen = _videoControls_fullscreen.findViewById(R.id.text_divider);
+        _control_live_fullscreen = _videoControls_fullscreen.findViewById(R.id.text_live);
         _control_pause_fullscreen = _videoControls_fullscreen.findViewById(R.id.button_pause);
 
         _loaderGame = findViewById(R.id.loader_overlay)
@@ -235,6 +246,20 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
             }
         }
 
+        for (live in listOf(_control_live, _control_live_fullscreen)) {
+            live.setOnClickListener {
+                seekToLive();
+                updateTime();
+            }
+        }
+
+        val textWaitingForConnection = findViewById<TextView>(R.id.text_waiting_for_connection)
+        onWaitingForConnectionChanged.subscribe {
+            textWaitingForConnection.isVisible = it
+            updateTime()
+            updatePlayPause()
+        }
+
         val castVisibility = if (Settings.instance.casting.enabled) View.VISIBLE else View.GONE
         _control_cast.visibility = castVisibility
         _control_cast_fullscreen.visibility = castVisibility
@@ -248,7 +273,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
                 if (it.contentPosition >= it.duration) {
                     it.seekTo(0)
                 }
-                exoPlayer?.player?.play();
+                play();
             }
             updatePlayPause();
         };
@@ -257,7 +282,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
                 if (it.contentPosition >= it.duration) {
                     it.seekTo(0)
                 }
-                exoPlayer?.player?.play();
+                play();
             }
             updatePlayPause();
         };
@@ -286,8 +311,8 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         _time_bar.addListener(scrubListener)
         _time_bar_fullscreen.addListener(scrubListener)
 
-        SeekThumbnailView.attachTo(videoControls, _seekThumbnails) { exoPlayer?.player?.duration ?: 0L };
-        SeekThumbnailView.attachTo(_videoControls_fullscreen, _seekThumbnails) { exoPlayer?.player?.duration ?: 0L };
+        SeekThumbnailView.attachTo(videoControls, _seekThumbnails, ::formatTime) { exoPlayer?.player?.duration ?: 0L };
+        SeekThumbnailView.attachTo(_videoControls_fullscreen, _seekThumbnails, ::formatTime) { exoPlayer?.player?.duration ?: 0L };
 
         _overlay_brightness = findViewById(R.id.overlay_brightness);
 
@@ -301,7 +326,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         gestureControl.setupTouchArea(_layoutControls, background);
         gestureControl.onSpeedHoldStart.subscribe {
             exoPlayer?.player?.let { player ->
-                _speedHoldWasPlaying = player.isPlaying
+                _speedHoldWasPlaying = player.isPlaying || isWaitingForConnection
                 _speedHoldPrevRate = getPlaybackRate()
                 setPlaybackRate(Settings.instance.playback.getHoldPlaybackSpeed().toFloat())
                 player.play()
@@ -309,10 +334,10 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         }
         gestureControl.onTogglePlayPause.subscribe {
             exoPlayer?.player?.let { player ->
-                if (player.playWhenReady) {
+                if (player.playWhenReady && (player.playerError == null || isWaitingForConnection)) {
                     player.pause()
                 } else {
-                    player.play()
+                    play()
                 }
             }
         }
@@ -481,12 +506,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         updateAutoplayButton()
 
         val progressUpdateListener = { position: Long, bufferedPosition: Long ->
-            val currentTime = position.formatDuration()
-            val currentDuration = duration.formatDuration()
-            _control_time.text = currentTime;
-            _control_time_fullscreen.text = currentTime;
-            _control_duration.text = currentDuration;
-            _control_duration_fullscreen.text = currentDuration;
+            updateTime(position);
             _time_bar_fullscreen.setDuration(duration);
             _time_bar.setDuration(duration);
             _time_bar_fullscreen.setPosition(position);
@@ -762,7 +782,7 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
     }
 
     private fun updatePlayPause() {
-        if (exoPlayer?.player?.isPlaying == true) {
+        if (exoPlayer?.player?.isPlaying == true || isWaitingForConnection) {
             _control_pause.visibility = View.VISIBLE
             _control_play.visibility = View.GONE
             _control_pause_fullscreen.visibility = View.VISIBLE
@@ -775,11 +795,46 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         }
     }
 
+    private fun formatTime(position: Long): String {
+        val window = getLiveWindow() ?: return position.formatDuration();
+        return getBehindLive(window)?.let { "-" + it.formatDuration() } ?: context.getString(R.string.live);
+    }
+
+    private fun updateTime(position: Long = this.position) {
+        val window = getLiveWindow();
+        val isGoingLive = isWaitingForConnection && position == window?.defaultPositionMs;
+        val isBehindLive = window != null && !isGoingLive && getBehindLive(window) != null;
+        val dotColor = if (isGoingLive || (!isBehindLive && !isWaitingForConnection)) Color.RED else Color.LTGRAY;
+
+        for (view in listOf(_control_time, _control_time_fullscreen))
+            view.text = if (window == null || isBehindLive) formatTime(position) else "";
+        for (view in listOf(_control_duration, _control_duration_fullscreen)) {
+            view.text = duration.formatDuration();
+            view.isVisible = window == null;
+        }
+        for (view in listOf(_control_divider, _control_divider_fullscreen))
+            view.isVisible = window == null;
+        for (view in listOf(_control_live, _control_live_fullscreen)) {
+            view.isVisible = window != null;
+            view.compoundDrawableTintList = ColorStateList.valueOf(dotColor);
+        }
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        val isHandled = super.dispatchTouchEvent(event);
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> gestureControl.isTouching = isHandled;
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> gestureControl.isTouching = false;
+        }
+        return isHandled;
+    }
+
     override fun onIsPlayingChanged(playing: Boolean) {
         super.onIsPlayingChanged(playing)
         updatePlayPause();
     }
     override fun onPlaybackStateChanged(playbackState: Int) {
+        super.onPlaybackStateChanged(playbackState)
         Logger.v(TAG, "onPlaybackStateChanged $playbackState");
         updatePlayPause()
 

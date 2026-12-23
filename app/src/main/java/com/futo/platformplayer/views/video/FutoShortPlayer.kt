@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.LayoutInflater
+import android.widget.TextView
 import androidx.annotation.Dimension
 import androidx.annotation.OptIn
 import androidx.media3.common.PlaybackParameters
@@ -63,6 +64,8 @@ class FutoShortPlayer(context: Context, attrs: AttributeSet? = null) :
         LayoutInflater.from(context).inflate(R.layout.view_short_player, this, true)
         videoView = findViewById(R.id.short_player_view)
         progressBar = findViewById(R.id.short_player_progress_bar)
+        val textWaitingForConnection = findViewById<TextView>(R.id.text_waiting_for_connection)
+        onWaitingForConnectionChanged.subscribe { textWaitingForConnection.visibility = if (it) VISIBLE else GONE }
 
         if(Settings.instance.playback.shortsFitVideo)
             videoView.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT;
@@ -142,6 +145,7 @@ class FutoShortPlayer(context: Context, attrs: AttributeSet? = null) :
     }
 
     fun detach() {
+        cancelRecovery()
         playerAttached = false
         scrubbing = false
         removeCallbacks(updateProgressAction)

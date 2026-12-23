@@ -101,6 +101,7 @@ class HistoryListViewHolder : ViewHolder {
 
         _textMetadata.text = metadata;
 
+        _timeBar.visibility = if (v.video.isLive) View.GONE else View.VISIBLE;
         _timeBar.progress = v.position.toFloat() / v.video.duration.toFloat();
         video = v;
     }

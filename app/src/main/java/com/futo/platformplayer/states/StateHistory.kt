@@ -71,7 +71,8 @@ class StateHistory {
 
         val positionBefore = historyVideo.position;
         if (updateExisting) {
-            var shouldUpdate = false;
+            var shouldUpdate = liveObj.isLive;
+            val wasLive = historyVideo.video.isLive;
             if (positionBefore < 30) {
                 shouldUpdate = true;
             } else {
@@ -80,15 +81,16 @@ class StateHistory {
                 }
             }
 
-            if (shouldUpdate) {
-                if(historyVideo.video.author.id.value == null && historyVideo.video.duration == 0L)
-                    historyVideo.video = SerializedPlatformVideo.fromVideo(liveObj);
+            if (shouldUpdate || wasLive) {
+                if(liveObj.isLive || (liveObj.duration > 0 && (wasLive || historyVideo.video.duration <= 0)) || (historyVideo.video.author.id.value == null && historyVideo.video.duration == 0L))
+                    historyVideo.video = toHistoryVideo(liveObj);
 
-                historyVideo.position = pos;
+                if (shouldUpdate)
+                    historyVideo.position = pos;
                 historyVideo.date = date ?: OffsetDateTime.now();
                 historyVideo.playlistId = playlistId
                 _historyDBStore.update(index.id!!, historyVideo);
-                onHistoricVideoChanged.emit(liveObj, pos);
+                onHistoricVideoChanged.emit(liveObj, historyVideo.position);
 
 
                 val historyBroadcastSig = "${historyVideo.position}${historyVideo.video.id.value ?: historyVideo.video.url}"
@@ -158,7 +160,7 @@ class StateHistory {
                 UIDialogs.toast("History item null?\nNo history tracking..");
         }
         else if(create) {
-            val newHistItem = HistoryVideo(SerializedPlatformVideo.fromVideo(video), 0, watchDate ?: OffsetDateTime.now(), StatePlayer.instance.playlistId);
+            val newHistItem = HistoryVideo(toHistoryVideo(video), 0, watchDate ?: OffsetDateTime.now(), StatePlayer.instance.playlistId);
             val id = _historyDBStore.insert(newHistItem);
             result = _historyDBStore.getOrNull(id);
             if(result == null)
@@ -166,6 +168,8 @@ class StateHistory {
         }
         return result;
     }
+
+    private fun toHistoryVideo(video: IPlatformVideo) = SerializedPlatformVideo.fromVideo(video).apply { isLive = video.isLive };
 
     fun markAsWatched(video: IPlatformVideo) {
         try {

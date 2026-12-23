@@ -19,6 +19,8 @@ class PlayerManager {
 
     val player: ExoPlayer;
 
+    var isWaitingForConnection: Boolean = false;
+
     constructor(exoPlayer: ExoPlayer) {
         this.player = exoPlayer;
     }
@@ -28,7 +30,7 @@ class PlayerManager {
         return when(player.playbackState) {
             ExoPlayer.STATE_READY -> if(player.playWhenReady) PlaybackStateCompat.STATE_PLAYING else PlaybackStateCompat.STATE_PAUSED;
             ExoPlayer.STATE_BUFFERING -> PlaybackState.STATE_BUFFERING;
-            else -> PlaybackState.STATE_NONE
+            else -> if(isWaitingForConnection) PlaybackStateCompat.STATE_BUFFERING else PlaybackState.STATE_NONE
         }
     }
 

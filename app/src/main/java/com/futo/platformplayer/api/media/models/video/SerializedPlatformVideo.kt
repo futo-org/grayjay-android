@@ -30,7 +30,7 @@ open class SerializedPlatformVideo(
     override val isShort: Boolean = false
 ) : IPlatformVideo, SerializedPlatformContent {
 
-    override val isLive: Boolean = false;
+    override var isLive: Boolean = false;
 
     override var playbackTime: Long = -1;
     @kotlinx.serialization.Serializable(with = OffsetDateTimeNullableSerializer::class)

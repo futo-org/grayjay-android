@@ -26,4 +26,20 @@
         app:scrubber_dragged_size="0dp"
         app:scrubber_enabled_size="0dp"
         app:unplayed_color="#55EEEEEE" />
+
+    <TextView
+        android:id="@+id/text_waiting_for_connection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:background="#AA000000"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:text="@string/waiting_for_connection"
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        android:maxLines="1"
+        android:visibility="gone" />
 </merge>

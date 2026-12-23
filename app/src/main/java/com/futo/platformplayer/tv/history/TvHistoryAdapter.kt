@@ -72,7 +72,7 @@ internal class TvHistoryAdapter(
         holder.watched.text = time +
             when {
                 TvHistoryStore.watched(item) -> "  ·  ${c.getString(R.string.tv_history_watched)}"
-                item.position > 0 -> "  ·  ${c.getString(R.string.tv_history_resume, TvUi.duration(item.position))}"
+                item.position > 0 && !video.isLive -> "  ·  ${c.getString(R.string.tv_history_resume, TvUi.duration(item.position))}"
                 else -> ""
             }
         card.root.contentDescription = listOf(video.name, video.author.name, card.metadata.text, holder.watched.text).filter { it.isNotBlank() }.joinToString(", ")
