@@ -115,6 +115,39 @@
                     android:orientation="vertical"
                     android:paddingTop="10dp" />
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/container_templates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="30dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16dp"
+                    android:textColor="@color/white"
+                    android:fontFamily="@font/inter_light"
+                    android:text="@string/plugin_templates" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="12dp"
+                    android:textColor="@color/gray_ac"
+                    android:fontFamily="@font/inter_extra_light"
+                    android:text="@string/plugin_template_description" />
+
+                <LinearLayout
+                    android:id="@+id/container_template_views"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp" />
+            </LinearLayout>
+
             <LinearLayout
                 android:id="@+id/container_construction"
                 android:orientation="vertical"

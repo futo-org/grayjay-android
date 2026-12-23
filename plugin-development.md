@@ -190,8 +190,8 @@ https://chat.futo.org/login/
 
 ## Plugin templates and setup
 
-A config with `setup` installs as a template. Its Sources row has a Create action
-instead of Enable. Enter an instance name, fill in its setup form, and review the
+A config with `setup` installs as a template. Open **Sources → Templates** and
+select **Create**. Enter an instance name, fill in its setup form, and review the
 resolved permissions and warnings on the install page. Confirm Install to create
 the instance; canceling review returns to the form without installing. Instances
 appear under the chosen name with the platform icon and a platform-name tag,

@@ -11,6 +11,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.doOnNextLayout
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
@@ -122,8 +123,8 @@ class TvSourcesFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, state: Bundle?) {
-        val titles = listOf(R.string.tv_search_all_sources, R.string.tv_enabled, R.string.tv_source_available)
-        val ids = listOf(R.id.tv_sources_all, R.id.tv_sources_enabled, R.id.tv_sources_available)
+        val titles = listOf(R.string.tv_search_all_sources, R.string.tv_enabled, R.string.tv_source_available, R.string.plugin_templates)
+        val ids = listOf(R.id.tv_sources_all, R.id.tv_sources_enabled, R.id.tv_sources_available, R.id.tv_sources_templates)
         titles.forEachIndexed { index, label ->
             tabs.addView(
                 TvUi.button(requireContext(), getString(label)) {
@@ -132,6 +133,7 @@ class TvSourcesFragment : Fragment() {
                     render()
                 }.apply {
                     id = ids[index]
+                    isVisible = id != R.id.tv_sources_templates
                     setBackgroundResource(R.drawable.tv_channel_tab)
                 })
         }
@@ -172,16 +174,19 @@ class TvSourcesFragment : Fragment() {
     }
 
     private fun render() {
+        val (templates, sources) = items.partition { it.template || (!it.installed && it.config?.setup != null) }
+        tabs.getChildAt(3).isVisible = templates.isNotEmpty()
+        if (tab == 3 && templates.isEmpty()) tab = 0
         for (i in 0 until tabs.childCount) tabs.getChildAt(i).isSelected = i == tab
-        summary.text = getString(R.string.tv_sources_count, items.count { it.enabled }, items.size)
+        summary.text = if (tab == 3) getString(R.string.plugin_template_description)
+            else getString(R.string.tv_sources_count, sources.count { it.enabled }, sources.size)
         adapter.sources.clear()
         adapter.sources.addAll(
-            items.filter {
-                when (tab) {
-                    1 -> it.enabled
-                    2 -> !it.enabled
-                    else -> true
-                }
+            when (tab) {
+                1 -> sources.filter { it.enabled }
+                2 -> sources.filter { !it.enabled }
+                3 -> templates
+                else -> sources
             })
         adapter.notifyDataSetChanged()
         message.removeAllViews()

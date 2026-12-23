@@ -35,10 +35,6 @@ class PluginSetupFragment : MainFragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 model.status.collect { status ->
-                    if (status.created) {
-                        closeSegment()
-                        return@collect
-                    }
                     (topBar as? NavigationTopBarFragment)?.setBackVisible(!status.creating)
                     view.findViewById<TextView>(R.id.setup_error).apply {
                         text = status.error

@@ -1,7 +1,6 @@
 package com.futo.platformplayer.views.adapters
 
 import android.content.Context
-import android.content.res.ColorStateList
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -77,7 +76,6 @@ class DisabledSourceView : LinearLayout {
         _textSource.text = template.config.name;
         _textSourceSubtitle.setText(R.string.plugin_create_source_hint);
         findViewById<TextView>(R.id.text_source_action).setText(R.string.create);
-        _buttonAdd.backgroundTintList = ColorStateList.valueOf(context.getColor(R.color.purple_500));
         _buttonAdd.setOnClickListener { onClick.emit(); };
     }
 }

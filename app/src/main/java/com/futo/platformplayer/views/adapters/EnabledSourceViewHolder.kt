@@ -13,7 +13,6 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.api.media.IPlatformClient
 import com.futo.platformplayer.api.media.platforms.js.JSClient
 import com.futo.platformplayer.constructs.Event1
-import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePlugins
 
 class EnabledSourceViewHolder : ViewHolder {
@@ -62,7 +61,8 @@ class EnabledSourceViewHolder : ViewHolder {
         client.icon?.setImageView(_imageSource);
 
         _textSource.text = client.name
-        val descriptor = (client as? JSClient)?.descriptor;
+        val plugin = client as? JSClient
+        val descriptor = plugin?.descriptor
         val platformName = descriptor?.templateName
             ?: descriptor?.templateId?.let { StatePlugins.instance.getPlugin(it)?.config?.name };
         itemView.findViewById<TextView>(R.id.text_source_platform_tag).apply {
@@ -70,16 +70,18 @@ class EnabledSourceViewHolder : ViewHolder {
             isVisible = !platformName.isNullOrBlank();
         };
 
-        if (client is JSClient && StatePlugins.instance.hasUpdateAvailable(client.config)) {
-            _textSourceSubtitle.isVisible = true
-            _textSourceSubtitle.text = itemView.context.getString(R.string.update_available_exclamation)
-            _textSourceSubtitle.setTextColor(itemView.context.getColor(R.color.light_blue_400))
-            _textSourceSubtitle.typeface = itemView.resources.getFont(R.font.inter_regular)
-        } else {
-            _textSourceSubtitle.isVisible = platformName.isNullOrBlank()
-            _textSourceSubtitle.text = itemView.context.getString(R.string.tap_to_open)
-            _textSourceSubtitle.setTextColor(itemView.context.getColor(R.color.gray_ac))
-            _textSourceSubtitle.typeface = itemView.resources.getFont(R.font.inter_extra_light)
+        val subtitle = when {
+            plugin != null && StatePlugins.instance.hasUpdateAvailable(plugin.config) -> R.string.update_available_exclamation
+            plugin?.isLoggedIn == true -> R.string.source_logged_in
+            plugin?.config?.authentication != null -> R.string.source_login_available
+            else -> R.string.tap_to_open
+        }
+        val highlighted = subtitle == R.string.update_available_exclamation || subtitle == R.string.source_logged_in
+        _textSourceSubtitle.apply {
+            isVisible = subtitle != R.string.tap_to_open || platformName.isNullOrBlank()
+            setText(subtitle)
+            setTextColor(context.getColor(if (highlighted) R.color.light_blue_400 else R.color.gray_ac))
+            typeface = resources.getFont(if (highlighted) R.font.inter_regular else R.font.inter_extra_light)
         }
 
         source = client

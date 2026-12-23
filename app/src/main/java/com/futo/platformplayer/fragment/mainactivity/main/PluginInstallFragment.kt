@@ -44,8 +44,13 @@ class PluginInstallFragment : MainFragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 model.status.collect { status ->
                     if (status.created) {
-                        val host = requireActivity() as MainActivity
-                        host.navigateTab(host._fragMainSources)
+                        view.post {
+                            val host = activity as? MainActivity ?: return@post
+                            if (content === view && host.fragCurrent === this@PluginInstallFragment &&
+                                viewLifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) &&
+                                model.status.value.created)
+                                host.navigateTab(host._fragMainSources)
+                        }
                         return@collect
                     }
                     error.text = status.error

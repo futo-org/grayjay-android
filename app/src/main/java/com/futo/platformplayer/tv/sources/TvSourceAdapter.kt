@@ -1,6 +1,5 @@
 package com.futo.platformplayer.tv.sources
 
-import android.content.res.ColorStateList
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.ViewGroup
@@ -52,8 +51,6 @@ internal class TvSourceAdapter(
         holder.platformTag.text = item.platformName
         holder.platformTag.isVisible = !item.platformName.isNullOrBlank()
         holder.status.setBackgroundResource(if (item.template) R.drawable.background_button_primary_round_4dp else 0)
-        holder.status.backgroundTintList = if (item.template)
-            ColorStateList.valueOf(holder.root.context.getColor(R.color.purple_500)) else null
         holder.status.setTextColor(holder.root.context.getColor(if (item.template) R.color.white else R.color.gray_ac))
         holder.status.setPadding(holder.root.context.dp(16), holder.root.context.dp(4), holder.root.context.dp(16), holder.root.context.dp(4))
         item.icon?.setImageView(holder.icon, R.drawable.ic_sources)

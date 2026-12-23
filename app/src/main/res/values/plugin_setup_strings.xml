@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="plugin_templates">Templates</string>
     <string name="plugin_create_source_hint">Create a named source</string>
     <string name="plugin_template_description">Create a source with its own setup, settings, and login.</string>
     <string name="plugin_create_instance_title">Create %1$s instance</string>
