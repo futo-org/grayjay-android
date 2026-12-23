@@ -552,6 +552,7 @@
     <string name="review_the_current_and_past_changelogs">Cari və keçmiş dəyişiklik qeydlərini nəzərdən keçirin</string>
     <string name="restart_after_audio_focus_loss">Səs fokusunu itirdikdən sonra yenidən başlat</string>
     <string name="restart_playback_when_gaining_audio_focus_after_a_loss">İtki baş verdikdən sonra səs fokusunu qazanarkən oynatmanı yenidən başlat</string>
+    <string name="waiting_for_connection">Bağlantı gözlənilir…</string>
     <string name="restart_after_connectivity_loss">Bağlantı itkisindən sonra yenidən başlat</string>
     <string name="restart_playback_when_gaining_connectivity_after_a_loss">İtki baş verdikdən sonra bağlantını bərpa edərkən oynatmanı yenidən başlat</string>
     <string name="chapter_update_fps_title">Fəsil yeniləmə FPS-i</string>
@@ -1233,6 +1234,13 @@
         <item>Heç vaxt</item>
         <item>İtkidən sonra 10 saniyə ərzində</item>
         <item>İtkidən sonra 30 saniyə ərzində</item>
+        <item>Həmişə</item>
+    </string-array>
+    <string-array name="restart_playback_after_connectivity_loss">
+        <item>Heç vaxt</item>
+        <item>İtkidən 10 saniyə ərzində</item>
+        <item>İtkidən 30 saniyə ərzində</item>
+        <item>İtkidən 5 dəqiqə ərzində</item>
         <item>Həmişə</item>
     </string-array>
     <string-array name="seek_offset_duration">
