@@ -228,7 +228,7 @@ open class PreviewVideoView : LinearLayout {
             if (timeBar != null) {
                 if (shouldShowTimeBar) {
                     val historyPosition = StateHistory.instance.getHistoryPosition(video.url)
-                    timeBar.visibility = if (historyPosition > 0) VISIBLE else GONE
+                    timeBar.visibility = if (historyPosition > 0 && !video.isLive) VISIBLE else GONE
                     timeBar.progress = historyPosition.toFloat() / video.duration.toFloat()
                 } else {
                     timeBar.visibility = GONE

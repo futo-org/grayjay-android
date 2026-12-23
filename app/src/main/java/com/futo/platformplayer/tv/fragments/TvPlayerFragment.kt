@@ -206,7 +206,11 @@ class TvPlayerFragment : Fragment() {
             }
         }
         player.onPlaybackError.subscribe(this) { showError() }
+        player.onWaitingForConnectionChanged.subscribe(this) { waiting ->
+            root.keepScreenOn = !waiting && player.playing && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        }
         player.onPlayChanged.subscribe(this) { playing ->
+            if (playing) errorDialog?.dismiss()
             playbackTracking.updateTracker(player.position, playing, true)
             val resumed = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
             root.keepScreenOn = playing && resumed
@@ -293,6 +297,7 @@ class TvPlayerFragment : Fragment() {
             listener?.let { player.exoPlayer?.player?.removeListener(it) }
             player.onPlaybackError.remove(this)
             player.onPlayChanged.remove(this)
+            player.onWaitingForConnectionChanged.remove(this)
             player.onReloadRequired.remove(this)
             player.loaderGameVisibilityChanged.remove(this)
             player.stopAllGestures()
@@ -825,9 +830,9 @@ class TvPlayerFragment : Fragment() {
         val player = playerView ?: return
         if (!sourceLoaded) return
         position = player.position
-        if (!video.isLive && position > 0) {
+        if (position > 0) {
             StateHistory.instance.getHistoryByVideo(video, true)?.let {
-                StateHistory.instance.updateHistoryPosition(video, it, true, position / 1000)
+                StateHistory.instance.updateHistoryPosition(video, it, true, player.getHistoryPosition(video, position))
             }
         }
     }

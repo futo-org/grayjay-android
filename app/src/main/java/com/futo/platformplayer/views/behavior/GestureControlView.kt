@@ -61,6 +61,20 @@ class GestureControlView : LinearLayout {
     private var _jobAutoFastForward: Job? = null;
     private var _jobExitFastForward: Job? = null;
     private var _jobHideControls: Job? = null;
+    private var _hideAfterTouch: Boolean = false;
+    var isTouching: Boolean = false
+        set(value) {
+            if (field == value)
+                return;
+
+            val shouldHide = _hideAfterTouch || _jobHideControls?.isActive == true;
+            cancelHideJob();
+            field = value;
+            if (value)
+                _hideAfterTouch = shouldHide;
+            else if (shouldHide)
+                startHideJobIfNecessary();
+        }
     private var _controlsVisible: Boolean = true;
     private var _isControlsLocked: Boolean = false;
     private var _layoutControls: ViewGroup? = null;
@@ -470,9 +484,15 @@ class GestureControlView : LinearLayout {
     fun cancelHideJob() {
         _jobHideControls?.cancel();
         _jobHideControls = null;
+        _hideAfterTouch = false;
     }
 
     private fun startHideJob() {
+        if (isTouching) {
+            _hideAfterTouch = true;
+            return;
+        }
+
         _jobHideControls = _scope.launch(Dispatchers.Main) {
             try {
                 ensureActive();

@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.net.Uri
+import android.os.PowerManager
+import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.widget.RelativeLayout
@@ -17,6 +19,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.Timeline
 import androidx.media3.common.TrackGroup
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.VideoSize
@@ -32,9 +35,9 @@ import androidx.media3.exoplayer.drm.DefaultDrmSessionManager
 import androidx.media3.exoplayer.drm.FrameworkMediaDrm
 import androidx.media3.exoplayer.drm.HttpMediaDrmCallback
 import androidx.media3.exoplayer.drm.MediaDrmCallback
+import androidx.media3.exoplayer.hls.HlsManifest
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker
-import androidx.media3.exoplayer.source.BehindLiveWindowException
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.MergingMediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
@@ -66,6 +69,7 @@ import com.futo.platformplayer.api.media.models.streams.sources.LocalAudioSource
 import com.futo.platformplayer.api.media.models.streams.sources.LocalVideoSource
 import com.futo.platformplayer.api.media.models.subtitles.ISubtitleSource
 import com.futo.platformplayer.api.media.models.video.IPlatformVideoDetails
+import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.api.media.platforms.js.models.sources.JSAudioUrlRangeSource
 import com.futo.platformplayer.api.media.platforms.js.models.sources.JSDashManifestMergingRawSource
 import com.futo.platformplayer.api.media.platforms.js.models.sources.JSDashManifestRawAudioSource
@@ -95,6 +99,7 @@ import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.casting.StateCasting
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StatePlatform
+import com.futo.platformplayer.video.PlaybackRecovery
 import com.futo.platformplayer.video.PlayerManager
 import com.futo.platformplayer.views.video.datasources.PluginMediaDrmCallback
 import com.futo.platformplayer.views.video.datasources.JSHttpDataSource
@@ -110,7 +115,6 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
-import kotlin.math.abs
 
 abstract class FutoVideoPlayerBase : RelativeLayout {
     private val TAG = "FutoVideoPlayerBase"
@@ -147,9 +151,24 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
     private var _lastGeneratedDash: String? = null;
     private var _lastAudioMediaSource: MediaSource? = null;
     private var _lastSubtitleMediaSource: MediaSource? = null;
-    private var _shouldPlaybackRestartOnConnectivity: Boolean = false;
     private val _referenceObject = Object();
-    private var _connectivityLossTime_ms: Long? = null
+    private val _recovery = PlaybackRecovery(SystemClock::elapsedRealtime) { Settings.instance.playback.getConnectivityLossRestartLimitMs() };
+    private val _recoverRunnable = Runnable {
+        if (StateApp.instance.hasDefaultNetwork)
+            recoverPlayback();
+    };
+    private val _retryWakeLock by lazy {
+        val powerManager = context.getSystemService(Context.POWER_SERVICE) as PowerManager;
+        powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Grayjay:PlaybackRetry").apply { setReferenceCounted(false) };
+    }
+    private val _recoverExpiredRunnable = Runnable {
+        val player = exoPlayer?.player ?: return@Runnable;
+        val error = player.playerError ?: return@Runnable;
+        player.pause();
+        onPlaybackError.emit(error);
+    };
+    private var _liveResumeTime_ms: Long? = null;
+    val isWaitingForConnection: Boolean get() = exoPlayer?.isWaitingForConnection ?: false;
 
     private var _ignoredChapters: ArrayList<IChapter> = arrayListOf();
     private var _chapters: List<IChapter>? = null;
@@ -171,6 +190,8 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
     val onPositionDiscontinuity = Event1<Long>();
     val onDatasourceError = Event1<Throwable>();
     val onPlaybackError = Event1<PlaybackException>();
+
+    val onWaitingForConnectionChanged = Event1<Boolean>();
 
     val onReloadRequired = Event0();
 
@@ -226,11 +247,21 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
 
         override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
             super.onPlayWhenReadyChanged(playWhenReady, reason)
+            if (!playWhenReady)
+                cancelRecovery();
             updatePlaying();
         }
 
+        override fun onTimelineChanged(timeline: Timeline, reason: Int) {
+            super.onTimelineChanged(timeline, reason);
+            val resumeTime_ms = _liveResumeTime_ms ?: return;
+            val window = getLiveWindow() ?: return;
+            _liveResumeTime_ms = null;
+            getStartTime(window)?.let { seekToAvailable(window, resumeTime_ms - it) };
+        }
+
         fun updatePlaying() {
-            val newPlaying = exoPlayer?.let { it.player.playWhenReady && it.player.playbackState != Player.STATE_ENDED && it.player.playbackState != Player.STATE_IDLE } ?: false
+            val newPlaying = exoPlayer?.let { it.player.playWhenReady && it.player.playbackState != Player.STATE_ENDED && (it.player.playbackState != Player.STATE_IDLE || it.isWaitingForConnection) } ?: false
             if (newPlaying == playing) {
                 return;
             }
@@ -269,45 +300,10 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
 
         Logger.v(TAG, "Attached onConnectionAvailable listener.");
         StateApp.instance.onConnectionAvailable.subscribe(_referenceObject) {
-            Logger.v(TAG, "onConnectionAvailable connectivityLossTime = $_connectivityLossTime_ms, position = $position, duration = $duration");
-
-            val pos = position;
-            val dur = duration;
-            var shouldRestartPlayback = false
-            if (_shouldPlaybackRestartOnConnectivity && abs(pos - dur) > 2000) {
-                if (Settings.instance.playback.restartPlaybackAfterConnectivityLoss == 1) {
-                    val lossTime_ms = _connectivityLossTime_ms
-                    if (lossTime_ms != null) {
-                        val lossDuration_ms = System.currentTimeMillis() - lossTime_ms
-                        Logger.v(TAG, "onConnectionAvailable lossDuration=$lossDuration_ms")
-                        if (lossDuration_ms < 1000 * 10) {
-                            shouldRestartPlayback = true
-                        }
-                    }
-                } else if (Settings.instance.playback.restartPlaybackAfterConnectivityLoss == 2) {
-                    val lossTime_ms = _connectivityLossTime_ms
-                    if (lossTime_ms != null) {
-                        val lossDuration_ms = System.currentTimeMillis() - lossTime_ms
-                        Logger.v(TAG, "onConnectionAvailable lossDuration=$lossDuration_ms")
-                        if (lossDuration_ms < 1000 * 30) {
-                            shouldRestartPlayback = true
-                        }
-                    }
-                } else if (Settings.instance.playback.restartPlaybackAfterConnectivityLoss == 3) {
-                    shouldRestartPlayback = true
-                }
-            }
-
-            Logger.v(TAG, "onConnectionAvailable shouldRestartPlayback = $shouldRestartPlayback");
-
-            if (shouldRestartPlayback) {
-                Logger.i(TAG, "Playback ended due to connection loss, resuming playback since connection is restored.");
-                exoPlayer?.player?.playWhenReady = true;
-                exoPlayer?.player?.prepare();
-                exoPlayer?.player?.play();
-            }
-
-            _connectivityLossTime_ms = null;
+            val shouldRestartPlayback = _recovery.onConnectionAvailable();
+            Logger.i(TAG, "onConnectionAvailable shouldRestartPlayback = $shouldRestartPlayback, position = $position, duration = $duration");
+            if (shouldRestartPlayback)
+                recoverPlayback();
         };
     }
 
@@ -316,6 +312,7 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
 
         Logger.i(TAG, "Detached onConnectionAvailable listener.");
         StateApp.instance.onConnectionAvailable.remove(_referenceObject);
+        cancelRecovery();
     }
 
     open fun switchToVideoMode() {
@@ -354,7 +351,7 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
 
     fun changePlayer(newPlayer: PlayerManager?) {
         if (exoPlayer !== newPlayer) _fallbackJob?.cancel();
-        exoPlayer?.modifyState(exoPlayerStateName, {state -> state.listener = null});
+        exoPlayer?.modifyState(exoPlayerStateName, {state -> if (state.listener === _playerEventListener) state.listener = null});
         newPlayer?.modifyState(exoPlayerStateName, {state -> state.listener = _playerEventListener});
         exoPlayer = newPlayer;
     }
@@ -1132,6 +1129,7 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
     @OptIn(UnstableApi::class)
     private fun reloadMediaSource(play: Boolean = false, resume: Boolean = true) {
         val player = exoPlayer ?: return
+        cancelRecovery();
         val positionBefore = player.player.currentPosition;
         if(_mediaSource != null) {
             player.player.setMediaSource(_mediaSource!!);
@@ -1150,6 +1148,7 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
     }
 
     fun clear() {
+        cancelRecovery();
         _fallbackJob?.cancel();
         _fallbackAttempts = 0;
         exoPlayer?.player?.stop();
@@ -1165,6 +1164,7 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
     }
 
     fun stop(){
+        cancelRecovery();
         _fallbackJob?.cancel();
         exoPlayer?.player?.stop();
     }
@@ -1172,7 +1172,102 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
         exoPlayer?.player?.pause();
     }
     open fun play(){
-        exoPlayer?.player?.play();
+        val player = exoPlayer?.player ?: return;
+        if (player.playerError != null) {
+            cancelRecovery();
+            prepareAfterError();
+        }
+        player.play();
+    }
+
+    private fun recoverPlayback() {
+        val player = exoPlayer?.player ?: return;
+        if (player.playerError != null && player.playWhenReady)
+            prepareAfterError();
+    }
+    private fun prepareAfterError() {
+        val player = exoPlayer?.player ?: return;
+        val window = getLiveWindow();
+        _liveResumeTime_ms = null;
+        if (window != null && player.currentPosition == window.defaultPositionMs)
+            player.seekToDefaultPosition();
+        else if (window != null)
+            _liveResumeTime_ms = getStartTime(window)?.plus(player.currentPosition);
+        player.prepare();
+    }
+    private fun waitForConnection(): Boolean {
+        if (exoPlayer?.player?.playWhenReady != true)
+            return false;
+
+        val isOnline = StateApp.instance.hasDefaultNetwork;
+        val isValidated = StateApp.instance.isDefaultNetworkValidated;
+        val retryDelay_ms = _recovery.onError(isOnline);
+        Logger.i(TAG, "Connection error (isOnline=$isOnline, isValidated=$isValidated, retryDelay_ms=$retryDelay_ms)");
+        if (isOnline && isValidated)
+            StateApp.instance.recheckDefaultNetwork();
+        if (retryDelay_ms != null) {
+            _retryWakeLock.acquire(retryDelay_ms + 1_000);
+            postDelayed(_recoverRunnable, retryDelay_ms);
+        } else if (isValidated || _recovery.remainingMs == null)
+            return false;
+
+        setWaitingForConnection(true);
+        return true;
+    }
+
+    fun seekToLive() {
+        if (!isWaitingForConnection)
+            play();
+        _liveResumeTime_ms = null;
+        exoPlayer?.player?.seekToDefaultPosition();
+    }
+    private fun seekToAvailable(window: Timeline.Window?, position_ms: Long) {
+        val player = exoPlayer?.player ?: return;
+        if (window != null && position_ms >= LIVE_START_MARGIN_MS)
+            player.seekTo(position_ms.coerceAtMost(window.defaultPositionMs));
+        else if (window != null && window.defaultPositionMs > LIVE_REWINDABLE_MS)
+            player.seekTo(LIVE_START_MARGIN_MS);
+        else
+            player.seekToDefaultPosition();
+    }
+    private fun getStartTime(window: Timeline.Window): Long? =
+        window.manifest as? Long ?: window.windowStartTimeMs.takeIf { it != C.TIME_UNSET };
+    fun getHistoryPosition(video: IPlatformVideo, position_ms: Long): Long {
+        val manifest = exoPlayer?.player?.currentManifest;
+        val startsAtBeginning = manifest == 0L || (manifest as? HlsManifest)?.mediaPlaylist?.mediaSequence == 0L;
+        return if (!video.isLive || startsAtBeginning) position_ms / 1000 else 0;
+    }
+    protected fun getBehindLive(window: Timeline.Window): Long? {
+        val offset_ms = exoPlayer?.player?.currentLiveOffset ?: C.TIME_UNSET;
+        val targetOffset_ms = window.liveConfiguration?.targetOffsetMs ?: C.TIME_UNSET;
+        val hasOffset = offset_ms != C.TIME_UNSET && targetOffset_ms != C.TIME_UNSET;
+        val behind_ms = if (hasOffset) offset_ms - targetOffset_ms else window.defaultPositionMs - position;
+        val delay_ms = if (hasOffset) targetOffset_ms else window.durationMs - window.defaultPositionMs;
+        return behind_ms.takeIf { it >= maxOf(5_000, delay_ms / 2) };
+    }
+    protected fun getLiveWindow(): Timeline.Window? {
+        val player = exoPlayer?.player ?: return null;
+        if (player.currentTimeline.isEmpty)
+            return null;
+        return player.currentTimeline.getWindow(player.currentMediaItemIndex, Timeline.Window()).takeIf { it.isLive && !it.isPlaceholder };
+    }
+    protected fun cancelRecovery() {
+        removeCallbacks(_recoverRunnable);
+        _recovery.reset();
+        _liveResumeTime_ms = null;
+        setWaitingForConnection(false);
+    }
+    private fun setWaitingForConnection(isWaiting: Boolean) {
+        removeCallbacks(_recoverExpiredRunnable);
+        val player = exoPlayer ?: return;
+        if (isWaiting)
+            _recovery.remainingMs?.let { postDelayed(_recoverExpiredRunnable, it) };
+        if (player.isWaitingForConnection == isWaiting)
+            return;
+
+        player.isWaitingForConnection = isWaiting;
+        _playerEventListener.updatePlaying();
+        onWaitingForConnectionChanged.emit(isWaiting);
     }
 
     fun setVolume(volume: Float) {
@@ -1185,7 +1280,7 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
 
     @Suppress("DEPRECATION")
     protected open fun onPlayerError(error: PlaybackException) {
-        if (tryFallbackSource(error)) return;
+        if (StateApp.instance.hasDefaultNetwork && tryFallbackSource(error)) return;
         handlePlaybackError(error);
     }
 
@@ -1238,9 +1333,10 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
     private fun handlePlaybackError(error: PlaybackException) {
         Logger.i(TAG, "onPlayerError error=$error error.errorCode=${error.errorCode} connectivityLoss, cause=${error.cause}");
 
-        if(error is BehindLiveWindowException) {
+        if(error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW) {
             Logger.e(TAG, "BehindLiveWindowException, " + error.message);
-            reloadMediaSource(true, true);
+            seekToAvailable(getLiveWindow(), 0);
+            exoPlayer?.player?.prepare();
             return;
         }
         if(error != null && error.cause is HlsPlaylistTracker.PlaylistStuckException) {
@@ -1251,7 +1347,7 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
         }
 
         when (error.errorCode) {
-            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED, PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> {
+            PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> {
                 Logger.w(TAG, "ERROR_CODE_IO_BAD_HTTP_STATUS ${error.cause?.javaClass?.simpleName}");
                 if(error.cause is HttpDataSource.InvalidResponseCodeException) {
                     val cause = error.cause as HttpDataSource.InvalidResponseCodeException
@@ -1273,12 +1369,8 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
             //PlaybackException.ERROR_CODE_IO_NO_PERMISSION,
             //PlaybackException.ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE,
             PlaybackException.ERROR_CODE_IO_UNSPECIFIED -> {
-                _shouldPlaybackRestartOnConnectivity = true;
-                if (playing) {
-                    _connectivityLossTime_ms = System.currentTimeMillis()
-                }
-
-                Logger.i(TAG, "IO error, set _shouldPlaybackRestartOnConnectivity=true _connectivityLossTime_ms=$_connectivityLossTime_ms");
+                if (waitForConnection())
+                    return;
             }
         }
         onPlaybackError.emit(error);
@@ -1296,10 +1388,10 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
 
     }
     protected open fun onPlaybackStateChanged(playbackState: Int) {
-        if (_shouldPlaybackRestartOnConnectivity && playbackState == ExoPlayer.STATE_READY) {
-            Logger.i(TAG, "_shouldPlaybackRestartOnConnectivity=false");
-            _shouldPlaybackRestartOnConnectivity = false;
-        }
+        if (playbackState == Player.STATE_READY)
+            _recovery.onReady();
+        if (playbackState != Player.STATE_IDLE)
+            setWaitingForConnection(false);
     }
 
     protected open fun setLoading(isLoading: Boolean) { }
@@ -1307,6 +1399,8 @@ abstract class FutoVideoPlayerBase : RelativeLayout {
 
     companion object {
         private const val MAX_SOURCE_FALLBACKS = 3;
+        private const val LIVE_START_MARGIN_MS = 10_000L;
+        private const val LIVE_REWINDABLE_MS = 5 * 60_000L;
         val DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; rv:91.0) Gecko/20100101 Firefox/91.0";
         private const val SABR_BACKOFF_UI_THRESHOLD_MS = 1500L;
         const val SABR_CALL_TIMEOUT_MS = 0L;

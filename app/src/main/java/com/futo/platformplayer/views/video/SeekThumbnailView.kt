@@ -6,7 +6,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.annotation.OptIn
+import androidx.core.view.isVisible
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.DefaultTimeBar
 import androidx.media3.ui.PlayerControlView
@@ -29,9 +31,11 @@ class SeekThumbnailView : FrameLayout, TimeBar.OnScrubListener {
     private val _controller: PlayerControlView;
     private val _timeBar: DefaultTimeBar;
     private val _thumbnails: SeekThumbnailLoader;
+    private val _formatTime: (Long) -> String;
     private val _durationProvider: () -> Long;
 
     private val _thumbnail: ImageView;
+    private val _time: TextView;
     private val _imageTarget: BitmapImageViewTarget;
     private val _barBounds = Rect();
     private val _visibleBounds = Rect();
@@ -41,14 +45,16 @@ class SeekThumbnailView : FrameLayout, TimeBar.OnScrubListener {
     private val _requestedPosition = MutableStateFlow<Long?>(null);
     private var _thumbnailJob: Job? = null;
 
-    private constructor(controller: PlayerControlView, thumbnails: SeekThumbnailLoader, durationProvider: () -> Long) : super(controller.context) {
+    private constructor(controller: PlayerControlView, thumbnails: SeekThumbnailLoader, formatTime: (Long) -> String, durationProvider: () -> Long) : super(controller.context) {
         _controller = controller;
         _timeBar = controller.findViewById(R.id.time_progress);
         _thumbnails = thumbnails;
+        _formatTime = formatTime;
         _durationProvider = durationProvider;
 
         LayoutInflater.from(context).inflate(R.layout.view_seek_thumbnail, this, true);
         _thumbnail = findViewById(R.id.seek_thumbnail_image);
+        _time = findViewById(R.id.seek_time);
         _imageTarget = object : BitmapImageViewTarget(_thumbnail) {
             override fun setResource(resource: Bitmap?) {
                 _thumbnail.scaleType = if(resource == null) ImageView.ScaleType.CENTER else ImageView.ScaleType.CENTER_CROP;
@@ -67,11 +73,9 @@ class SeekThumbnailView : FrameLayout, TimeBar.OnScrubListener {
             combine(_requestedPosition, _thumbnails.revision) { position, revision ->
                 position?.let { _thumbnails.requestPosition(it) } to revision;
             }.distinctUntilChanged().collectLatest { (position, revision) ->
-                if(!_thumbnails.hasProvider) {
-                    hidePreview();
-                    return@collectLatest;
-                }
                 clearThumbnail();
+                if(!_thumbnails.hasProvider)
+                    return@collectLatest;
                 if(position != null) {
                     val request = _thumbnails.getThumbnail(position);
                     if(_requestedPosition.value?.let { _thumbnails.requestPosition(it) } == position &&
@@ -114,7 +118,7 @@ class SeekThumbnailView : FrameLayout, TimeBar.OnScrubListener {
 
     private fun showPreview(positionMs: Long) {
         val durationMs = _durationProvider();
-        if(!_thumbnails.hasProvider || durationMs <= 0 || !_timeBar.isShown) {
+        if(durationMs <= 0 || !_timeBar.isShown) {
             hidePreview();
             return;
         }
@@ -123,6 +127,8 @@ class SeekThumbnailView : FrameLayout, TimeBar.OnScrubListener {
         _scrubFraction = (previewPositionMs.toDouble() / durationMs).toFloat();
         if(_requestedPosition.value == null)
             clearThumbnail();
+        _thumbnail.isVisible = _thumbnails.hasProvider;
+        _time.text = _formatTime(previewPositionMs);
         visibility = VISIBLE;
         // The exact duration has no frame; preview the final millisecond at the right edge.
         _requestedPosition.value = previewPositionMs.coerceAtMost(durationMs - 1);
@@ -167,9 +173,9 @@ class SeekThumbnailView : FrameLayout, TimeBar.OnScrubListener {
     }
 
     companion object {
-        internal fun attachTo(controller: PlayerControlView, thumbnails: SeekThumbnailLoader = SeekThumbnailLoader(), durationProvider: () -> Long) {
-            val preview = SeekThumbnailView(controller, thumbnails, durationProvider);
-            controller.addView(preview, LayoutParams(preview.dp(160), LayoutParams.WRAP_CONTENT));
+        internal fun attachTo(controller: PlayerControlView, thumbnails: SeekThumbnailLoader = SeekThumbnailLoader(), formatTime: (Long) -> String, durationProvider: () -> Long) {
+            val preview = SeekThumbnailView(controller, thumbnails, formatTime, durationProvider);
+            controller.addView(preview, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
         }
     }
 }

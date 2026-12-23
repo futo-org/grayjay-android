@@ -687,6 +687,16 @@ class VideoDetailView : ConstraintLayout {
             }
         };
 
+        _player.onWaitingForConnectionChanged.subscribe { isWaiting ->
+            if (StateCasting.instance.activeDevice == null) {
+                StatePlayer.instance.updateMediaSessionPlaybackState(_player.exoPlayer?.getPlaybackStateCompat() ?: PlaybackStateCompat.STATE_NONE, _player.position);
+                if (isWaiting)
+                    fragment.activity?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else if (_player.playing)
+                    fragment.activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
+        };
+
         onShouldEnterPictureInPictureChanged.subscribe {
             val params = getPictureInPictureParams()
 
@@ -2413,7 +2423,7 @@ class VideoDetailView : ConstraintLayout {
         Logger.i(TAG, "nextVideo")
         checkAndRemoveWatchLater();
 
-        var next = StatePlayer.instance.nextQueueItem(withoutRemoval || _player.duration < 100 || (_player.position.toFloat() / _player.duration) < 0.9, bypassVideoLoop, video);
+        var next = StatePlayer.instance.nextQueueItem(withoutRemoval || _player.duration < 100 || (_player.position.toFloat() / _player.duration) < 0.9, bypassVideoLoop);
         Log.i(TAG, "next queue item ${next?.url} (${next?.name})")
 
         val autoplayVideo = _autoplayVideo
@@ -2432,7 +2442,7 @@ class VideoDetailView : ConstraintLayout {
             setVideoOverview(next, true, 0, true);
             return true;
         }
-        else {
+        else if(!forceLoop) {
             Log.i(TAG, "setCurrentlyPlaying (nextVideo) null")
             StatePlayer.instance.setCurrentlyPlaying(null);
         }
@@ -2794,6 +2804,8 @@ class VideoDetailView : ConstraintLayout {
         }
 
         if(playing) {
+            if(StatePlayer.instance.currentVideo == null)
+                StatePlayer.instance.setCurrentlyPlaying(video);
             _minimize_controls_pause.visibility = View.VISIBLE;
             _minimize_controls_play.visibility = View.GONE;
 
@@ -3342,9 +3354,10 @@ class VideoDetailView : ConstraintLayout {
         val currentTime = System.currentTimeMillis();
         if (updateHistory && (_lastPositionSaveTime == -1L || currentTime - _lastPositionSaveTime > 5000)) {
             if (v !is TutorialFragment.TutorialVideo) {
+                val historyPosition = _player.getHistoryPosition(v, positionMilliseconds);
                 fragment.lifecycleScope.launch(Dispatchers.IO) {
                     val history = getHistoryIndex(v) ?: return@launch;
-                    StateHistory.instance.updateHistoryPosition(v, history, true, (positionMilliseconds.toFloat() / 1000.0f).toLong(), null, true, StatePlayer.instance.playlistId);
+                    StateHistory.instance.updateHistoryPosition(v, history, true, historyPosition, null, true, StatePlayer.instance.playlistId);
                 }
             }
             _lastPositionSaveTime = currentTime;

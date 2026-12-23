@@ -67,6 +67,26 @@
             android:visibility="gone" />
     </FrameLayout>
 
+    <TextView
+        android:id="@+id/text_waiting_for_connection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="#AA000000"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:text="@string/waiting_for_connection"
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        android:maxLines="1"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.78" />
+
     <com.futo.platformplayer.views.TargetTapLoaderView
         android:id="@+id/loader_overlay"
         android:layout_width="match_parent"

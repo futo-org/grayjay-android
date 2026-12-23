@@ -102,6 +102,7 @@ class SabrSession(
     @Volatile private var playbackCookie: ByteString? = null
     @Volatile private var backoffUntilMs = 0L
     @Volatile private var serverBackoffUntilMs = 0L
+    @Volatile private var serverBackoffWhileBuffered = false
     @Volatile private var errorBackoffUntilMs = 0L
     @Volatile private var consecutiveErrors = 0
     @Volatile private var backoffNotified = false
@@ -377,6 +378,7 @@ class SabrSession(
             videoDemand?.let { videoDemand = Demand(it.format, fromUs, it.owner, it.alternates) }
             audioDemand?.let { audioDemand = Demand(it.format, fromUs, it.owner, it.alternates) }
 
+            if (serverBackoffWhileBuffered) serverBackoffUntilMs = 0
             backoffUntilMs = maxOf(serverBackoffUntilMs, errorBackoffUntilMs)
             aborting = true
             try { currentCall?.cancel() } catch (_: Throwable) {}
@@ -613,6 +615,8 @@ class SabrSession(
         if (endSegment <= 0) return false
 
         val fromUs = demandFromUs(format)
+        val endMs = formatInitialization[format.key]?.endTimeMs ?: 0
+        if (endMs > 0 && fromUs >= endMs * 1000) return true
         if (bufferFor(format).lastCompletedSequence(fromUs) >= endSegment) {
             formatComplete[format.key] = true
             return true
@@ -1248,6 +1252,7 @@ class SabrSession(
             sabrLog("SERVER BACKOFF ${policy.backoffTimeMs}ms at rn=${requestNumber.get()} " +
                 "sentContexts=${activeSabrContexts.sorted()} heldContexts=${sabrContexts.keys.sorted()} " +
                 "cookie=${playbackCookie?.size() ?: 0}b poTokenBytes=${resolvePoToken()?.size() ?: 0}")
+            serverBackoffWhileBuffered = !starved()
             serverBackoffUntilMs = System.currentTimeMillis() + policy.backoffTimeMs
             backoffUntilMs = maxOf(backoffUntilMs, serverBackoffUntilMs)
         }

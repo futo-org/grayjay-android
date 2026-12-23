@@ -209,7 +209,7 @@ class ShortView : FrameLayout {
         overlayLoadingSpinner = findViewById(R.id.short_view_loader)
 
         player.setOnClickListener {
-            if (player.activelyPlaying) {
+            if (player.activelyPlaying || player.isWaitingForConnection) {
                 player.pause()
                 onPlayingToggled.emit(false)
             } else {

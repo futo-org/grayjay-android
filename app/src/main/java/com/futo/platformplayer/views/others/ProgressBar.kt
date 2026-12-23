@@ -16,7 +16,7 @@ class ProgressBar : View {
 
     var progress: Float = 0.0f
             set(value) {
-                field = value;
+                field = if (value.isFinite()) value else 0.0f;
                 invalidate();
             };
 

@@ -292,6 +292,12 @@ class StateApp {
     private var _receiverBecomingNoisy: AudioNoisyReceiver? = null;
 
     val onConnectionAvailable = Event0();
+    @Volatile
+    var hasDefaultNetwork: Boolean = false
+        private set;
+    @Volatile
+    var isDefaultNetworkValidated: Boolean = false
+        private set;
     val preventPictureInPicture = Event0();
 
     fun getTempDirectory(): File {
@@ -932,6 +938,7 @@ class StateApp {
 
         Logger.i(TAG, "Unregistered network callback on connectivityManager.")
         _connectivityManager?.unregisterNetworkCallback(_connectivityEvents);
+        _connectivityManager?.unregisterNetworkCallback(_defaultNetworkEvents);
 
         StatePlayer.instance.closeMediaSession();
         StateCasting.instance.stop();
@@ -968,20 +975,6 @@ class StateApp {
             Logger.i(TAG, "_connectivityEvents onAvailable");
 
             updateNetworkState();
-
-            try {
-                if (_lastNetworkState != NetworkState.DISCONNECTED) {
-                    scopeOrNull?.launch(Dispatchers.Main) {
-                        try {
-                            onConnectionAvailable.emit();
-                        } catch (e: Throwable) {
-                            Logger.e(TAG, "Failed to emit onConnectionAvailable", e)
-                        }
-                    };
-                }
-            } catch(ex: Throwable) {
-                Logger.w(TAG, "Failed to handle connection available event", ex);
-            }
         }
         override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) {
             super.onCapabilitiesChanged(network, networkCapabilities);
@@ -1012,6 +1005,47 @@ class StateApp {
             }
         }
     };
+    private val _defaultNetworkEvents = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) {
+            hasDefaultNetwork = true;
+            isDefaultNetworkValidated = false;
+            emitConnectionAvailable();
+        }
+
+        override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) {
+            val isValidated = networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+            if (isValidated == isDefaultNetworkValidated)
+                return;
+
+            isDefaultNetworkValidated = isValidated;
+            if (isValidated)
+                emitConnectionAvailable();
+        }
+
+        override fun onLost(network: Network) {
+            hasDefaultNetwork = false;
+            isDefaultNetworkValidated = false;
+        }
+
+        private fun emitConnectionAvailable() {
+            scopeOrNull?.launch(Dispatchers.Main) {
+                try {
+                    onConnectionAvailable.emit();
+                } catch (e: Throwable) {
+                    Logger.e(TAG, "Failed to emit onConnectionAvailable", e)
+                }
+            };
+        }
+    };
+
+    fun recheckDefaultNetwork() {
+        try {
+            val manager = _connectivityManager ?: return;
+            manager.reportNetworkConnectivity(manager.activeNetwork ?: return, false);
+        } catch (e: Throwable) {
+            Logger.w(TAG, "Failed to recheck network", e);
+        }
+    }
     private fun ensureConnectivityManager(context: Context? = null) {
         if(_connectivityManager == null) {
             _connectivityManager =
@@ -1025,6 +1059,7 @@ class StateApp {
                 .addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR)
                 .build();
             _connectivityManager!!.registerNetworkCallback(netReq, _connectivityEvents);
+            _connectivityManager!!.registerDefaultNetworkCallback(_defaultNetworkEvents);
         }
     }
 
