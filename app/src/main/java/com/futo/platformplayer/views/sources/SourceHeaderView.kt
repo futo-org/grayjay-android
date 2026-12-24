@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
 import com.futo.platformplayer.R
 import com.futo.platformplayer.api.media.platforms.js.SourcePluginConfig
@@ -83,6 +84,14 @@ class SourceHeaderView : LinearLayout {
                 .into(_sourceImage);
 
         _sourceTitle.text = config.name;
+        val descriptor = if (config.id == com.futo.platformplayer.states.StateDeveloper.DEV_ID) null
+            else StatePlugins.instance.getPlugin(config.id);
+        val platformName = descriptor?.templateName
+            ?: descriptor?.templateId?.let { StatePlugins.instance.getPlugin(it)?.config?.name };
+        findViewById<TextView>(R.id.text_source_platform_tag).apply {
+            text = platformName;
+            isVisible = !platformName.isNullOrBlank();
+        };
         _sourceBy.text = config.author
         _sourceDescription.text = config.description;
         _sourceVersion.text = config.version.toString();
@@ -122,6 +131,7 @@ class SourceHeaderView : LinearLayout {
     fun clear() {
         _config = null;
         _sourceTitle.text = "";
+        findViewById<TextView>(R.id.text_source_platform_tag).isVisible = false;
         _sourceBy.text = ""
         _sourceDescription.text = "";
         _sourceVersion.text = "";

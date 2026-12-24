@@ -1,6 +1,10 @@
 package com.futo.platformplayer.api.media.platforms.js
 
 import com.futo.platformplayer.R
+import com.futo.platformplayer.api.media.Serializer
+import java.util.UUID
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.states.AnnouncementType
@@ -16,11 +20,17 @@ import com.futo.platformplayer.views.fields.FormFieldWarning
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.jsonObject
 
 @Serializable
 class SourcePluginDescriptor {
     val config: SourcePluginConfig;
     var settings: HashMap<String,String?> = hashMapOf();
+    var templateId: String? = null;
+    var templateName: String? = null;
+    var setup: HashMap<String, String?> = hashMapOf();
+
+    val isTemplate: Boolean get() = config.setup != null && templateId == null;
 
     var appSettings: AppPluginSettings = AppPluginSettings();
 
@@ -71,6 +81,38 @@ class SourcePluginDescriptor {
         this.captchaEncrypted = captchaEncrypted;
         this.flags = flags;
         this.settings = settings ?: hashMapOf();
+    }
+
+    fun createInstance(name: String, values: Map<String, String?>): SourcePluginDescriptor {
+        require(isTemplate) { "Plugin is not a template" };
+        require(name.isNotBlank()) { "Instance name is required" };
+        val resolved = config.setup!!.resolve(values);
+        val instance = SourcePluginDescriptor(instanceConfig(UUID.randomUUID().toString(), name.trim(), resolved));
+        instance.templateId = config.id;
+        instance.templateName = config.name;
+        instance.setup = resolved;
+        return instance;
+    }
+
+    fun withTemplateConfig(template: SourcePluginConfig): SourcePluginDescriptor {
+        require(templateId == template.id && template.setup != null) { "Instance requires its original template" };
+        val resolved = template.setup.resolve(setup);
+        val updated = SourcePluginDescriptor(SourcePluginDescriptor(template).instanceConfig(config.id, config.name, resolved),
+            authEncrypted, captchaEncrypted, flags, HashMap(settings));
+        updated.templateId = templateId;
+        updated.templateName = template.name;
+        updated.setup = resolved;
+        updated.appSettings = appSettings;
+        return updated;
+    }
+
+    fun instanceConfig(id: String, name: String, values: Map<String, String?>? = null): SourcePluginConfig {
+        val json = Serializer.json;
+        val fields = json.encodeToJsonElement(SourcePluginConfig.serializer(), config).jsonObject.toMutableMap();
+        fields["id"] = JsonPrimitive(id);
+        fields["name"] = JsonPrimitive(name);
+        val resolved = if (values != null) config.setup!!.resolveUrls(JsonObject(fields), values) else JsonObject(fields);
+        return json.decodeFromJsonElement(SourcePluginConfig.serializer(), resolved);
     }
 
     fun getSettingsWithDefaults(): HashMap<String, String?> {

@@ -11,8 +11,6 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.futo.platformplayer.R
 import com.futo.platformplayer.UIDialogs
@@ -25,7 +23,6 @@ import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePlugins
 import com.futo.platformplayer.stores.FragmentedStorage
 import com.futo.platformplayer.views.sources.SourceHeaderView
-import com.futo.platformplayer.views.sources.SourceInfoView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -41,7 +38,6 @@ class AddSourceActivity : AppCompatActivity() {
 
     private lateinit var _sourcePermissions: LinearLayout;
     private lateinit var _sourceWarnings: LinearLayout;
-    private lateinit var _sourceWarningsContainer: LinearLayout;
 
     private lateinit var _container: ScrollView;
     private lateinit var _loader: ImageView;
@@ -82,7 +78,6 @@ class AddSourceActivity : AppCompatActivity() {
 
         _sourcePermissions = findViewById(R.id.source_permissions);
         _sourceWarnings = findViewById(R.id.source_warnings);
-        _sourceWarningsContainer = findViewById(R.id.container_source_warnings);
 
         _container = findViewById(R.id.configContainer);
         _loader = findViewById(R.id.loader);
@@ -186,39 +181,7 @@ class AddSourceActivity : AppCompatActivity() {
         _config = config;
         _script = script;
 
-        _sourceHeader.loadConfig(config, script);
-        _sourcePermissions.removeAllViews();
-        _sourceWarnings.removeAllViews();
-
-        if(!config.allowUrls.isEmpty())
-            _sourcePermissions.addView(
-                SourceInfoView(this,
-                R.drawable.ic_language,
-                getString(R.string.url_access),
-                getString(R.string.the_plugin_will_have_access_to_the_following_domains),
-                config.allowUrls, true)
-            )
-
-        if(config.allowEval)
-            _sourcePermissions.addView(
-                SourceInfoView(this,
-                R.drawable.ic_code,
-                getString(R.string.eval_access),
-                getString(R.string.the_plugin_will_have_access_to_eval_capability_remote_injection),
-                config.allowUrls, true)
-            )
-
-        val pastelRed = ContextCompat.getColor(this, R.color.pastel_red);
-
-        val warnings = config.getWarnings(script);
-        for(warning in warnings)
-            _sourceWarnings.addView(
-                SourceInfoView(this,
-                R.drawable.ic_security_pred,
-                warning.first,
-                warning.second)
-                .withDescriptionColor(pastelRed));
-        _sourceWarningsContainer.isVisible = warnings.isNotEmpty();
+        com.futo.platformplayer.views.sources.SourceInstallReview.bind(findViewById(android.R.id.content), config, script);
 
         setLoading(false);
     }
@@ -228,7 +191,7 @@ class AddSourceActivity : AppCompatActivity() {
         StatePlugins.instance.installPlugin(this, lifecycleScope, config, script) {
             if(it) {
                 StatePlugins.instance.clearUpdateAvailable(config)
-                if(isNew)
+                if(isNew && config.setup == null)
                     lifecycleScope.launch {
                         StatePlatform.instance.enableClient(listOf(config.id));
                     }

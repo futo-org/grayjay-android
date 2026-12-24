@@ -875,13 +875,23 @@ const source = {
     //OPTIONAL getPlaylistsUser(){ return []; }
 };
 
-function parseSettings(settings) {
+function parseSettings(settings, definitions = []) {
     if(!settings)
         return {};
     let newSettings = {};
     for(let key in settings) {
-        if(typeof settings[key] == "string")
-            newSettings[key] = JSON.parse(settings[key]);
+        const definition = definitions.find(s => (s.variable || s.name) === key);
+        if(definition && definition.type.toLowerCase() === "string")
+            newSettings[key] = settings[key];
+        else if(typeof settings[key] == "string") {
+            try {
+                newSettings[key] = JSON.parse(settings[key]);
+            } catch(error) {
+                if(definition)
+                    throw error;
+                newSettings[key] = settings[key];
+            }
+        }
         else
             newSettings[key] = settings[key];
     }

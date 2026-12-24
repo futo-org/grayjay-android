@@ -177,7 +177,7 @@ class PluginUpdateDialog : AlertDialog {
 
         val descriptor = StatePlugins.instance.getPlugin(_oldConfig.id);
         if(descriptor != null) {
-            if(descriptor.appSettings.automaticUpdate) {
+            if(StatePlugins.instance.canAutomaticallyUpdate(_oldConfig.id)) {
                 if (_isUpdating)
                     return;
                 _isUpdating = true;

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/text_source_platform_tag"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="8dp"
+    android:maxWidth="120dp"
+    android:maxLines="1"
+    android:ellipsize="end"
+    android:paddingStart="6dp"
+    android:paddingEnd="6dp"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp"
+    android:background="@drawable/background_2e_round_4dp"
+    android:fontFamily="@font/inter_regular"
+    android:textSize="10sp"
+    android:textColor="@color/gray_ac"
+    android:visibility="gone" />
