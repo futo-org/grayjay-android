@@ -147,6 +147,10 @@ fun OffsetDateTime.getDiffDays(otherDate: OffsetDateTime): Long {
     return ChronoUnit.WEEKS.between(this, otherDate);
 }
 
+/** This date, or null if it is not a real date (before 1970 or more than 1 year in the future, e.g. OffsetDateTime.MIN). */
+fun OffsetDateTime?.realDateOrNull(): OffsetDateTime? =
+    this?.takeIf { it.year >= 1970 && it.isBefore(OffsetDateTime.now().plusYears(1)) };
+
 fun OffsetDateTime.toHumanNowDiffStringMinDay(abs: Boolean = false) : String {
     var value = getNowDiffSeconds();
 

@@ -19,6 +19,7 @@ import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.images.GlideHelper.Companion.crossfade
 import com.futo.platformplayer.states.StateDownloads
 import com.futo.platformplayer.states.StateHistory
+import com.futo.platformplayer.realDateOrNull
 import com.futo.platformplayer.toHumanNowDiffString
 import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.toHumanTime
@@ -125,10 +126,12 @@ class VideoListEditorViewHolder : ViewHolder {
             _imageDragDrop.visibility = View.GONE;
         }
 
-        var metadata = "";
-        if (v.viewCount > 0)
-            metadata += "${v.viewCount.toHumanNumber()} ${itemView.context.getString(R.string.views)} • ";
-        metadata += v.datetime?.toHumanNowDiffString() ?: "";
+        //Imported playlist videos can have no real date; then use the date of the downloaded record, else show no date.
+        val date = v.datetime.realDateOrNull() ?: StateDownloads.instance.getCachedVideo(v.id)?.datetime.realDateOrNull();
+        val metadata = listOfNotNull(
+            if (v.viewCount > 0) "${v.viewCount.toHumanNumber()} ${itemView.context.getString(R.string.views)}" else null,
+            date?.toHumanNowDiffString()
+        ).joinToString(" • ");
 
         _platformIndicator.setPlatformFromClientID(v.id.pluginId);
 
