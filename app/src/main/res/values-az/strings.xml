@@ -842,7 +842,9 @@
     <string name="please_use_at_least_1_character">Zəhmət olmasa ən azı 1 simvoldan istifadə edin</string>
     <string name="are_you_sure_you_want_to_delete_this_video">Bu videonu silmək istədiyinizə əminsinizmi?</string>
     <string name="tap_to_open">Açmaq üçün toxunun</string>
-    <string name="update_available_exclamation">Yeniləmə mövcuddur!</string>
+    <string name="update_available_exclamation">Yeniləmə mövcuddur</string>
+    <string name="source_logged_in">Daxil olunub</string>
+    <string name="source_login_available">Daxil olmaq mümkündür</string>
     <string name="watching">izlənilir</string>
     <string name="available_in">burada əlçatandır:</string>
     <string name="seconds">saniyə</string>
