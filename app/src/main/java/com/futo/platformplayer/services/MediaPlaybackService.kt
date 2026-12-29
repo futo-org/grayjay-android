@@ -36,6 +36,7 @@ import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.receivers.MediaButtonReceiver
 import com.futo.platformplayer.receivers.MediaControlReceiver
+import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.stores.FragmentedStorage
@@ -64,6 +65,7 @@ class MediaPlaybackService : Service() {
     private var _audioFocusLossTime_ms: Long? = null
     private var _playbackState = PlaybackStateCompat.STATE_NONE;
     private var _lastAudioFocusAttempt_ms: Long? = null
+    private var _lastResumePositionSave_ms: Long = 0
     private val isPlaying get() = _playbackState != PlaybackStateCompat.STATE_PAUSED &&
         _playbackState != PlaybackStateCompat.STATE_STOPPED &&
         _playbackState != PlaybackStateCompat.STATE_NONE &&
@@ -242,6 +244,8 @@ class MediaPlaybackService : Service() {
             setupNotificationRequirements();
 
         updateMediaMetadata(video, lastBitmap)
+        if (!StateApp.instance.privateMode)
+            MediaResumeService.setLastItem(this, video);
 
         val thumbnail = video.thumbnails.getHQThumbnail();
 
@@ -412,6 +416,11 @@ class MediaPlaybackService : Service() {
                 .build());
 
         _playbackState = state;
+        val now = SystemClock.elapsedRealtime();
+        if (_notif_last_video != null && !StateApp.instance.privateMode && (!isPlaying || now - _lastResumePositionSave_ms > 5000)) {
+            _lastResumePositionSave_ms = now;
+            MediaResumeService.setLastPosition(this, pos);
+        }
         try {
             setAudioFocus()
         } catch (e: Throwable) {
