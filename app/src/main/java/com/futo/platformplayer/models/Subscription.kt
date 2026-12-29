@@ -63,7 +63,7 @@ class Subscription {
     }
 
     fun isChannel(url: String): Boolean {
-        return channel.url == url || channel.urlAlternatives.contains(url);
+        return channel.isSameUrl(url);
     }
 
     fun shouldFetchVideos() = doFetchVideos &&

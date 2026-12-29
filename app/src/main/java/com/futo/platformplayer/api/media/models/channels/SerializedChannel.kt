@@ -38,19 +38,42 @@ class SerializedChannel(
     }
 
     fun isSameUrl(url: String): Boolean {
-        return this.url == url || urlAlternatives.contains(url);
+        return this.url == url || urlAlternatives.contains(url) || isSameRumbleChannel(this.url, url);
     }
 
     companion object {
+        private val REGEX_RUMBLE_CHANNEL = Regex("^(https?://(?:www\\.)?rumble\\.com/(?:c|user)/[^/?#]+)/?(?:[?#].*)?$", RegexOption.IGNORE_CASE);
+
+        /**
+         * Rumble adds tracking parameters to channel links depending on the page they are found on (eg. search),
+         * without removing these the same channel is not recognized elsewhere.
+         */
+        fun normalizeUrl(url: String): String {
+            return REGEX_RUMBLE_CHANNEL.find(url)?.groupValues?.get(1) ?: url;
+        }
+
+        //Rumble channel names are case insensitive
+        private fun isSameRumbleChannel(url: String, other: String): Boolean {
+            val channel = REGEX_RUMBLE_CHANNEL.find(url)?.groupValues?.get(1) ?: return false;
+            return channel.equals(REGEX_RUMBLE_CHANNEL.find(other)?.groupValues?.get(1), true);
+        }
+
+        private fun normalizeId(channel: IPlatformChannel): PlatformID {
+            val id = channel.id;
+            if(normalizeUrl(channel.url) == channel.url || id.value?.contains('?') != true)
+                return id;
+            return PlatformID(id.platform, id.value.substringBefore('?'), id.pluginId, id.claimType, id.claimFieldType);
+        }
+
         fun fromChannel(channel: IPlatformChannel): SerializedChannel {
             return SerializedChannel(
-                channel.id,
+                normalizeId(channel),
                 channel.name,
                 channel.thumbnail,
                 channel.banner,
                 channel.subscribers,
                 channel.description,
-                channel.url,
+                normalizeUrl(channel.url),
                 channel.links,
                 channel.urlAlternatives
             );
