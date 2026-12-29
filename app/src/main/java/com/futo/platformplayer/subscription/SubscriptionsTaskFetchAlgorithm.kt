@@ -124,8 +124,11 @@ abstract class SubscriptionsTaskFetchAlgorithm(
         val taskResults = arrayListOf<SubscriptionTaskResult>();
         var resolveCount = 0;
         var resolveTime = 0L;
-        val timeTotal = measureTimeMillis {
-            for(task in forkTasks) {
+        //Provided by the exchange, but with upload dates that cannot be trusted
+        val refetchTasks = mutableListOf<SubscriptionTask>();
+
+        fun collectResults(toCollect: List<ForkJoinTask<SubscriptionTaskResult>>) {
+            for(task in toCollect) {
                 try {
                     val result = task.get(TASK_TIMEOUT_S, TimeUnit.SECONDS);
                     if(result != null) {
@@ -156,6 +159,10 @@ abstract class SubscriptionsTaskFetchAlgorithm(
                     exs.add(ex);
                 };
             }
+        }
+
+        val timeTotal = measureTimeMillis {
+            collectResults(forkTasks);
 
             //Resolve Subscription Exchange
             if(contract != null) {
@@ -184,7 +191,10 @@ abstract class SubscriptionsTaskFetchAlgorithm(
                                 for(result in resolve){
                                     val task = providedTasks?.find { it.url == result.channelUrl };
                                     if(task != null) {
-                                        taskResults.add(SubscriptionTaskResult(task, PlatformContentPager(result.content, result.content.size), null));
+                                        if(result.hasUnreliableDates())
+                                            refetchTasks.add(task);
+                                        else
+                                            taskResults.add(SubscriptionTaskResult(task, PlatformContentPager(result.content, result.content.size), null));
                                         providedTasks?.remove(task);
                                     }
                                 }
@@ -209,6 +219,12 @@ abstract class SubscriptionsTaskFetchAlgorithm(
                     }
                 else
                     resolve();
+            }
+
+            //These were already within the rate limit before the exchange took them over
+            if(refetchTasks.isNotEmpty()) {
+                Logger.i(TAG, "Subscription Exchange provided unreliable dates for ${refetchTasks.size} channels, fetching directly");
+                collectResults(executeSubscriptionTasks(refetchTasks, failedPlugins, cachedChannels));
             }
         }
 
