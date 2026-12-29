@@ -3,6 +3,7 @@ package com.futo.platformplayer.engine.packages
 import android.media.MediaCodec
 import android.media.MediaCodecList
 import android.media.MediaDrm
+import android.os.Build
 import androidx.media3.common.C
 import com.caoccao.javet.annotations.V8Function
 import com.caoccao.javet.annotations.V8Property
@@ -329,6 +330,10 @@ class PackageBridge : V8Package {
             }
         }
         private fun updateMediaCodecList() {
+            // Android 9 cannot tell which decoders use hardware, so both lists stay empty there.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                return;
+            }
             _mediaCodecList.clear();
             _mediaCodecListHardware.clear();
             for(codec in MediaCodecList(MediaCodecList.ALL_CODECS).codecInfos) {
