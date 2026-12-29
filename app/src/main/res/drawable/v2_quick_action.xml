@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:start="2dp"
+        android:end="2dp"
+        android:top="7dp"
+        android:bottom="7dp">
+        <shape>
+            <solid android:color="?attr/v2QuickActionSurface" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</layer-list>

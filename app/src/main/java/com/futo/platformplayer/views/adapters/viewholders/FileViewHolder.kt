@@ -1,6 +1,5 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.ImageView
@@ -11,12 +10,11 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.states.FileEntry
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 
 class FileViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<FileEntry>(
-    LayoutInflater.from(_viewGroup.context).inflate(
-        R.layout.list_file,
-        _viewGroup, false)) {
+    _viewGroup.inflateMobileLayout(R.layout.list_file, R.layout.list_file_v2, attachToRoot = false)) {
 
     val onClick = Event1<FileEntry?>();
     val onDelete = Event1<FileEntry?>();

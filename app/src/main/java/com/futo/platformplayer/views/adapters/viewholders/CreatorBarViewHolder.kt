@@ -1,6 +1,5 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -13,10 +12,16 @@ import com.futo.platformplayer.dp
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
 
 class CreatorBarViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<IPlatformChannel>(
-    LayoutInflater.from(_viewGroup.context).inflate(R.layout.view_subscription_bar_icon, _viewGroup, false)) {
+    _viewGroup.inflateMobileLayout(
+        R.layout.view_subscription_bar_icon,
+        R.layout.view_subscription_bar_icon_v2,
+        attachToRoot = false
+    )) {
 
     private val _creatorThumbnail: CreatorThumbnail;
     private val _name: TextView;
@@ -45,7 +50,11 @@ class CreatorBarViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyVi
     }
 }
 class SelectableCreatorBarViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<SelectableCreatorBarViewHolder.Selectable>(
-    LayoutInflater.from(_viewGroup.context).inflate(R.layout.view_subscription_bar_icon, _viewGroup, false)) {
+    _viewGroup.inflateMobileLayout(
+        R.layout.view_subscription_bar_icon,
+        R.layout.view_subscription_bar_icon_v2,
+        attachToRoot = false
+    )) {
 
     private val _creatorThumbnail: CreatorThumbnail;
     private val _name: TextView;
@@ -65,7 +74,10 @@ class SelectableCreatorBarViewHolder(private val _viewGroup: ViewGroup) : AnyAda
     override fun bind(value: Selectable) {
         _channel = value;
 
-        if(value.active)
+        if (_view.context.usesMobileV2) {
+            _view.setBackgroundResource(R.drawable.v2_creator_selector)
+            _view.isSelected = value.active
+        } else if(value.active)
             _view.setBackgroundColor(_view.context.resources.getColor(R.color.colorPrimaryDark, null))
         else
             _view.setBackgroundColor(_view.context.resources.getColor(R.color.transparent, null))

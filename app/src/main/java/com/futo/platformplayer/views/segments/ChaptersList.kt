@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Color
 import android.util.AttributeSet
 import android.view.Gravity
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -29,6 +28,7 @@ import com.futo.platformplayer.states.StatePolycentric
 import com.futo.platformplayer.views.adapters.ChapterViewHolder
 import com.futo.platformplayer.views.adapters.CommentViewHolder
 import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.net.UnknownHostException
@@ -47,7 +47,7 @@ class ChaptersList : ConstraintLayout {
     var onCommentsLoaded = Event1<Int>();
 
     constructor(context: Context, attrs: AttributeSet) : super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.view_chapters_list, this, true);
+        inflateMobileLayout(R.layout.view_chapters_list, R.layout.view_chapters_list_v2);
 
         _recyclerChapters = findViewById(R.id.recycler_chapters);
 

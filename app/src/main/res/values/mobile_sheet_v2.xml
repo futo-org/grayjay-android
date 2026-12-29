@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="V2SheetHeading" parent="V2.Title">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textColor">?attr/v2Secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="V2SheetChoice" parent="">
+        <item name="layout_flexBasisPercent">16%</item>
+    </style>
+</resources>

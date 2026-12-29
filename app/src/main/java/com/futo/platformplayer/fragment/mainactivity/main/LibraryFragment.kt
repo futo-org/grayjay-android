@@ -45,6 +45,8 @@ import com.futo.platformplayer.views.adapters.viewholders.ArtistTileViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.FileViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.LocalVideoTileViewHolder
 import com.futo.platformplayer.views.buttons.BigButton
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import okhttp3.Dispatcher
@@ -165,23 +167,35 @@ class LibraryFragment : MainFragment() {
         var allowVideo: Boolean = false;
 
         constructor(fragment: LibraryFragment, allowMusic: Boolean?, allowVideo: Boolean?) : super(fragment.requireContext()) {
-            inflate(context, R.layout.fragview_library, this);
+            inflateMobileLayout(R.layout.fragview_library, R.layout.fragview_library_v2);
             this.fragment = fragment;
             recycler = findViewById(R.id.recycler);
             sectionArtists = LibrarySection(context)//findViewById<LibrarySection>(R.id.section_artists);
-            sectionArtists.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 140.dp(resources)).apply {
+            sectionArtists.layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                if (context.usesMobileV2) ViewGroup.LayoutParams.WRAP_CONTENT else 140.dp(resources)
+            ).apply {
                 this.setMargins(0,10.dp(resources), 0, 0);
             }
             sectionAlbums = LibrarySection(context)//findViewById(R.id.section_albums);
-            sectionAlbums.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 185.dp(resources)).apply {
+            sectionAlbums.layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                if (context.usesMobileV2) ViewGroup.LayoutParams.WRAP_CONTENT else 185.dp(resources)
+            ).apply {
                 this.setMargins(0,0, 0, 0);
             }
             sectionVideos = LibrarySection(context)//findViewById(R.id.section_videos);
-            sectionVideos.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 170.dp(resources)).apply {
+            sectionVideos.layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                if (context.usesMobileV2) ViewGroup.LayoutParams.WRAP_CONTENT else 170.dp(resources)
+            ).apply {
                 this.setMargins(0,0, 0, 0);
             }
             sectionFiles = LibrarySection(context)//findViewById(R.id.section_videos);
-            sectionFiles.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 40.dp(resources)).apply {
+            sectionFiles.layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                if (context.usesMobileV2) ViewGroup.LayoutParams.WRAP_CONTENT else 40.dp(resources)
+            ).apply {
                 this.setMargins(0,0, 0, 0);
             }
             sectionFiles.setSection(context.getString(R.string.directories)) {

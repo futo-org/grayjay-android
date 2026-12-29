@@ -1,7 +1,6 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
 import android.annotation.SuppressLint
-import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -12,16 +11,18 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.fragment.mainactivity.bottombar.MenuBottomBarFragment
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.Toggle
 
 data class TabViewHolderData(val buttonDefinition: MenuBottomBarFragment.ButtonDefinition, var enabled: Boolean);
 
 @SuppressLint("ClickableViewAccessibility")
 class TabViewHolder(viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<TabViewHolderData>(
-    LayoutInflater.from(viewGroup.context).inflate(R.layout.list_tab, viewGroup, false)) {
+    viewGroup.inflateMobileLayout(R.layout.list_tab, R.layout.list_tab_v2, attachToRoot = false)) {
     var data: TabViewHolderData? = null;
 
     private val _imageDragDrop: ImageView = _view.findViewById(R.id.image_drag_drop);
+    private val _tabIcon: ImageView? = _view.findViewById(R.id.v2_tab_icon)
     private val _textTabName: TextView = _view.findViewById(R.id.text_tab_name);
     private val _toggleTab: Toggle = _view.findViewById(R.id.toggle_tab);
 
@@ -52,6 +53,7 @@ class TabViewHolder(viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<TabViewHold
     }
 
     override fun bind(value: TabViewHolderData) {
+        _tabIcon?.setImageResource(value.buttonDefinition.icon)
         _textTabName.text = _view.context.resources.getString(value.buttonDefinition.string);
         _toggleTab.visibility = if (value.buttonDefinition.canToggle) View.VISIBLE else View.GONE;
         _toggleTab.setValue(value.enabled, false);

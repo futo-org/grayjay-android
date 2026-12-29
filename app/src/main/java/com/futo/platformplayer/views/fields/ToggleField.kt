@@ -8,6 +8,7 @@ import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event3
 import com.futo.platformplayer.logging.Logger
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.Toggle
 import java.lang.reflect.Field
 
@@ -43,7 +44,7 @@ class ToggleField : TableRow, IField {
         get() = "${_title.text} ${_description.text}";
 
     constructor(context : Context, attrs : AttributeSet? = null) : super(context, attrs){
-        inflate(context, R.layout.field_toggle, this);
+        inflateMobileLayout(R.layout.field_toggle, R.layout.field_toggle_v2);
         _toggle = findViewById(R.id.field_toggle);
         _title = findViewById(R.id.field_title);
         _description = findViewById(R.id.field_description);

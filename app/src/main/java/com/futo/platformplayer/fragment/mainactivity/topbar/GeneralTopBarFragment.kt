@@ -22,6 +22,7 @@ import com.futo.platformplayer.fragment.mainactivity.main.SuggestionsFragmentDat
 import com.futo.platformplayer.models.SearchType
 import com.futo.platformplayer.states.StateAnnouncement
 import com.futo.platformplayer.views.casting.CastButton
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.notification.NotificationOverlayView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -74,7 +75,11 @@ class GeneralTopBarFragment : TopFragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_overview_top_bar, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_overview_top_bar,
+            R.layout.fragment_overview_top_bar_v2,
+            container, false
+        );
 
         view.findViewById<ImageView>(R.id.app_icon).setOnClickListener {
             UIDialogs.toast(getString(R.string.this_app_is_in_development_please_submit_bug_reports_and_understand_that_many_features_are_incomplete), true);

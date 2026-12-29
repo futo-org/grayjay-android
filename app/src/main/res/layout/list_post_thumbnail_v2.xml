@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.FeedRowV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    style="@style/V2PostRow"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:baselineAligned="false">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <include layout="@layout/view_post_author_v2" />
+
+        <TextView
+            android:id="@+id/text_title"
+            style="@style/V2.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:maxLines="2" />
+
+        <com.futo.platformplayer.views.mobile.FeedExcerptV2
+            android:id="@+id/text_description"
+            style="@style/V2.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <com.futo.platformplayer.views.mobile.PostThumbnailV2
+        android:id="@+id/post_media"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/image_image"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_gravity="top|end"
+            android:maxWidth="@dimen/v2_post_width"
+            android:maxHeight="86dp"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/thumbnail"
+            android:background="?attr/v2Surface"
+            app:shapeAppearanceOverlay="@style/V2Thumbnail" />
+
+        <include
+            layout="@layout/view_post_image_count_v2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="4dp" />
+    </com.futo.platformplayer.views.mobile.PostThumbnailV2>
+</com.futo.platformplayer.views.mobile.FeedRowV2>

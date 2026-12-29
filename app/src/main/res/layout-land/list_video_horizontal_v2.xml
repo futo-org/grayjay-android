@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:clickable="true"
+    android:layout_width="282dp"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="18dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <FrameLayout
+        android:id="@+id/layout_video_thumbnail"
+        android:layout_width="126dp"
+        android:layout_height="0dp"
+        android:clipToOutline="true"
+        android:background="@drawable/v2_thumb"
+        app:layout_constraintDimensionRatio="H,16:9"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/image_video_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/thumbnail"
+            app:shapeAppearanceOverlay="@style/V2Thumbnail" />
+
+        <include layout="@layout/view_video_badges_v2" />
+
+        <com.futo.platformplayer.views.platform.PlatformIndicator
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="6dp"
+            android:contentDescription="@string/cd_platform_indicator" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/text_video_name"
+        style="@style/V2.Title"
+        android:layout_width="0dp"
+        android:layout_marginStart="10dp"
+        app:layout_constraintStart_toEndOf="@id/layout_video_thumbnail"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:maxLines="3"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/text_author"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/text_author"
+        style="@style/V2.Subtitle"
+        android:layout_width="0dp"
+        android:layout_marginStart="10dp"
+        app:layout_constraintStart_toEndOf="@id/layout_video_thumbnail"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        app:layout_constraintTop_toBottomOf="@id/text_video_name"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="55dp"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <ImageButton
+        android:id="@+id/pill_icon"
+        style="@style/V2Icon"
+        android:background="@drawable/v2_button"
+        android:foreground="?attr/selectableItemBackground"
+        app:srcCompat="@drawable/ic_thumb_up" />
+
+    <TextView
+        android:id="@+id/pill_text"
+        style="@style/V2.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="18dp"
+        android:layout_marginTop="2dp"
+        android:textSize="10sp"
+        app:autoSizeTextType="uniform"
+        app:autoSizeMinTextSize="9dp"
+        app:autoSizeMaxTextSize="11sp"
+        app:autoSizeStepGranularity="1px"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="?attr/v2Secondary" />
+</LinearLayout>

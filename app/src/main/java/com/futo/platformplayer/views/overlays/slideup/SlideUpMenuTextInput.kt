@@ -2,11 +2,11 @@ package com.futo.platformplayer.views.overlays.slideup
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.LinearLayout
 import com.futo.platformplayer.R
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class SlideUpMenuTextInput : LinearLayout {
     private lateinit var _root: LinearLayout;
@@ -27,7 +27,7 @@ class SlideUpMenuTextInput : LinearLayout {
     private fun init(name: String? = null){
         _inputMethodManager = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager;
 
-        LayoutInflater.from(context).inflate(R.layout.overlay_slide_up_menu_text_input, this, true);
+        inflateMobileLayout(R.layout.overlay_slide_up_menu_text_input, R.layout.overlay_slide_up_menu_text_input_v2);
 
         _root = findViewById(R.id.slide_up_menu_text_input_root);
         _editText = findViewById(R.id.edit_text);

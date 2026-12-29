@@ -1,7 +1,6 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
 import android.content.Context
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
@@ -17,14 +16,17 @@ import com.futo.platformplayer.states.Artist
 import com.futo.platformplayer.toHumanNowDiffString
 import com.futo.platformplayer.toHumanTime
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.withMaxSizePx
 import com.google.android.material.imageview.ShapeableImageView
 
 
 class LocalVideoTileViewHolder(val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<IPlatformVideo>(
-    LayoutInflater.from(_viewGroup.context).inflate(
+    _viewGroup.inflateMobileLayout(
         R.layout.list_video_thumbnail_tile,
-        _viewGroup, false)) {
+        R.layout.list_video_thumbnail_tile_v2,
+        attachToRoot = false
+    )) {
 
     val onClick = Event1<IPlatformVideo?>();
 

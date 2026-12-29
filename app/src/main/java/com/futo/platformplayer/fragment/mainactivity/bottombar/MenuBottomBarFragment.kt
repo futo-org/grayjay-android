@@ -38,6 +38,8 @@ import com.futo.platformplayer.tv.install.TvDevicesActivity
 import com.futo.platformplayer.views.AnyAdapterView
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.pills.RoundButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -115,7 +117,11 @@ class MenuBottomBarFragment : MainActivityFragment() {
         constructor(fragment: MenuBottomBarFragment, inflater: LayoutInflater) : super(inflater.context) {
             _fragment = fragment;
             _inflater = inflater;
-            inflater.inflate(R.layout.fragment_overview_bottom_bar, this);
+            inflater.inflateMobileLayout(
+                R.layout.fragment_overview_bottom_bar,
+                R.layout.fragment_overview_bottom_bar_v2,
+                this
+            );
 
             _containerMoreHeader = findViewById(R.id.container_more_options);
             _toggleAirplaneMode = findViewById(R.id.container_toggle_airplane);
@@ -249,7 +255,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 animations.add(ObjectAnimator.ofFloat(moreOverlayBackground, "alpha", 0.0f, 1.0f).setDuration(duration))
                 animations.add(ObjectAnimator.ofFloat(_layoutMoreButtons, "alpha", 0.0f, 1.0f).setDuration(duration))
                 animations.add(ObjectAnimator.ofFloat(_containerMoreHeader, "alpha", 0.0f, 1.0f).setDuration(duration))
-                _bottomButtons.find { it.definition.id == 99 }?.let {
+                _bottomButtons.find { it.definition.id == 99 && !context.usesMobileV2 }?.let {
                     animations.add(ObjectAnimator.ofFloat(it, "alpha", 0.5f, 1.0f)
                         .setDuration(duration));
                 }
@@ -264,6 +270,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 animatorSet.doOnEnd {
                     _moreVisibleAnimating = false
                     _moreVisible = true
+                    if (context.usesMobileV2) updateMenuIcons()
                 }
                 animatorSet.playTogether(animations)
                 animatorSet.start()
@@ -278,7 +285,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 animations
                     .add(ObjectAnimator.ofFloat(_containerMoreHeader, "alpha", 1.0f, 0.0f)
                         .setDuration(duration))
-                _bottomButtons.find { it.definition.id == 99 }?.let {
+                _bottomButtons.find { it.definition.id == 99 && !context.usesMobileV2 }?.let {
                     animations.add(ObjectAnimator.ofFloat(it, "alpha", 1.0f, 0.5f)
                         .setDuration(duration));
                 }
@@ -293,6 +300,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 animatorSet.doOnEnd {
                     _moreVisibleAnimating = false
                     _moreVisible = false
+                    if (context.usesMobileV2) updateMenuIcons()
                     moreOverlay.visibility = INVISIBLE
                 }
                 animatorSet.playTogether(animations)
@@ -397,6 +405,19 @@ class MenuBottomBarFragment : MainActivityFragment() {
         }
 
         private fun updateMenuIcons() {
+            if (context.usesMobileV2) {
+                val current = currentButtonDefinitions?.firstOrNull { it.isActive(_fragment) }
+                val selected = when {
+                    _moreVisible -> 99
+                    current == null -> null
+                    _bottomButtons.any { it.definition.id == current.id } -> current.id
+                    else -> 99
+                }
+                for (button in _bottomButtons) {
+                    button.updateActive(_fragment, overrideValue = button.definition.id == selected)
+                }
+                return
+            }
             for(button in _bottomButtons.toList())
                 button.updateActive(_fragment);
             for(button in _moreButtons.toList())
@@ -427,6 +448,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 updateBottomMenuButtons(mutableListOf(), false)
                 updateMoreButtons(defs.toMutableList())
             }
+            if (context.usesMobileV2) updateMenuIcons()
         }
 
         private fun registerUpdateButtonEvents() {
@@ -483,8 +505,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
 
         class MenuButtonItem(val def: ButtonDefinition);
         class MenuButtonItemViewHolder(private val _viewGroup: ViewGroup): AnyAdapter.AnyViewHolder<MenuButtonItem>(
-            LayoutInflater.from(_viewGroup.context).inflate(R.layout.list_menu_tile,
-                _viewGroup, false)) {
+            _viewGroup.inflateMobileLayout(R.layout.list_menu_tile, R.layout.list_menu_tile_v2, attachToRoot = false)) {
 
             val onClick = Event1<MenuButtonItem>();
 
@@ -553,20 +574,17 @@ class MenuBottomBarFragment : MainActivityFragment() {
             private val _textButton: TextView;
 
             constructor(context: Context, def: ButtonDefinition, fragment: MenuBottomBarFragment, isMore: Boolean): super(context) {
-                inflate(context, if(isMore) R.layout.view_bottom_more_menu_button else R.layout.view_bottom_menu_button, this);
+                if (isMore) {
+                    inflate(context, R.layout.view_bottom_more_menu_button, this)
+                } else {
+                    inflateMobileLayout(R.layout.view_bottom_menu_button, R.layout.view_bottom_menu_button_v2)
+                }
                 layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
 
                 this.definition = def;
 
                 _buttonImage = findViewById(R.id.image_button);
-                //_buttonImage.setImageResource(if (def.isActive(fragment)) def.iconActive else def.icon);
-                _buttonImage.setImageResource(definition.iconActive);
-                if(definition.isActive(fragment) || isMore) {
-                    this.alpha = 1f;
-                }
-                else {
-                    this.alpha = 0.5f;
-                }
+                updateActive(fragment, isMore)
 
                 _textButton = findViewById(R.id.text_button);
                 _textButton.text = resources.getString(def.string);
@@ -578,10 +596,14 @@ class MenuBottomBarFragment : MainActivityFragment() {
             }
 
             fun updateActive(fragment: MenuBottomBarFragment, isMore: Boolean = false, overrideValue: Boolean? = null) {
-                //_buttonImage.setImageResource(if (definition.isActive(fragment)) definition.iconActive else definition.icon);
-                _buttonImage.setImageResource(definition.iconActive);
                 val isActive = overrideValue ?: definition.isActive(fragment) || isMore
-                if(isActive) {
+                if (context.usesMobileV2) {
+                    isSelected = isActive
+                    _buttonImage.setImageResource(if (isActive) definition.iconActive else definition.icon)
+                    return
+                }
+                _buttonImage.setImageResource(definition.iconActive)
+                if (isActive) {
                     this.alpha = 1f;
                 }
                 else {
@@ -610,7 +632,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
             }),
             ButtonDefinition(1, R.drawable.ic_subscriptions, R.drawable.ic_subscriptions_filled, R.string.subscriptions, canToggle = true, { it.currentMain is SubscriptionsFeedFragment }, { it.navigateTab<SubscriptionsFeedFragment>() }),
             //if(Build.VERSION.SDK_INT > Build.VERSION_CODES.P)
-                ButtonDefinition(12, R.drawable.ic_library, R.drawable.ic_library, R.string.library, canToggle = false, { it.currentMain is LibraryFragment }, { it.navigateTab<LibraryFragment>() })
+                ButtonDefinition(12, R.drawable.ic_library_outline, R.drawable.ic_library, R.string.library, canToggle = false, { it.currentMain is LibraryFragment }, { it.navigateTab<LibraryFragment>() })
             ,//else null,
             ButtonDefinition(2, R.drawable.ic_creators, R.drawable.ic_creators_filled, R.string.creators, canToggle = false, { it.currentMain is CreatorsFragment }, { it.navigateTab<CreatorsFragment>() }),
             ButtonDefinition(3, R.drawable.ic_sources, R.drawable.ic_sources_filled, R.string.sources, canToggle = false, { it.currentMain is SourcesFragment }, { it.navigateTab<SourcesFragment>() }),

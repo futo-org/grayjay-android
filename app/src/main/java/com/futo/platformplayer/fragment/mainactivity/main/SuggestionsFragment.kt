@@ -18,6 +18,7 @@ import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.stores.FragmentedStorage
 import com.futo.platformplayer.stores.SearchHistoryStorage
 import com.futo.platformplayer.views.adapters.SearchSuggestionAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.RadioGroupView
 import com.futo.platformplayer.views.others.TagsView
 
@@ -68,7 +69,11 @@ class SuggestionsFragment : MainFragment {
     }
 
     override fun onCreateMainView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val view = inflater.inflate(R.layout.fragment_suggestion_list, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_suggestion_list,
+            R.layout.fragment_suggestion_list_v2,
+            container, false
+        );
 
         val recyclerSuggestions: RecyclerView = view.findViewById(R.id.list_suggestions);
         recyclerSuggestions.layoutManager = _llmSuggestions;

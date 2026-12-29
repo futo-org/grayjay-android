@@ -1,7 +1,6 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
 import android.content.Context
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
@@ -13,12 +12,13 @@ import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.dp
 import com.futo.platformplayer.states.Album
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 
 class AlbumTileViewHolder(val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<Album>(
-    LayoutInflater.from(_viewGroup.context).inflate(
-        R.layout.list_album_tile,
-        _viewGroup, false)) {
+    _viewGroup.inflateMobileLayout(R.layout.list_album_tile, R.layout.list_album_tile_v2, attachToRoot = false)) {
 
     val onClick = Event1<Album?>();
 
@@ -40,7 +40,8 @@ class AlbumTileViewHolder(val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<
     fun setWidth(dp: Int) {
         _root.updateLayoutParams {
             this.width = (dp - 12).dp(_viewGroup.context.resources);
-            this.height = (dp + 48).dp(_viewGroup.context.resources);
+            this.height = if (_viewGroup.context.usesMobileV2) ViewGroup.LayoutParams.WRAP_CONTENT
+                else (dp + 48).dp(_viewGroup.context.resources)
         }
         _imageThumbnail.updateLayoutParams {
             this.width = (dp - 12).dp(_viewGroup.context.resources);
@@ -49,6 +50,7 @@ class AlbumTileViewHolder(val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<
     }
 
     fun setAutoSize(totalWidth: Float) {
+        if (_viewGroup.context.usesMobileV2) return MobileGridV2.albumTile(_root)
         val viewWidth = 98;
         val dpWidth = totalWidth;
         val columns = Math.max(((dpWidth) / viewWidth).toInt(), 1);

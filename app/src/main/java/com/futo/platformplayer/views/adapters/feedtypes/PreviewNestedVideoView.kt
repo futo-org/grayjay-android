@@ -20,6 +20,7 @@ import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.video.PlayerManager
 import com.futo.platformplayer.views.FeedStyle
 import com.futo.platformplayer.views.LoaderView
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.platform.PlatformIndicator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -84,8 +85,11 @@ class PreviewNestedVideoView : PreviewVideoView {
 
     override fun inflate(feedStyle: FeedStyle) {
         inflate(context, when(feedStyle) {
-            FeedStyle.PREVIEW -> R.layout.list_video_preview_nested
-            else -> R.layout.list_video_thumbnail_nested
+            FeedStyle.PREVIEW -> context.mobileLayout(
+                R.layout.list_video_preview_nested,
+                R.layout.list_video_preview_nested_v2
+            )
+            else -> context.mobileLayout(R.layout.list_video_thumbnail_nested, R.layout.list_video_thumbnail_nested_v2)
         }, this)
     }
 

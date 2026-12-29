@@ -2,10 +2,12 @@ package com.futo.platformplayer.views.others
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class Toggle : AppCompatImageView {
     var value: Boolean = false
@@ -21,12 +23,21 @@ class Toggle : AppCompatImageView {
             onValueChanged.emit(value);
         };
 
-        setImageResource(R.drawable.toggle_disabled);
+        setImageResource(if (context.usesMobileV2) R.drawable.v2_toggle else R.drawable.toggle_disabled)
 
         val attrArr = context.obtainStyledAttributes(attrs, R.styleable.Toggle, 0, 0);
         val toggleEnabled = attrArr.getBoolean(R.styleable.Toggle_toggleEnabled, false);
         setValue(toggleEnabled, false);
         scaleType = ScaleType.FIT_CENTER;
+    }
+
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(info)
+        if (context.usesMobileV2) {
+            info.className = android.widget.Switch::class.java.name
+            info.isCheckable = true
+            info.isChecked = value
+        }
     }
 
     fun setValue(v: Boolean, animated: Boolean = true, withEvent: Boolean = false) {
@@ -37,7 +48,10 @@ class Toggle : AppCompatImageView {
         value = v;
 
         _currentDrawable?.stop();
-        if (animated) {
+        if (context.usesMobileV2) {
+            isActivated = v
+            if (!animated) drawable.jumpToCurrentState()
+        } else if (animated) {
             _currentDrawable = AnimatedVectorDrawableCompat.create(context, if (v) R.drawable.toggle_animated else R.drawable.toggle_animated_reverse);
             setImageDrawable(_currentDrawable);
             _currentDrawable?.start();

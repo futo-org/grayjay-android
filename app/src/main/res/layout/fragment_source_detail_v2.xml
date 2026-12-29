@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/v2Background">
+
+    <ScrollView
+        android:layout_width="0dp"
+        app:layout_constraintWidth_max="760dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:paddingVertical="10dp"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.futo.platformplayer.views.sources.SourceHeaderView
+                android:id="@+id/source_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.futo.platformplayer.views.fields.FieldForm
+                android:id="@+id/source_app_setings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
+
+            <LinearLayout
+                android:id="@+id/source_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
+            <com.futo.platformplayer.views.fields.FieldForm
+                android:id="@+id/source_settings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
+
+            <LinearLayout
+                android:id="@+id/advanced_source_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <FrameLayout
+        android:id="@+id/layout_loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/v2Scrim"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/image_spinner"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/loading"
+            app:srcCompat="@drawable/ic_loader_animated" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

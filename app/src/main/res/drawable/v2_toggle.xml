@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/v2_toggle_on"
+        android:state_activated="true"
+        android:drawable="@drawable/v2_toggle_on" />
+    <item
+        android:id="@+id/v2_toggle_off"
+        android:drawable="@drawable/v2_toggle_off" />
+    <transition
+        android:fromId="@id/v2_toggle_off"
+        android:toId="@id/v2_toggle_on">
+        <animated-vector android:drawable="@drawable/v2_toggle_on">
+            <target
+                android:name="thumb"
+                android:animation="@animator/toggle_foreground_container" />
+        </animated-vector>
+    </transition>
+    <transition
+        android:fromId="@id/v2_toggle_on"
+        android:toId="@id/v2_toggle_off">
+        <animated-vector android:drawable="@drawable/v2_toggle_off">
+            <target
+                android:name="thumb"
+                android:animation="@animator/toggle_foreground_container_reverse" />
+        </animated-vector>
+    </transition>
+</animated-selector>

@@ -1,6 +1,5 @@
 package com.futo.platformplayer.views.adapters
 
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -29,6 +28,7 @@ import com.futo.platformplayer.toHumanNowDiffString
 import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.toHumanTime
 import com.futo.platformplayer.views.LoaderView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.pills.PillButton
 import com.futo.platformplayer.views.pills.PillRatingLikesDislikes
@@ -49,7 +49,9 @@ class ChapterViewHolder : ViewHolder {
     var chapter: IChapter? = null
         private set;
 
-    constructor(viewGroup: ViewGroup) : super(LayoutInflater.from(viewGroup.context).inflate(R.layout.list_chapter, viewGroup, false)) {
+    constructor(viewGroup: ViewGroup) : super(
+        viewGroup.inflateMobileLayout(R.layout.list_chapter, R.layout.list_chapter_v2, attachToRoot = false)
+    ) {
         _layoutChapter = itemView.findViewById(R.id.layout_chapter);
         _containerChapter = itemView.findViewById(R.id.chapter_container);
 

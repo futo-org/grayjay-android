@@ -36,6 +36,7 @@ import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.states.StatePlaylists
 import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
 import com.futo.platformplayer.views.adapters.VideoListEditorViewHolder
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -92,7 +93,7 @@ class RemotePlaylistFragment : MainFragment() {
 
 
         constructor(fragment: RemotePlaylistFragment, inflater: LayoutInflater) : super(inflater.context) {
-            inflater.inflate(R.layout.fragment_remote_playlist, this);
+            inflater.inflateMobileLayout(R.layout.fragment_remote_playlist, R.layout.fragment_remote_playlist_v2, this);
 
             _fragment = fragment;
 
@@ -114,8 +115,11 @@ class RemotePlaylistFragment : MainFragment() {
                     )
                 },
                 childViewHolderFactory = { viewGroup, _ ->
-                    val view = LayoutInflater.from(viewGroup.context)
-                        .inflate(R.layout.list_playlist, viewGroup, false)
+                    val view = viewGroup.inflateMobileLayout(
+                        R.layout.list_playlist,
+                        R.layout.list_playlist_v2,
+                        attachToRoot = false
+                    )
                     val holder = VideoListEditorViewHolder(view, null)
                     holder.onClick.subscribe {
                         convertPlaylist(false, Action.PLAY, holder.video)

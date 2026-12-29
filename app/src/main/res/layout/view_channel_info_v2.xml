@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.AdaptiveHeaderV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/channel_info"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="-16dp"
+    android:paddingHorizontal="@dimen/v2_row_gutter"
+    android:paddingBottom="4dp"
+    app:wideAtV2="344dp"
+    app:scaleForTextV2="true"
+    app:wideConstraintsV2="@xml/v2_channel_header_wide">
+
+    <com.futo.platformplayer.views.others.CreatorThumbnail
+        android:id="@+id/creator_thumbnail"
+        android:layout_width="@dimen/v2_channel_avatar"
+        android:layout_height="@dimen/v2_channel_avatar"
+        android:contentDescription="@string/cd_creator_thumbnail"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <include layout="@layout/view_channel_name_v2" />
+
+    <LinearLayout
+        android:id="@+id/channel_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/button_sub_settings"
+            style="@style/V2Icon"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/cd_button_settings"
+            app:srcCompat="@drawable/ic_settings" />
+
+        <com.futo.platformplayer.views.subscriptions.SubscribeButton
+            android:id="@+id/button_subscribe"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/cd_button_subscribe" />
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/channel_identity_top"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="creator_thumbnail,channel_actions" />
+</com.futo.platformplayer.views.mobile.AdaptiveHeaderV2>

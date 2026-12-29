@@ -17,6 +17,8 @@ import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.adapters.ItemMoveCallback
 import com.futo.platformplayer.views.adapters.viewholders.TabViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.TabViewHolderData
+import com.futo.platformplayer.views.mobile.MobileUiV2
+import com.futo.platformplayer.views.mobile.mobileLayout
 import java.util.*
 
 class ManageTabsActivity : AppCompatActivity() {
@@ -31,7 +33,8 @@ class ManageTabsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_manage_tabs);
+        MobileUiV2.applyTo(this)
+        setContentView(mobileLayout(R.layout.activity_manage_tabs, R.layout.activity_manage_tabs_v2))
         setNavigationBarColorAndIcons();
 
         _buttonBack = findViewById(R.id.button_back);

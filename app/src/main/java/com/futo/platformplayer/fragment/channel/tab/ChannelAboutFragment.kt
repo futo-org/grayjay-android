@@ -14,6 +14,7 @@ import com.futo.platformplayer.api.media.models.channels.IPlatformChannel
 import com.futo.platformplayer.fixHtmlLinks
 import com.futo.platformplayer.setPlatformPlayerLinkMovementMethod
 import com.futo.platformplayer.toHumanNumber
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.platform.PlatformLinkView
 
 class ChannelAboutFragment : Fragment, IChannelTabFragment {
@@ -31,7 +32,11 @@ class ChannelAboutFragment : Fragment, IChannelTabFragment {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_channel_about, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_channel_about,
+            R.layout.fragment_channel_about_v2,
+            container, false
+        );
 
         _textName = view.findViewById(R.id.text_channel_name);
         _textMetadata = view.findViewById(R.id.text_channel_metadata);

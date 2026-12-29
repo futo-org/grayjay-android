@@ -29,6 +29,7 @@ import com.futo.platformplayer.views.adapters.EnabledSourceAdapter
 import com.futo.platformplayer.views.adapters.EnabledSourceViewHolder
 import com.futo.platformplayer.views.adapters.ItemMoveCallback
 import com.futo.platformplayer.views.buttons.BigButton
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.sources.SourceUnderConstructionView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -81,7 +82,7 @@ class SourcesFragment : MainFragment() {
         private val _containerConstruction: LinearLayout;
 
         constructor(context: Context, fragment: SourcesFragment): super(context) {
-            inflate(context, R.layout.fragment_sources, this);
+            inflateMobileLayout(R.layout.fragment_sources, R.layout.fragment_sources_v2);
 
             _fragment = fragment;
 

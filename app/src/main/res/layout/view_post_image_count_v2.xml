@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_image_count"
+    style="@style/V2Badge"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+
+    <ImageView
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginEnd="5dp"
+        android:importantForAccessibility="no"
+        app:srcCompat="@drawable/ic_image"
+        app:tint="?attr/v2OnMedia" />
+
+    <TextView
+        android:id="@+id/text_image_count"
+        style="@style/V2.Duration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+</LinearLayout>

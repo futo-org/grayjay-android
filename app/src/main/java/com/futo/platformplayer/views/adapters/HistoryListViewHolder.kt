@@ -1,6 +1,5 @@
 package com.futo.platformplayer.views.adapters
 
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
@@ -17,6 +16,7 @@ import com.futo.platformplayer.models.HistoryVideo
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.toHumanTime
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.ProgressBar
 import com.futo.platformplayer.views.platform.PlatformIndicator
 
@@ -40,7 +40,9 @@ class HistoryListViewHolder : ViewHolder {
     val onClick = Event1<HistoryVideo>();
     val onRemove = Event1<HistoryVideo>();
 
-    constructor(viewGroup: ViewGroup) : super(LayoutInflater.from(viewGroup.context).inflate(R.layout.list_history, viewGroup, false)) {
+    constructor(viewGroup: ViewGroup) : super(
+        viewGroup.inflateMobileLayout(R.layout.list_history, R.layout.list_history_v2, attachToRoot = false)
+    ) {
         _root = itemView.findViewById(R.id.root);
         _imageThumbnail = itemView.findViewById(R.id.image_video_thumbnail);
         _textName = itemView.findViewById(R.id.text_video_name);

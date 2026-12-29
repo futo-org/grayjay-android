@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="v2_navigation_gutter">10dp</dimen>
+    <dimen name="v2_channel_avatar">62dp</dimen>
+    <dimen name="v2_channel_title_size">19sp</dimen>
+    <dimen name="v2_channel_banner">168dp</dimen>
+    <dimen name="v2_gutter">24dp</dimen>
+    <dimen name="v2_row_gutter">20dp</dimen>
+    <dimen name="v2_post_photo_height">164dp</dimen>
+    <dimen name="v2_post_width">164dp</dimen>
+    <dimen name="v2_preview_actions_width">192dp</dimen>
+    <dimen name="v2_cover_width">126dp</dimen>
+    <dimen name="v2_download_gap">8dp</dimen>
+    <dimen name="v2_download_width">182dp</dimen>
+    <dimen name="v2_up_next_width">236dp</dimen>
+    <dimen name="v2_album_width">136dp</dimen>
+    <dimen name="v2_artist_width">96dp</dimen>
+    <dimen name="v2_shelf_width">212dp</dimen>
+    <dimen name="v2_feed_width">192dp</dimen>
+    <dimen name="v2_feed_row_min_height">120dp</dimen>
+    <dimen name="v2_feed_inset">12dp</dimen>
+</resources>

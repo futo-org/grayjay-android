@@ -13,6 +13,8 @@ import com.futo.platformplayer.images.GlideHelper.Companion.crossfade
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.services.DownloadService
 import com.futo.platformplayer.states.StateDownloads
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.ProgressBar
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +32,7 @@ class ActiveDownloadItem: LinearLayout {
     private val _videoInfo: TextView;
     private val _videoBar: ProgressBar;
     private val _videoSpeed: TextView;
+    private val _videoPercentage: TextView?;
     private val _videoState: TextView;
 
     private val _videoCancel: TextView;
@@ -38,7 +41,7 @@ class ActiveDownloadItem: LinearLayout {
     private val _scope: CoroutineScope;
 
     constructor(context: Context, download: VideoDownload, lifetimeScope: CoroutineScope): super(context) {
-        inflate(context, R.layout.list_download, this)
+        inflateMobileLayout(R.layout.list_download, R.layout.list_download_v2)
         _scope = lifetimeScope;
         _download = download;
 
@@ -51,6 +54,7 @@ class ActiveDownloadItem: LinearLayout {
         _videoBar = findViewById(R.id.download_video_progress);
         _videoState = findViewById(R.id.download_video_state);
         _videoSpeed = findViewById(R.id.download_video_speed);
+        _videoPercentage = findViewById(R.id.download_video_percentage_v2);
 
         _videoCancel = findViewById(R.id.download_cancel);
         _videoRetry = findViewById(R.id.download_retry);
@@ -118,7 +122,10 @@ class ActiveDownloadItem: LinearLayout {
             _videoSize.text = "?";
 
         _videoBar.progress = _download.progress.toFloat();
-        _videoSpeed.text = "${_download.downloadSpeed.toHumanBytesSpeed()} ${(_download.progress * 100).toInt()}%";
+        val speed = _download.downloadSpeed.toHumanBytesSpeed();
+        val percentage = "${(_download.progress * 100).toInt()}%";
+        _videoSpeed.text = if (_videoPercentage == null) "$speed $percentage" else speed;
+        _videoPercentage?.text = percentage;
 
         _videoState.text = if(!Settings.instance.downloads.shouldDownload())
             context.getString(R.string.waiting_for_unmetered) + (if(!_download.error.isNullOrEmpty()) "\n(" + context.getString(R.string.last_error) + ": " + _download.error + ")" else "");
@@ -126,7 +133,7 @@ class ActiveDownloadItem: LinearLayout {
             _download.state.toString() + "\n(" + context.getString(R.string.last_error) + ": " + _download.error + ")";
         else
             _download.state.toString();
-        _videoState.setTextColor(Color.GRAY);
+        _videoState.setTextColor(if (context.usesMobileV2) context.getColor(R.color.v2_secondary) else Color.GRAY)
         when(_download.state) {
             VideoDownload.State.DOWNLOADING -> {
                 _videoBar.visibility = VISIBLE;
@@ -134,7 +141,7 @@ class ActiveDownloadItem: LinearLayout {
                 _videoRetry.visibility = GONE;
             };
             VideoDownload.State.ERROR -> {
-                _videoState.setTextColor(Color.RED);
+                _videoState.setTextColor(if (context.usesMobileV2) context.getColor(R.color.v2_warning) else Color.RED)
                 _videoState.text = _download.error ?: context.getString(R.string.error);
                 _videoBar.visibility = GONE;
                 _videoSpeed.visibility = GONE;
@@ -146,6 +153,7 @@ class ActiveDownloadItem: LinearLayout {
                 _videoRetry.visibility = GONE;
             }
         }
+        _videoPercentage?.visibility = _videoSpeed.visibility;
     }
 
     companion object {

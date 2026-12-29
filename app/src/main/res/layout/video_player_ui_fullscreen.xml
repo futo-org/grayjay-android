@@ -270,7 +270,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
-        app:scrubber_drawable="@drawable/player_thumb"
+        app:scrubber_drawable="?attr/playbackScrubber"
         app:bar_height="2dp"
         app:scrubber_disabled_size="0dp"
         app:scrubber_enabled_size="16dp"

@@ -34,6 +34,10 @@ import com.futo.platformplayer.views.AnyInsertedAdapterView.Companion.asAnyWithT
 import com.futo.platformplayer.views.adapters.viewholders.VideoDownloadViewHolder
 import com.futo.platformplayer.views.items.ActiveDownloadItem
 import com.futo.platformplayer.views.items.PlaylistDownloadItem
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.mobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.ProgressBar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -120,7 +124,7 @@ class DownloadsFragment : MainFragment() {
         private var ordering = FragmentedStorage.get<StringStorage>("downloads_ordering")
 
         constructor(frag: DownloadsFragment, inflater: LayoutInflater): super(frag.requireContext()) {
-            inflater.inflate(R.layout.fragment_downloads, this);
+            inflater.inflateMobileLayout(R.layout.fragment_downloads, R.layout.fragment_downloads_v2, this);
             _frag = frag;
 
             if(ordering.value.isNullOrBlank())
@@ -146,7 +150,11 @@ class DownloadsFragment : MainFragment() {
                 updateContentFilters();
             }
             val spinnerSortBy: Spinner = findViewById(R.id.spinner_sortby);
-            spinnerSortBy.adapter = ArrayAdapter(context, R.layout.spinner_item_simple, resources.getStringArray(R.array.downloads_sortby_array)).also {
+            spinnerSortBy.adapter = ArrayAdapter(
+                context,
+                context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+                resources.getStringArray(R.array.downloads_sortby_array)
+            ).also {
                 it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
             };
             val options = listOf("nameAsc", "nameDesc", "downloadDateAsc", "downloadDateDesc", "releasedAsc", "releasedDesc", "sizeAsc", "sizeDesc", "typeAudio", "typeVideo");
@@ -178,7 +186,9 @@ class DownloadsFragment : MainFragment() {
                         _frag.navigate<VideoDetailFragment>(it).maximizeVideoDetail();
                     }
                 };
-
+            if (context.usesMobileV2) {
+                _listDownloaded.view.layoutManager = MobileGridV2.downloads(_listDownloaded.view)
+            }
 
             reloadUI();
         }

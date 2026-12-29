@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_sort_views">المشاهدات</string>
+    <string name="v2_sort_watch_time">مدة المشاهدة</string>
+    <string name="v2_sort_modified">آخر تعديل</string>
+    <string name="v2_sort_created">تاريخ الإنشاء</string>
+    <string name="v2_sort_played">آخر تشغيل</string>
+    <string name="v2_sort_downloaded">تاريخ التنزيل</string>
+    <string name="v2_sort_released">تاريخ النشر</string>
+    <string name="v2_sort_size">حجم الملف</string>
+    <string name="v2_sort_type">نوع الوسائط</string>
+    <string name="v2_sort_ascending">%1$s (تصاعديًا)</string>
+    <string name="v2_sort_descending">%1$s (تنازليًا)</string>
+    <string name="v2_sort_oldest">%1$s (الأقدم أولًا)</string>
+    <string name="v2_sort_newest">%1$s (الأحدث أولًا)</string>
+    <string name="v2_sort_smallest">%1$s (الأصغر أولًا)</string>
+    <string name="v2_sort_largest">%1$s (الأكبر أولًا)</string>
+    <string name="v2_sort_audio_first">الصوت أولًا</string>
+    <string name="v2_sort_video_first">الفيديو أولًا</string>
+    <string name="v2_sort_switch">التبديل إلى %1$s</string>
+</resources>

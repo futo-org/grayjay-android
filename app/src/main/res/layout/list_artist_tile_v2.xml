@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:clickable="true"
+    android:layout_width="@dimen/v2_artist_width"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="14dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/image_thumbnail"
+        android:layout_width="@dimen/v2_artist_width"
+        android:layout_height="@dimen/v2_artist_width"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/thumbnail"
+        app:shapeAppearanceOverlay="@style/V2Circle"
+        app:srcCompat="@drawable/unknown_music"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/text_name"
+        style="@style/V2.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:textSize="13sp"
+        android:maxLines="2"
+        app:layout_constraintTop_toBottomOf="@id/image_thumbnail" />
+
+    <TextView
+        android:id="@+id/text_metadata"
+        style="@style/V2.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/text_name" />
+</androidx.constraintlayout.widget.ConstraintLayout>

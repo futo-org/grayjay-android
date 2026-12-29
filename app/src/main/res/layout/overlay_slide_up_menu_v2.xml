@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <View
+        android:id="@+id/overlay_slide_up_menu_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/v2Scrim" />
+
+    <LinearLayout
+        android:id="@+id/overlay_slide_up_menu_ovelay_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        android:background="@drawable/v2_sheet"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:paddingTop="12dp"
+        app:layout_constraintWidth_max="620dp"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintHeight_max="640dp"
+        app:layout_constraintVertical_bias="1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="6dp"
+            app:alignItems="center"
+            app:flexWrap="wrap"
+            app:justifyContent="flex_end">
+
+            <TextView
+                android:id="@+id/overlay_slide_up_menu_title"
+                style="@style/V2.Title.Section"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                app:layout_flexGrow="1"
+                android:gravity="center_vertical"
+                android:maxLines="3"
+                android:text="@string/add_to" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:baselineAligned="false">
+
+                <TextView
+                    android:id="@+id/overlay_slide_up_menu_cancel"
+                    style="@style/V2.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="48dp"
+                    android:minHeight="44dp"
+                    android:maxWidth="126dp"
+                    android:paddingHorizontal="10dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:textColor="?attr/v2Secondary"
+                    android:text="@string/cancel" />
+
+                <TextView
+                    android:id="@+id/overlay_slide_up_menu_ok"
+                    style="@style/V2.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="54dp"
+                    android:minHeight="44dp"
+                    android:maxWidth="136dp"
+                    android:layout_marginStart="6dp"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:gravity="center"
+                    android:background="@drawable/v2_accent"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:textColor="?attr/v2OnAccent"
+                    android:text="@string/ok" />
+            </LinearLayout>
+        </com.google.android.flexbox.FlexboxLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:scrollbarStyle="outsideOverlay">
+
+            <LinearLayout
+                android:id="@+id/overlay_slide_up_menu_items"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp" />
+        </ScrollView>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

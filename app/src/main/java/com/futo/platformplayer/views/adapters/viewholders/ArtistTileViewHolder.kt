@@ -1,7 +1,6 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
 import android.content.Context
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
@@ -11,12 +10,11 @@ import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.states.Album
 import com.futo.platformplayer.states.Artist
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 
 class ArtistTileViewHolder(val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<Artist>(
-    LayoutInflater.from(_viewGroup.context).inflate(
-        R.layout.list_artist_tile,
-        _viewGroup, false)) {
+    _viewGroup.inflateMobileLayout(R.layout.list_artist_tile, R.layout.list_artist_tile_v2, attachToRoot = false)) {
 
     val onClick = Event1<Artist?>();
 

@@ -32,6 +32,8 @@ import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.toHumanTime
 import com.futo.platformplayer.video.PlayerManager
 import com.futo.platformplayer.views.FeedStyle
+import com.futo.platformplayer.views.mobile.FeedDownloadButtonV2
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.others.ProgressBar
 import com.futo.platformplayer.views.platform.PlatformIndicator
@@ -53,7 +55,7 @@ open class PreviewVideoView : LinearLayout {
     protected var _playerVideoThumbnail: FutoThumbnailPlayer? = null;
     protected val _containerLive: LinearLayout;
     protected val _playerContainer: FrameLayout;
-    protected val _layoutDownloaded: FrameLayout;
+    protected val _layoutDownloaded: View
 
     protected val _button_add_to_queue : View;
     protected val _button_add_to_watch_later : View;
@@ -122,8 +124,8 @@ open class PreviewVideoView : LinearLayout {
 
     protected open fun inflate(feedStyle: FeedStyle) {
         inflate(context, when(feedStyle) {
-            FeedStyle.PREVIEW -> R.layout.list_video_preview
-            else -> R.layout.list_video_thumbnail
+            FeedStyle.PREVIEW -> context.mobileLayout(R.layout.list_video_preview, R.layout.list_video_preview_v2)
+            else -> context.mobileLayout(R.layout.list_video_thumbnail, R.layout.list_video_thumbnail_v2)
         }, this)
     }
 
@@ -171,7 +173,12 @@ open class PreviewVideoView : LinearLayout {
         _imageChannel?.clipToOutline = true;
 
         _textVideoName.text = content.name;
-        _layoutDownloaded.visibility = if (StateDownloads.instance.isDownloaded(content.id)) VISIBLE else GONE;
+        val downloaded = StateDownloads.instance.isDownloaded(content.id)
+        if (_layoutDownloaded is FeedDownloadButtonV2) {
+            _layoutDownloaded.bind(content, isPlanned, downloaded)
+        } else {
+            _layoutDownloaded.visibility = if (downloaded) VISIBLE else GONE
+        }
 
         _platformIndicator.setPlatformFromClientID(content.id.pluginId);
 

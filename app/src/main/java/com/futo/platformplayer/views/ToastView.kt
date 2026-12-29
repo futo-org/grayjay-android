@@ -10,6 +10,7 @@ import androidx.core.view.isVisible
 import com.futo.platformplayer.R
 import com.futo.platformplayer.dp
 import com.futo.platformplayer.logging.Logger
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class ToastView : LinearLayout {
     private val root: LinearLayout;
@@ -17,7 +18,7 @@ class ToastView : LinearLayout {
     private val text: TextView;
     private val action: TextView;
     init {
-        inflate(context, R.layout.toast, this);
+        inflateMobileLayout(R.layout.toast, R.layout.toast_v2);
         root = findViewById(R.id.root);
         title = findViewById(R.id.title);
         text = findViewById(R.id.text);

@@ -31,6 +31,7 @@ import com.futo.platformplayer.states.StatePlugins
 import com.futo.platformplayer.views.ToggleBar
 import com.futo.platformplayer.views.adapters.HistoryListViewHolder
 import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.TagsView
 import com.futo.platformplayer.views.others.Toggle
 import kotlinx.coroutines.Dispatchers
@@ -81,7 +82,7 @@ class HistoryFragment : MainFragment() {
 
         constructor(fragment: HistoryFragment, inflater: LayoutInflater) : super(inflater.context) {
             _fragment = fragment;
-            inflater.inflate(R.layout.fragment_history, this);
+            inflater.inflateMobileLayout(R.layout.fragment_history, R.layout.fragment_history_v2, this);
 
             _recyclerHistory = findViewById(R.id.recycler_history);
             _clearSearch = findViewById(R.id.button_clear_search);

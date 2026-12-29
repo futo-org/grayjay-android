@@ -1,7 +1,6 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
 import android.graphics.Color
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -9,10 +8,16 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.models.SubscriptionGroup
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.google.android.material.imageview.ShapeableImageView
 
 class SubscriptionGroupBarViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<SubscriptionGroup>(
-    LayoutInflater.from(_viewGroup.context).inflate(R.layout.view_subscription_group_bar, _viewGroup, false)) {
+    _viewGroup.inflateMobileLayout(
+        R.layout.view_subscription_group_bar,
+        R.layout.view_subscription_group_bar_v2,
+        attachToRoot = false
+    )) {
     private var _group: SubscriptionGroup? = null;
 
     private val _root: FrameLayout;
@@ -54,7 +59,9 @@ class SubscriptionGroupBarViewHolder(private val _viewGroup: ViewGroup) : AnyAda
         }
         _textSubGroup.text = value.name;
 
-        if (value is SubscriptionGroup.Selectable && value.selected) {
+        if (_root.context.usesMobileV2) {
+            _root.isSelected = value is SubscriptionGroup.Selectable && value.selected
+        } else if (value is SubscriptionGroup.Selectable && value.selected) {
             _root.setBackgroundResource(R.drawable.background_primary_round_6dp)
         } else {
             _root.background = null

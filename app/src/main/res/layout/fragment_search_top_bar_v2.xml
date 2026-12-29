@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingEnd="@dimen/v2_feed_inset"
+    android:paddingVertical="4dp"
+    android:background="?attr/v2Background">
+
+    <ImageButton
+        android:id="@+id/button_back"
+        style="@style/V2Icon"
+        android:contentDescription="@string/cd_button_back"
+        app:srcCompat="@drawable/ic_back_white_24dp" />
+
+    <include
+        layout="@layout/view_search_bar_v2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginVertical="4dp" />
+
+    <ImageButton
+        android:id="@+id/button_filter"
+        style="@style/V2Icon"
+        android:contentDescription="@string/cd_button_filter"
+        app:srcCompat="@drawable/ic_tune_300"
+        app:tint="?attr/v2Label" />
+</LinearLayout>

@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -12,6 +11,7 @@ import androidx.core.content.ContextCompat.startActivity
 import com.futo.platformplayer.R
 import com.futo.platformplayer.polycentric.PolycentricAdapter
 import com.futo.platformplayer.states.StatePlatform
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 
 class PlatformLinkView : LinearLayout {
@@ -20,7 +20,7 @@ class PlatformLinkView : LinearLayout {
     private var _url: String? = null;
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.view_platform_link, this, true);
+        inflateMobileLayout(R.layout.view_platform_link, R.layout.view_platform_link_v2);
 
         _imagePlatform = findViewById(R.id.image_platform);
         _textName = findViewById(R.id.text_name);

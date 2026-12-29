@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingEnd="6dp"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true">
+
+    <TextView
+        android:id="@+id/text_header"
+        style="@style/V2.Title.Section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/v2_row_gutter"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <FrameLayout
+        android:id="@+id/layout_video_thumbnail"
+        style="@style/V2VideoListArtwork"
+        app:layout_constraintDimensionRatio="H,16:9"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_header">
+
+        <include layout="@layout/view_video_art_v2" />
+    </FrameLayout>
+
+    <LinearLayout
+        style="@style/V2VideoListDetails"
+        app:layout_constraintStart_toEndOf="@id/layout_video_thumbnail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_header">
+
+        <include layout="@layout/view_video_summary_v2" />
+
+        <ImageButton
+            android:id="@+id/image_trash"
+            style="@style/V2Icon.VideoAction.Remove"
+            android:layout_gravity="end"
+            android:contentDescription="@string/cd_button_delete"
+            app:srcCompat="@drawable/ic_remove_video_v2" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

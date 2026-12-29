@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="0.5dp"
+        android:gravity="top"
+        android:drawable="?attr/v2Divider" />
+    <item
+        android:height="0.5dp"
+        android:gravity="bottom"
+        android:drawable="?attr/v2Divider" />
+</layer-list>

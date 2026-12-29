@@ -31,6 +31,8 @@ import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePolycentric
 import com.futo.platformplayer.views.adapters.CommentWithReferenceViewHolder
 import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.overlays.RepliesOverlay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -118,7 +120,7 @@ class CommentsFragment : MainFragment() {
 
         constructor(fragment: CommentsFragment, inflater: LayoutInflater) : super(inflater.context) {
             _fragment = fragment
-            inflater.inflate(R.layout.fragment_comments, this)
+            inflater.inflateMobileLayout(R.layout.fragment_comments, R.layout.fragment_comments_v2, this)
 
             val commentHeader = findViewById<LinearLayout>(R.id.layout_header)
             (commentHeader.parent as ViewGroup).removeView(commentHeader)
@@ -139,7 +141,11 @@ class CommentsFragment : MainFragment() {
             );
 
             _spinnerSortBy = commentHeader.findViewById(R.id.spinner_sortby);
-            _spinnerSortBy.adapter = ArrayAdapter(context, R.layout.spinner_item_simple, resources.getStringArray(R.array.comments_sortby_array)).also {
+            _spinnerSortBy.adapter = ArrayAdapter(
+                context,
+                context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+                resources.getStringArray(R.array.comments_sortby_array)
+            ).also {
                 it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
             };
             _spinnerSortBy.setSelection(0);

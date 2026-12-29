@@ -1,6 +1,5 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
@@ -10,12 +9,11 @@ import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.toHumanDuration
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 
 class TrackViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<IPlatformContent>(
-    LayoutInflater.from(_viewGroup.context).inflate(
-        R.layout.list_track,
-        _viewGroup, false)) {
+    _viewGroup.inflateMobileLayout(R.layout.list_track, R.layout.list_track_v2, attachToRoot = false)) {
 
     val onClick = Event1<IPlatformContent>();
     val onOptions = Event1<IPlatformContent>();

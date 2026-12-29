@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <include layout="@layout/view_video_image_v2" />
+
+    <com.futo.platformplayer.views.mobile.ThumbnailProgressV2
+        android:id="@+id/time_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/v2_watch_progress_height"
+        android:layout_gravity="bottom"
+        app:activeColor="?attr/v2Accent"
+        app:inactiveColor="?attr/v2ProgressTrack" />
+</merge>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="58dp"
+    android:background="?attr/v2Background"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingEnd="@dimen/v2_feed_inset">
+
+    <ImageButton
+        android:id="@+id/button_back"
+        style="@style/V2Icon"
+        android:contentDescription="@string/cd_button_back"
+        app:srcCompat="@drawable/ic_back_nav" />
+
+    <TextView
+        android:id="@+id/text_title"
+        style="@style/V2.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="4dp"
+        android:paddingVertical="4dp"
+        android:maxLines="2"
+        android:lineSpacingExtra="2sp"
+        android:accessibilityHeading="true" />
+
+    <LinearLayout
+        android:id="@+id/menu_buttons"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:orientation="horizontal" />
+</LinearLayout>

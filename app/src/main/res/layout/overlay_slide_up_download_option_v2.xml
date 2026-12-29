@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/slide_up_menu_item_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_marginVertical="2dp"
+        android:paddingHorizontal="11dp"
+        android:paddingVertical="6dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="false"
+        android:background="@drawable/v2_filter"
+        android:foreground="?attr/selectableItemBackground">
+
+        <ImageView
+            android:id="@+id/slide_up_menu_item_image"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="10dp"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            app:tint="?attr/v2Text" />
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:alignItems="center"
+            app:flexWrap="wrap">
+
+            <TextView
+                android:id="@+id/slide_up_menu_item_text"
+                style="@style/V2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter_medium"
+                android:textSize="12sp"
+                app:layout_flexGrow="1" />
+
+            <TextView
+                android:id="@+id/slide_up_menu_item_description"
+                style="@style/V2.Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textSize="11sp"
+                app:layout_flexGrow="1"
+                app:layout_wrapBefore="true" />
+
+            <TextView
+                android:id="@+id/slide_up_menu_item_subtext"
+                style="@style/V2.Subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="2dp"
+                android:textSize="11sp" />
+        </com.google.android.flexbox.FlexboxLayout>
+    </LinearLayout>
+</merge>

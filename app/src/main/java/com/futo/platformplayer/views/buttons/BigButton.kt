@@ -11,6 +11,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.shape.ShapeAppearanceModel
 
@@ -26,7 +28,7 @@ open class BigButton : LinearLayout {
     val onClick = Event0();
 
     constructor(context : Context, text: String, subText: String, icon: Int, action: ()->Unit) : super(context) {
-        inflate(context, R.layout.big_button, this);
+        inflateMobileLayout(R.layout.big_button, R.layout.big_button_v2);
         _icon = findViewById(R.id.button_icon);
         _textPrimary = findViewById(R.id.button_text);
         _textSecondary = findViewById(R.id.button_sub_text);
@@ -36,7 +38,7 @@ open class BigButton : LinearLayout {
         _textSecondary.text = subText;
         _icon.setImageResource(icon);
 
-        _root.setBackgroundResource(R.drawable.background_big_button);
+        _root.setBackgroundResource(if (context.usesMobileV2) R.drawable.v2_panel else R.drawable.background_big_button)
 
         _root.apply {
             isClickable = true;
@@ -49,7 +51,7 @@ open class BigButton : LinearLayout {
         }
     }
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.big_button, this);
+        inflateMobileLayout(R.layout.big_button, R.layout.big_button_v2);
         _icon = findViewById(R.id.button_icon);
         _textPrimary = findViewById(R.id.button_text);
         _textSecondary = findViewById(R.id.button_sub_text);
@@ -158,7 +160,7 @@ open class BigButton : LinearLayout {
             _root.visibility = View.VISIBLE;
             _root.setBackgroundResource(resourceId);
         } else
-            _root.setBackgroundResource(R.drawable.background_big_button);
+            _root.setBackgroundResource(if (context.usesMobileV2) R.drawable.v2_panel else R.drawable.background_big_button)
 
         return this;
     }

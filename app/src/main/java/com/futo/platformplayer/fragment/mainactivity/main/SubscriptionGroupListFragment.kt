@@ -25,6 +25,7 @@ import com.futo.platformplayer.views.AnyAdapterView
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.adapters.ItemMoveCallback
 import com.futo.platformplayer.views.adapters.viewholders.SubscriptionGroupListViewHolder
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.util.Collections
@@ -40,7 +41,11 @@ class SubscriptionGroupListFragment : MainFragment() {
     private var _overlay: FrameLayout? = null;
 
     override fun onCreateMainView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val view = inflater.inflate(R.layout.fragment_subscriptions_group_list, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_subscriptions_group_list,
+            R.layout.fragment_subscriptions_group_list_v2,
+            container, false
+        );
         _overlay = view.findViewById(R.id.overlay);
         val recycler = view.findViewById<RecyclerView>(R.id.list);
         val callback = ItemMoveCallback();

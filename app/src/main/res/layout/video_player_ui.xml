@@ -246,7 +246,7 @@
         android:layout_height="16dp"
         android:layout_marginBottom="-2dp"
         app:bar_height="2dp"
-        app:scrubber_drawable="@drawable/player_thumb"
+        app:scrubber_drawable="?attr/playbackScrubber"
         app:scrubber_disabled_size="0dp"
         app:scrubber_enabled_size="16dp"
         app:scrubber_dragged_size="20dp"

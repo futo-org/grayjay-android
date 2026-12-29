@@ -1,6 +1,5 @@
 package com.futo.platformplayer.views.adapters
 
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -8,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.constructs.Event1
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class VideoListEditorAdapter : RecyclerView.Adapter<VideoListEditorViewHolder> {
     private var _videos: ArrayList<IPlatformVideo>? = null;
@@ -26,7 +26,11 @@ class VideoListEditorAdapter : RecyclerView.Adapter<VideoListEditorViewHolder> {
     override fun getItemCount() = _videos?.size ?: 0;
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): VideoListEditorViewHolder {
-        val view = LayoutInflater.from(viewGroup.context).inflate(R.layout.list_playlist, viewGroup, false);
+        val view = viewGroup.inflateMobileLayout(
+            R.layout.list_playlist,
+            R.layout.list_playlist_v2,
+            attachToRoot = false
+        );
         val holder = VideoListEditorViewHolder(view, _touchHelper);
 
         holder.onRemove.subscribe { v -> onRemove.emit(v); };

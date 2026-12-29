@@ -14,6 +14,8 @@ import com.bumptech.glide.Glide
 import com.futo.platformplayer.R
 import com.futo.platformplayer.api.media.platforms.js.SourcePluginConfig
 import com.futo.platformplayer.states.StatePlugins
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class SourceHeaderView : LinearLayout {
     private val _sourceImage: ImageView;
@@ -34,7 +36,7 @@ class SourceHeaderView : LinearLayout {
     private var _config : SourcePluginConfig? = null;
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.view_source_header, this);
+        inflateMobileLayout(R.layout.view_source_header, R.layout.view_source_header_v2);
 
         _sourceImage = findViewById(R.id.source_image);
         _sourceTitle = findViewById(R.id.source_title);
@@ -106,7 +108,9 @@ class SourceHeaderView : LinearLayout {
         else
             _sourcePlatformUrlContainer.visibility = GONE;
 
-        if(config.authorUrl.isNotEmpty())
+        if (context.usesMobileV2) {
+            _sourceBy.paint.isUnderlineText = config.authorUrl.isNotEmpty()
+        } else if(config.authorUrl.isNotEmpty())
             _sourceBy.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary));
         else
             _sourceBy.setTextColor(Color.WHITE);

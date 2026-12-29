@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.AdaptiveHeaderV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/v2_panel"
+    android:layout_marginBottom="6dp"
+    android:paddingHorizontal="10dp"
+    android:paddingTop="10dp"
+    app:wideAtV2="520dp"
+    app:wideConstraintsV2="@xml/v2_transfer_wide">
+
+    <include
+        layout="@layout/view_download_art_v2"
+        android:layout_width="@dimen/v2_download_width"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="H,16:9"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/layout_text_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/layout_video_thumbnail"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <include layout="@layout/view_download_summary_v2" />
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/download_summary_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="layout_video_thumbnail,layout_text_container" />
+
+    <include
+        layout="@layout/view_transfer_status_v2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/download_summary_end" />
+</com.futo.platformplayer.views.mobile.AdaptiveHeaderV2>

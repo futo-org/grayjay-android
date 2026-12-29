@@ -11,6 +11,8 @@ import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event3
 import com.futo.platformplayer.logging.Logger
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.mobileLayout
 import java.lang.reflect.Field
 
 class DropdownField : TableRow, IField {
@@ -50,7 +52,7 @@ class DropdownField : TableRow, IField {
         get() = "${_title.text} ${_description.text}";
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs){
-        inflate(context, R.layout.field_dropdown, this);
+        inflateMobileLayout(R.layout.field_dropdown, R.layout.field_dropdown_v2);
         _spinner = findViewById(R.id.field_spinner);
         _title = findViewById(R.id.field_title);
         _description = findViewById(R.id.field_description);
@@ -79,7 +81,11 @@ class DropdownField : TableRow, IField {
 
     fun asBoolean(name: String, description: String?, obj: Boolean) : DropdownField {
         _options = resources.getStringArray(R.array.enabled_disabled_array);
-        _spinner.adapter = ArrayAdapter<String>(context, R.layout.spinner_item_simple, _options).also {
+        _spinner.adapter = ArrayAdapter<String>(
+            context,
+            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+            _options
+        ).also {
             it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
         };
         _selected = if(obj) 1 else 0;
@@ -103,7 +109,11 @@ class DropdownField : TableRow, IField {
         _description.text = description ?: "";
 
         _options = options.toTypedArray();
-        _spinner.adapter = ArrayAdapter<String>(context, R.layout.spinner_item_simple, _options).also {
+        _spinner.adapter = ArrayAdapter<String>(
+            context,
+            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+            _options
+        ).also {
             it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
         };
 
@@ -144,7 +154,11 @@ class DropdownField : TableRow, IField {
             arrayOf("Unset"))
             .toList().toTypedArray();
 
-        _spinner.adapter = ArrayAdapter(context, R.layout.spinner_item_simple, _options).also {
+        _spinner.adapter = ArrayAdapter(
+            context,
+            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+            _options
+        ).also {
             it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
         };
 

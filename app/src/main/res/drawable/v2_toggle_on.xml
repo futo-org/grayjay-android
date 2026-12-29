@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="20dp"
+    android:viewportWidth="40"
+    android:viewportHeight="20">
+    <path
+        android:pathData="M10,0.5H30a9.5,9.5 0,0 1,0 19H10a9.5,9.5 0,0 1,0 -19Z"
+        android:fillColor="?attr/v2AccentSurface"
+        android:strokeColor="?attr/v2Accent"
+        android:strokeWidth="1" />
+    <group
+        android:name="thumb"
+        android:translateX="21">
+        <path
+            android:pathData="M1.5,10a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0Z"
+            android:fillColor="?attr/v2OnAccentSurface" />
+    </group>
+</vector>

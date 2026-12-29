@@ -4,18 +4,19 @@ import android.content.Context
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.futo.platformplayer.R
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class BigButtonGroup : LinearLayout {
     private val _header: TextView;
     private val _buttons: LinearLayout;
 
     constructor(context: Context) : super(context) {
-        inflate(context, R.layout.big_button_group, this);
+        inflateMobileLayout(R.layout.big_button_group, R.layout.big_button_group_v2);
         _header = findViewById(R.id.header_title);
         _buttons = findViewById(R.id.buttons);
     }
     constructor(context: Context, header: String, vararg buttons: BigButton?) : super(context) {
-        inflate(context, R.layout.big_button_group, this);
+        inflateMobileLayout(R.layout.big_button_group, R.layout.big_button_group_v2);
         _header = findViewById(R.id.header_title);
         _buttons = findViewById(R.id.buttons);
 

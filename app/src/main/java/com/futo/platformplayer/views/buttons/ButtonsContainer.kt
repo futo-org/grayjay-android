@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.collection.emptyLongSet
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.pills.PillButton
 
 class ButtonsContainer : LinearLayout {
@@ -18,7 +19,7 @@ class ButtonsContainer : LinearLayout {
     var currentButtons: List<Button> = listOf();
 
     constructor(context: Context, buttons: List<Button>) : super(context) {
-        inflate(context, R.layout.view_buttons, this)
+        inflateMobileLayout(R.layout.view_buttons, R.layout.view_buttons_v2)
         container_buttons = findViewById(R.id.container_buttons);
         setButtons(buttons);
     }

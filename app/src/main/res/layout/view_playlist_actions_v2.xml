@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="top|end"
+    android:layout_marginTop="6dp"
+    android:layout_marginEnd="@dimen/v2_row_gutter"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/button_edit"
+        style="@style/V2PlaylistTool"
+        android:padding="10dp"
+        android:contentDescription="@string/cd_button_edit"
+        app:srcCompat="@drawable/ic_edit" />
+
+    <ImageButton
+        android:id="@+id/button_export"
+        style="@style/V2PlaylistTool"
+        android:padding="10dp"
+        android:contentDescription="@string/export"
+        app:srcCompat="@drawable/ic_export" />
+
+    <FrameLayout
+        android:id="@+id/download_button_container"
+        android:layout_width="48dp"
+        android:layout_height="48dp">
+
+        <ImageButton
+            android:id="@+id/button_download"
+            style="@style/V2PlaylistTool"
+            android:padding="10dp"
+            android:contentDescription="@string/cd_button_download"
+            app:srcCompat="@drawable/ic_download" />
+
+        <ImageView
+            android:id="@+id/download_complete_badge"
+            android:layout_width="17dp"
+            android:layout_height="17dp"
+            android:layout_gravity="top|end"
+            android:background="@drawable/v2_playlist_status"
+            android:importantForAccessibility="no"
+            android:padding="3dp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_check"
+            app:tint="?attr/v2OnAccent" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/sync_button_container"
+        android:layout_width="48dp"
+        android:layout_height="48dp">
+
+        <ImageButton
+            android:id="@+id/button_sync"
+            style="@style/V2PlaylistTool"
+            android:padding="10dp"
+            android:contentDescription="@string/playlist_export_sync"
+            app:srcCompat="@drawable/ic_sync_down" />
+
+        <ImageView
+            android:id="@+id/sync_enabled_badge"
+            android:layout_width="17dp"
+            android:layout_height="17dp"
+            android:layout_gravity="top|end"
+            android:background="@drawable/v2_playlist_status"
+            android:importantForAccessibility="no"
+            android:padding="3dp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_check"
+            app:tint="?attr/v2OnAccent" />
+    </FrameLayout>
+
+    <ImageButton
+        android:id="@+id/button_share"
+        style="@style/V2PlaylistTool"
+        android:contentDescription="@string/cd_button_share"
+        app:srcCompat="@drawable/ic_share" />
+</LinearLayout>

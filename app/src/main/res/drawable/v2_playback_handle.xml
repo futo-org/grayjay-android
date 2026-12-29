@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <size
+        android:width="12dp"
+        android:height="12dp" />
+    <gradient
+        android:type="radial"
+        android:gradientRadius="4dp"
+        android:startColor="?attr/v2PlaybackTip"
+        android:centerColor="?attr/v2ProgressHighlight"
+        android:endColor="@color/v2_accent_0" />
+</shape>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:clickable="true"
+    android:layout_width="82dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingVertical="8dp"
+    android:gravity="center_horizontal"
+    android:background="?attr/selectableItemBackground">
+
+    <com.futo.platformplayer.views.others.CreatorThumbnail
+        android:id="@+id/creator_thumbnail"
+        android:layout_width="56dp"
+        android:layout_height="56dp" />
+
+    <TextView
+        android:id="@+id/text_channel_name"
+        style="@style/V2.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:paddingHorizontal="3dp"
+        android:gravity="center"
+        android:textColor="?attr/v2Secondary"
+        android:textSize="11sp" />
+</LinearLayout>

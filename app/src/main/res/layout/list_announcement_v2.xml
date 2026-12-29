@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:paddingStart="14dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:background="@drawable/v2_panel"
+    android:clickable="true"
+    android:focusable="true">
+
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:visibility="gone"
+        android:importantForAccessibility="no"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/v2_announcement_body"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:paddingVertical="6dp"
+        android:orientation="vertical"
+        app:layout_goneMarginStart="0dp"
+        app:layout_constraintStart_toEndOf="@id/icon"
+        app:layout_constraintEnd_toStartOf="@id/v2_announcement_status"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/text_name"
+            style="@style/V2.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/text_metadata"
+            style="@style/V2.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:lineSpacingExtra="2sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/v2_announcement_status"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/button_ignore"
+            style="@style/V2Icon"
+            android:contentDescription="@string/cd_button_close"
+            app:srcCompat="@drawable/ic_close" />
+
+        <com.futo.platformplayer.views.LoaderView
+            android:id="@+id/loader"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            app:isWhite="true" />
+    </FrameLayout>
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/v2_announcement_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="v2_announcement_body,v2_announcement_status" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/container_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="6dp"
+        app:layout_constraintTop_toBottomOf="@id/v2_announcement_actions">
+
+        <androidx.constraintlayout.helper.widget.Flow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="button_never,button_extra,button_action"
+            app:flow_wrapMode="chain"
+            app:flow_horizontalStyle="packed"
+            app:flow_horizontalBias="1"
+            app:flow_horizontalGap="8dp"
+            app:flow_verticalGap="4dp"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/button_never"
+            style="@style/V2NoticeAction">
+
+            <TextView
+                style="@style/V2NoticeLabel"
+                android:text="@string/never" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/button_extra"
+            style="@style/V2NoticeAction">
+
+            <TextView
+                android:id="@+id/button_extra_text"
+                style="@style/V2NoticeLabel" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/button_action"
+            style="@style/V2NoticeAction"
+            android:background="@drawable/v2_accent"
+            android:clickable="true">
+
+            <TextView
+                android:id="@+id/button_action_text"
+                style="@style/V2NoticeLabel"
+                android:textColor="?attr/v2OnAccent" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ProgressBar
+        android:id="@+id/progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginVertical="8dp"
+        android:layout_marginEnd="6dp"
+        android:progressTint="?attr/v2Accent"
+        android:progressBackgroundTint="?attr/v2ProgressTrack"
+        android:indeterminateTint="?attr/v2Accent"
+        app:layout_constraintTop_toBottomOf="@id/container_buttons" />
+
+    <View
+        android:id="@+id/separator"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        app:layout_constraintTop_toBottomOf="@id/progress" />
+</androidx.constraintlayout.widget.ConstraintLayout>

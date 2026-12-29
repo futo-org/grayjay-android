@@ -14,8 +14,12 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.api.media.IPlatformClient
 import com.futo.platformplayer.api.media.models.PlatformAuthorLink
 import com.futo.platformplayer.api.media.models.channels.IPlatformChannel
+import com.futo.platformplayer.fragment.mainactivity.main.SettingsFragment
+import com.futo.platformplayer.fragment.mainactivity.main.SourceDetailFragment
 import com.futo.platformplayer.models.Playlist
 import com.futo.platformplayer.views.casting.CastButton
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class NavigationTopBarFragment : TopFragment() {
     private var _buttonBack: ImageButton? = null;
@@ -44,6 +48,10 @@ class NavigationTopBarFragment : TopFragment() {
             _textTitle?.text = parameter;
         } else if (parameter is IPlatformClient) {
             _textTitle?.text = parameter.name;
+        } else if (context?.usesMobileV2 == true && currentMain is SettingsFragment) {
+            _textTitle?.setText(R.string.settings)
+        } else if (context?.usesMobileV2 == true && currentMain is SourceDetailFragment) {
+            _textTitle?.setText(R.string.sources)
         }
 
         setMenuItems(listOf());
@@ -53,7 +61,11 @@ class NavigationTopBarFragment : TopFragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_navigation_top_bar, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_navigation_top_bar,
+            R.layout.fragment_navigation_top_bar_v2,
+            container, false
+        );
 
         val buttonBack: ImageButton = view.findViewById(R.id.button_back);
         _buttonCast = view.findViewById(R.id.button_cast);

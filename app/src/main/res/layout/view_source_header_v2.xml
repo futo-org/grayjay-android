@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/source_image"
+            android:layout_width="62dp"
+            android:layout_height="62dp"
+            android:layout_marginEnd="16dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/cd_platform_indicator" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/source_title"
+                style="@style/V2.Title.Page"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:id="@+id/byContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    style="@style/V2.Subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/by" />
+
+                <TextView
+                    android:id="@+id/source_by"
+                    style="@style/V2.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="36dp"
+                    android:paddingHorizontal="6dp"
+                    android:background="?attr/selectableItemBackground" />
+
+                <TextView
+                    android:id="@+id/source_author_id"
+                    style="@style/V2.Subtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <include layout="@layout/source_platform_tag_v2" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/source_description"
+        style="@style/V2.Subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="14dp"
+        android:lineSpacingExtra="3sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/v2_panel"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp">
+
+        <LinearLayout style="@style/V2SourceProperty">
+
+            <TextView
+                style="@style/V2SourceKey"
+                android:text="@string/version" />
+
+            <TextView
+                android:id="@+id/source_version"
+                style="@style/V2SourceValue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/source_platform_container"
+            style="@style/V2SourceProperty">
+
+            <TextView
+                style="@style/V2SourceKey"
+                android:text="@string/platform_url" />
+
+            <TextView
+                android:id="@+id/source_platform"
+                style="@style/V2SourceValue.Link" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/V2SourceProperty">
+
+            <TextView
+                style="@style/V2SourceKey"
+                android:text="@string/repository_url" />
+
+            <TextView
+                android:id="@+id/source_repo"
+                style="@style/V2SourceValue.Link" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/V2SourceProperty">
+
+            <TextView
+                style="@style/V2SourceKey"
+                android:text="@string/script_url" />
+
+            <TextView
+                android:id="@+id/source_script"
+                style="@style/V2SourceValue.Link" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/V2SourceProperty">
+
+            <TextView
+                style="@style/V2SourceKey"
+                android:text="@string/config_url" />
+
+            <TextView
+                android:id="@+id/source_config"
+                style="@style/V2SourceValue.Link" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/V2SourceProperty">
+
+            <TextView
+                style="@style/V2SourceKey"
+                android:text="@string/signature" />
+
+            <TextView
+                android:id="@+id/source_signature"
+                style="@style/V2SourceValue" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

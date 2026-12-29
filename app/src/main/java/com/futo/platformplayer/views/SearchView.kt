@@ -15,6 +15,7 @@ import androidx.core.widget.addTextChangedListener
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.constructs.Event1
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class SearchView : FrameLayout {
 
@@ -27,7 +28,7 @@ class SearchView : FrameLayout {
     val text: String get() = textSearch.text.toString();
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.view_search_bar, this);
+        inflateMobileLayout(R.layout.view_search_bar, R.layout.view_search_bar_v2);
 
         textSearch = findViewById(R.id.edit_search)
         buttonClear = findViewById(R.id.button_clear_search)

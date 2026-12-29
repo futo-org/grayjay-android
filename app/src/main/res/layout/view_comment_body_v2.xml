@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.futo.platformplayer.views.others.CreatorThumbnail
+        android:id="@+id/image_thumbnail"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:contentDescription="@string/channel_image"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/comment_byline"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintStart_toEndOf="@id/image_thumbnail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/image_thumbnail">
+
+        <TextView
+            android:id="@+id/text_author"
+            style="@style/V2.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/text_metadata"
+            style="@style/V2.Meta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <com.futo.platformplayer.views.behavior.NonScrollingTextView
+        android:id="@+id/text_body"
+        style="@style/V2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:lineSpacingExtra="3sp"
+        android:textColor="?attr/v2Text"
+        android:textColorLink="?attr/v2Secondary"
+        android:isScrollContainer="false"
+        app:layout_constraintTop_toBottomOf="@id/comment_byline"
+        app:layout_constraintStart_toStartOf="@id/comment_byline"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.futo.platformplayer.views.ModerationWarnView
+        android:id="@+id/moderation_warn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/comment_byline"
+        app:layout_constraintStart_toStartOf="@id/comment_byline"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barrier_body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="text_body,moderation_warn,image_thumbnail" />
+</merge>

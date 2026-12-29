@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="5dp"
+    android:layout_marginVertical="5dp"
+    android:paddingHorizontal="6dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="12dp"
+    android:background="@drawable/v2_panel"
+    android:foreground="?attr/selectableItemBackground">
+
+    <com.futo.platformplayer.views.others.CreatorThumbnail
+        android:id="@+id/creator_thumbnail"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:contentDescription="@string/channel_image"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.futo.platformplayer.views.platform.PlatformIndicator
+        android:id="@+id/platform_indicator"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:contentDescription="@string/cd_platform_indicator"
+        app:layout_constraintStart_toEndOf="@id/creator_thumbnail"
+        app:layout_constraintEnd_toEndOf="@id/creator_thumbnail"
+        app:layout_constraintBottom_toBottomOf="@id/creator_thumbnail" />
+
+    <TextView
+        android:id="@+id/text_channel_name"
+        style="@style/V2.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:lines="2"
+        android:breakStrategy="balanced"
+        android:hyphenationFrequency="none"
+        app:layout_constraintTop_toBottomOf="@id/creator_thumbnail" />
+
+    <TextView
+        android:id="@+id/text_channel_metadata"
+        style="@style/V2.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/text_channel_name" />
+
+    <com.futo.platformplayer.views.subscriptions.SubscribeButton
+        android:id="@+id/button_subscribe"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:contentDescription="@string/cd_button_subscribe"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/text_channel_metadata"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

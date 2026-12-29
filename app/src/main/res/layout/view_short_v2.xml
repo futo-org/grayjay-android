@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.futo.platformplayer.views.video.FutoShortPlayer
+        android:id="@+id/short_player"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/transparent" />
+
+    <include layout="@layout/view_short_overlay_v2" />
+
+    <FrameLayout
+        android:id="@+id/short_view_loading_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?attr/v2LoadingScrim"
+        android:elevation="4dp"
+        android:clickable="true"
+        android:visibility="gone">
+
+        <include layout="@layout/view_short_loader_v2" />
+    </FrameLayout>
+</merge>

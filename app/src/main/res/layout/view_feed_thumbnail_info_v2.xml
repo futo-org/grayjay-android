@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:layout_marginStart="8dp"
+    android:paddingTop="0.5dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/text_video_name"
+        style="@style/V2.Title.Video"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/image_channel_thumbnail"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="7dp"
+            android:contentDescription="@string/channel_image"
+            android:background="@drawable/rounded_outline"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/roundedCorners_16dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_channel_name"
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/text_video_metadata"
+                style="@style/V2.Meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <include layout="@layout/view_video_actions_v2" />
+</LinearLayout>

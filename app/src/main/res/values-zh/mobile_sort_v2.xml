@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_sort_views">观看次数</string>
+    <string name="v2_sort_watch_time">观看时长</string>
+    <string name="v2_sort_modified">最后修改时间</string>
+    <string name="v2_sort_created">创建时间</string>
+    <string name="v2_sort_played">上次播放时间</string>
+    <string name="v2_sort_downloaded">下载日期</string>
+    <string name="v2_sort_released">发布日期</string>
+    <string name="v2_sort_size">文件大小</string>
+    <string name="v2_sort_type">媒体类型</string>
+    <string name="v2_sort_ascending">%1$s（升序）</string>
+    <string name="v2_sort_descending">%1$s（降序）</string>
+    <string name="v2_sort_oldest">%1$s（最早优先）</string>
+    <string name="v2_sort_newest">%1$s（最新优先）</string>
+    <string name="v2_sort_smallest">%1$s（从小到大）</string>
+    <string name="v2_sort_largest">%1$s（从大到小）</string>
+    <string name="v2_sort_audio_first">音频优先</string>
+    <string name="v2_sort_video_first">视频优先</string>
+    <string name="v2_sort_switch">切换为“%1$s”</string>
+</resources>

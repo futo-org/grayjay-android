@@ -19,6 +19,10 @@ import com.futo.platformplayer.UISlideOverlays
 import com.futo.platformplayer.stores.FragmentedStorage
 import com.futo.platformplayer.stores.StringStorage
 import com.futo.platformplayer.views.adapters.SubscriptionAdapter
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.mobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class CreatorsFragment : MainFragment() {
     override val isMainView : Boolean = true;
@@ -34,7 +38,11 @@ class CreatorsFragment : MainFragment() {
 
 
     override fun onCreateMainView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        val view = inflater.inflate(R.layout.fragment_creators, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_creators,
+            R.layout.fragment_creators_v2,
+            container, false
+        );
         _containerSearch = view.findViewById(R.id.container_search);
         val editSearch: EditText = view.findViewById(R.id.edit_search);
         val buttonClearSearch: ImageButton = view.findViewById(R.id.button_clear_search)
@@ -57,7 +65,11 @@ class CreatorsFragment : MainFragment() {
 
         _overlayContainer = view.findViewById(R.id.overlay_container);
         val spinnerSortBy: Spinner = view.findViewById(R.id.spinner_sortby);
-        spinnerSortBy.adapter = ArrayAdapter(view.context, R.layout.spinner_item_simple, resources.getStringArray(R.array.subscriptions_sortby_array)).also {
+        spinnerSortBy.adapter = ArrayAdapter(
+            view.context,
+            inflater.context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+            resources.getStringArray(R.array.subscriptions_sortby_array)
+        ).also {
             it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
         };
         spinnerSortBy.setSelection(adapter.sortBy);
@@ -82,7 +94,9 @@ class CreatorsFragment : MainFragment() {
 
         val recyclerView = view.findViewById<RecyclerView>(R.id.recycler_subscriptions);
         recyclerView.adapter = adapter;
-        recyclerView.layoutManager = LinearLayoutManager(view.context);
+        recyclerView.layoutManager = if (view.context.usesMobileV2) {
+            MobileGridV2.directory(recyclerView)
+        } else LinearLayoutManager(view.context)
         return view;
     }
 

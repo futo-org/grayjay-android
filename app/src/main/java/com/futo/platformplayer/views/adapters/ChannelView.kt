@@ -12,6 +12,7 @@ import com.futo.platformplayer.api.media.models.contents.IPlatformContent
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.views.FeedStyle
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.platform.PlatformIndicator
 import com.futo.platformplayer.views.subscriptions.SubscribeButton
@@ -62,8 +63,8 @@ open class ChannelView : LinearLayout {
 
     protected open fun inflate(feedStyle: FeedStyle) {
         inflate(context, when(feedStyle) {
-            FeedStyle.PREVIEW -> R.layout.list_creator
-            else -> R.layout.list_creator
+            FeedStyle.PREVIEW -> context.mobileLayout(R.layout.list_creator, R.layout.list_creator_v2)
+            else -> context.mobileLayout(R.layout.list_creator, R.layout.list_creator_v2)
         }, this)
     }
 

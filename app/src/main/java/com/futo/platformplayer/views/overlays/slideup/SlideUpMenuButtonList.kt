@@ -5,6 +5,7 @@ import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -12,9 +13,13 @@ import androidx.core.content.res.ResourcesCompat
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.dp
+import com.futo.platformplayer.views.mobile.PlaybackRateBarV2
+import com.futo.platformplayer.views.mobile.mobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class SlideUpMenuButtonList : LinearLayout {
-    private val _root: LinearLayout;
+    private val _root: ViewGroup
+    private val useV2: Boolean
 
     val onClick = Event1<String>();
     val buttons: HashMap<String, LinearLayout> = hashMapOf();
@@ -27,72 +32,91 @@ class SlideUpMenuButtonList : LinearLayout {
         this.id = id
         this.scrollable = scrollable ?: false;
 
-        LayoutInflater.from(context).inflate(
-            if(!scrollable)
-            R.layout.overlay_slide_up_menu_button_list
-            else R.layout.overlay_slide_up_menu_button_list_scrollable, this, true);
-
+        useV2 = context.usesMobileV2
+        val layout = if (useV2 && id == "playback_rate") {
+            R.layout.overlay_playback_rate_v2
+        } else if (scrollable) {
+            context.mobileLayout(
+                R.layout.overlay_slide_up_menu_button_list_scrollable,
+                R.layout.overlay_slide_up_menu_button_list_scrollable_v2
+            )
+        } else {
+            context.mobileLayout(
+                R.layout.overlay_slide_up_menu_button_list,
+                R.layout.overlay_slide_up_menu_button_list_v2
+            )
+        }
+        LayoutInflater.from(context).inflate(layout, this, true)
         _root = findViewById(R.id.root);
     }
 
     fun setButtons(texts: List<String>, activeText: String? = null) {
-        _root.removeAllViews();
-
-        val marginLeft = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 1.5f, resources.displayMetrics).toInt();
-        val marginRight = marginLeft;
+        val rates = _root as? PlaybackRateBarV2
+        if (rates != null) rates.clearChoices() else _root.removeAllViews()
 
         buttons.clear();
         for (t in texts) {
-            val button = LinearLayout(context);
-            button.layoutParams = LinearLayout.LayoutParams(if(!scrollable) 0 else LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.MATCH_PARENT).apply {
-                if(!scrollable)
-                    weight = 1.0f;
-                marginStart = marginLeft;
-                marginEnd = marginRight;
-            };
-
-            button.background = if (t == activeText) ContextCompat.getDrawable(context, R.drawable.background_slide_up_option_selected) else ContextCompat.getDrawable(context, R.drawable.background_slide_up_option);
-            button.gravity = Gravity.CENTER;
+            val button = if (useV2) {
+                val inflater = LayoutInflater.from(context)
+                val layout = if (rates != null) R.layout.view_playback_rate_v2 else R.layout.view_sheet_choice_v2
+                val view = inflater.inflate(layout, _root, false) as LinearLayout
+                view.findViewById<TextView>(R.id.sheet_choice_label).text = t
+                view.isSelected = t == activeText
+                view
+            } else {
+                createClassicButton(t, t == activeText)
+            }
             button.setOnClickListener {
                 onClick.emit(t);
             };
 
-            val dp8 = 8.dp(resources)
-            if(!scrollable)
-                button.setPadding(0, 0, 0, 0);
-            else
-                button.setPadding(dp8, 0, dp8, 0);
-
-            val text = TextView(context);
-            text.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            text.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 8f);
-            text.text = t;
-            text.maxLines = 1;
-            text.setTextColor(ContextCompat.getColor(context, R.color.white));
-            text.typeface = ResourcesCompat.getFont(context, R.font.inter_light);
-            button.addView(text);
-
             _activeText = activeText;
             buttons[t] = button;
-            _root.addView(button);
+            if (rates != null) rates.addChoice(button, t) else _root.addView(button)
         }
+        rates?.reveal(buttons[activeText])
     }
 
     fun setSelected(text: String) {
-        buttons[_activeText]?.background = ContextCompat.getDrawable(context, R.drawable.background_slide_up_option);
-        buttons[text]?.background = ContextCompat.getDrawable(context, R.drawable.background_slide_up_option_selected);
-
-
-        val dp8 = 8.dp(resources)
-        if(!scrollable) {
-            buttons[text]?.setPadding(0, 0, 0, 0);
-            buttons[_activeText]?.setPadding(0, 0, 0, 0);
+        if (useV2) {
+            buttons[_activeText]?.isSelected = false
+            buttons[text]?.isSelected = true
+            (_root as? PlaybackRateBarV2)?.reveal(buttons[text])
+        } else {
+            buttons[_activeText]?.applyClassicSelection(false)
+            buttons[text]?.applyClassicSelection(true)
         }
-        else {
-            buttons[text]?.setPadding(dp8, 0, dp8, 0);
-            buttons[_activeText]?.setPadding(dp8, 0, dp8, 0);
-        }
-
         _activeText = text;
+    }
+
+    private fun createClassicButton(label: String, selected: Boolean): LinearLayout {
+        val margin = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 1.5f, resources.displayMetrics).toInt()
+        val width = if (scrollable) LayoutParams.WRAP_CONTENT else 0
+        val button = LinearLayout(context)
+        button.layoutParams = LayoutParams(width, LayoutParams.MATCH_PARENT).apply {
+            if (!scrollable) weight = 1f
+            marginStart = margin
+            marginEnd = margin
+        }
+        button.gravity = Gravity.CENTER
+        button.applyClassicSelection(selected)
+        button.addView(TextView(context).apply {
+            layoutParams = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+            setTextSize(TypedValue.COMPLEX_UNIT_DIP, 8f)
+            text = label
+            maxLines = 1
+            setTextColor(ContextCompat.getColor(context, R.color.white))
+            typeface = ResourcesCompat.getFont(context, R.font.inter_light)
+        })
+        return button
+    }
+
+    private fun LinearLayout.applyClassicSelection(selected: Boolean) {
+        val drawable = if (selected) {
+            R.drawable.background_slide_up_option_selected
+        } else R.drawable.background_slide_up_option
+        background = ContextCompat.getDrawable(context, drawable)
+        val padding = if (scrollable) 8.dp(resources) else 0
+        setPadding(padding, 0, padding, 0)
     }
 }

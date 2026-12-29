@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.FeedRowV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/item_playlist"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:baselineAligned="false"
+    android:paddingEnd="@dimen/v2_row_gutter"
+    android:foreground="?attr/selectableItemBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/playlist_cover"
+        style="@style/V2PlaylistStack"
+        android:layout_width="@dimen/v2_feed_width">
+
+        <include layout="@layout/view_feed_playlist_art_v2" />
+
+        <com.futo.platformplayer.views.platform.PlatformIndicator
+            android:id="@+id/thumbnail_platform"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_margin="7dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/cd_platform_indicator"
+            app:layout_constraintStart_toStartOf="@id/player_container"
+            app:layout_constraintTop_toTopOf="@id/player_container" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <include layout="@layout/view_feed_playlist_label_v2" />
+
+        <TextView
+            android:id="@+id/text_playlist_name"
+            style="@style/V2.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="3"
+            android:textSize="@dimen/v2_feed_title_size" />
+
+        <com.futo.platformplayer.views.mobile.FeedExcerptV2
+            android:id="@+id/text_channel_name"
+            style="@style/V2.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="5dp"
+            android:maxLines="2"
+            android:background="?attr/selectableItemBackground" />
+    </LinearLayout>
+</com.futo.platformplayer.views.mobile.FeedRowV2>

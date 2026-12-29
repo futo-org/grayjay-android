@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/v2_gutter"
+        android:layout_marginVertical="4dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:minHeight="48dp"
+        android:background="@drawable/v2_panel">
+
+        <ImageView
+            android:id="@+id/icon_update"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="10dp"
+            android:importantForAccessibility="no"
+            app:srcCompat="@drawable/ic_update"
+            app:tint="?attr/v2Secondary" />
+
+        <TextView
+            android:id="@+id/text_title"
+            style="@style/V2.Label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingVertical="8dp" />
+
+        <ProgressBar
+            android:id="@+id/update_banner_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="78dp"
+            android:layout_height="4dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:progressTint="?attr/v2Accent"
+            android:progressBackgroundTint="?attr/v2ProgressTrack"
+            android:max="100"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/button_action"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingVertical="6dp">
+
+            <TextView
+                android:id="@+id/text_action"
+                style="@style/V2.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="16dp"
+                android:minHeight="36dp"
+                android:gravity="center"
+                android:background="@drawable/v2_accent"
+                android:textColor="?attr/v2OnAccent" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

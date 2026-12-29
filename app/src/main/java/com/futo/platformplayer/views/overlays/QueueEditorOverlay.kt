@@ -12,6 +12,7 @@ import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.views.lists.VideoListEditorView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuItem
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuOverlay
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuTextInput
@@ -29,7 +30,7 @@ class QueueEditorOverlay : LinearLayout {
     val onClose = Event0();
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.overlay_queue, this)
+        inflateMobileLayout(R.layout.overlay_queue, R.layout.overlay_queue_v2)
         _topbar = findViewById(R.id.topbar);
         _editor = findViewById(R.id.editor);
         _btnSettings = findViewById(R.id.button_settings);

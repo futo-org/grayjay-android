@@ -2,13 +2,14 @@ package com.futo.platformplayer.views.overlays.slideup
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.isVisible
 import com.futo.platformplayer.R
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class SlideUpMenuItem : FrameLayout {
 
@@ -36,10 +37,15 @@ class SlideUpMenuItem : FrameLayout {
         description: String? = "",
         tag: Any?,
         call: (() -> Unit)? = null,
-        invokeParent: Boolean = true
+        invokeParent: Boolean = true,
+        downloadOption: Boolean = false
     ): super(context){
-        init();
+        init(downloadOption);
         _image.setImageResource(imageRes);
+        if (context.usesMobileV2) {
+            _image.isVisible = imageRes != 0
+            if (downloadOption) _subtext.isVisible = subText.isNotEmpty()
+        }
         _text.text = mainText;
         _subtext.text = subText;
 
@@ -60,8 +66,10 @@ class SlideUpMenuItem : FrameLayout {
         }
     }
 
-    private fun init(){
-        LayoutInflater.from(context).inflate(R.layout.overlay_slide_up_menu_option, this, true);
+    private fun init(downloadOption: Boolean = false) {
+        val layoutV2 = if (downloadOption) R.layout.overlay_slide_up_download_option_v2
+            else R.layout.overlay_slide_up_menu_option_v2
+        inflateMobileLayout(R.layout.overlay_slide_up_menu_option, layoutV2)
 
         _root = findViewById(R.id.slide_up_menu_item_root);
         _image = findViewById(R.id.slide_up_menu_item_image);
@@ -74,7 +82,9 @@ class SlideUpMenuItem : FrameLayout {
 
     fun setOptionSelected(isSelected: Boolean): Boolean {
         selectedOption = isSelected;
-        if (!isSelected) {
+        if (context.usesMobileV2) {
+            this.isSelected = isSelected
+        } else if (!isSelected) {
             _root.setBackgroundResource(R.drawable.background_slide_up_option);
         } else {
             _root.setBackgroundResource(R.drawable.background_slide_up_option_selected);

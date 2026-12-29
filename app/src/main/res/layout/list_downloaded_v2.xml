@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:paddingTop="4dp"
+    android:paddingEnd="@dimen/v2_download_gap"
+    android:foreground="?attr/selectableItemBackground">
+
+    <include
+        layout="@layout/view_download_art_v2"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.42"
+        app:layout_constraintWidth_max="196dp"
+        app:layout_constraintDimensionRatio="H,16:9"
+        app:layout_constraintVertical_bias="0.2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/layout_text_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:orientation="vertical"
+        app:layout_constraintStart_toEndOf="@id/layout_video_thumbnail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintBottom_toTopOf="@+id/download_actions">
+
+        <include layout="@layout/view_download_summary_v2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@id/download_actions"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@id/layout_text_container"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@id/layout_text_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_max="244dp"
+        app:layout_constraintHorizontal_bias="0">
+
+        <ImageButton
+            android:id="@+id/button_add_to_queue"
+            style="@style/V2Icon.VideoAction"
+            android:layout_width="44dp"
+            android:paddingTop="9dp"
+            android:paddingBottom="12dp"
+            android:contentDescription="@string/add_to_queue"
+            app:srcCompat="@drawable/ic_queue" />
+
+        <com.futo.platformplayer.views.mobile.OptionalLabelRowV2
+            android:id="@+id/button_export"
+            style="@style/V2DownloadAction"
+            android:contentDescription="@string/export"
+            android:tooltipText="@string/export">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                app:tint="?attr/v2StrongIcon"
+                app:srcCompat="@drawable/ic_export" />
+
+            <TextView
+                android:id="@+id/v2_optional_label"
+                style="@style/V2DownloadLabel"
+                android:text="@string/export" />
+        </com.futo.platformplayer.views.mobile.OptionalLabelRowV2>
+
+        <com.futo.platformplayer.views.mobile.OptionalLabelRowV2
+            android:id="@+id/downloaded_video_delete"
+            style="@style/V2DownloadAction"
+            android:contentDescription="@string/delete"
+            android:tooltipText="@string/delete">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_trash"
+                app:tint="?attr/v2Secondary" />
+
+            <TextView
+                android:id="@+id/v2_optional_label"
+                style="@style/V2DownloadLabel"
+                android:text="@string/delete"
+                android:textColor="?attr/v2Secondary" />
+        </com.futo.platformplayer.views.mobile.OptionalLabelRowV2>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

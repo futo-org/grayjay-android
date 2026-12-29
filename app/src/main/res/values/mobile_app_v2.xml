@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_add_sources">Add Sources</string>
+    <string name="v2_install_sources">Install new sources to see more content.</string>
+
+    <style name="V2NoticeAction" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/v2_button</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="V2NoticeLabel" parent="V2.Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingHorizontal">13dp</item>
+        <item name="android:paddingVertical">6dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxWidth">152dp</item>
+    </style>
+    <style name="V2SourceSection" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:layout_marginTop">18dp</item>
+    </style>
+    <style name="V2SourceHeading" parent="V2.Title.Section">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+    <style name="V2SourceDescription" parent="V2.Subtitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+    <style name="V2SourceRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">68dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:layout_marginVertical">4dp</item>
+        <item name="android:background">@drawable/v2_panel</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="V2SourceProperty" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">8dp</item>
+    </style>
+    <style name="V2SourceKey" parent="V2.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/v2Muted</item>
+    </style>
+    <style name="V2SourceValue" parent="V2">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingTop">4dp</item>
+    </style>
+    <style name="V2SourceValue.Link">
+        <item name="android:breakStrategy">simple</item>
+        <item name="android:hyphenationFrequency">none</item>
+        <item name="android:textDirection">ltr</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+</resources>

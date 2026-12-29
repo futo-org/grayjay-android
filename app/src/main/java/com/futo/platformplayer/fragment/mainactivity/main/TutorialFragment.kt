@@ -33,6 +33,7 @@ import com.futo.platformplayer.api.media.structures.EmptyPager
 import com.futo.platformplayer.api.media.structures.IPager
 import com.futo.platformplayer.fragment.mainactivity.topbar.NavigationTopBarFragment
 import com.futo.platformplayer.serializers.OffsetDateTimeNullableSerializer
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.pills.WidePillButton
 import java.time.OffsetDateTime
 
@@ -95,6 +96,10 @@ class TutorialFragment : MainFragment() {
         }
 
         private fun createHeader(t: String): TextView {
+            if (context.usesMobileV2) {
+                val header = LayoutInflater.from(context).inflate(R.layout.view_tutorial_heading_v2, this, false)
+                return (header as TextView).apply { text = t }
+            }
             return TextView(context).apply {
                 textSize = 24.0f
                 typeface = resources.getFont(R.font.inter_regular)
@@ -112,7 +117,12 @@ class TutorialFragment : MainFragment() {
                 setDescription(d)
                 setIconSuffix(R.drawable.ic_play_notif)
                 layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-                    setMargins(15.dp(resources), 0, 15.dp(resources), 12.dp(resources))
+                    if (context.usesMobileV2) {
+                        val gutter = resources.getDimensionPixelSize(R.dimen.v2_gutter)
+                        setMargins(gutter, 0, gutter, 6.dp(resources))
+                    } else {
+                        setMargins(15.dp(resources), 0, 15.dp(resources), 12.dp(resources))
+                    }
                 }
             }
         }

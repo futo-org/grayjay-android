@@ -1,7 +1,6 @@
 package com.futo.platformplayer.views.adapters
 
 import android.util.Log
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -23,6 +22,7 @@ import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StatePolycentric
 import com.futo.platformplayer.toHumanNowDiffString
 import com.futo.platformplayer.views.ModerationWarnView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.pills.PillButton
 import com.futo.platformplayer.views.pills.PillRatingLikesDislikes
@@ -47,7 +47,13 @@ class CommentWithReferenceViewHolder : ViewHolder {
     var comment: IPlatformComment? = null
         private set;
 
-    constructor(viewGroup: ViewGroup) : super(LayoutInflater.from(viewGroup.context).inflate(R.layout.list_comment_with_reference, viewGroup, false)) {
+    constructor(viewGroup: ViewGroup) : super(
+        viewGroup.inflateMobileLayout(
+            R.layout.list_comment_with_reference,
+            R.layout.list_comment_with_reference_v2,
+            attachToRoot = false
+        )
+    ) {
         _layoutComment = itemView.findViewById(R.id.layout_comment);
         _creatorThumbnail = itemView.findViewById(R.id.image_thumbnail);
         _textAuthor = itemView.findViewById(R.id.text_author);

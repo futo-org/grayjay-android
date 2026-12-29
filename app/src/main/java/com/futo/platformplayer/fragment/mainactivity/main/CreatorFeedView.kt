@@ -10,6 +10,8 @@ import com.futo.platformplayer.api.media.structures.*
 import com.futo.platformplayer.views.FeedStyle
 import com.futo.platformplayer.views.adapters.*
 import com.futo.platformplayer.views.adapters.viewholders.CreatorViewHolder
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 abstract class CreatorFeedView<TFragment> : FeedView<TFragment, PlatformAuthorLink, PlatformAuthorLink, IPager<PlatformAuthorLink>, CreatorViewHolder> where TFragment : MainFragment {
     override val feedStyle: FeedStyle = FeedStyle.THUMBNAIL; //R.layout.list_creator;
@@ -39,6 +41,7 @@ abstract class CreatorFeedView<TFragment> : FeedView<TFragment, PlatformAuthorLi
         recyclerResults: RecyclerView,
         context: Context
     ): GridLayoutManager {
+        if (context.usesMobileV2) return MobileGridV2.cards(recyclerResults)
         val glmResults = GridLayoutManager(context, 2)
 
         _swipeRefresh.layoutParams = (_swipeRefresh.layoutParams as MarginLayoutParams?)?.apply {

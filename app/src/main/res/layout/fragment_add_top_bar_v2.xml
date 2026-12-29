@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="58dp"
+    android:gravity="center_vertical"
+    android:background="?attr/v2Background"
+    android:paddingStart="@dimen/v2_feed_inset"
+    android:paddingEnd="@dimen/v2_gutter"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/app_icon"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:padding="5dp"
+        android:background="@null"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/cd_app_icon"
+        app:srcCompat="?attr/v2AppLogo" />
+
+    <TextView
+        style="@style/V2.Title.Section"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:maxLines="1"
+        android:text="@string/grayjay" />
+
+    <com.futo.platformplayer.views.casting.CastButton
+        android:id="@+id/button_cast"
+        android:background="?attr/v2CastBackground"
+        style="@style/V2Icon"
+        android:contentDescription="@string/cd_cast_button"
+        app:srcCompat="@drawable/ic_cast_white_25dp" />
+
+    <ImageButton
+        android:id="@+id/button_add"
+        style="@style/V2Icon"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="8dp"
+        android:padding="10dp"
+        android:background="@drawable/v2_accent"
+        android:foreground="?attr/selectableItemBackground"
+        android:contentDescription="@string/cd_button_add"
+        app:srcCompat="@drawable/ic_add_400"
+        app:tint="?attr/v2OnAccent" />
+</LinearLayout>

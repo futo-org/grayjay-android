@@ -5,7 +5,6 @@ import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -18,6 +17,8 @@ import androidx.core.view.isVisible
 import com.futo.platformplayer.R
 import com.futo.platformplayer.applyBottomOverlayInsets
 import com.futo.platformplayer.constructs.Event0
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class SlideUpMenuOverlay : RelativeLayout {
     private var _container: ViewGroup? = null;
@@ -42,8 +43,22 @@ class SlideUpMenuOverlay : RelativeLayout {
         groupItems = listOf();
     }
 
-    constructor(context: Context, parent: ViewGroup, titleText: String, okText: String?, animated: Boolean, items: List<View>, hideButtons: Boolean = false): super(context){
+    constructor(
+        context: Context,
+        parent: ViewGroup,
+        titleText: String,
+        okText: String?,
+        animated: Boolean,
+        items: List<View>,
+        hideButtons: Boolean = false,
+        downloadPicker: Boolean = false
+    ): super(context) {
         init(animated, okText);
+        if (downloadPicker && context.usesMobileV2) {
+            _textTitle.textSize = 16f
+            _textCancel.textSize = 12f
+            _textOK.textSize = 12f
+        }
         _container = parent;
         _container!!.removeAllViews();
         _container!!.addView(this);
@@ -91,9 +106,10 @@ class SlideUpMenuOverlay : RelativeLayout {
     }
 
     private fun init(animated: Boolean, okText: String?){
-        LayoutInflater.from(context).inflate(R.layout.overlay_slide_up_menu, this, true);
+        inflateMobileLayout(R.layout.overlay_slide_up_menu, R.layout.overlay_slide_up_menu_v2);
 
-        applyBottomOverlayInsets(WindowInsetsCompat.Type.systemBars());
+        val keyboard = if (context.usesMobileV2) WindowInsetsCompat.Type.ime() else 0
+        applyBottomOverlayInsets(WindowInsetsCompat.Type.systemBars() or keyboard)
 
         _animated = animated;
 

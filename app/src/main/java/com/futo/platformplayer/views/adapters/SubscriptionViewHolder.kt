@@ -1,6 +1,5 @@
 package com.futo.platformplayer.views.adapters
 
-import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -17,6 +16,7 @@ import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.models.Subscription
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.toHumanTimeIndicator
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.platform.PlatformIndicator
 
@@ -36,7 +36,9 @@ class SubscriptionViewHolder : ViewHolder {
     var onTrash = Event0();
     var onSettings = Event1<Subscription>();
 
-    constructor(viewGroup: ViewGroup) : super(LayoutInflater.from(viewGroup.context).inflate(R.layout.list_subscription, viewGroup, false)) {
+    constructor(viewGroup: ViewGroup) : super(
+        viewGroup.inflateMobileLayout(R.layout.list_subscription, R.layout.list_subscription_v2, attachToRoot = false)
+    ) {
         _layoutSubscription = itemView.findViewById(R.id.layout_subscription);
         _textName = itemView.findViewById(R.id.text_name);
         _textMeta = itemView.findViewById(R.id.text_meta);

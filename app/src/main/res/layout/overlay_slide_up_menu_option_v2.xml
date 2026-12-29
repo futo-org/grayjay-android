@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/slide_up_menu_item_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_marginVertical="2dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="9dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="false"
+        android:background="@drawable/v2_filter"
+        android:foreground="?attr/selectableItemBackground">
+
+        <ImageView
+            android:id="@+id/slide_up_menu_item_image"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginEnd="12dp"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            app:tint="?attr/v2Text" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/slide_up_menu_item_text"
+                style="@style/V2.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/slide_up_menu_item_description"
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/slide_up_menu_item_subtext"
+            style="@style/V2.Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:maxWidth="120dp"
+            android:textSize="12sp"
+            android:gravity="end" />
+    </LinearLayout>
+</merge>

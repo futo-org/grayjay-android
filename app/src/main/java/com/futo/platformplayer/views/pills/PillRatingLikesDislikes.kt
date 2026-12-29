@@ -2,7 +2,6 @@ package com.futo.platformplayer.views.pills
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -17,6 +16,8 @@ import com.futo.platformplayer.constructs.Event3
 import com.futo.platformplayer.polycentric.PolycentricLoginFlow
 import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.views.LoaderView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 data class OnLikeDislikeUpdatedArgs(
     val likes: Long,
@@ -43,7 +44,7 @@ class PillRatingLikesDislikes : LinearLayout {
     val onLikeDislikeUpdated = Event1<OnLikeDislikeUpdatedArgs>();
 
     constructor(context : Context, attrs : AttributeSet?) : super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.rating_likesdislikes, this, true);
+        inflateMobileLayout(R.layout.rating_likesdislikes, R.layout.rating_likesdislikes_v2);
         _textLikes = findViewById(R.id.pill_likes);
         _textDislikes = findViewById(R.id.pill_dislikes);
         _seperator = findViewById(R.id.pill_seperator);
@@ -167,6 +168,11 @@ class PillRatingLikesDislikes : LinearLayout {
     }
 
     private fun updateColors() {
+        if (context.usesMobileV2) {
+            findViewById<View>(R.id.layout_like).isSelected = _hasLiked
+            findViewById<View>(R.id.layout_dislike).isSelected = _hasDisliked
+            return
+        }
         if (_hasLiked) {
             _textLikes.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary));
             _iconLikes.setColorFilter(ContextCompat.getColor(context, R.color.colorPrimary));

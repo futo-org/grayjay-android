@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.FeedRowV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/v2_preview_inset"
+    android:paddingVertical="4dp"
+    android:orientation="vertical"
+    android:foreground="?attr/selectableItemBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <FrameLayout
+            android:id="@+id/player_container"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/v2_preview"
+            android:backgroundTint="?attr/v2Surface"
+            android:clipToOutline="true"
+            app:layout_constraintDimensionRatio="H,16:9"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <include layout="@layout/view_video_image_v2" />
+            <include layout="@layout/view_nested_status_v2" />
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/video_meta"
+        style="@style/V2PreviewDetails"
+        android:orientation="vertical">
+
+        <LinearLayout style="@style/V2PreviewHeading">
+            <include layout="@layout/view_feed_preview_title_v2" />
+
+            <com.futo.platformplayer.views.platform.PlatformIndicator
+                android:id="@+id/thumbnail_platform_nested"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <include layout="@layout/view_feed_preview_info_v2" />
+    </LinearLayout>
+</com.futo.platformplayer.views.mobile.FeedRowV2>

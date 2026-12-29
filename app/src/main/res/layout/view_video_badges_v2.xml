@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:id="@+id/thumbnail_live_container"
+        style="@style/V2Badge"
+        android:background="@drawable/v2_live">
+
+        <TextView
+            android:id="@+id/thumbnail_live"
+            style="@style/V2.Duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/live" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/thumbnail_duration_container"
+        style="@style/V2Badge">
+
+        <TextView
+            android:id="@+id/thumbnail_duration"
+            style="@style/V2.Duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</merge>

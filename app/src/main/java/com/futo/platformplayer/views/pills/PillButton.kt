@@ -2,7 +2,6 @@ package com.futo.platformplayer.views.pills
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -13,6 +12,7 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.dp
 import com.futo.platformplayer.views.LoaderView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class PillButton : LinearLayout {
     val root: LinearLayout;
@@ -23,7 +23,7 @@ class PillButton : LinearLayout {
     private var _isLoading = false;
 
     constructor(context : Context, attrs : AttributeSet?) : super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.pill_button, this, true);
+        inflateMobileLayout(R.layout.pill_button, R.layout.pill_button_v2);
         icon = findViewById(R.id.pill_icon);
         text = findViewById(R.id.pill_text);
         loaderView = findViewById(R.id.loader)

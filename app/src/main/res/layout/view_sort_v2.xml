@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="5"
+    android:layout_marginStart="10dp"
+    android:background="@drawable/v2_thumb"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/V2.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="5dp"
+        android:paddingStart="12dp"
+        android:labelFor="@id/spinner_sortby"
+        android:text="@string/sort_by" />
+
+    <Spinner
+        android:id="@+id/spinner_sortby"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="32dp"
+        android:paddingStart="0dp"
+        android:paddingEnd="32dp"
+        android:dropDownWidth="wrap_content" />
+</LinearLayout>

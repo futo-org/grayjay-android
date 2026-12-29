@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/v2Background">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        app:layout_constraintWidth_max="760dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/V2.Title.Page"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/sources" />
+
+            <LinearLayout
+                android:id="@+id/no_sources"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginVertical="24dp"
+                android:gravity="center_vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_error"
+                    app:tint="?attr/v2Secondary" />
+
+                <TextView
+                    style="@style/V2.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/no_sources_installed" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/container_enabled"
+                style="@style/V2SourceSection">
+
+                <TextView
+                    style="@style/V2SourceHeading"
+                    android:text="@string/enabled" />
+
+                <TextView
+                    style="@style/V2SourceDescription"
+                    android:text="@string/the_top_source_will_be_considered_primary" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_sources_enabled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/container_disabled"
+                style="@style/V2SourceSection">
+
+                <TextView
+                    android:id="@+id/text_sources_available"
+                    style="@style/V2SourceHeading"
+                    android:text="@string/disabled" />
+
+                <TextView
+                    android:id="@+id/text_sources_disabled_description"
+                    style="@style/V2SourceDescription"
+                    android:text="@string/these_sources_have_been_disabled" />
+
+                <LinearLayout
+                    android:id="@+id/container_disabled_views"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/container_templates"
+                style="@style/V2SourceSection"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/V2SourceHeading"
+                    android:text="@string/plugin_templates" />
+
+                <TextView
+                    style="@style/V2SourceDescription"
+                    android:text="@string/plugin_template_description" />
+
+                <LinearLayout
+                    android:id="@+id/container_template_views"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/container_construction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/plugin_disclaimer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="16dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_error"
+                    app:tint="?attr/v2Muted" />
+
+                <TextView
+                    style="@style/V2.Subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/enabling_lots_of_sources_can_reduce_the_loading_speed_of_your_application" />
+            </LinearLayout>
+
+            <com.futo.platformplayer.views.buttons.BigButton
+                android:id="@+id/button_add_sources"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:buttonIcon="@drawable/ic_explore"
+                app:buttonText="@string/v2_add_sources"
+                app:buttonSubText="@string/v2_install_sources" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

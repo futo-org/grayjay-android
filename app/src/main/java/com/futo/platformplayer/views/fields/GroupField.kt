@@ -7,6 +7,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event3
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import java.lang.reflect.Field
 
 class GroupField : LinearLayout, IField {
@@ -41,7 +42,7 @@ class GroupField : LinearLayout, IField {
     override val searchContent: String get() = "${_title.text} ${_subtitle.text}";
 
     constructor(context : Context, attrs : AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.field_group, this);
+        inflateMobileLayout(R.layout.field_group, R.layout.field_group_v2);
         _title = findViewById(R.id.field_group_title);
         _subtitle = findViewById(R.id.field_group_subtitle);
         _container = findViewById(R.id.field_group_container);
@@ -50,7 +51,7 @@ class GroupField : LinearLayout, IField {
     }
 
     constructor(context: Context, title: String, description: String? = null) : super(context) {
-        inflate(context, R.layout.field_group, this);
+        inflateMobileLayout(R.layout.field_group, R.layout.field_group_v2);
         _title = findViewById(R.id.field_group_title);
         _subtitle = findViewById(R.id.field_group_subtitle);
         _container = findViewById(R.id.field_group_container);

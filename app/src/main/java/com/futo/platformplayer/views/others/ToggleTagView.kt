@@ -3,7 +3,6 @@ package com.futo.platformplayer.views.others
 import android.content.Context
 import android.graphics.Color
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -16,6 +15,8 @@ import com.futo.platformplayer.constructs.Event2
 import com.futo.platformplayer.images.GlideHelper
 import com.futo.platformplayer.models.ImageVariable
 import com.futo.platformplayer.views.ToggleBar
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class ToggleTagView : LinearLayout {
     private val _root: FrameLayout;
@@ -35,7 +36,7 @@ class ToggleTagView : LinearLayout {
     var onLongClick = Event2<ToggleTagView, Boolean>();
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.view_toggle_tag, this, true);
+        inflateMobileLayout(R.layout.view_toggle_tag, R.layout.view_toggle_tag_v2);
         _root = findViewById(R.id.root);
         _textTag = findViewById(R.id.text_tag);
         _image = findViewById(R.id.image_tag);
@@ -63,7 +64,9 @@ class ToggleTagView : LinearLayout {
 
     fun setToggle(isActive: Boolean) {
         this.isActive = isActive;
-        if(isActive) {
+        if (context.usesMobileV2) {
+            _root.isSelected = isActive
+        } else if(isActive) {
             _root.setBackgroundResource(R.drawable.background_pill_toggled);
             _textTag.alpha = 1f;
         }

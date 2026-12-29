@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="v2_playlist_cover_height">164dp</dimen>
+    <dimen name="v2_downloaded_playlist_width">136dp</dimen>
+    <dimen name="v2_downloaded_playlist_height">80dp</dimen>
+</resources>

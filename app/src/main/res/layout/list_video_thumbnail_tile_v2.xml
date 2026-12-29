@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/v2_shelf_width"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="12dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <FrameLayout
+        android:id="@+id/player_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToOutline="true"
+        android:background="@drawable/v2_thumb"
+        app:layout_constraintDimensionRatio="H,16:9"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/image_video_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/thumbnail"
+            app:shapeAppearanceOverlay="@style/V2Thumbnail" />
+
+        <LinearLayout
+            android:id="@+id/thumbnail_duration_container"
+            style="@style/V2Badge">
+
+            <TextView
+                android:id="@+id/thumbnail_duration"
+                style="@style/V2.Duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/text_video_name"
+        style="@style/V2.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="14sp"
+        android:maxLines="2"
+        app:layout_constraintTop_toBottomOf="@id/player_container" />
+
+    <TextView
+        android:id="@+id/text_video_metadata"
+        style="@style/V2.Subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="1"
+        app:layout_constraintTop_toBottomOf="@id/text_video_name" />
+</androidx.constraintlayout.widget.ConstraintLayout>

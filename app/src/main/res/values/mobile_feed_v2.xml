@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="v2_watch_bar_height">2.5dp</dimen>
+    <dimen name="v2_watch_glow_radius">12dp</dimen>
+    <dimen name="v2_watch_glow_diameter">24dp</dimen>
+    <!-- The glow starts at the center of the bottom-aligned strip. Leave room for it to fade out. -->
+    <dimen name="v2_watch_progress_height">14dp</dimen>
+    <dimen name="v2_post_photo_height">142dp</dimen>
+    <dimen name="v2_preview_inset">0dp</dimen>
+    <dimen name="v2_preview_details_height">96dp</dimen>
+    <dimen name="v2_preview_actions_width">144dp</dimen>
+
+    <style name="V2.Title.Video">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">@dimen/v2_feed_title_size</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
+    <style name="V2VideoListArtwork" parent="">
+        <item name="android:layout_width">@dimen/v2_feed_width</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:background">@drawable/v2_thumb</item>
+        <item name="android:clipChildren">false</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+
+    <style name="V2VideoListDetails" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/v2_feed_row_min_height</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:paddingTop">0.5dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="V2Icon.VideoAction.Remove">
+        <item name="android:paddingVertical">12dp</item>
+        <item name="tint">?attr/v2Secondary</item>
+    </style>
+
+    <style name="V2GroupCover" parent="V2Thumbnail">
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="V2PostRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingHorizontal">@dimen/v2_row_gutter</item>
+        <item name="android:paddingVertical">13dp</item>
+        <item name="android:background">@drawable/v2_post_edges</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="V2PreviewDetails" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:paddingHorizontal">@dimen/v2_row_gutter</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingTop">4dp</item>
+    </style>
+
+    <style name="V2PreviewHeading" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="V2PreviewPlatform" parent="">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:contentDescription">@string/cd_platform_indicator</item>
+    </style>
+
+    <style name="V2PlaylistStack" parent="">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/v2_playlist_stack</item>
+        <item name="android:padding">0dp</item>
+    </style>
+</resources>

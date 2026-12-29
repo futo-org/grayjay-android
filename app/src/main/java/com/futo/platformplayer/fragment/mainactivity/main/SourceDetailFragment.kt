@@ -34,6 +34,7 @@ import com.futo.platformplayer.states.StatePlugins
 import com.futo.platformplayer.views.buttons.BigButton
 import com.futo.platformplayer.views.buttons.BigButtonGroup
 import com.futo.platformplayer.views.fields.FieldForm
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.sources.SourceHeaderView
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers
@@ -88,7 +89,7 @@ class SourceDetailFragment : MainFragment() {
         private var _loading = false;
 
         constructor(fragment: SourceDetailFragment, inflater: LayoutInflater) : super(inflater.context) {
-            inflater.inflate(R.layout.fragment_source_detail, this);
+            inflater.inflateMobileLayout(R.layout.fragment_source_detail, R.layout.fragment_source_detail_v2, this);
             this.fragment = fragment;
             _sourceHeader = findViewById(R.id.source_header);
             _sourceButtons = findViewById(R.id.source_buttons);

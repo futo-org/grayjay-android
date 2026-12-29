@@ -18,6 +18,7 @@ import com.futo.platformplayer.images.GlideHelper.Companion.crossfade
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.views.FeedStyle
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.platform.PlatformIndicator
 
@@ -64,8 +65,11 @@ open class PlaylistView : LinearLayout {
 
     protected open fun inflate(feedStyle: FeedStyle) {
         inflate(context, when(feedStyle) {
-            FeedStyle.PREVIEW -> R.layout.list_playlist_feed_preview
-            else -> R.layout.list_playlist_feed
+            FeedStyle.PREVIEW -> context.mobileLayout(
+                R.layout.list_playlist_feed_preview,
+                R.layout.list_playlist_feed_preview_v2
+            )
+            else -> context.mobileLayout(R.layout.list_playlist_feed, R.layout.list_playlist_feed_v2)
         }, this)
     }
 

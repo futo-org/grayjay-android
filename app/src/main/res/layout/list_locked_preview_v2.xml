@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.FeedRowV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/v2_preview_inset"
+    android:paddingVertical="4dp"
+    android:orientation="vertical"
+    android:foreground="?attr/selectableItemBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <FrameLayout
+            android:id="@+id/player_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@drawable/v2_preview"
+            android:backgroundTint="?attr/v2Surface"
+            android:clipToOutline="true"
+            app:layout_constraintDimensionRatio="H,16:9"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <include layout="@layout/view_locked_image_v2" />
+            <include layout="@layout/view_video_badges_v2" />
+
+            <LinearLayout
+                android:id="@+id/container_locked"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:background="?attr/v2LockedScrim">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginBottom="6dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_lock"
+                    app:tint="?attr/v2OnMediaText" />
+
+                <TextView
+                    android:id="@+id/text_browser_open"
+                    style="@style/V2.Title"
+                    android:textColor="?attr/v2OnMediaText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/locked_content_description" />
+
+                <TextView
+                    android:id="@+id/text_locked_description"
+                    style="@style/V2.Subtitle"
+                    android:textColor="?attr/v2OnMediaSecondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="6dp"
+                    android:gravity="center"
+                    android:maxLines="2" />
+
+                <TextView
+                    android:id="@+id/text_locked_url"
+                    style="@style/V2.Meta"
+                    android:textColor="?attr/v2OnMediaMuted"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:gravity="center" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:id="@+id/container_info"
+        style="@style/V2PreviewDetails"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.futo.platformplayer.views.others.CreatorThumbnail
+            android:id="@+id/creator_thumbnail"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:contentDescription="@string/cd_creator_thumbnail" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_video_name"
+                style="@style/V2.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="2" />
+
+            <TextView
+                android:id="@+id/text_channel_name"
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/text_video_metadata"
+                style="@style/V2.Meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/container_buttons"
+            android:layout_gravity="top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.futo.platformplayer.views.platform.PlatformIndicator
+                android:id="@+id/thumbnail_platform"
+                style="@style/V2PreviewPlatform" />
+        </LinearLayout>
+    </LinearLayout>
+</com.futo.platformplayer.views.mobile.FeedRowV2>

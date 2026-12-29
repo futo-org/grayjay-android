@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    style="@style/V2"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="48dp"
+    android:paddingHorizontal="18dp"
+    android:paddingVertical="10dp"
+    android:gravity="center_vertical"
+    android:hyphenationFrequency="normal"
+    android:drawablePadding="12dp"
+    android:drawableTint="?attr/v2Text"
+    android:checkMark="@drawable/v2_sort_check"
+    android:background="@drawable/v2_sort_choice" />

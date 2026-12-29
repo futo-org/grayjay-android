@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <include layout="@layout/view_field_caption_v2" />
+
+    <EditText
+        android:id="@+id/field_input"
+        style="@style/V2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp"
+        android:paddingHorizontal="14dp"
+        android:background="@drawable/v2_input"
+        android:textCursorDrawable="@drawable/v2_cursor"
+        android:inputType="text"
+        android:singleLine="true"
+        android:imeOptions="actionNext" />
+
+    <TextView
+        android:id="@+id/field_error"
+        style="@style/V2.Subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="@string/plugin_incorrect_format"
+        android:textColor="?attr/v2Warning"
+        android:accessibilityLiveRegion="polite"
+        android:visibility="gone" />
+</merge>

@@ -1,12 +1,12 @@
 package com.futo.platformplayer.views.overlays.slideup
 
 import android.content.Context
-import android.view.LayoutInflater
 import android.view.inputmethod.InputMethodManager
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.RadioGroupView
 
 class SlideUpMenuRadioGroup : LinearLayout {
@@ -24,7 +24,7 @@ class SlideUpMenuRadioGroup : LinearLayout {
     }
 
     private fun init(name: String, options: List<Pair<String, Any?>>, initiallySelectedOptions: List<Any?>, multiSelect: Boolean, atLeastOne: Boolean) {
-        LayoutInflater.from(context).inflate(R.layout.overlay_slide_up_menu_radio_group, this, true);
+        inflateMobileLayout(R.layout.overlay_slide_up_menu_radio_group, R.layout.overlay_slide_up_menu_radio_group_v2);
 
         _textHeader = findViewById(R.id.text_header);
         _textHeader.text = name;

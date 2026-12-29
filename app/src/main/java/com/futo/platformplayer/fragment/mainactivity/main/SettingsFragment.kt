@@ -24,6 +24,8 @@ import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.views.LoaderView
 import com.futo.platformplayer.views.fields.FieldForm
 import com.futo.platformplayer.views.fields.ReadOnlyTextField
+import com.futo.platformplayer.views.mobile.MobileUiV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.google.android.material.button.MaterialButton
 
 
@@ -85,13 +87,14 @@ class SettingsFragment : MainFragment() {
         val notifPermission = "android.permission.POST_NOTIFICATIONS";
 
         constructor(fragment: SettingsFragment) : super(fragment.requireContext()) {
-            inflate(context, R.layout.activity_settings, this);
+            inflateMobileLayout(R.layout.activity_settings, R.layout.activity_settings_v2);
             this.fragment = fragment;
 
             val activity = fragment.activity;
 
             findViewById<LinearLayout>(R.id.container_topbar).isVisible = false;
             _form = findViewById(R.id.settings_form);
+            MobileUiV2.addLayoutSetting(_form)
             _buttonBack = findViewById(R.id.button_back);
             _buttonDev = findViewById(R.id.button_dev);
             _devSets = findViewById(R.id.dev_settings);

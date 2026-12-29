@@ -69,6 +69,7 @@ import com.futo.platformplayer.states.StatePolycentric
 import com.futo.platformplayer.toHumanBitrate
 import com.futo.platformplayer.toHumanBytesSize
 import com.futo.platformplayer.views.buttons.ShortsButton
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuButtonList
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuGroup
@@ -183,7 +184,7 @@ class ShortView : FrameLayout {
         context, attrs, defStyleAttr ?: 0
     ) {
         // Inflate the layout once here
-        inflate(context, R.layout.view_short, this)
+        inflateMobileLayout(R.layout.view_short, R.layout.view_short_v2)
 
         // Initialize all val properties using findViewById
         player = findViewById(R.id.short_player)

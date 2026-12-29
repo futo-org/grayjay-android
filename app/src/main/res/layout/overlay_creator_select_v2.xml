@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/v2Background">
+
+    <com.futo.platformplayer.views.overlays.OverlayTopbar
+        android:id="@+id/topbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/v2_select_creators"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.futo.platformplayer.views.SearchView
+        android:id="@+id/search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/topbar" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_creators"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:padding="@dimen/v2_row_gutter"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/search_bar"
+        app:layout_constraintBottom_toTopOf="@id/button_select" />
+
+    <FrameLayout
+        android:id="@+id/button_select"
+        style="@style/V2CreatorAction"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            style="@style/V2CreatorActionLabel"
+            android:text="@string/select" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

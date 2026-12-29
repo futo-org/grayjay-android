@@ -57,6 +57,9 @@ import com.futo.platformplayer.views.FeedStyle
 import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
 import com.futo.platformplayer.views.adapters.viewholders.AlbumTileViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.TrackViewHolder
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuOverlay
 import com.futo.platformplayer.views.subscriptions.SubscribeButton
@@ -129,7 +132,7 @@ class LibraryArtistFragment : MainFragment() {
         private val _onPageChangeCallback = object : ViewPager2.OnPageChangeCallback() {}
 
         init {
-            inflater.inflate(R.layout.fragment_artist, this)
+            inflater.inflateMobileLayout(R.layout.fragment_artist, R.layout.fragment_channel_v2, this)
 
             val tabs: TabLayout = findViewById(R.id.tabs)
             val viewPager: ViewPager2 = findViewById(R.id.view_pager)
@@ -622,6 +625,7 @@ class LibraryArtistFragment : MainFragment() {
         override fun updateSpanCount(){ }
 
         override fun createLayoutManager(recyclerResults: RecyclerView, context: Context): GridLayoutManager {
+            if (context.usesMobileV2) return MobileGridV2.albums(recyclerResults)
             val glmResults = GridLayoutManager(context, AlbumTileViewHolder.getAutoSizeColumns(resources.displayMetrics.widthPixels / resources.displayMetrics.density))
 
             _swipeRefresh.layoutParams = (_swipeRefresh.layoutParams as MarginLayoutParams?)?.apply {

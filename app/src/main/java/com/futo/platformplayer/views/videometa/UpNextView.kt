@@ -2,7 +2,6 @@ package com.futo.platformplayer.views.videometa
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -17,6 +16,8 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.toHumanNowDiffString
 import com.futo.platformplayer.toHumanNumber
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.withMaxSizePx
 
 class UpNextView : LinearLayout {
@@ -34,7 +35,7 @@ class UpNextView : LinearLayout {
     private val _buttonRepeat: LinearLayout;
     private val _buttonView: LinearLayout;
     private val _layoutRepeatDivider: FrameLayout;
-    private val _layoutQueueBox: ConstraintLayout;
+    private val _layoutQueueBox: View;
     private val _layoutEndOfPlaylist: ConstraintLayout;
     private val _textEndOfQueue: TextView;
     private val _buttonRestartNow: LinearLayout;
@@ -43,11 +44,8 @@ class UpNextView : LinearLayout {
     val onRestartQueue = Event0();
     val onOpenQueueClick = Event0();
 
-    private val _activeColor = ContextCompat.getColor(context, R.color.gray_0d);
-    private val _inactiveColor = ContextCompat.getColor(context, R.color.gray_16);
-
     constructor(context: Context, attrs: AttributeSet? = null): super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.view_up_next, this, true);
+        inflateMobileLayout(R.layout.view_up_next, R.layout.view_up_next_v2);
 
         _layoutContainer = findViewById(R.id.videodetail_queue);
         _textType = findViewById(R.id.videodetail_queue_type);
@@ -63,7 +61,7 @@ class UpNextView : LinearLayout {
         _buttonRepeat = findViewById(R.id.button_repeat);
         _buttonView = findViewById(R.id.button_view);
         _layoutRepeatDivider = findViewById(R.id.layout_repeat_divider);
-        _layoutQueueBox = findViewById(R.id.videodetail_queue_box);
+        _layoutQueueBox = findViewById(if (context.usesMobileV2) R.id.v2_next_item else R.id.videodetail_queue_box);
         _layoutEndOfPlaylist = findViewById(R.id.videodetail_end_of_playlist)
         _textEndOfQueue = findViewById(R.id.text_end_of_queue);
         _buttonRestartNow = findViewById(R.id.button_restart_now);
@@ -90,17 +88,19 @@ class UpNextView : LinearLayout {
     }
 
     private fun updateRepeatButton() {
-        if (StatePlayer.instance.queueRepeat)
-            _buttonRepeat.setBackgroundColor(_activeColor);
-        else
-            _buttonRepeat.setBackgroundColor(_inactiveColor);
+        showSelection(_buttonRepeat, StatePlayer.instance.queueRepeat)
     }
 
     private fun updateShuffleButton() {
-        if (StatePlayer.instance.queueShuffle)
-            _buttonShuffle.setBackgroundColor(_activeColor);
-        else
-            _buttonShuffle.setBackgroundColor(_inactiveColor);
+        showSelection(_buttonShuffle, StatePlayer.instance.queueShuffle)
+    }
+
+    private fun showSelection(button: View, selected: Boolean) {
+        if (context.usesMobileV2) {
+            button.isSelected = selected
+        } else {
+            button.setBackgroundColor(ContextCompat.getColor(context, if (selected) R.color.gray_0d else R.color.gray_16))
+        }
     }
 
     fun update()

@@ -14,6 +14,7 @@ import com.futo.platformplayer.api.media.IPlatformClient
 import com.futo.platformplayer.api.media.platforms.js.JSClient
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.states.StatePlugins
+import com.futo.platformplayer.views.mobile.styleSourceStatus
 
 class EnabledSourceViewHolder : ViewHolder {
     private val _imageSource: ImageView;
@@ -80,8 +81,7 @@ class EnabledSourceViewHolder : ViewHolder {
         _textSourceSubtitle.apply {
             isVisible = subtitle != R.string.tap_to_open || platformName.isNullOrBlank()
             setText(subtitle)
-            setTextColor(context.getColor(if (highlighted) R.color.light_blue_400 else R.color.gray_ac))
-            typeface = resources.getFont(if (highlighted) R.font.inter_regular else R.font.inter_extra_light)
+            styleSourceStatus(highlighted)
         }
 
         source = client

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="v2LayoutSettingTheme" format="reference" />
+
+    <!-- FeedRowV2 sets this as a drawable. Keep a plain color for Android 9 and tint it in the layout. -->
+    <color name="v2_surface">#141414</color>
+
+    <attr name="v2Background" format="color" />
+    <attr name="v2Surface" format="color" />
+    <attr name="v2Raised" format="color" />
+    <attr name="v2QuickActionSurface" format="color" />
+    <attr name="v2SheetSurface" format="color" />
+    <attr name="v2FileSurface" format="color" />
+    <attr name="v2TagSurface" format="color" />
+    <attr name="v2Line" format="color" />
+    <attr name="v2Divider" format="color" />
+
+    <attr name="v2Text" format="color" />
+    <attr name="v2Secondary" format="color" />
+    <attr name="v2Muted" format="color" />
+    <attr name="v2Label" format="color" />
+    <attr name="v2TagText" format="color" />
+    <attr name="v2SelectedText" format="color" />
+    <attr name="v2Warning" format="color" />
+    <attr name="v2Error" format="color" />
+    <attr name="v2Live" format="color" />
+
+    <attr name="v2Accent" format="color" />
+    <attr name="v2OnAccent" format="color" />
+    <attr name="v2AccentSurface" format="color" />
+    <attr name="v2OnAccentSurface" format="color" />
+
+    <attr name="v2StrongIcon" format="color" />
+    <attr name="v2Cursor" format="color" />
+    <attr name="v2FilterActionSurface" format="color" />
+    <attr name="v2SwitchTrackSurface" format="color" />
+    <attr name="v2CancelSurface" format="color" />
+    <attr name="v2AppLogo" format="reference" />
+    <attr name="v2CastBackground" format="reference" />
+
+    <attr name="v2ProgressTrack" format="color" />
+    <attr name="v2ProgressBuffered" format="color" />
+    <attr name="v2ProgressHighlight" format="color" />
+    <attr name="v2ProgressTip" format="color" />
+    <attr name="v2PlaybackTip" format="color" />
+
+    <attr name="v2StackBack" format="color" />
+    <attr name="v2StackFront" format="color" />
+    <attr name="v2StackEdge" format="color" />
+
+    <attr name="v2Scrim" format="color" />
+    <attr name="v2MenuScrim" format="color" />
+    <attr name="v2LoadingScrim" format="color" />
+    <attr name="v2LockedScrim" format="color" />
+
+    <attr name="v2PlayerShadeTop" format="color" />
+    <attr name="v2PlayerShadeMiddle" format="color" />
+    <attr name="v2PlayerShadeBottom" format="color" />
+    <attr name="v2ShortShadeMiddle" format="color" />
+    <attr name="v2ShortShadeBottom" format="color" />
+    <attr name="v2PlaylistShadeTop" format="color" />
+    <attr name="v2PlaylistShadeMiddle" format="color" />
+    <attr name="v2GroupScrim" format="color" />
+    <attr name="v2GroupExploreEdge" format="color" />
+    <attr name="v2GroupExploreCenter" format="color" />
+
+    <attr name="v2MediaBackground" format="color" />
+    <attr name="v2OnMedia" format="color" />
+    <attr name="v2OnMediaText" format="color" />
+    <attr name="v2OnMediaSecondary" format="color" />
+    <attr name="v2OnMediaMuted" format="color" />
+    <attr name="v2OnMediaLabel" format="color" />
+    <attr name="v2OnMediaSubtitle" format="color" />
+    <attr name="v2MediaToolSurface" format="color" />
+    <attr name="v2MediaToolOutline" format="color" />
+    <attr name="v2MediaControlSurface" format="color" />
+    <attr name="v2MediaControlHighlight" format="color" />
+    <attr name="v2MediaControlScrim" format="color" />
+    <attr name="v2MediaRipple" format="color" />
+
+    <!-- The layout switch is also inflated in Classic, outside the V2 theme. -->
+    <style name="V2LayoutSettingClassic" parent="">
+        <item name="v2Surface">#141414</item>
+        <item name="v2Line">#292929</item>
+        <item name="v2Divider">#484848</item>
+        <item name="v2Text">#F8F8F8</item>
+        <item name="v2Secondary">#C1C1C1</item>
+        <item name="v2Label">#F2F2F2</item>
+    </style>
+
+    <!-- Additional palettes can inherit these defaults and override only the roles they change. -->
+    <style name="MobileV2Palette.Dark" parent="">
+        <!-- Surfaces -->
+        <item name="v2Background">#000000</item>
+        <item name="v2Surface">@color/v2_surface</item>
+        <item name="v2Raised">#212121</item>
+        <item name="v2QuickActionSurface">#191919</item>
+        <item name="v2SheetSurface">#101010</item>
+        <item name="v2FileSurface">#1B1B1B</item>
+        <item name="v2TagSurface">#2E2E2E</item>
+        <item name="v2Line">#292929</item>
+        <item name="v2Divider">#484848</item>
+
+        <!-- Content -->
+        <item name="v2Text">#F8F8F8</item>
+        <item name="v2Secondary">#C1C1C1</item>
+        <item name="v2Muted">#A3A3A3</item>
+        <item name="v2Label">#F2F2F2</item>
+        <item name="v2TagText">@color/gray_ac</item>
+        <item name="v2SelectedText">@color/white</item>
+        <item name="v2Warning">#FFB2A9</item>
+        <item name="v2Error">@color/pastel_red</item>
+        <item name="v2Live">#D82A42</item>
+
+        <!-- Actions and selection -->
+        <item name="v2Accent">@color/colorPrimary</item>
+        <item name="v2OnAccent">@color/white</item>
+        <item name="v2AccentSurface">#0B1730</item>
+        <item name="v2OnAccentSurface">@color/white</item>
+
+        <!-- Controls -->
+        <item name="v2StrongIcon">@color/white</item>
+        <item name="v2Cursor">@color/white</item>
+        <item name="v2FilterActionSurface">?attr/v2Line</item>
+        <item name="v2SwitchTrackSurface">?attr/v2Line</item>
+        <item name="v2CancelSurface">?attr/v2Line</item>
+        <item name="v2AppLogo">@drawable/foreground</item>
+        <item name="v2CastBackground">?attr/selectableItemBackgroundBorderless</item>
+
+        <!-- Progress -->
+        <item name="v2ProgressTrack">#1E1E22</item>
+        <item name="v2ProgressBuffered">#CECED2</item>
+        <item name="v2ProgressHighlight">#41C7FF</item>
+        <item name="v2ProgressTip">#A6E1FF</item>
+        <item name="v2PlaybackTip">@color/white</item>
+
+        <!-- Playlist artwork -->
+        <item name="v2StackBack">#444444</item>
+        <item name="v2StackFront">#858585</item>
+        <item name="v2StackEdge">#404852</item>
+
+        <!-- Overlays -->
+        <item name="v2Scrim">#C8000000</item>
+        <item name="v2MenuScrim">#EB000000</item>
+        <item name="v2LoadingScrim">#77000000</item>
+        <item name="v2LockedScrim">#DA000000</item>
+
+        <!-- Media gradients -->
+        <item name="v2PlayerShadeTop">#BC000000</item>
+        <item name="v2PlayerShadeMiddle">#4A000000</item>
+        <item name="v2PlayerShadeBottom">?attr/v2Scrim</item>
+        <item name="v2ShortShadeMiddle">#66000000</item>
+        <item name="v2ShortShadeBottom">#E5000000</item>
+        <item name="v2PlaylistShadeTop">#14000000</item>
+        <item name="v2PlaylistShadeMiddle">#57000000</item>
+        <item name="v2GroupScrim">#8C000000</item>
+        <item name="v2GroupExploreEdge">#88000000</item>
+        <item name="v2GroupExploreCenter">#F5000000</item>
+
+        <!-- Content over images and video -->
+        <item name="v2MediaBackground">@color/black</item>
+        <item name="v2OnMedia">@color/white</item>
+        <item name="v2OnMediaText">#F8F8F8</item>
+        <item name="v2OnMediaSecondary">#C1C1C1</item>
+        <item name="v2OnMediaMuted">#A3A3A3</item>
+        <item name="v2OnMediaLabel">#F2F2F2</item>
+        <item name="v2OnMediaSubtitle">#E0E0E0</item>
+        <item name="v2MediaToolSurface">#E6131313</item>
+        <item name="v2MediaToolOutline">#50FFFFFF</item>
+        <item name="v2MediaControlSurface">#AA000000</item>
+        <item name="v2MediaControlHighlight">#40FFFFFF</item>
+        <item name="v2MediaControlScrim">#99000000</item>
+        <item name="v2MediaRipple">@color/ripple</item>
+    </style>
+</resources>

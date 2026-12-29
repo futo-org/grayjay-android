@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.FeedRowV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/item_video"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:gravity="top"
+    android:paddingEnd="6dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="@dimen/v2_feed_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp">
+
+        <FrameLayout
+            android:id="@+id/player_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@drawable/v2_thumb"
+            android:clipToOutline="true"
+            app:layout_constraintDimensionRatio="H,16:9"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <include layout="@layout/view_nested_art_v2" />
+            <include layout="@layout/view_nested_status_v2" />
+        </FrameLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <include layout="@layout/view_feed_thumbnail_info_v2" />
+</com.futo.platformplayer.views.mobile.FeedRowV2>

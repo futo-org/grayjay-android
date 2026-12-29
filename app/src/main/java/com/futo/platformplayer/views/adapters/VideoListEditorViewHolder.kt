@@ -37,7 +37,7 @@ class VideoListEditorViewHolder : ViewHolder {
     private val _containerLive: LinearLayout;
     private val _imageRemove: ImageButton;
     private val _imageOptions: ImageButton;
-    private val _imageDragDrop: ImageButton;
+    private val _imageDragDrop: ImageView;
     private val _platformIndicator: PlatformIndicator;
     private val _layoutDownloaded: FrameLayout;
     private val _timeBar: ProgressBar
@@ -61,16 +61,17 @@ class VideoListEditorViewHolder : ViewHolder {
         _containerLive = view.findViewById(R.id.thumbnail_live_container);
         _imageRemove = view.findViewById(R.id.image_trash);
         _imageOptions = view.findViewById(R.id.image_settings);
-        _imageDragDrop = view.findViewById<ImageButton>(R.id.image_drag_drop);
+        _imageDragDrop = view.findViewById(R.id.image_drag_drop);
         _platformIndicator = view.findViewById(R.id.thumbnail_platform);
         _timeBar = view.findViewById(R.id.time_bar);
         _layoutDownloaded = view.findViewById(R.id.layout_downloaded);
 
-        _imageDragDrop.setOnTouchListener { _, event ->
+        _imageDragDrop.setOnTouchListener { grip, event ->
             if (touchHelper != null && event.action == MotionEvent.ACTION_DOWN) {
                 touchHelper.startDrag(this);
             }
-            false
+            // A plain grip consumes the gesture so it cannot open the video underneath.
+            !grip.isClickable
         };
 
         _root.setOnClickListener {

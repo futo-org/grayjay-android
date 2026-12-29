@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:id="@+id/text_video_name"
+        style="@style/V2.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="16sp"
+        android:maxLines="2" />
+
+    <com.futo.platformplayer.views.platform.PlatformIndicator
+        android:id="@+id/thumbnail_platform"
+        style="@style/V2PreviewPlatform" />
+</merge>

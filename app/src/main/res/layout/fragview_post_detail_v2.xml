@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/v2Background">
+
+    <com.futo.platformplayer.views.mobile.ReadingColumnV2
+        android:id="@+id/layout_top"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:paddingTop="8dp"
+        android:orientation="vertical">
+
+        <include layout="@layout/view_post_heading_v2" />
+
+        <TextView
+            android:id="@+id/text_content"
+            style="@style/V2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/v2_gutter"
+            android:layout_marginTop="9dp"
+            android:textSize="15sp"
+            android:lineSpacingExtra="4sp"
+            android:textIsSelectable="true" />
+
+        <ImageView
+            android:id="@+id/image_active"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true" />
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/layout_thumbnails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/v2_row_gutter"
+            android:layout_marginTop="4dp"
+            app:justifyContent="center"
+            app:flexWrap="wrap" />
+
+        <include layout="@layout/view_post_footer_v2" />
+    </com.futo.platformplayer.views.mobile.ReadingColumnV2>
+
+    <include layout="@layout/view_post_overlays_v2" />
+</FrameLayout>

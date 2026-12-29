@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/v2_gutter"
+    android:paddingEnd="4dp"
+    android:paddingVertical="4dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <FrameLayout
+        android:id="@+id/playlist_cover"
+        android:layout_width="@dimen/v2_cover_width"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="H,5:4"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/v2_circle"
+            android:backgroundTint="?attr/v2Line" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="6dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/v2_button"
+            android:backgroundTint="?attr/v2StackEdge" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/image_video_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="8dp"
+            android:contentDescription="@string/thumbnail"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/V2Thumbnail" />
+
+        <ImageView
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="5dp"
+            android:padding="4dp"
+            android:background="@drawable/v2_duration"
+            android:importantForAccessibility="no"
+            app:tint="?attr/v2OnMedia"
+            app:srcCompat="@drawable/ic_playlist_filled" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:orientation="vertical"
+        app:layout_constraintStart_toEndOf="@id/playlist_cover"
+        app:layout_constraintEnd_toStartOf="@id/button_trash"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:id="@+id/text_name"
+            style="@style/V2.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:maxLines="2" />
+
+        <TextView
+            android:id="@+id/text_metadata"
+            style="@style/V2.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:maxLines="2" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/button_trash"
+        style="@style/V2Icon"
+        android:contentDescription="@string/cd_button_delete"
+        android:padding="14dp"
+        app:srcCompat="@drawable/ic_trash_18dp"
+        app:tint="?attr/v2Muted"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

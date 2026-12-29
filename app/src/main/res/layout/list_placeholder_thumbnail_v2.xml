@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.FeedRowV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+    <include layout="@layout/view_feed_loading_v2" />
+</com.futo.platformplayer.views.mobile.FeedRowV2>

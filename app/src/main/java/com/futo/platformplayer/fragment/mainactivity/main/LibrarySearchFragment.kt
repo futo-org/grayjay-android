@@ -63,6 +63,7 @@ import com.futo.platformplayer.views.adapters.viewholders.FileViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.LocalVideoTileViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.SelectablePlaylist
 import com.futo.platformplayer.views.adapters.viewholders.TrackViewHolder
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.platform.PlatformIndicator
 
@@ -117,7 +118,7 @@ class LibrarySearchFragment : MainFragment() {
 
 
         constructor(fragment: LibrarySearchFragment) : super(fragment.requireContext()) {
-            inflate(context, R.layout.fragview_library_search, this);
+            inflateMobileLayout(R.layout.fragview_library_search, R.layout.fragview_library_search_v2);
             this.fragment = fragment;
 
             pillArtist = findViewById(R.id.pill_artist);

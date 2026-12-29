@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <shape>
+            <gradient
+                android:angle="@integer/v2_up_next_fade_angle"
+                android:startColor="?attr/v2Surface"
+                android:centerX="0.70"
+                android:centerColor="@color/v2_surface_89"
+                android:endColor="@color/v2_surface_13" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:angle="270"
+                android:startColor="@color/v2_surface_0"
+                android:centerY="0.46"
+                android:centerColor="@color/v2_surface_13"
+                android:endColor="?attr/v2Surface" />
+        </shape>
+    </item>
+</ripple>

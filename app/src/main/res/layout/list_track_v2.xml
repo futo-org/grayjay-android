@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/v2_track_separator"
+    android:foreground="?attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="64dp"
+        android:paddingStart="@dimen/v2_gutter"
+        android:paddingEnd="6dp"
+        android:paddingVertical="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <include layout="@layout/view_library_labels_v2" />
+
+        <ImageView
+            android:id="@+id/button_options"
+            style="@style/V2Icon"
+            android:layout_marginStart="4dp"
+            android:contentDescription="@string/options"
+            android:src="@drawable/ic_more"
+            app:tint="?attr/v2Secondary" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

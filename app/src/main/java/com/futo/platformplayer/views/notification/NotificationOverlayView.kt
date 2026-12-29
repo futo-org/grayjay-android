@@ -26,6 +26,7 @@ import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.LoaderView
 import com.futo.platformplayer.views.NoResultsView
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -37,7 +38,7 @@ class NotificationOverlayView: ConstraintLayout {
     var adapterNotifications: AnyAdapterView<Announcement, ViewHolder>;
 
     constructor(context: Context) : super(context) {
-        inflate(context, R.layout.overlay_notifications, this)
+        inflateMobileLayout(R.layout.overlay_notifications, R.layout.overlay_notifications_v2)
 
         recycler = findViewById<RecyclerView>(R.id.container_notifications);
         emptyView = findViewById<NoResultsView>(R.id.no_results);
@@ -79,9 +80,11 @@ class NotificationOverlayView: ConstraintLayout {
     }
 
     class ViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<Announcement>(
-        LayoutInflater.from(_viewGroup.context).inflate(
+        _viewGroup.inflateMobileLayout(
             R.layout.list_announcement,
-            _viewGroup, false)) {
+            R.layout.list_announcement_v2,
+            attachToRoot = false
+        )) {
 
         protected var _announcement: Announcement? = null;
         protected val _textName: TextView

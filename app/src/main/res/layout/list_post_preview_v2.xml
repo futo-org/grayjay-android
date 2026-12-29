@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.FeedRowV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    style="@style/V2PostRow"
+    android:orientation="vertical"
+    android:gravity="center_vertical">
+
+    <com.futo.platformplayer.views.mobile.PostGalleryV2
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/post_author"
+            layout="@layout/view_post_author_v2" />
+
+        <LinearLayout
+            android:id="@+id/layout_text"
+            android:layout_weight="1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_title"
+                style="@style/V2.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:maxLines="3" />
+
+            <com.futo.platformplayer.views.mobile.FeedExcerptV2
+                android:id="@+id/text_description"
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/post_media"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <HorizontalScrollView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/layout_images"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <include layout="@layout/view_post_image_count_v2" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/post_reactions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <include layout="@layout/view_post_counts_v2" />
+
+            <LinearLayout
+                android:id="@+id/layout_comments"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/image_comments"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:contentDescription="@string/Replies"
+                    app:srcCompat="@drawable/ic_forum"
+                    app:tint="?attr/v2Secondary" />
+
+                <TextView
+                    android:id="@+id/text_comments"
+                    style="@style/V2.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.futo.platformplayer.views.mobile.PostGalleryV2>
+</com.futo.platformplayer.views.mobile.FeedRowV2>

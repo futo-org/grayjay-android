@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minHeight="44dp"
+    android:minWidth="30dp"
+    android:paddingHorizontal="2dp"
+    android:gravity="center"
+    android:background="@drawable/v2_playback_tab"
+    android:foreground="?attr/selectableItemBackground">
+
+    <TextView
+        android:id="@+id/sheet_choice_label"
+        style="@style/V2.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/v2_nav_icon"
+        android:textSize="11sp"
+        android:duplicateParentState="true"
+        android:gravity="center"
+        android:maxLines="1" />
+</LinearLayout>

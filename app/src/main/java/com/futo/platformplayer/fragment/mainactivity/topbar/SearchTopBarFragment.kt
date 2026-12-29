@@ -25,6 +25,7 @@ import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.models.SearchType
 import com.futo.platformplayer.stores.FragmentedStorage
 import com.futo.platformplayer.stores.SearchHistoryStorage
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class SearchTopBarFragment : TopFragment() {
     @Suppress("PrivatePropertyName")
@@ -128,7 +129,11 @@ class SearchTopBarFragment : TopFragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_search_top_bar, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_search_top_bar,
+            R.layout.fragment_search_top_bar_v2,
+            container, false
+        );
 
         val buttonClearSearch: ImageButton = view.findViewById(R.id.button_clear_search);
         val editSearch: EditText = view.findViewById(R.id.edit_search);

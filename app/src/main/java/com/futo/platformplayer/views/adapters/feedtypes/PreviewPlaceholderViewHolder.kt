@@ -2,7 +2,6 @@ package com.futo.platformplayer.views.adapters.feedtypes
 
 import android.content.Context
 import android.graphics.drawable.Animatable
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
@@ -13,6 +12,7 @@ import com.futo.platformplayer.api.media.models.contents.IPlatformContentDetails
 import com.futo.platformplayer.api.media.models.contents.PlatformContentPlaceholder
 import com.futo.platformplayer.views.FeedStyle
 import com.futo.platformplayer.views.adapters.ContentPreviewViewHolder
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.platform.PlatformIndicator
 
 
@@ -25,12 +25,17 @@ class PreviewPlaceholderViewHolder : ContentPreviewViewHolder {
 
     val context: Context;
 
-    //TODO: Aspect ratio sizing of layout
-    constructor(viewGroup: ViewGroup, feedStyle: FeedStyle) : super(LayoutInflater.from(viewGroup.context).inflate(when(feedStyle) {
-                FeedStyle.PREVIEW -> R.layout.list_placeholder_preview
-                FeedStyle.THUMBNAIL -> R.layout.list_placeholder_thumbnail
-                else -> R.layout.list_placeholder_thumbnail
-            }, viewGroup, false)) {
+    constructor(viewGroup: ViewGroup, feedStyle: FeedStyle) : super(
+        if (feedStyle == FeedStyle.PREVIEW) {
+            viewGroup.inflateMobileLayout(
+                R.layout.list_placeholder_preview, R.layout.list_placeholder_preview_v2, false
+            )
+        } else {
+            viewGroup.inflateMobileLayout(
+                R.layout.list_placeholder_thumbnail, R.layout.list_placeholder_thumbnail_v2, false
+            )
+        }
+    ) {
         context = itemView.context;
         _loader = itemView.findViewById(R.id.loader);
         _platformIndicator = itemView.findViewById(R.id.thumbnail_platform);

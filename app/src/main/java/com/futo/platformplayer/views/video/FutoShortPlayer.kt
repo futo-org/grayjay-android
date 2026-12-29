@@ -3,7 +3,6 @@ package com.futo.platformplayer.views.video
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.annotation.Dimension
 import androidx.annotation.OptIn
@@ -20,6 +19,7 @@ import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.video.PlayerManager
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 @UnstableApi
 class FutoShortPlayer(context: Context, attrs: AttributeSet? = null) :
@@ -61,7 +61,7 @@ class FutoShortPlayer(context: Context, attrs: AttributeSet? = null) :
     }
 
     init {
-        LayoutInflater.from(context).inflate(R.layout.view_short_player, this, true)
+        inflateMobileLayout(R.layout.view_short_player, R.layout.view_short_player_v2)
         videoView = findViewById(R.id.short_player_view)
         progressBar = findViewById(R.id.short_player_progress_bar)
         val textWaitingForConnection = findViewById<TextView>(R.id.text_waiting_for_connection)

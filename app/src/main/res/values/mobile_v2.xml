@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="grayjayMobileUiV2" format="boolean" />
+    <attr name="playbackScrubber" format="reference" />
+    <declare-styleable name="AdaptiveHeaderV2">
+        <attr name="wideAtV2" format="dimension" />
+        <attr name="scaleForTextV2" format="boolean" />
+        <attr name="wideConstraintsV2" format="reference" />
+    </declare-styleable>
+
+    <style name="MobileUiV2" parent="MobileV2Palette.Dark">
+        <item name="v2LayoutSettingTheme">@null</item>
+        <item name="grayjayMobileUiV2">true</item>
+        <item name="playbackScrubber">@drawable/v2_playback_scrubber</item>
+    </style>
+
+    <string name="v2_explore_groups">Explore Subscription Groups</string>
+    <string name="v2_select_creators">Select creators</string>
+    <string name="v2_group">Group</string>
+    <string name="v2_description">Description</string>
+    <string name="v2_recommended">Recommended</string>
+    <string name="v2_download_saved">Downloaded. Open Downloads</string>
+    <string name="v2_songs">Songs</string>
+    <string name="v2_expanded">Expanded</string>
+    <string name="v2_collapsed">Collapsed</string>
+    <string name="mobile_layout_v2">Use the V2 layout</string>
+    <string name="mobile_layout_v2_description">Applies the next time Grayjay starts. Turn off to return to the classic layout.</string>
+
+    <dimen name="v2_navigation_height">72dp</dimen>
+    <dimen name="v2_navigation_gutter">6dp</dimen>
+    <dimen name="v2_channel_avatar">44dp</dimen>
+    <dimen name="v2_channel_title_size">16sp</dimen>
+    <dimen name="v2_channel_banner">116dp</dimen>
+    <dimen name="v2_gutter">16dp</dimen>
+    <dimen name="v2_row_gutter">12dp</dimen>
+    <dimen name="v2_post_width">112dp</dimen>
+    <dimen name="v2_cover_width">100dp</dimen>
+    <dimen name="v2_download_gap">0dp</dimen>
+    <dimen name="v2_download_width">132dp</dimen>
+    <integer name="v2_up_next_fade_angle">0</integer>
+    <dimen name="v2_up_next_width">176dp</dimen>
+    <dimen name="v2_album_width">108dp</dimen>
+    <dimen name="v2_artist_width">78dp</dimen>
+    <dimen name="v2_shelf_width">184dp</dimen>
+    <dimen name="v2_feed_title_size">13sp</dimen>
+    <dimen name="v2_feed_width">178dp</dimen>
+    <dimen name="v2_feed_row_min_height">112dp</dimen>
+    <dimen name="v2_feed_inset">8dp</dimen>
+
+    <style name="V2" parent="">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">?attr/v2Text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+    <style name="V2.Title">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="V2.Title.Section">
+        <item name="android:textSize">19sp</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="V2.Title.Page">
+        <item name="android:textSize">23sp</item>
+        <item name="android:letterSpacing">-0.035</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+    <style name="V2.Subtitle">
+        <item name="android:textColor">?attr/v2Secondary</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="V2.Meta">
+        <item name="android:textColor">?attr/v2Muted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+    <style name="V2.Label">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/v2Label</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+    </style>
+    <style name="V2.Duration">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">?attr/v2OnMedia</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="V2Badge" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">bottom|end</item>
+        <item name="android:layout_marginEnd">6dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:paddingHorizontal">5dp</item>
+        <item name="android:paddingVertical">3dp</item>
+        <item name="android:background">@drawable/v2_duration</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="V2Icon" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">?attr/v2Text</item>
+    </style>
+    <style name="V2Icon.Small">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:padding">11dp</item>
+        <item name="tint">?attr/v2Secondary</item>
+    </style>
+    <style name="V2Icon.VideoAction" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="tint">?attr/v2Text</item>
+        <item name="android:background">@drawable/v2_quick_action</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="V2Search" parent="Theme.FutoVideo.EditText">
+        <item name="android:textCursorDrawable">@drawable/v2_cursor</item>
+        <item name="android:background">@drawable/v2_input</item>
+        <item name="android:textColor">?attr/v2Text</item>
+        <item name="android:textColorHint">?attr/v2Secondary</item>
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:inputType">text</item>
+        <item name="android:imeOptions">actionDone</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawableStart">@drawable/ic_search_white_20dp</item>
+        <item name="android:drawablePadding">12dp</item>
+        <item name="android:drawableTint">?attr/v2Secondary</item>
+    </style>
+    <style name="V2PlaybackTab" parent="V2.Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">6dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="backgroundTint">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:background">@drawable/v2_playback_tab</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="V2ChannelTab" parent="V2.Label">
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="V2CreatorAction" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginHorizontal">@dimen/v2_gutter</item>
+        <item name="android:layout_marginVertical">10dp</item>
+        <item name="android:background">@drawable/v2_accent</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="V2CreatorActionLabel" parent="V2.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">?attr/v2OnAccent</item>
+    </style>
+    <style name="V2Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="V2Thumbnail" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+    <style name="V2Thumbnail.Large">
+        <item name="cornerSize">14dp</item>
+    </style>
+</resources>

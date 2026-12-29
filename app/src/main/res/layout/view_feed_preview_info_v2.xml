@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container_info"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <com.futo.platformplayer.views.others.CreatorThumbnail
+        android:id="@+id/creator_thumbnail"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:contentDescription="@string/cd_creator_thumbnail" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="9dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/text_channel_name"
+            style="@style/V2.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/v2Text"
+            android:fontFamily="@font/inter_medium"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/text_video_metadata"
+            style="@style/V2.Meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" />
+    </LinearLayout>
+
+    <include
+        layout="@layout/view_video_actions_v2"
+        android:layout_width="@dimen/v2_preview_actions_width"
+        android:layout_height="wrap_content" />
+</LinearLayout>

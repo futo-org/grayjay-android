@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_rating"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical">
+
+    <ImageView
+        android:id="@+id/image_like_icon"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:contentDescription="@string/cd_image_like_icon"
+        app:srcCompat="@drawable/ic_thumb_up"
+        app:tint="?attr/v2Secondary" />
+
+    <TextView
+        android:id="@+id/text_likes"
+        style="@style/V2.Meta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp" />
+
+    <ImageView
+        android:id="@+id/image_dislike_icon"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="10dp"
+        android:contentDescription="@string/cd_image_dislike_icon"
+        app:srcCompat="@drawable/ic_thumb_down"
+        app:tint="?attr/v2Secondary" />
+
+    <TextView
+        android:id="@+id/text_dislikes"
+        style="@style/V2.Meta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp" />
+</LinearLayout>

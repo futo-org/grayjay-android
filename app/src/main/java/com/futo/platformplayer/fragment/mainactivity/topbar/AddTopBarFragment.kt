@@ -8,6 +8,7 @@ import android.widget.ImageButton
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.views.casting.CastButton
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class AddTopBarFragment : TopFragment() {
     private var _buttonAdd: ImageButton? = null;
@@ -23,7 +24,11 @@ class AddTopBarFragment : TopFragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_add_top_bar, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_add_top_bar,
+            R.layout.fragment_add_top_bar_v2,
+            container, false
+        );
 
         _buttonAdd = view.findViewById<ImageButton?>(R.id.button_add).apply {
             this.setOnClickListener {

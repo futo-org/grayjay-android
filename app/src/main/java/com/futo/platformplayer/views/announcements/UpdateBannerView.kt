@@ -21,6 +21,7 @@ import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StateUpdate
 import com.futo.platformplayer.states.UpdateUiState
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -36,7 +37,7 @@ class UpdateBannerView : LinearLayout {
     private val _scope: CoroutineScope?
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.view_update_banner, this)
+        inflateMobileLayout(R.layout.view_update_banner, R.layout.view_update_banner_v2)
 
         _scope = findViewTreeLifecycleOwner()?.lifecycleScope ?: StateApp.instance.scopeOrNull
 

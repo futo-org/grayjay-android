@@ -8,6 +8,7 @@ import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.setPlatformPlayerLinkMovementMethod
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class DescriptionOverlay : LinearLayout {
     val onClose = Event0();
@@ -16,7 +17,7 @@ class DescriptionOverlay : LinearLayout {
     private val _textDescription: TextView;
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.overlay_description, this)
+        inflateMobileLayout(R.layout.overlay_description, R.layout.overlay_description_v2)
         _topbar = findViewById(R.id.topbar);
         _textDescription = findViewById(R.id.text_description);
 

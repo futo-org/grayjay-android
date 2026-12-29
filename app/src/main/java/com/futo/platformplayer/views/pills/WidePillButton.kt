@@ -2,13 +2,13 @@ package com.futo.platformplayer.views.pills
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class WidePillButton : LinearLayout {
     private val _iconPrefix: ImageView
@@ -18,7 +18,7 @@ class WidePillButton : LinearLayout {
     val onClick = Event0()
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.view_wide_pill_button, this, true)
+        inflateMobileLayout(R.layout.view_wide_pill_button, R.layout.view_wide_pill_button_v2)
         _iconPrefix = findViewById(R.id.image_prefix)
         _iconSuffix = findViewById(R.id.image_suffix)
         _text = findViewById(R.id.text)

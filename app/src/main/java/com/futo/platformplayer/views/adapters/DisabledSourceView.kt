@@ -13,6 +13,8 @@ import com.futo.platformplayer.api.media.platforms.js.SourcePluginDescriptor
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.states.StatePlugins
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.styleSourceStatus
 
 class DisabledSourceView : LinearLayout {
     private val _root: LinearLayout;
@@ -28,7 +30,7 @@ class DisabledSourceView : LinearLayout {
         private set;
 
     private constructor(context: Context) : super(context) {
-        inflate(context, R.layout.list_source_disabled, this);
+        inflateMobileLayout(R.layout.list_source_disabled, R.layout.list_source_disabled_v2);
 
         _root = findViewById<LinearLayout>(R.id.root);
         _imageSource = findViewById(R.id.image_source);
@@ -55,13 +57,11 @@ class DisabledSourceView : LinearLayout {
         if (client is JSClient && StatePlugins.instance.hasUpdateAvailable(client.config)) {
             _textSourceSubtitle.isVisible = true
             _textSourceSubtitle.text = context.getString(R.string.update_available_exclamation)
-            _textSourceSubtitle.setTextColor(context.getColor(R.color.light_blue_400))
-            _textSourceSubtitle.typeface = resources.getFont(R.font.inter_regular)
+            _textSourceSubtitle.styleSourceStatus(highlighted = true)
         } else {
             _textSourceSubtitle.isVisible = platformName.isNullOrBlank()
             _textSourceSubtitle.text = context.getString(R.string.tap_to_open)
-            _textSourceSubtitle.setTextColor(context.getColor(R.color.gray_ac))
-            _textSourceSubtitle.typeface = resources.getFont(R.font.inter_extra_light)
+            _textSourceSubtitle.styleSourceStatus(highlighted = false)
         }
 
         _buttonAdd.setOnClickListener { onAdd.emit(client) }

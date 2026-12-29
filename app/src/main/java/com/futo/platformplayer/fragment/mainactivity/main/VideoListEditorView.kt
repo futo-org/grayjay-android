@@ -29,6 +29,7 @@ import com.futo.platformplayer.toHumanDuration
 import com.futo.platformplayer.toHumanTime
 import com.futo.platformplayer.views.SearchView
 import com.futo.platformplayer.views.lists.VideoListEditorView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.withMaxSizePx
 
 abstract class VideoListEditorView : LinearLayout {
@@ -64,7 +65,7 @@ abstract class VideoListEditorView : LinearLayout {
     }
 
     constructor(inflater: LayoutInflater) : super(inflater.context) {
-        inflater.inflate(R.layout.fragment_video_list_editor, this);
+        inflater.inflateMobileLayout(R.layout.fragment_video_list_editor, R.layout.fragment_video_list_editor_v2, this);
 
         val videoListEditorView = findViewById<VideoListEditorView>(R.id.video_list_editor);
         _textName = findViewById(R.id.text_name);

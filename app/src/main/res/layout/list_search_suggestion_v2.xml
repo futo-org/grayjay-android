@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="58dp"
+    android:paddingStart="@dimen/v2_gutter"
+    android:paddingEnd="@dimen/v2_feed_inset"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="?attr/selectableItemBackground">
+
+    <ImageView
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:padding="9dp"
+        android:background="@drawable/v2_panel"
+        android:contentDescription="@string/search"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/ic_search_white_20dp"
+        app:tint="?attr/v2Secondary" />
+
+    <TextView
+        android:id="@+id/text_suggestion"
+        style="@style/V2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="14dp"
+        android:layout_marginVertical="6dp"
+        android:gravity="center_vertical"
+        android:maxLines="2"
+        android:textSize="15sp" />
+
+    <ImageButton
+        android:id="@+id/button_add_to_query"
+        style="@style/V2Icon"
+        android:contentDescription="@string/add_to_query"
+        app:srcCompat="@drawable/ic_add_to_query_16dp"
+        app:tint="?attr/v2Label" />
+
+    <ImageButton
+        android:id="@+id/button_remove"
+        style="@style/V2Icon"
+        android:padding="14dp"
+        android:contentDescription="@string/remove_historical_suggestion"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_close_thin"
+        app:tint="?attr/v2Muted" />
+</LinearLayout>

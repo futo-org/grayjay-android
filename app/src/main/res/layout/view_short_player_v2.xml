@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/short_player_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/short_player_progress_bar"
+        android:background="?attr/v2MediaBackground"
+        app:default_artwork="@drawable/placeholder_video_thumbnail"
+        app:resize_mode="zoom"
+        app:show_buffering="when_playing"
+        app:use_artwork="true"
+        app:use_controller="false" />
+
+    <androidx.media3.ui.DefaultTimeBar
+        android:id="@+id/short_player_progress_bar"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_alignParentBottom="true"
+        app:bar_height="3dp"
+        app:buffered_color="?attr/v2ProgressBuffered"
+        app:played_color="?attr/v2Accent"
+        app:scrubber_disabled_size="0dp"
+        app:scrubber_dragged_size="0dp"
+        app:scrubber_enabled_size="0dp"
+        app:unplayed_color="?attr/v2ProgressTrack" />
+
+    <TextView
+        android:id="@+id/text_waiting_for_connection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/V2.Label"
+        android:layout_centerInParent="true"
+        android:background="@drawable/v2_duration"
+        android:textColor="?attr/v2OnMediaLabel"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:text="@string/waiting_for_connection"
+        android:maxLines="1"
+        android:visibility="gone" />
+</merge>

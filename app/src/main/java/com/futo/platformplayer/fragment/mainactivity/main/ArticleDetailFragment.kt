@@ -70,6 +70,8 @@ import com.futo.platformplayer.views.adapters.feedtypes.PreviewNestedVideoView
 import com.futo.platformplayer.views.adapters.feedtypes.PreviewPostView
 import com.futo.platformplayer.views.adapters.feedtypes.PreviewVideoView
 import com.futo.platformplayer.views.comments.AddCommentView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.overlays.RepliesOverlay
 import com.futo.platformplayer.views.pills.PillRatingLikesDislikes
@@ -181,7 +183,7 @@ class ArticleDetailFragment : MainFragment {
             } else TaskHandler(IPlatformPostDetails::class.java) { _fragment.lifecycleScope };
 
         constructor(context: Context) : super(context) {
-            inflate(context, R.layout.fragview_article_detail, this);
+            inflateMobileLayout(R.layout.fragview_article_detail, R.layout.fragview_article_detail_v2);
 
             val root = findViewById<FrameLayout>(R.id.root);
 
@@ -594,6 +596,10 @@ class ArticleDetailFragment : MainFragment {
             val changed = commentType != _commentType
             _commentType = commentType
 
+            if (context.usesMobileV2) {
+                _buttonPlatform.isSelected = commentType == true
+                _buttonPolycentric.isSelected = commentType == false
+            }
             if (commentType == null) {
                 _buttonPlatform.setTextColor(resources.getColor(R.color.gray_ac))
                 _buttonPolycentric.setTextColor(resources.getColor(R.color.gray_ac))
@@ -636,7 +642,7 @@ class ArticleDetailFragment : MainFragment {
 
         class ArticleHeaderBlock : LinearLayout {
             constructor(context: Context?, content: String, level: Int) : super(context){
-                inflate(context, R.layout.view_segment_text, this);
+                inflateMobileLayout(R.layout.view_segment_text, R.layout.view_segment_text_v2);
 
                 findViewById<TextView>(R.id.text_content)?.let {
                     it.text = content;
@@ -657,7 +663,7 @@ class ArticleDetailFragment : MainFragment {
         }
         class ArticleTextBlock : LinearLayout {
             constructor(context: Context?, content: String, textType: TextType) : super(context){
-                inflate(context, R.layout.view_segment_text, this);
+                inflateMobileLayout(R.layout.view_segment_text, R.layout.view_segment_text_v2);
 
                 findViewById<TextView>(R.id.text_content)?.let {
                     if(textType == TextType.HTML)
@@ -677,7 +683,7 @@ class ArticleDetailFragment : MainFragment {
         }
         class ArticleImageBlock: LinearLayout {
             constructor(context: Context?, image: String, caption: String? = null) : super(context){
-                inflate(context, R.layout.view_segment_image, this);
+                inflateMobileLayout(R.layout.view_segment_image, R.layout.view_segment_image_v2);
 
                 findViewById<ImageView>(R.id.image_content)?.let {
                     Glide.with(it)

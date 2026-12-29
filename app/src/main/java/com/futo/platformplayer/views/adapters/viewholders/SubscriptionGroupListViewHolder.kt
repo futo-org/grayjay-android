@@ -1,7 +1,6 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
 import android.graphics.Color
-import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.ViewGroup
 import android.widget.ImageButton
@@ -22,13 +21,19 @@ import com.futo.platformplayer.models.SubscriptionGroup
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.views.adapters.AnyAdapter
 import com.futo.platformplayer.views.adapters.ItemMoveCallback
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.ShapeAppearanceModel
 
 class SubscriptionGroupListViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<SubscriptionGroup>(
-    LayoutInflater.from(_viewGroup.context).inflate(R.layout.list_subscription_group, _viewGroup, false)) {
+    _viewGroup.inflateMobileLayout(
+        R.layout.list_subscription_group,
+        R.layout.list_subscription_group_v2,
+        attachToRoot = false
+    )) {
     private var _group: SubscriptionGroup? = null;
 
     private val _thumb: ImageView;
@@ -94,7 +99,9 @@ class SubscriptionGroupListViewHolder(private val _viewGroup: ViewGroup) : AnyAd
         _textSubGroup.text = value.name;
         _textSubGroupMeta.text = "${value.urls.size} subscriptions";
 
-        if(value is SubscriptionGroup.Selectable && value.selected)
+        if (_view.context.usesMobileV2) {
+            _view.isSelected = value is SubscriptionGroup.Selectable && value.selected
+        } else if(value is SubscriptionGroup.Selectable && value.selected)
             _view.setBackgroundColor(_view.context.resources.getColor(R.color.colorPrimary, null));
         else
             _view.setBackgroundColor(_view.context.resources.getColor(R.color.transparent, null));

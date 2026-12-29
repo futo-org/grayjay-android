@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/v2_gutter"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <com.futo.platformplayer.views.pills.PillRatingLikesDislikes
+            android:id="@+id/rating"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/button_share"
+            style="@style/V2Icon"
+            android:background="@drawable/v2_button"
+            android:foreground="?attr/selectableItemBackground"
+            android:contentDescription="@string/cd_button_share"
+            app:srcCompat="@drawable/ic_share" />
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/v2_gutter"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/layout_change_bottom_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="14dp"
+            android:padding="4dp"
+            android:orientation="horizontal"
+            android:background="@drawable/v2_panel"
+            android:gravity="center_vertical">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/button_polycentric"
+                style="@style/V2PlaybackTab"
+                android:text="@string/harbor" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/button_platform"
+                style="@style/V2PlaybackTab"
+                android:text="@string/platform" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <com.futo.platformplayer.views.comments.AddCommentView
+        android:id="@+id/add_comment_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/v2_gutter"
+        android:layout_marginBottom="12dp" />
+</merge>

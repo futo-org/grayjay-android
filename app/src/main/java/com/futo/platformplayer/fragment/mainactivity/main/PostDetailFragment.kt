@@ -42,6 +42,8 @@ import com.futo.platformplayer.toHumanNowDiffString
 import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.views.adapters.feedtypes.PreviewPostView
 import com.futo.platformplayer.views.comments.AddCommentView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.overlays.RepliesOverlay
 import com.futo.platformplayer.views.pills.PillRatingLikesDislikes
@@ -154,7 +156,7 @@ class PostDetailFragment : MainFragment {
             } else TaskHandler(IPlatformPostDetails::class.java) { _fragment.lifecycleScope };
 
         constructor(context: Context) : super(context) {
-            inflate(context, R.layout.fragview_post_detail, this);
+            inflateMobileLayout(R.layout.fragview_post_detail, R.layout.fragview_post_detail_v2);
 
             val root = findViewById<FrameLayout>(R.id.root);
 
@@ -595,6 +597,10 @@ class PostDetailFragment : MainFragment {
             val changed = commentType != _commentType
             _commentType = commentType
 
+            if (context.usesMobileV2) {
+                _buttonPlatform.isSelected = commentType == true
+                _buttonPolycentric.isSelected = commentType == false
+            }
             if (commentType == null) {
                 _buttonPlatform.setTextColor(resources.getColor(R.color.gray_ac))
                 _buttonPolycentric.setTextColor(resources.getColor(R.color.gray_ac))

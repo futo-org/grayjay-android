@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/image_video_thumbnail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/thumbnail"
+        android:scaleType="centerCrop"
+        android:background="?attr/v2Surface"
+        app:shapeAppearanceOverlay="@style/V2Thumbnail" />
+
+    <include layout="@layout/view_video_badges_v2" />
+</merge>

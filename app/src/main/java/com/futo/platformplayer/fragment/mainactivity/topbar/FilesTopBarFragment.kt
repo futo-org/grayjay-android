@@ -18,6 +18,7 @@ import com.futo.platformplayer.fragment.mainactivity.main.LibraryFilesFragment
 import com.futo.platformplayer.models.Playlist
 import com.futo.platformplayer.states.FileEntry
 import com.futo.platformplayer.views.casting.CastButton
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class FilesTopBarFragment : TopFragment() {
     private var _buttonBack: ImageButton? = null;
@@ -67,7 +68,11 @@ class FilesTopBarFragment : TopFragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        val view = inflater.inflate(R.layout.fragment_files_top_bar, container, false);
+        val view = inflater.inflateMobileLayout(
+            R.layout.fragment_files_top_bar,
+            R.layout.fragment_files_top_bar_v2,
+            container, false
+        );
 
         val buttonBack: ImageButton = view.findViewById(R.id.button_back);
         _textTitle = view.findViewById(R.id.text_title);

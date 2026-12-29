@@ -30,6 +30,10 @@ import com.futo.platformplayer.stores.FragmentedStorage
 import com.futo.platformplayer.stores.StringStorage
 import com.futo.platformplayer.views.SearchView
 import com.futo.platformplayer.views.adapters.*
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.mobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuOverlay
 import com.google.android.material.appbar.AppBarLayout
 import kotlinx.coroutines.Dispatchers
@@ -88,7 +92,7 @@ class PlaylistsFragment : MainFragment() {
 
         constructor(fragment: PlaylistsFragment, inflater: LayoutInflater) : super(inflater.context) {
             _fragment = fragment;
-            inflater.inflate(R.layout.fragment_playlists, this);
+            inflater.inflateMobileLayout(R.layout.fragment_playlists, R.layout.fragment_playlists_v2, this);
 
             _listPlaylistsSearch = findViewById(R.id.playlists_search);
 
@@ -114,7 +118,9 @@ class PlaylistsFragment : MainFragment() {
             val recyclerPlaylists = findViewById<RecyclerView>(R.id.recycler_playlists);
             _adapterPlaylist = PlaylistsAdapter(playlists, inflater, context.getString(R.string.confirm_delete_playlist));
             recyclerPlaylists.adapter = _adapterPlaylist;
-            recyclerPlaylists.layoutManager = LinearLayoutManager(context);
+            recyclerPlaylists.layoutManager = if (context.usesMobileV2) {
+                MobileGridV2.playlists(recyclerPlaylists)
+            } else LinearLayoutManager(context)
 
 
 
@@ -143,7 +149,11 @@ class PlaylistsFragment : MainFragment() {
                 updatePlaylistsFiltering();
             }
             val spinnerSortBy: Spinner = findViewById(R.id.spinner_sortby);
-            spinnerSortBy.adapter = ArrayAdapter(context, R.layout.spinner_item_simple, resources.getStringArray(R.array.playlists_sortby_array)).also {
+            spinnerSortBy.adapter = ArrayAdapter(
+                context,
+                context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+                resources.getStringArray(R.array.playlists_sortby_array)
+            ).also {
                 it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
             };
             val options = listOf("nameAsc", "nameDesc", "dateEditAsc", "dateEditDesc", "dateCreateAsc", "dateCreateDesc", "datePlayAsc", "datePlayDesc");
@@ -239,7 +249,11 @@ class PlaylistsFragment : MainFragment() {
 
                 _appBar.let { appBar ->
                     val layoutParams: CoordinatorLayout.LayoutParams = appBar.layoutParams as CoordinatorLayout.LayoutParams;
-                    layoutParams.height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 315.0f, resources.displayMetrics).toInt();
+                    layoutParams.height = if (context.usesMobileV2) {
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    } else {
+                        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 315.0f, resources.displayMetrics).toInt()
+                    }
                     appBar.layoutParams = layoutParams;
                 }
             } else {
@@ -247,7 +261,11 @@ class PlaylistsFragment : MainFragment() {
 
                 _appBar.let { appBar ->
                     val layoutParams: CoordinatorLayout.LayoutParams = appBar.layoutParams as CoordinatorLayout.LayoutParams;
-                    layoutParams.height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 110.0f, resources.displayMetrics).toInt();
+                    layoutParams.height = if (context.usesMobileV2) {
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    } else {
+                        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 110.0f, resources.displayMetrics).toInt()
+                    }
                     appBar.layoutParams = layoutParams;
                 };
             }

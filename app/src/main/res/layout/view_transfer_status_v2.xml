@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/transfer_status"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="2dp">
+
+    <TextView
+        android:id="@+id/download_video_state"
+        style="@style/V2.Subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.futo.platformplayer.views.others.ProgressBar
+                android:id="@+id/download_video_progress"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_marginBottom="6dp"
+                app:activeColor="?attr/v2Accent"
+                app:inactiveColor="?attr/v2Divider"
+                app:radiusTopLeft="3dp"
+                app:radiusTopRight="3dp"
+                app:radiusBottomLeft="3dp"
+                app:radiusBottomRight="3dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/download_video_speed"
+                    style="@style/V2.Label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:textAlignment="viewStart"
+                    android:textSize="12sp"
+                    android:maxLines="1"
+                    android:autoSizeTextType="uniform"
+                    android:autoSizeMaxTextSize="12sp"
+                    android:autoSizeMinTextSize="10dp"
+                    android:autoSizeStepGranularity="1px"
+                    android:fontFeatureSettings="tnum" />
+
+                <TextView
+                    android:id="@+id/download_video_percentage_v2"
+                    style="@style/V2.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:textSize="12sp"
+                    android:fontFeatureSettings="tnum" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:alignItems="center"
+            app:flexWrap="wrap"
+            app:justifyContent="flex_end">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/download_retry"
+                style="@style/V2TransferAction"
+                android:background="@drawable/v2_transfer_retry"
+                android:text="@string/retry"
+                android:textColor="?attr/v2OnAccent"
+                android:visibility="gone" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/download_cancel"
+                style="@style/V2TransferAction"
+                android:background="@drawable/v2_transfer_cancel"
+                android:text="@string/cancel" />
+        </com.google.android.flexbox.FlexboxLayout>
+    </LinearLayout>
+</LinearLayout>

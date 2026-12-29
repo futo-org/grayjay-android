@@ -49,6 +49,7 @@ import com.futo.platformplayer.states.StateSubscriptions
 import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.views.adapters.ChannelTab
 import com.futo.platformplayer.views.adapters.ChannelViewPagerAdapter
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuOverlay
 import com.futo.platformplayer.views.subscriptions.SubscribeButton
@@ -127,7 +128,7 @@ class ChannelFragment : MainFragment() {
         private val _taskGetChannel: TaskHandler<String, IPlatformChannel>
 
         init {
-            inflater.inflate(R.layout.fragment_channel, this)
+            inflater.inflateMobileLayout(R.layout.fragment_channel, R.layout.fragment_channel_v2, this)
             _taskGetChannel = TaskHandler<String, IPlatformChannel>({ fragment.lifecycleScope },
                 { url -> StatePlatform.instance.getChannelLive(url) }).success { showChannel(it); }
                 .exception<NoPlatformClientException> {

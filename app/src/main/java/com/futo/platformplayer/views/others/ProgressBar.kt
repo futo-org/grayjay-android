@@ -8,7 +8,7 @@ import androidx.core.content.ContextCompat
 import com.futo.platformplayer.R
 
 
-class ProgressBar : View {
+open class ProgressBar : View {
     private val _paintActive = Paint(Paint.ANTI_ALIAS_FLAG);
     private val _paintInactive = Paint(Paint.ANTI_ALIAS_FLAG);
     private val _path = Path();

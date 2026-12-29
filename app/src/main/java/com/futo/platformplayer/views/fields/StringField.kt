@@ -10,6 +10,7 @@ import androidx.core.widget.addTextChangedListener
 import androidx.core.view.isVisible
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event3
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import java.lang.reflect.Field
 
 class StringField(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs), IField {
@@ -37,7 +38,7 @@ class StringField(context: Context, attrs: AttributeSet? = null) : LinearLayout(
 
     init {
         orientation = VERTICAL;
-        inflate(context, R.layout.field_string, this);
+        inflateMobileLayout(R.layout.field_string, R.layout.field_string_v2);
         title = findViewById(R.id.field_title);
         description = findViewById(R.id.field_description);
         input = findViewById(R.id.field_input);

@@ -1,6 +1,5 @@
 package com.futo.platformplayer.views.adapters
 
-import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
@@ -8,6 +7,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class SearchSuggestionAdapter : RecyclerView.Adapter<SearchSuggestionViewHolder> {
     private val _dataset: ArrayList<String>;
@@ -24,7 +24,11 @@ class SearchSuggestionAdapter : RecyclerView.Adapter<SearchSuggestionViewHolder>
     override fun getItemCount() = _dataset.size;
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): SearchSuggestionViewHolder {
-        val view = LayoutInflater.from(viewGroup.context).inflate(R.layout.list_search_suggestion, viewGroup, false)
+        val view = viewGroup.inflateMobileLayout(
+            R.layout.list_search_suggestion,
+            R.layout.list_search_suggestion_v2,
+            attachToRoot = false
+        )
         val holder = SearchSuggestionViewHolder(view);
         holder.onAddToQuery.subscribe { suggestion -> onAddToQuery.emit(suggestion); };
         holder.onClicked.subscribe { suggestion -> onClicked.emit(suggestion); };

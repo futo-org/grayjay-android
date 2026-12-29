@@ -11,6 +11,7 @@ import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.UIDialogs
 import com.futo.platformplayer.constructs.Event0
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.shape.ShapeAppearanceModel
 
@@ -43,7 +44,7 @@ class ShortsButton : LinearLayout {
         }
     }
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.view_shorts_button, this);
+        inflateMobileLayout(R.layout.view_shorts_button, R.layout.view_shorts_button_v2)
         _icon = findViewById(R.id.image_icon);
         _textPrimary = findViewById(R.id.text_title);
         _root = findViewById(R.id.root);

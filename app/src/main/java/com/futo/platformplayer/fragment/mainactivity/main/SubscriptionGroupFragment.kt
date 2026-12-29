@@ -29,6 +29,9 @@ import com.futo.platformplayer.views.AnyAdapterView
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.SearchView
 import com.futo.platformplayer.views.adapters.viewholders.CreatorBarViewHolder
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.overlays.CreatorSelectOverlay
 import com.futo.platformplayer.views.overlays.ImageVariableOverlay
 import com.futo.platformplayer.views.overlays.OverlayTopbar
@@ -99,7 +102,7 @@ class SubscriptionGroupFragment : MainFragment() {
         private var _didDelete: Boolean = false;
 
         constructor(context: Context, fragment: SubscriptionGroupFragment): super(context) {
-            inflate(context, R.layout.fragment_subscriptions_group, this);
+            inflateMobileLayout(R.layout.fragment_subscriptions_group, R.layout.fragment_subscriptions_group_v2);
             _fragment = fragment;
 
             _overlay = findViewById(R.id.overlay);
@@ -151,9 +154,9 @@ class SubscriptionGroupFragment : MainFragment() {
                     enableCreator(channel);
                 };
             }*/
-            _recyclerCreatorsEnabled.view.layoutManager = GridLayoutManager(context, 5).apply {
-                this.orientation = LinearLayoutManager.VERTICAL;
-            };
+            _recyclerCreatorsEnabled.view.layoutManager = if (context.usesMobileV2) {
+                MobileGridV2.avatars(_recyclerCreatorsEnabled.view)
+            } else GridLayoutManager(context, 5)
             /*
             _recyclerCreatorsDisabled.view.layoutManager = GridLayoutManager(context, 5).apply {
                 this.orientation = LinearLayoutManager.VERTICAL;

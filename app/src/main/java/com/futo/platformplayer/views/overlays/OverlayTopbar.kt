@@ -11,6 +11,7 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.dp
 import com.futo.platformplayer.views.lists.VideoListEditorView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class OverlayTopbar : ConstraintLayout {
 
@@ -24,7 +25,7 @@ class OverlayTopbar : ConstraintLayout {
     val onClose = Event0();
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.overlay_topbar, this);
+        inflateMobileLayout(R.layout.overlay_topbar, R.layout.overlay_topbar_v2);
 
         _name = findViewById(R.id.text_name);
         _meta = findViewById(R.id.text_meta);

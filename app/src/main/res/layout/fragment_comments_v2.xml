@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/v2Background">
+
+    <LinearLayout
+        android:id="@+id/layout_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:paddingVertical="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/V2.Title.Page"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/comments" />
+
+        <TextView
+            android:id="@+id/text_comment_count"
+            style="@style/V2.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/these_are_all_commentcount_comments_you_have_made_in_grayjay" />
+
+        <include
+            layout="@layout/view_sort_v2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_comments"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp" />
+
+    <com.futo.platformplayer.views.overlays.RepliesOverlay
+        android:id="@+id/replies_overlay"
+        android:clickable="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/layout_not_logged_in"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:background="?attr/v2Background">
+
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:padding="16dp"
+            android:background="@drawable/v2_circle"
+            android:importantForAccessibility="no"
+            android:tint="?attr/v2StrongIcon"
+            android:src="@drawable/ic_chat" />
+
+        <TextView
+            style="@style/V2.Title.Section"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="20dp"
+            android:gravity="center"
+            android:text="@string/login_to_view_your_comments" />
+
+        <LinearLayout
+            android:id="@+id/button_login"
+            android:clickable="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:gravity="center"
+            android:background="@drawable/v2_accent"
+            android:foreground="?attr/selectableItemBackground"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/V2.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="28dp"
+                android:paddingVertical="10dp"
+                android:gravity="center"
+                android:textColor="?attr/v2OnAccent"
+                android:text="@string/login" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layout_polycentric_disabled"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:background="?attr/v2Background"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/V2.Title.Section"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/v2_gutter"
+            android:gravity="center"
+            android:text="@string/polycentric_is_disabled" />
+    </LinearLayout>
+</FrameLayout>

@@ -19,6 +19,8 @@ import com.futo.platformplayer.models.SubscriptionGroup
 import com.futo.platformplayer.states.StateSubscriptionGroups
 import com.futo.platformplayer.states.StateSubscriptions
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.ToggleTagView
 import com.futo.platformplayer.views.adapters.viewholders.SubscriptionBarViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.SubscriptionGroupBarViewHolder
@@ -41,7 +43,7 @@ class ToggleBar : LinearLayout {
     }
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.view_toggle_bar, this);
+        inflateMobileLayout(R.layout.view_toggle_bar, R.layout.view_toggle_bar_v2);
 
         _tagsContainer = findViewById(R.id.container_tags);
     }
@@ -56,6 +58,9 @@ class ToggleBar : LinearLayout {
                     this.setInfo(button.iconVariable, button.name, button.isActive, button.isButton, button.tag);
                 else
                     this.setInfo(button.name, button.isActive, button.isButton, button.tag);
+                if (button.isButton && context.usesMobileV2) {
+                    findViewById<View>(R.id.toggle_tag_surface).setBackgroundResource(R.drawable.v2_chip_action)
+                }
                 this.onClick.subscribe({ view, enabled -> button.action(view, enabled); });
                 if(allowLongPress) {
                     this.onLongClick.subscribe({ view, enabled ->

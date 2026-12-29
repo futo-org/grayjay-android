@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_sort_views">Baxış sayı</string>
+    <string name="v2_sort_watch_time">İzləmə müddəti</string>
+    <string name="v2_sort_modified">Son dəyişiklik</string>
+    <string name="v2_sort_created">Yaradılma tarixi</string>
+    <string name="v2_sort_played">Son oxutma</string>
+    <string name="v2_sort_downloaded">Yükləmə tarixi</string>
+    <string name="v2_sort_released">Buraxılış tarixi</string>
+    <string name="v2_sort_size">Fayl ölçüsü</string>
+    <string name="v2_sort_type">Media növü</string>
+    <string name="v2_sort_ascending">%1$s (artan sıra)</string>
+    <string name="v2_sort_descending">%1$s (azalan sıra)</string>
+    <string name="v2_sort_oldest">%1$s (əvvəlcə ən köhnə)</string>
+    <string name="v2_sort_newest">%1$s (əvvəlcə ən yeni)</string>
+    <string name="v2_sort_smallest">%1$s (əvvəlcə ən kiçik)</string>
+    <string name="v2_sort_largest">%1$s (əvvəlcə ən böyük)</string>
+    <string name="v2_sort_audio_first">Əvvəlcə səs</string>
+    <string name="v2_sort_video_first">Əvvəlcə video</string>
+    <string name="v2_sort_switch">«%1$s» seçiminə keç</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_sort_views">조회수</string>
+    <string name="v2_sort_watch_time">시청 시간</string>
+    <string name="v2_sort_modified">마지막 수정일</string>
+    <string name="v2_sort_created">생성일</string>
+    <string name="v2_sort_played">마지막 재생일</string>
+    <string name="v2_sort_downloaded">다운로드 날짜</string>
+    <string name="v2_sort_released">공개일</string>
+    <string name="v2_sort_size">파일 크기</string>
+    <string name="v2_sort_type">미디어 유형</string>
+    <string name="v2_sort_ascending">%1$s (오름차순)</string>
+    <string name="v2_sort_descending">%1$s (내림차순)</string>
+    <string name="v2_sort_oldest">%1$s (오래된 순)</string>
+    <string name="v2_sort_newest">%1$s (최신순)</string>
+    <string name="v2_sort_smallest">%1$s (작은 순)</string>
+    <string name="v2_sort_largest">%1$s (큰 순)</string>
+    <string name="v2_sort_audio_first">오디오 우선</string>
+    <string name="v2_sort_video_first">동영상 우선</string>
+    <string name="v2_sort_switch">‘%1$s’ 정렬로 전환</string>
+</resources>

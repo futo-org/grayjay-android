@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="SortButtonV2">
+        <attr name="sortOptionsV2" format="reference" />
+    </declare-styleable>
+
+    <string name="v2_sort_views">Views</string>
+    <string name="v2_sort_watch_time">Watch time</string>
+    <string name="v2_sort_modified">Last modified</string>
+    <string name="v2_sort_created">Date created</string>
+    <string name="v2_sort_played">Last played</string>
+    <string name="v2_sort_downloaded">Download date</string>
+    <string name="v2_sort_released">Release date</string>
+    <string name="v2_sort_size">File size</string>
+    <string name="v2_sort_type">Media type</string>
+    <string name="v2_sort_ascending">%1$s (ascending)</string>
+    <string name="v2_sort_descending">%1$s (descending)</string>
+    <string name="v2_sort_oldest">%1$s (oldest first)</string>
+    <string name="v2_sort_newest">%1$s (newest first)</string>
+    <string name="v2_sort_smallest">%1$s (smallest first)</string>
+    <string name="v2_sort_largest">%1$s (largest first)</string>
+    <string name="v2_sort_audio_first">Audio first</string>
+    <string name="v2_sort_video_first">Video first</string>
+    <string name="v2_sort_switch">Switch to %1$s</string>
+
+    <dimen name="v2_sort_icon_size">24dp</dimen>
+    <dimen name="v2_sort_menu_width">264dp</dimen>
+
+    <style name="V2SortControl" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">@drawable/v2_input</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="V2SortControl.Direction">
+        <item name="srcCompat">@drawable/ic_sort_direction_v2</item>
+        <item name="tint">?attr/v2Text</item>
+    </style>
+    <style name="V2SortControl.Type">
+        <item name="android:contentDescription">@string/sort_by</item>
+        <item name="android:gravity">center</item>
+        <item name="android:spinnerMode">dialog</item>
+    </style>
+</resources>

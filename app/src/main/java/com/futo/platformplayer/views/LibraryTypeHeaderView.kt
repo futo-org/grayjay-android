@@ -5,6 +5,7 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class LibraryTypeHeaderView: ConstraintLayout {
 
@@ -18,7 +19,7 @@ class LibraryTypeHeaderView: ConstraintLayout {
     val onSelectedChanged = Event1<SelectedType>();
 
     constructor(context: Context) : super(context) {
-        inflate(context, R.layout.view_library_type_header, this)
+        inflateMobileLayout(R.layout.view_library_type_header, R.layout.view_library_type_header_v2)
 
         textMetadata = findViewById(R.id.text_metadata);
         pillArtist = findViewById(R.id.pill_artist);

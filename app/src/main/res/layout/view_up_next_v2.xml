@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/videodetail_queue"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/v2_gutter"
+    android:layout_marginTop="14dp"
+    android:background="@drawable/v2_panel"
+    android:clipToOutline="true"
+    android:orientation="vertical">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/videodetail_queue_box"
+        android:clickable="true"
+        android:importantForAccessibility="no"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/videodetail_queue_thumbnail"
+            android:clickable="true"
+            android:layout_width="@dimen/v2_up_next_width"
+            android:layout_height="0dp"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/play_next"
+            android:foreground="@drawable/v2_up_next_fade"
+            app:srcCompat="@drawable/placeholder_video_thumbnail"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/v2_queue_header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="28dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="3dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/videodetail_up_next"
+                style="@style/V2.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/up_next" />
+
+            <TextView
+                android:id="@+id/videodetail_queue_type"
+                style="@style/V2.Subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="8dp"
+                android:maxLines="2"
+                android:text="@string/queue" />
+
+            <TextView
+                android:id="@+id/videodetail_queue_position"
+                style="@style/V2.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="36dp"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:background="@drawable/v2_button"
+                android:textColor="?attr/v2OnMediaLabel"
+                android:backgroundTint="?attr/v2Scrim" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/v2_next_play"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="12dp"
+            android:padding="5dp"
+            android:background="@drawable/v2_circle"
+            android:backgroundTint="?attr/v2Scrim"
+            android:importantForAccessibility="no"
+            app:srcCompat="@drawable/ic_play_notif"
+            app:tint="?attr/v2OnMedia"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/v2_queue_header"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/v2_next_details"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="6dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="6dp"
+            android:orientation="vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/v2_next_play"
+            app:layout_constraintTop_toBottomOf="@id/v2_queue_header"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <TextView
+                android:id="@+id/videodetail_queue_title"
+                android:clickable="true"
+                style="@style/V2.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:breakStrategy="simple"
+                android:maxLines="3"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/videodetail_queue_meta"
+                style="@style/V2.Meta"
+                android:textColor="?attr/v2Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="2" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/videodetail_queue_channel_image"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/v2_circle"
+                    android:clipToOutline="true"
+                    android:scaleType="centerCrop"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_peertube" />
+
+                <TextView
+                    android:id="@+id/videodetail_queue_channel_name"
+                    style="@style/V2.Subtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/v2_next_item"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="videodetail_queue_thumbnail,v2_next_play,v2_next_details" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/videodetail_end_of_playlist"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/text_end_of_queue"
+            style="@style/V2.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="8dp"
+            android:gravity="center"
+            android:text="@string/reached_the_end_of_the_playlist"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/button_restart_now"
+            android:clickable="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="44dp"
+            android:layout_marginTop="4dp"
+            android:paddingHorizontal="16dp"
+            android:gravity="center"
+            android:background="@drawable/v2_accent"
+            android:foreground="?attr/selectableItemBackground"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/text_end_of_queue"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_play_notif"
+                app:tint="?attr/v2OnAccent" />
+
+            <TextView
+                style="@style/V2.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/v2OnAccent"
+                android:text="@string/restart_now" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="6dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/button_clear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:paddingVertical="6dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:padding="4dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_clear_16dp"
+                app:tint="?attr/v2Text" />
+
+            <TextView
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:text="@string/clear" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/button_shuffle"
+            android:background="@drawable/v2_playback_tab"
+            android:clickable="true"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:paddingVertical="6dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:padding="0dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_shuffle"
+                app:tint="?attr/v2Text" />
+
+            <TextView
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:textColor="@color/v2_filter_ink"
+                android:text="@string/shuffle" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/layout_repeat_divider"
+            android:layout_width="1dp"
+            android:layout_height="24dp"
+            android:background="?attr/v2Line" />
+
+        <LinearLayout
+            android:id="@+id/button_repeat"
+            android:background="@drawable/v2_playback_tab"
+            android:clickable="true"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:paddingVertical="6dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:padding="1dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_repeat"
+                app:tint="?attr/v2Text" />
+
+            <TextView
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:textColor="@color/v2_filter_ink"
+                android:text="@string/repeat" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/button_view"
+            android:clickable="true"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="52dp"
+            android:paddingVertical="6dp"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:padding="3dp"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_view_queue"
+                app:tint="?attr/v2Text" />
+
+            <TextView
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:text="@string/view" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

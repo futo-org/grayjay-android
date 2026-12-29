@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_sort_views">Vistas</string>
+    <string name="v2_sort_watch_time">Tiempo de visualización</string>
+    <string name="v2_sort_modified">Última modificación</string>
+    <string name="v2_sort_created">Fecha de creación</string>
+    <string name="v2_sort_played">Última reproducción</string>
+    <string name="v2_sort_downloaded">Fecha de descarga</string>
+    <string name="v2_sort_released">Fecha de publicación</string>
+    <string name="v2_sort_size">Tamaño del archivo</string>
+    <string name="v2_sort_type">Tipo de medio</string>
+    <string name="v2_sort_ascending">%1$s (ascendente)</string>
+    <string name="v2_sort_descending">%1$s (descendente)</string>
+    <string name="v2_sort_oldest">%1$s (más antiguos primero)</string>
+    <string name="v2_sort_newest">%1$s (más recientes primero)</string>
+    <string name="v2_sort_smallest">%1$s (menor tamaño primero)</string>
+    <string name="v2_sort_largest">%1$s (mayor tamaño primero)</string>
+    <string name="v2_sort_audio_first">Audio primero</string>
+    <string name="v2_sort_video_first">Vídeo primero</string>
+    <string name="v2_sort_switch">Cambiar a «%1$s»</string>
+</resources>

@@ -3,7 +3,6 @@ package com.futo.platformplayer.views.subscriptions
 import android.content.Context
 import android.graphics.drawable.Animatable
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -17,6 +16,8 @@ import com.futo.platformplayer.models.Subscription
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StateSubscriptions
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class SubscribeButton : LinearLayout {
     private val _root: FrameLayout;
@@ -40,7 +41,7 @@ class SubscribeButton : LinearLayout {
 
 
     constructor(context: Context, attrs: AttributeSet) : super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.button_subscribe, this, true);
+        inflateMobileLayout(R.layout.button_subscribe, R.layout.button_subscribe_v2);
 
         _textSubscribe = findViewById(R.id.text_subscribe);
         _channelLoader = findViewById(R.id.channel_loader);
@@ -112,11 +113,13 @@ class SubscribeButton : LinearLayout {
         if (url != null) {
             if (isSubcribed) {
                 _textSubscribe.text = resources.getString(R.string.unsubscribe);
-                _root.setBackgroundResource(R.drawable.background_button_accent);
+                if (context.usesMobileV2) _root.isSelected = true
+                else _root.setBackgroundResource(R.drawable.background_button_accent)
             }
             else {
                 _textSubscribe.text = resources.getString(R.string.subscribe);
-                _root.setBackgroundResource(R.drawable.background_button_primary);
+                if (context.usesMobileV2) _root.isSelected = false
+                else _root.setBackgroundResource(R.drawable.background_button_primary)
             }
             _root.visibility = VISIBLE;
         }

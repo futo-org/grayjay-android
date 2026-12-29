@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    style="@style/V2SourceRow"
+    android:paddingStart="14dp"
+    android:clickable="true">
+
+    <include layout="@layout/view_source_identity_v2" />
+
+    <LinearLayout
+        android:id="@+id/button_add"
+        style="@style/V2NoticeAction"
+        android:background="@drawable/v2_accent">
+
+        <TextView
+            android:id="@+id/text_source_action"
+            style="@style/V2NoticeLabel"
+            android:text="@string/enable"
+            android:textColor="?attr/v2OnAccent" />
+    </LinearLayout>
+</LinearLayout>

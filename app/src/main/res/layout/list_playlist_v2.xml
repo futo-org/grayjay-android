@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingEnd="6dp"
+    android:clickable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/image_drag_drop"
+        android:layout_width="32dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/cd_drag_drop"
+        android:scaleType="center"
+        app:srcCompat="@drawable/ic_reorder_video_v2"
+        app:tint="?attr/v2Muted"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/thumbnail_limit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.57" />
+
+    <FrameLayout
+        android:id="@+id/layout_video_thumbnail"
+        style="@style/V2VideoListArtwork"
+        android:layout_width="0dp"
+        app:layout_constraintDimensionRatio="H,16:9"
+        app:layout_constraintWidth_max="@dimen/v2_feed_width"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toEndOf="@id/image_drag_drop"
+        app:layout_constraintEnd_toStartOf="@id/thumbnail_limit"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <include layout="@layout/view_video_art_v2" />
+        <include layout="@layout/view_download_badge_v2" />
+    </FrameLayout>
+
+    <LinearLayout
+        style="@style/V2VideoListDetails"
+        app:layout_constraintStart_toEndOf="@id/layout_video_thumbnail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <include layout="@layout/view_video_summary_v2" />
+
+        <com.futo.platformplayer.views.mobile.VideoActionsV2
+            android:id="@+id/buttons"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            app:justifyContent="flex_end">
+
+            <ImageButton
+                android:id="@+id/image_trash"
+                style="@style/V2Icon.VideoAction.Remove"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="@string/cd_button_delete"
+                app:srcCompat="@drawable/ic_remove_video_v2" />
+
+            <ImageButton
+                android:id="@+id/image_settings"
+                style="@style/V2Icon.VideoAction"
+                android:contentDescription="@string/options"
+                android:paddingVertical="10dp"
+                app:srcCompat="@drawable/ic_more" />
+        </com.futo.platformplayer.views.mobile.VideoActionsV2>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

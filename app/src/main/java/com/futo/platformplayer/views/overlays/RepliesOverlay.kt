@@ -22,6 +22,7 @@ import com.futo.platformplayer.toHumanNowDiffString
 import com.futo.platformplayer.views.ModerationWarnView
 import com.futo.platformplayer.views.behavior.NonScrollingTextView
 import com.futo.platformplayer.views.comments.AddCommentView
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.segments.CommentsList
 import kotlinx.coroutines.Dispatchers
@@ -48,7 +49,7 @@ class RepliesOverlay : LinearLayout {
     private val _layoutItems: LinearLayout
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.overlay_replies, this)
+        inflateMobileLayout(R.layout.overlay_replies, R.layout.overlay_replies_v2)
         _layoutItems = findViewById(R.id.layout_items)
         _topbar = findViewById(R.id.topbar);
         _commentsList = findViewById(R.id.comments_list);

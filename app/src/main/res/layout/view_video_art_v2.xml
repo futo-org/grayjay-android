@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <include layout="@layout/view_video_media_v2" />
+
+    <com.futo.platformplayer.views.platform.PlatformIndicator
+        android:id="@+id/thumbnail_platform"
+        android:layout_width="21dp"
+        android:layout_height="21dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="7dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/cd_platform_indicator" />
+</merge>

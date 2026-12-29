@@ -2,11 +2,11 @@ package com.futo.platformplayer.views.overlays.slideup
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.futo.platformplayer.R
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class SlideUpMenuGroup : LinearLayout {
 
@@ -45,7 +45,7 @@ class SlideUpMenuGroup : LinearLayout {
         : this(context, titleText, tag, items.asList())
 
     private fun init(){
-        LayoutInflater.from(context).inflate(R.layout.overlay_slide_up_menu_group, this, true);
+        inflateMobileLayout(R.layout.overlay_slide_up_menu_group, R.layout.overlay_slide_up_menu_group_v2);
 
         title = findViewById(R.id.slide_up_menu_group_title);
         description = findViewById(R.id.slide_up_menu_group_description);

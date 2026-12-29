@@ -26,6 +26,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.ViewStub
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.FrameLayout
@@ -153,6 +154,9 @@ import com.futo.platformplayer.views.adapters.feedtypes.PreviewVideoView
 import com.futo.platformplayer.views.behavior.TouchInterceptFrameLayout
 import com.futo.platformplayer.views.casting.CastView
 import com.futo.platformplayer.views.comments.AddCommentView
+import com.futo.platformplayer.views.mobile.PlaybackControlsV2
+import com.futo.platformplayer.views.mobile.mobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.overlays.ChaptersOverlay
 import com.futo.platformplayer.views.overlays.DescriptionOverlay
@@ -374,6 +378,11 @@ class VideoDetailView : ConstraintLayout {
     @androidx.annotation.OptIn(UnstableApi::class)
     constructor(context: Context, attrs : AttributeSet? = null) : super(context, attrs) {
         inflate(context, R.layout.fragview_video_detail, this);
+        findViewById<ViewStub>(R.id.playback_details).apply {
+            layoutResource = context.mobileLayout(R.layout.view_playback_details, R.layout.view_playback_details_v2)
+            inflate()
+        }
+        if (context.usesMobileV2) PlaybackControlsV2.style(this)
 
         //Declare Views
         rootView = findViewById(R.id.videodetail_root);
@@ -3169,6 +3178,11 @@ class VideoDetailView : ConstraintLayout {
 
         _taskLoadRecommendations.cancel()
         _tabIndex = index
+        if (context.usesMobileV2) {
+            _buttonRecommended.isSelected = index == 2
+            _buttonPlatform.isSelected = index == 1
+            _buttonPolycentric.isSelected = index == 0
+        }
         _buttonRecommended.setTextColor(resources.getColor(if (index == 2) R.color.white else R.color.gray_ac))
         _buttonPlatform.setTextColor(resources.getColor(if (index == 1) R.color.white else R.color.gray_ac))
         _buttonPolycentric.setTextColor(resources.getColor(if (index == 0) R.color.white else R.color.gray_ac))

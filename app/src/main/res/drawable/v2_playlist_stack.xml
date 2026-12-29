@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:paddingMode="stack">
+
+    <item android:bottom="12dp">
+        <inset android:insetLeft="10%" android:insetRight="10%">
+            <shape>
+                <corners android:radius="8dp" />
+                <solid android:color="?attr/v2StackBack" />
+            </shape>
+        </inset>
+    </item>
+
+    <item android:top="4dp" android:bottom="12dp">
+        <inset android:insetLeft="5%" android:insetRight="5%">
+            <shape>
+                <corners android:radius="9dp" />
+                <solid android:color="?attr/v2StackFront" />
+                <stroke android:width="1dp" android:color="?attr/v2Background" />
+            </shape>
+        </inset>
+    </item>
+</layer-list>

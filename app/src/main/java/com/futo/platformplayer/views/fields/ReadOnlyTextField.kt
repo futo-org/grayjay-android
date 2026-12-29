@@ -6,6 +6,7 @@ import android.widget.TableRow
 import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event3
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import java.lang.reflect.Field
 import java.lang.reflect.Method
 
@@ -39,7 +40,7 @@ class ReadOnlyTextField : TableRow, IField {
         get() = "${_title.text}";
 
     constructor(context : Context, attrs : AttributeSet? = null) : super(context, attrs){
-        inflate(context, R.layout.field_readonly_text, this);
+        inflateMobileLayout(R.layout.field_readonly_text, R.layout.field_readonly_text_v2);
         _title = findViewById(R.id.field_title);
         _value = findViewById(R.id.field_value);
     }

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/player_container"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_marginTop="9dp"
+    android:background="@drawable/v2_thumb"
+    android:backgroundTint="?attr/v2Surface"
+    android:clipToOutline="true"
+    app:layout_constraintDimensionRatio="H,16:9"
+    app:layout_constraintTop_toTopOf="parent">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/image_thumbnail"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/thumbnail"
+        android:background="?attr/v2Surface"
+        app:shapeAppearanceOverlay="@style/V2Thumbnail" />
+
+    <TextView
+        android:id="@+id/text_playlist_items"
+        style="@style/V2.Meta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="6dp"
+        android:layout_marginBottom="36dp"
+        android:textColor="?attr/v2OnMedia"
+        android:shadowColor="?attr/v2MediaBackground"
+        android:shadowRadius="3"
+        android:maxLines="2" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/v2_duration"
+        android:orientation="horizontal"
+        android:baselineAligned="false"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/text_video_count"
+            style="@style/V2.Duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/v2_playlist_count_icon"
+            android:drawableTint="?attr/v2OnMedia"
+            android:drawablePadding="4dp"
+            android:paddingStart="5dp"
+            android:paddingVertical="3dp" />
+
+        <TextView
+            android:id="@+id/text_video_count_label"
+            style="@style/V2.Duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="3dp"
+            android:paddingEnd="6dp"
+            android:paddingVertical="3dp"
+            android:text="@string/space_videos" />
+    </LinearLayout>
+</FrameLayout>

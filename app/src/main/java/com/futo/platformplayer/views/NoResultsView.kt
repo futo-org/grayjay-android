@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.futo.platformplayer.R
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class NoResultsView: ConstraintLayout {
 
@@ -17,7 +18,7 @@ class NoResultsView: ConstraintLayout {
     val containerExtraViews: LinearLayout;
 
     constructor(context: Context, attributes: AttributeSet? = null) : super(context, attributes){
-        inflate(context, R.layout.view_no_results, this);
+        inflateMobileLayout(R.layout.view_no_results, R.layout.view_no_results_v2);
         textTitle = findViewById(R.id.text_title)
         textCentered = findViewById(R.id.text_centered);
         icon = findViewById(R.id.icon);
@@ -25,7 +26,7 @@ class NoResultsView: ConstraintLayout {
     }
 
     constructor(context: Context, title: String, text: String, iconId: Int, extraViews: List<View>) : super(context) {
-        inflate(context, R.layout.view_no_results, this);
+        inflateMobileLayout(R.layout.view_no_results, R.layout.view_no_results_v2);
         textTitle = findViewById(R.id.text_title)
         textCentered = findViewById(R.id.text_centered);
         icon = findViewById(R.id.icon);

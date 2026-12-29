@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_sort_views">Просмотры</string>
+    <string name="v2_sort_watch_time">Время просмотра</string>
+    <string name="v2_sort_modified">Последнее изменение</string>
+    <string name="v2_sort_created">Дата создания</string>
+    <string name="v2_sort_played">Последнее воспроизведение</string>
+    <string name="v2_sort_downloaded">Дата скачивания</string>
+    <string name="v2_sort_released">Дата публикации</string>
+    <string name="v2_sort_size">Размер файла</string>
+    <string name="v2_sort_type">Тип медиа</string>
+    <string name="v2_sort_ascending">%1$s (по возрастанию)</string>
+    <string name="v2_sort_descending">%1$s (по убыванию)</string>
+    <string name="v2_sort_oldest">%1$s (сначала старые)</string>
+    <string name="v2_sort_newest">%1$s (сначала новые)</string>
+    <string name="v2_sort_smallest">%1$s (сначала маленькие)</string>
+    <string name="v2_sort_largest">%1$s (сначала большие)</string>
+    <string name="v2_sort_audio_first">Сначала аудио</string>
+    <string name="v2_sort_video_first">Сначала видео</string>
+    <string name="v2_sort_switch">Переключить на «%1$s»</string>
+</resources>

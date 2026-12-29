@@ -121,6 +121,9 @@ import com.futo.platformplayer.stores.SubscriptionStorage
 import com.futo.platformplayer.stores.v2.ManagedStore
 import com.futo.platformplayer.tv.TvPlayback
 import com.futo.platformplayer.views.ToastView
+import com.futo.platformplayer.views.mobile.MobileUiV2
+import com.futo.platformplayer.views.mobile.NavigationBarV2
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.notification.NotificationOverlayView
 import com.google.gson.JsonParser
 import com.google.zxing.integration.android.IntentIntegrator
@@ -147,7 +150,10 @@ import kotlin.coroutines.cancellation.CancellationException
 class MainActivity : AppCompatActivity, IWithResultLauncher {
 
     //TODO: Move to dimensions
-    private val HEIGHT_MENU_DP = 48f;
+    private val menuHeightDp: Float
+        get() = if (usesMobileV2) {
+            resources.getDimension(R.dimen.v2_navigation_height) / resources.displayMetrics.density
+        } else 48f
     private val HEIGHT_VIDEO_MINIMIZED_DP = 60f;
 
     //Containers
@@ -324,6 +330,7 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
             val uiMode = getSystemService(UiModeManager::class.java)
             uiMode.setApplicationNightMode(UiModeManager.MODE_NIGHT_YES)
         }
+        MobileUiV2.applyTo(this)
         setContentView(R.layout.activity_main);
         setNavigationBarColorAndIcons();
 
@@ -354,6 +361,7 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         _fragContainerOverlay = findViewById(R.id.fragment_overlay_container);
         _overlayContainer = findViewById(R.id.overlay_container);
         _toastView = findViewById(R.id.toast_view);
+        NavigationBarV2.alignMessages(_toastView)
 
         //Initialize fragments
 
@@ -1473,11 +1481,13 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
     private fun updateSegmentPaddings() {
         var paddingBottom = 0f;
         if (fragCurrent?.hasBottomBar ?: false)
-            paddingBottom += HEIGHT_MENU_DP;
+            paddingBottom += menuHeightDp;
 
         _fragContainerOverlay.setPadding(
-            0, 0, 0, TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, paddingBottom - HEIGHT_MENU_DP, resources.displayMetrics)
-                .toInt()
+            0, 0, 0,
+            TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, paddingBottom - menuHeightDp, resources.displayMetrics
+            ).toInt()
         );
 
         if (_fragVideoDetail.state == VideoDetailFragment.State.MINIMIZED)

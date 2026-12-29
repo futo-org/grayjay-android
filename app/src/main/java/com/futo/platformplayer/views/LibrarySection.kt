@@ -15,6 +15,8 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.adapters.AnyAdapter
 import com.futo.platformplayer.views.adapters.AnyAdapter.AnyViewHolder
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.google.android.material.imageview.ShapeableImageView
 
 class LibrarySection: ConstraintLayout {
@@ -25,7 +27,7 @@ class LibrarySection: ConstraintLayout {
     val noContent: NoResultsView;
 
     constructor(context: Context, attr: AttributeSet? = null) : super(context, attr) {
-        inflate(context, R.layout.view_library_section, this);
+        inflateMobileLayout(R.layout.view_library_section, R.layout.view_library_section_v2);
         textName = findViewById(R.id.text_label)
         imageNavigate = findViewById(R.id.image_nav)
         recycler = findViewById(R.id.recycler_collection);
@@ -45,6 +47,7 @@ class LibrarySection: ConstraintLayout {
 
     inline fun setSection(title: String, crossinline onOpen: (()->Unit)) {
         textName.text = title;
+        if (context.usesMobileV2) imageNavigate.contentDescription = title
         imageNavigate.setOnClickListener { onOpen.invoke() };
     }
 

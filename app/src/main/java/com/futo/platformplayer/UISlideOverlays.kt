@@ -383,7 +383,7 @@ class UISlideOverlays {
         @OptIn(UnstableApi::class)
         fun showHlsPicker(video: IPlatformVideoDetails, source: Any, sourceUrl: String, container: ViewGroup): SlideUpMenuOverlay {
             val items = arrayListOf<View>(LoaderView(container.context))
-            val slideUpMenuOverlay = SlideUpMenuOverlay(container.context, container, container.context.getString(R.string.download_video), null, true, items)
+            val slideUpMenuOverlay = SlideUpMenuOverlay(container.context, container, container.context.getString(R.string.download_video), null, true, items, downloadPicker = true)
 
             StateApp.instance.scopeOrNull?.launch(Dispatchers.IO) {
                 try {
@@ -433,6 +433,7 @@ class UISlideOverlays {
                                         slideUpMenuOverlay.selectOption(audioButtons, variant)
                                         slideUpMenuOverlay.setOk(container.context.getString(R.string.download))
                                     },
+                                    downloadOption = true,
                                     invokeParent = false
                                 ))
                             } else {
@@ -454,6 +455,7 @@ class UISlideOverlays {
                                             slideUpMenuOverlay.setOk(container.context.getString(R.string.download))
                                         }
                                     },
+                                    downloadOption = true,
                                     invokeParent = false
                                 ))
                             }
@@ -476,6 +478,7 @@ class UISlideOverlays {
                                         slideUpMenuOverlay.selectOption(audioButtons, it)
                                         slideUpMenuOverlay.setOk(container.context.getString(R.string.download))
                                     },
+                                    downloadOption = true,
                                     invokeParent = false
                                 ))
                             }
@@ -505,6 +508,7 @@ class UISlideOverlays {
                                             slideUpMenuOverlay.setOk(container.context.getString(R.string.download))
                                         }
                                     },
+                                    downloadOption = true,
                                     invokeParent = false
                                 ))
                             }
@@ -668,6 +672,7 @@ class UISlideOverlays {
                         }
                         updateOk();
                     },
+                    downloadOption = true,
                     invokeParent = false
                 )) else listOf()) +
                 videoSources
@@ -690,6 +695,7 @@ class UISlideOverlays {
                                     menu?.selectOption(videoSources, it);
                                     updateOk();
                                 },
+                                downloadOption = true,
                                 invokeParent = false
                             ).apply {
                                 videoSourceItems.add(this);
@@ -715,6 +721,7 @@ class UISlideOverlays {
                                     menu?.selectOption(videoSources, it);
                                     updateOk();
                                 },
+                                downloadOption = true,
                                 invokeParent = false
                             ).apply {
                                 videoSourceItems.add(this);
@@ -740,6 +747,7 @@ class UISlideOverlays {
                                     menu?.selectOption(videoSources, it);
                                     updateOk();
                                 },
+                                downloadOption = true,
                                 invokeParent = false
                             ).apply {
                                 videoSourceItems.add(this);
@@ -756,6 +764,7 @@ class UISlideOverlays {
                                 call = {
                                     showHlsPicker(video, it, it.url, container)
                                 },
+                                downloadOption = true,
                                 invokeParent = false
                             ).apply {
                                 videoSourceItems.add(this);
@@ -808,6 +817,7 @@ class UISlideOverlays {
                                         menu?.selectOption(effectiveAudioSources, it);
                                         menu?.setOk(container.context.getString(R.string.download));
                                     },
+                                    downloadOption = true,
                                     invokeParent = false
                                 );
                             }
@@ -827,6 +837,7 @@ class UISlideOverlays {
                                         menu?.selectOption(effectiveAudioSources, it);
                                         menu?.setOk(container.context.getString(R.string.download));
                                     },
+                                    downloadOption = true,
                                     invokeParent = false
                                 );
                             }
@@ -844,6 +855,7 @@ class UISlideOverlays {
                                         menu?.selectOption(effectiveAudioSources, it);
                                         menu?.setOk(container.context.getString(R.string.download));
                                     },
+                                    downloadOption = true,
                                     invokeParent = false
                                 );
                             }
@@ -858,6 +870,7 @@ class UISlideOverlays {
                                     call = {
                                         showHlsPicker(video, it, it.url, container)
                                     },
+                                    downloadOption = true,
                                     invokeParent = false
                                 )
                             }
@@ -895,13 +908,14 @@ class UISlideOverlays {
                                     menu?.selectOption(subtitleSources, it);
                                 }
                             },
+                            downloadOption = true,
                             invokeParent = false
                         );
                     })
                 );
             }
 
-            menu = SlideUpMenuOverlay(container.context, container, container.context.getString(R.string.download_video), null, true, items);
+            menu = SlideUpMenuOverlay(container.context, container, container.context.getString(R.string.download_video), null, true, items, downloadPicker = true);
 
             if(selectedVideo != null) {
                 menu.selectOption(videoSources, selectedVideo);
@@ -1036,6 +1050,7 @@ class UISlideOverlays {
                         targetPxSize = it.third;
                         menu?.selectOption("Video", it.third);
                     },
+                    downloadOption = true,
                     invokeParent = false
                 )
             }));
@@ -1052,6 +1067,7 @@ class UISlideOverlays {
                         menu?.selectOption("Bitrate", 1);
                         menu?.setOk(container.context.getString(R.string.download));
                     },
+                    downloadOption = true,
                     invokeParent = false
                 ),
                 SlideUpMenuItem(
@@ -1065,12 +1081,13 @@ class UISlideOverlays {
                         menu?.selectOption("Bitrate", 9999999);
                         menu?.setOk(container.context.getString(R.string.download));
                     },
+                    downloadOption = true,
                     invokeParent = false
                 )
             )));
 
 
-            menu = SlideUpMenuOverlay(container.context, container, "Download " + toDownload, null, true, items);
+            menu = SlideUpMenuOverlay(container.context, container, "Download " + toDownload, null, true, items, downloadPicker = true);
 
             if(Settings.instance.downloads.getDefaultVideoQualityPixels() != 0) {
                 val defTarget = Settings.instance.downloads.getDefaultVideoQualityPixels();

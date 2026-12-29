@@ -11,6 +11,7 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.UIDialogs
 import com.futo.platformplayer.api.media.platforms.js.SourcePluginConfig
 import com.futo.platformplayer.constructs.Event2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -40,7 +41,7 @@ class FieldForm : LinearLayout {
     private var _showAdvancedSettings: Boolean = false;
 
     constructor(context : Context, attrs : AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.field_form, this);
+        inflateMobileLayout(R.layout.field_form, R.layout.field_form_v2);
         _containerSearch = findViewById(R.id.container_search);
         _editSearch = findViewById(R.id.edit_search);
         _fieldsContainer = findViewById(R.id.field_form_container);

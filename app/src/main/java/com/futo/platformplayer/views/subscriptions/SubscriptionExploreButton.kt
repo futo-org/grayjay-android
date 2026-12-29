@@ -3,7 +3,6 @@ package com.futo.platformplayer.views.subscriptions
 import android.content.Context
 import android.graphics.drawable.Animatable
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -19,6 +18,7 @@ import com.futo.platformplayer.models.Subscription
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StateSubscriptions
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.shape.CornerFamily
 import com.google.android.material.shape.ShapeAppearanceModel
@@ -28,7 +28,10 @@ class SubscriptionExploreButton : ConstraintLayout {
 
 
     constructor(context: Context, attrs: AttributeSet) : super(context, attrs) {
-        inflate(context, R.layout.view_subscription_group_bar_explore, this);
+        inflateMobileLayout(
+            R.layout.view_subscription_group_bar_explore,
+            R.layout.view_subscription_group_bar_explore_v2
+        );
 
         val dp10 = 10.dp(resources);
         findViewById<ShapeableImageView>(R.id.image)

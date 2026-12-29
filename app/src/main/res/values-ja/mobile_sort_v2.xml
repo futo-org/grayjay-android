@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_sort_views">視聴回数</string>
+    <string name="v2_sort_watch_time">視聴時間</string>
+    <string name="v2_sort_modified">最終更新日</string>
+    <string name="v2_sort_created">作成日</string>
+    <string name="v2_sort_played">最終再生日</string>
+    <string name="v2_sort_downloaded">ダウンロード日</string>
+    <string name="v2_sort_released">公開日</string>
+    <string name="v2_sort_size">ファイルサイズ</string>
+    <string name="v2_sort_type">メディアの種類</string>
+    <string name="v2_sort_ascending">%1$s（昇順）</string>
+    <string name="v2_sort_descending">%1$s（降順）</string>
+    <string name="v2_sort_oldest">%1$s（古い順）</string>
+    <string name="v2_sort_newest">%1$s（新しい順）</string>
+    <string name="v2_sort_smallest">%1$s（小さい順）</string>
+    <string name="v2_sort_largest">%1$s（大きい順）</string>
+    <string name="v2_sort_audio_first">音声を先に表示</string>
+    <string name="v2_sort_video_first">動画を先に表示</string>
+    <string name="v2_sort_switch">「%1$s」に切り替え</string>
+</resources>

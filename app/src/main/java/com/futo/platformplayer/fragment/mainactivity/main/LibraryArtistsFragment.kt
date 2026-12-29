@@ -44,6 +44,7 @@ import com.futo.platformplayer.views.adapters.AnyAdapter
 import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
 import com.futo.platformplayer.views.adapters.SubscriptionAdapter
 import com.futo.platformplayer.views.adapters.viewholders.SelectablePlaylist
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.platform.PlatformIndicator
 
@@ -154,8 +155,7 @@ class LibraryArtistsFragment : MainFragment() {
     }
 
     class ArtistViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<Artist>(
-        LayoutInflater.from(_viewGroup.context).inflate(R.layout.list_artist,
-            _viewGroup, false)) {
+        _viewGroup.inflateMobileLayout(R.layout.list_artist, R.layout.list_artist_v2, attachToRoot = false)) {
 
         val onClick = Event1<Artist>();
 

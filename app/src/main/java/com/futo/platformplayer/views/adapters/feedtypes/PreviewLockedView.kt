@@ -12,6 +12,7 @@ import com.futo.platformplayer.api.media.models.locked.IPlatformLockedContent
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.images.GlideHelper.Companion.loadThumbnails
 import com.futo.platformplayer.views.FeedStyle
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.platform.PlatformIndicator
 
 @SuppressLint("ViewConstructor")
@@ -53,8 +54,8 @@ class PreviewLockedView : LinearLayout {
 
     fun inflate(feedStyle: FeedStyle) {
         inflate(context, when(feedStyle) {
-            FeedStyle.PREVIEW -> R.layout.list_locked_preview
-            else -> R.layout.list_locked_thumbnail
+            FeedStyle.PREVIEW -> context.mobileLayout(R.layout.list_locked_preview, R.layout.list_locked_preview_v2)
+            else -> context.mobileLayout(R.layout.list_locked_thumbnail, R.layout.list_locked_thumbnail_v2)
         }, this)
     }
 

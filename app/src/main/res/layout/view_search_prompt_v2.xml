@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="48dp"
+    android:layout_weight="1"
+    android:layout_marginStart="6dp"
+    android:layout_marginEnd="8dp">
+
+    <ImageButton
+        android:id="@+id/button_search"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/v2_search_pill"
+        android:foreground="?attr/selectableItemBackground"
+        android:contentDescription="@string/cd_button_search"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingVertical="13dp"
+        android:scaleType="fitEnd"
+        app:srcCompat="@drawable/ic_search_300w"
+        app:tint="?attr/v2Text" />
+
+    <com.futo.platformplayer.views.mobile.OptionalLabelRowV2
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="40dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:importantForAccessibility="noHideDescendants">
+
+        <TextView
+            style="@style/V2.Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:maxLines="1"
+            android:text="@string/search" />
+
+        <TextView
+            android:id="@+id/v2_optional_label"
+            style="@style/V2.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:textSize="14sp"
+            android:maxLines="1"
+            android:text="@string/grayjay" />
+    </com.futo.platformplayer.views.mobile.OptionalLabelRowV2>
+</FrameLayout>

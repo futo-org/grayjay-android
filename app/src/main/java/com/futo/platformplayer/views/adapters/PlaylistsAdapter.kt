@@ -8,6 +8,7 @@ import com.futo.platformplayer.states.StatePlaylists
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.models.Playlist
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class PlaylistsAdapter : RecyclerView.Adapter<PlaylistsViewHolder> {
     private val _dataset: ArrayList<Playlist>;
@@ -28,7 +29,11 @@ class PlaylistsAdapter : RecyclerView.Adapter<PlaylistsViewHolder> {
     override fun getItemCount() = _dataset.size;
 
     override fun onCreateViewHolder(viewGroup: ViewGroup, viewType: Int): PlaylistsViewHolder {
-        val view = LayoutInflater.from(viewGroup.context).inflate(R.layout.list_playlists, viewGroup, false);
+        val view = viewGroup.inflateMobileLayout(
+            R.layout.list_playlists,
+            R.layout.list_playlists_v2,
+            attachToRoot = false
+        );
         val holder = PlaylistsViewHolder(view);
         holder.onClick.subscribe {
             val playlist = holder.playlist;

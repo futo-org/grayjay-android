@@ -17,6 +17,9 @@ import com.futo.platformplayer.views.AnyAdapterView
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.SearchView
 import com.futo.platformplayer.views.adapters.viewholders.SelectableCreatorBarViewHolder
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class CreatorSelectOverlay: ConstraintLayout {
     private val _buttonSelect: FrameLayout;
@@ -47,7 +50,7 @@ class CreatorSelectOverlay: ConstraintLayout {
     }
     constructor(context: Context, attrs: AttributeSet?): super(context, attrs) { }
     init {
-        inflate(context, R.layout.overlay_creator_select, this);
+        inflateMobileLayout(R.layout.overlay_creator_select, R.layout.overlay_creator_select_v2);
         _topbar = findViewById(R.id.topbar);
         _buttonSelect = findViewById(R.id.button_select);
         val dp6 = 6.dp(resources);
@@ -66,9 +69,9 @@ class CreatorSelectOverlay: ConstraintLayout {
                 updateSelected();
             };
         };
-        _recyclerCreators.view.layoutManager = GridLayoutManager(context, 5).apply {
-            this.orientation = LinearLayoutManager.VERTICAL;
-        };
+        _recyclerCreators.view.layoutManager = if (context.usesMobileV2) {
+            MobileGridV2.avatars(_recyclerCreators.view)
+        } else GridLayoutManager(context, 5)
         _buttonSelect.setOnClickListener {
             if (_selected.isNotEmpty()) {
                 select();

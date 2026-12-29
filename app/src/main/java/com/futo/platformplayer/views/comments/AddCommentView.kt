@@ -2,7 +2,6 @@ package com.futo.platformplayer.views.comments
 
 import android.content.Context
 import android.util.AttributeSet
-import android.view.LayoutInflater
 import android.widget.*
 import com.futo.platformplayer.R
 import com.futo.platformplayer.UIDialogs
@@ -12,6 +11,7 @@ import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.polycentric.AttributedContent
 import com.futo.platformplayer.polycentric.PolycentricLoginFlow
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class AddCommentView : LinearLayout {
     private val _textComment: TextView;
@@ -24,7 +24,7 @@ class AddCommentView : LinearLayout {
     val onCommentAdded = Event1<IPlatformComment>();
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        LayoutInflater.from(context).inflate(R.layout.view_add_comment, this, true);
+        inflateMobileLayout(R.layout.view_add_comment, R.layout.view_add_comment_v2);
 
         _textComment = findViewById(R.id.edit_comment);
         _textComment.setOnClickListener {

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="v2_playlist_cover_height">148dp</dimen>
+    <dimen name="v2_downloaded_playlist_width">104dp</dimen>
+    <dimen name="v2_downloaded_playlist_height">72dp</dimen>
+
+    <style name="V2PlaylistTool" parent="V2Icon">
+        <item name="android:background">@drawable/v2_playlist_tool</item>
+        <item name="tint">?attr/v2OnMediaText</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+</resources>

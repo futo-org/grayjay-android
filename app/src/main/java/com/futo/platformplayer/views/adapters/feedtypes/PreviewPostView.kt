@@ -8,7 +8,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.children
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.DataSource
@@ -35,6 +34,7 @@ import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.toHumanNowDiffString
 import com.futo.platformplayer.views.FeedStyle
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.platform.PlatformIndicator
 import com.google.android.material.imageview.ShapeableImageView
 import com.google.android.material.shape.CornerFamily
@@ -93,7 +93,7 @@ class PreviewPostView : LinearLayout {
         _layoutComments = findViewById(R.id.layout_comments);
         _textComments = findViewById(R.id.text_comments);
 
-        val root = findViewById<ConstraintLayout>(R.id.root);
+        val root = findViewById<View>(R.id.root);
         root.isClickable = true;
         root.setOnClickListener {
             _content?.let {
@@ -113,9 +113,9 @@ class PreviewPostView : LinearLayout {
 
     fun inflate(feedStyle: FeedStyle) {
         inflate(context, when(feedStyle) {
-            FeedStyle.PREVIEW -> R.layout.list_post_preview
+            FeedStyle.PREVIEW -> context.mobileLayout(R.layout.list_post_preview, R.layout.list_post_preview_v2)
             //else -> R.layout.list_post_preview
-            else -> R.layout.list_post_thumbnail
+            else -> context.mobileLayout(R.layout.list_post_thumbnail, R.layout.list_post_thumbnail_v2)
         }, this)
     }
 

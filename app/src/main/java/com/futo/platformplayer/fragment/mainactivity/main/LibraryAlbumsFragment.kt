@@ -43,6 +43,9 @@ import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
 import com.futo.platformplayer.views.adapters.SubscriptionAdapter
 import com.futo.platformplayer.views.adapters.viewholders.AlbumTileViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.SelectablePlaylist
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.platform.PlatformIndicator
 
@@ -127,6 +130,7 @@ class LibraryAlbumsFragment : MainFragment() {
         override fun updateSpanCount(){ }
 
         override fun createLayoutManager(recyclerResults: RecyclerView, context: Context): GridLayoutManager {
+            if (context.usesMobileV2) return MobileGridV2.albums(recyclerResults)
             val glmResults = GridLayoutManager(context, AlbumTileViewHolder.getAutoSizeColumns(resources.displayMetrics.widthPixels / resources.displayMetrics.density))
 
             _swipeRefresh.layoutParams = (_swipeRefresh.layoutParams as MarginLayoutParams?)?.apply {
@@ -146,8 +150,7 @@ class LibraryAlbumsFragment : MainFragment() {
     }
 
     class AlbumViewHolder(private val _viewGroup: ViewGroup) : AnyAdapter.AnyViewHolder<Album>(
-        LayoutInflater.from(_viewGroup.context).inflate(R.layout.list_album,
-            _viewGroup, false)) {
+        _viewGroup.inflateMobileLayout(R.layout.list_album, R.layout.list_album_v2, attachToRoot = false)) {
 
         val onClick = Event1<Album?>();
 

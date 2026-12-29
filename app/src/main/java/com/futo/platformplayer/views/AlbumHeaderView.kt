@@ -9,6 +9,7 @@ import com.bumptech.glide.Glide
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.constructs.Event1
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class AlbumHeaderView: ConstraintLayout {
 
@@ -26,7 +27,7 @@ class AlbumHeaderView: ConstraintLayout {
     val onShuffle = Event0();
 
     constructor(context: Context) : super(context) {
-        inflate(context, R.layout.view_album_header, this)
+        inflateMobileLayout(R.layout.view_album_header, R.layout.view_album_header_v2)
 
         textName = findViewById(R.id.text_name);
         textMetadata = findViewById(R.id.text_metadata);
