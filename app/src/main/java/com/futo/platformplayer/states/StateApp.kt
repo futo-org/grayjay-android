@@ -635,6 +635,12 @@ class StateApp {
         Logger.i(TAG, "MainApp Started: Check [Migration (Subscriptions)]");
         if(StateSubscriptions.instance.shouldMigrate())
             StateSubscriptions.instance.tryMigrateIfNecessary();
+        try {
+            StateSubscriptions.instance.repairChannelUrls();
+        }
+        catch(ex: Throwable) {
+            Logger.e(TAG, "Failed to repair subscription urls", ex);
+        }
 
         StateDownloads.instance.resumePlaylistExports();
 

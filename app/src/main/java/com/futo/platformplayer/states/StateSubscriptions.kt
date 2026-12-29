@@ -49,7 +49,7 @@ class StateSubscriptions {
             override fun toReconstruction(obj: Subscription): String =
                 obj.channel.url;
             override suspend fun toObject(id: String, backup: String, reconstructionBuilder: Builder, importCache: ImportCache?): Subscription =
-                Subscription(importCache?.channels?.find { it.isSameUrl(backup) } ?: SerializedChannel.fromChannel(StatePlatform.instance.getChannelLive(backup, false)));
+                Subscription(SerializedChannel.fromChannel(importCache?.channels?.find { it.isSameUrl(backup) } ?: StatePlatform.instance.getChannelLive(backup, false)));
         }).load();
     private val _subscriptionOthers = FragmentedStorage.storeJson<Subscription>("subscriptions_others")
         .withUnique { it.channel.url }
@@ -208,7 +208,7 @@ class StateSubscriptions {
 
     fun getSubscription(url: String) : Subscription? {
         synchronized(_subscriptions) {
-            return _subscriptions.findItem { it.channel.url == url || it.channel.urlAlternatives.contains(url) };
+            return _subscriptions.findItem { it.isChannel(url) };
         }
     }
     fun getSubscriptionOther(url: String) : Subscription? {
@@ -356,7 +356,7 @@ class StateSubscriptions {
         if(urls.isEmpty())
             return false;
         synchronized(_subscriptions) {
-            if (_subscriptions.hasItem { urls.contains(it.channel.url) }) {
+            if (_subscriptions.hasItem { sub -> urls.any { sub.isChannel(it) } }) {
                 return true;
             }
 
@@ -376,7 +376,7 @@ class StateSubscriptions {
         val subs = getSubscriptions();
         val emulatedSubs = subGroup?.let {
             it.urls.map {url ->
-                subs.find { it.channel.url == url }
+                subs.find { it.isChannel(url) }
                     ?: getSubscriptionOtherOrCreate(url);
             };
         } ?: subs;
@@ -406,7 +406,7 @@ class StateSubscriptions {
         val subs = getSubscriptions();
         val emulatedSubs = subGroup?.let {
             it.urls.map {url ->
-                subs.find { it.channel.url == url }
+                subs.find { it.isChannel(url) }
                     ?: getSubscriptionOtherOrCreate(url);
             };
         } ?: subs;
@@ -423,6 +423,30 @@ class StateSubscriptions {
     }
     fun getUnderlyingSubscriptionsStore(): ManagedStore<Subscription> {
         return _subscriptions;
+    }
+
+    //Repairs subscriptions and groups saved with tracking parameters in their channel url
+    fun repairChannelUrls() {
+        for(sub in getSubscriptions()) {
+            val url = SerializedChannel.normalizeUrl(sub.channel.url);
+            if(url == sub.channel.url)
+                continue;
+
+            Logger.i(TAG, "Repairing subscription url ${sub.channel.url}");
+            if(_subscriptions.hasItem { it.channel.url == url })
+                _subscriptions.delete(sub);
+            else {
+                sub.updateChannel(sub.channel);
+                _subscriptions.save(sub);
+            }
+        }
+        for(group in StateSubscriptionGroups.instance.getSubscriptionGroups()) {
+            val urls = group.urls.map { SerializedChannel.normalizeUrl(it) }.distinct();
+            if(urls != group.urls) {
+                group.urls = urls.toMutableList();
+                StateSubscriptionGroups.instance.updateSubscriptionGroup(group);
+            }
+        }
     }
 
     //Old migrate
