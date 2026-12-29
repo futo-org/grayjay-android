@@ -73,7 +73,7 @@
                 app:srcCompat="@drawable/ic_export" />
 
             <TextView
-                android:id="@+id/v2_optional_label"
+                android:id="@+id/v2_export_label"
                 style="@style/V2DownloadLabel"
                 android:text="@string/export" />
         </com.futo.platformplayer.views.mobile.OptionalLabelRowV2>
@@ -92,7 +92,7 @@
                 app:tint="?attr/v2Secondary" />
 
             <TextView
-                android:id="@+id/v2_optional_label"
+                android:id="@+id/v2_delete_label"
                 style="@style/V2DownloadLabel"
                 android:text="@string/delete"
                 android:textColor="?attr/v2Secondary" />

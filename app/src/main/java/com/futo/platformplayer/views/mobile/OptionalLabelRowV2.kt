@@ -5,15 +5,14 @@ import android.util.AttributeSet
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.isVisible
-import com.futo.platformplayer.R
 
 class OptionalLabelRowV2(context: Context, attrs: AttributeSet) : LinearLayout(context, attrs) {
-    private lateinit var label: TextView
+    private lateinit var trailingLabel: TextView
     private var labeledWidth = 0
 
     override fun onFinishInflate() {
         super.onFinishInflate()
-        label = findViewById(R.id.v2_optional_label)
+        trailingLabel = getChildAt(childCount - 1) as TextView
         // Reserve space for the controls before showing an optional localized label.
         val natural = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
         super.onMeasure(natural, natural)
@@ -21,7 +20,7 @@ class OptionalLabelRowV2(context: Context, attrs: AttributeSet) : LinearLayout(c
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        label.isVisible = MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED ||
+        trailingLabel.isVisible = MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED ||
             MeasureSpec.getSize(widthMeasureSpec) >= labeledWidth
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
