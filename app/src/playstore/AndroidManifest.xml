@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <!-- No Android Auto in the Play Store build (AndroidAutoBrowser.ENABLED): declaring it puts the app through Google's Android Auto review -->
+        <meta-data android:name="com.google.android.gms.car.application" tools:node="remove" />
+        <service android:name=".services.MediaPlaybackService"
+            android:exported="false"
+            tools:replace="android:exported">
+            <intent-filter tools:node="remove">
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+    </application>
 </manifest>

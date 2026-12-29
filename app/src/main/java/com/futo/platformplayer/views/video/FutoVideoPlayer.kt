@@ -1007,12 +1007,18 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
         //setArtwork(null)
     }
 
+    private var _audioArtworkTarget: CustomTarget<Bitmap>? = null
+
     override fun switchToAudioMode(video: IPlatformVideoDetails?) {
         super.switchToAudioMode(video)
 
+        //The application context, so the request also runs while the activity is stopped (e.g. started from Android Auto).
+        //The previous request is cleared, so it can't finish after this one and show the wrong thumbnail.
+        _audioArtworkTarget?.let { Glide.with(context.applicationContext).clear(it) }
+        _audioArtworkTarget = null
         val thumbnail = video?.thumbnails?.getHQThumbnail()
         if (!thumbnail.isNullOrBlank()) {
-            Glide.with(context).asBitmap().load(thumbnail).withMaxSizePx()
+            _audioArtworkTarget = Glide.with(context.applicationContext).asBitmap().load(thumbnail).withMaxSizePx()
                 .into(object : CustomTarget<Bitmap>() {
                     override fun onResourceReady(
                         resource: Bitmap,

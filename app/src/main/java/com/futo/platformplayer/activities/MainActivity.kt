@@ -105,6 +105,7 @@ import com.futo.platformplayer.models.PlatformVideoWithTime
 import com.futo.platformplayer.models.UrlVideoWithTime
 import com.futo.platformplayer.polycentric.isPairingLink
 import com.futo.platformplayer.polycentric.parsePairingInfo
+import com.futo.platformplayer.services.MediaPlaybackService
 import com.futo.platformplayer.setNavigationBarColorAndIcons
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StateBackup
@@ -613,6 +614,7 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         //    ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.MANAGE_EXTERNAL_STORAGE), 123);
         //else
         StateApp.instance.mainAppStartedWithExternalFiles(this);
+        MediaPlaybackService.onAppStarted();
 
         //startActivity(Intent(this, TestActivity::class.java));
 
