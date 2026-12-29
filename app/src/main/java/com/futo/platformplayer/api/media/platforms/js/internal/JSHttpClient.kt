@@ -673,14 +673,16 @@ class JSHttpClient : ManagedHttpClient {
         return true
     }
 
-    private fun mergeCookieHeader(existing: String, cookies: Map<String, String>): String {
-        val merged = linkedMapOf<String, String>()
-        for (part in existing.split(';')) {
-            val equals = part.indexOf('=')
-            if (equals > 0) merged[part.substring(0, equals).trim()] = part.substring(equals + 1).trim()
+    companion object {
+        // A cookie the plugin set on the request wins over a stored one of the same name, such as YouTube's PREF=hl=en.
+        internal fun mergeCookieHeader(existing: String, cookies: Map<String, String>): String {
+            val merged = LinkedHashMap(cookies)
+            for (part in existing.split(';')) {
+                val equals = part.indexOf('=')
+                if (equals > 0) merged[part.substring(0, equals).trim()] = part.substring(equals + 1).trim()
+            }
+            return merged.entries.joinToString("; ") { "${it.key}=${it.value}" }
         }
-        merged.putAll(cookies)
-        return merged.entries.joinToString("; ") { "${it.key}=${it.value}" }
     }
 
 
