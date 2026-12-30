@@ -25,8 +25,10 @@ import com.futo.platformplayer.api.media.models.subtitles.ISubtitleSource
 import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.api.media.models.video.IPlatformVideoDetails
 import com.futo.platformplayer.constructs.Event0
+import com.futo.platformplayer.downloads.DownloadFiles
 import com.futo.platformplayer.downloads.ExportType
 import com.futo.platformplayer.downloads.PlaylistDownloadDescriptor
+import com.futo.platformplayer.downloads.PlaylistDownloadState
 import com.futo.platformplayer.downloads.PlaylistExportSync
 import com.futo.platformplayer.downloads.PlaylistExportDescriptor
 import com.futo.platformplayer.downloads.VideoDownload
@@ -129,6 +131,59 @@ class StateDownloads {
         synchronized(_downloadedSet) {
             return _downloadedSet.contains(id);
         }
+    }
+
+    /** True when [item] has its video or audio files on disk. A record with no files or empty files does not count. */
+    fun isOnDisk(item: VideoLocal): Boolean =
+        DownloadFiles.allOnDisk(item.videoSource.map { it.filePath } + item.audioSource.map { it.filePath });
+
+    /** True when the video with [id] is downloaded and its files are on disk. */
+    fun isVideoOnDisk(id: PlatformID): Boolean = getCachedVideo(id)?.let { isOnDisk(it) } ?: false;
+
+    /** Removes the sources of [item] whose files are missing or empty, so a new download can replace them. */
+    fun dropMissingSources(item: VideoLocal) {
+        item.videoSource = ArrayList(item.videoSource.filter { DownloadFiles.isOnDisk(File(it.filePath)) });
+        item.audioSource = ArrayList(item.audioSource.filter { DownloadFiles.isOnDisk(File(it.filePath)) });
+        item.subtitlesSources = ArrayList(item.subtitlesSources.filter { File(it.filePath).isFile });
+    }
+
+    /** Videos of a playlist ([groupType] [VideoDownload.GROUP_PLAYLIST]) or of Watch later. Null if the playlist is not found. */
+    private fun getGroupVideos(groupType: String, playlistId: String): List<IPlatformVideo>? =
+        if (groupType == VideoDownload.GROUP_WATCHLATER) StatePlaylists.instance.getWatchLater()
+        else StatePlaylists.instance.getPlaylist(playlistId)?.videos;
+
+    /** Per-video download state of a playlist, from the files on disk. */
+    fun getPlaylistDownloadState(groupType: String, playlistId: String): PlaylistDownloadState<IPlatformVideo> {
+        val videos = getGroupVideos(groupType, playlistId) ?: listOf();
+        val isDownloading = getDownloading().any { it.groupType == groupType && it.groupID == playlistId };
+        return PlaylistDownloadState.of(videos, { it.url }, { isVideoOnDisk(it.id) }, isPlaylistCached(playlistId), isDownloading);
+    }
+
+    /**
+     * Downloads only the videos of a playlist download that have no files on disk; videos on disk stay as they are.
+     * Videos that failed before are tried again. Returns the number of missing videos.
+     */
+    fun downloadMissing(groupType: String, playlistId: String): Int {
+        val descriptor = getPlaylistDownload(playlistId) ?: return 0;
+        val state = getPlaylistDownloadState(groupType, playlistId);
+        val missingUrls = state.missing.map { it.url }.toHashSet();
+        synchronized(descriptor.preventDownload) {
+            descriptor.preventDownload.removeAll { missingUrls.contains(it) };
+        }
+        savePlaylistDownload(descriptor);
+        Logger.i(TAG, "Downloading ${state.missing.size} missing of ${state.total} videos for playlist [$playlistId]");
+
+        if (groupType == VideoDownload.GROUP_WATCHLATER)
+            continueDownloadWatchLater(descriptor, true);
+        else {
+            val playlist = StatePlaylists.instance.getPlaylist(playlistId) ?: return 0;
+            continueDownload(descriptor, playlist, true);
+        }
+
+        //Queued videos with an error (for example a write error) start again too.
+        if (state.missing.isNotEmpty() && Settings.instance.downloads.shouldDownload())
+            StateApp.withContext { DownloadService.getOrCreateService(it); };
+        return state.missing.size;
     }
 
     fun getWatchLaterDescriptor(): PlaylistDownloadDescriptor? {
@@ -289,7 +344,8 @@ class StateDownloads {
         return hasChanged;
     }
 
-    fun continueDownloadWatchLater(playlistDownload: PlaylistDownloadDescriptor) {
+    /** [includeMissingFiles]: also download videos that have a record but no files on disk (only on a user action, so a background check does not queue them all again). */
+    fun continueDownloadWatchLater(playlistDownload: PlaylistDownloadDescriptor, includeMissingFiles: Boolean = false) {
         var hasNew = false;
         val watchLater = StatePlaylists.instance.getWatchLater();
         for(item in watchLater) {
@@ -299,12 +355,18 @@ class StateDownloads {
                 Logger.i(TAG, "Not downloading for watchlater [${playlistDownload.id}] Video [${item.name}]:${item.url}")
                 continue;
             }
-            if(existing == null) {
+            if(existing != null && existing.groupID == null) {
+                existing.groupID = VideoDownload.GROUP_WATCHLATER;
+                existing.groupType = VideoDownload.GROUP_WATCHLATER;
+                _downloaded.save(existing);
+            }
+            if(PlaylistDownloadState.needsDownload(existing != null, existing != null && isOnDisk(existing), includeMissingFiles)) {
                 val ongoingDownload = getDownloading().find { it.id.value == item.id.value && it.id.value != null };
                 if(ongoingDownload != null) {
                     Logger.i(TAG, "New watchlater video (already downloading) ${item.name}");
                     ongoingDownload.groupID = VideoDownload.GROUP_WATCHLATER;
                     ongoingDownload.groupType = VideoDownload.GROUP_WATCHLATER;
+                    updateDownloading(ongoingDownload);
                 }
                 else {
                     Logger.i(TAG, "New watchlater video ${item.name}");
@@ -313,14 +375,8 @@ class StateDownloads {
                     hasNew = true;
                 }
             }
-            else {
+            else
                 Logger.i(TAG, "New watchlater video (already downloaded) ${item.name}");
-                if(existing.groupID == null) {
-                    existing.groupID = VideoDownload.GROUP_WATCHLATER;
-                    existing.groupType = VideoDownload.GROUP_WATCHLATER;
-                    _downloaded.save(existing);
-                }
-            }
         }
         if(watchLater.isNotEmpty() && Settings.instance.downloads.shouldDownload()) {
             if(hasNew) {
@@ -332,7 +388,8 @@ class StateDownloads {
             onDownloadsChanged.emit();
         }
     }
-    fun continueDownload(playlistDownload: PlaylistDownloadDescriptor, playlist: Playlist) {
+    /** [includeMissingFiles]: also download videos that have a record but no files on disk (only on a user action, so a background check does not queue them all again). */
+    fun continueDownload(playlistDownload: PlaylistDownloadDescriptor, playlist: Playlist, includeMissingFiles: Boolean = false) {
         var hasNew = false;
         for(item in playlist.videos) {
             val existing = getCachedVideo(item.id);
@@ -341,12 +398,18 @@ class StateDownloads {
                 Logger.i(TAG, "Not downloading for playlist [${playlistDownload.id}] Video [${item.name}]:${item.url}")
                 continue;
             }
-            if(existing == null) {
+            if(existing != null && existing.groupID == null) {
+                existing.groupID = playlist.id;
+                existing.groupType = VideoDownload.GROUP_PLAYLIST;
+                _downloaded.save(existing);
+            }
+            if(PlaylistDownloadState.needsDownload(existing != null, existing != null && isOnDisk(existing), includeMissingFiles)) {
                 val ongoingDownload = getDownloading().find { it.id.value == item.id.value && it.id.value != null };
                 if(ongoingDownload != null) {
                     Logger.i(TAG, "New playlist video (already downloading) ${item.name}");
                     ongoingDownload.groupID = playlist.id;
                     ongoingDownload.groupType = VideoDownload.GROUP_PLAYLIST;
+                    updateDownloading(ongoingDownload);
                 }
                 else {
                     Logger.i(TAG, "New playlist video ${item.name}");
@@ -355,14 +418,8 @@ class StateDownloads {
                     hasNew = true;
                 }
             }
-            else {
+            else
                 Logger.i(TAG, "New playlist video (already downloaded) ${item.name}");
-                if(existing.groupID == null) {
-                    existing.groupID = playlist.id;
-                    existing.groupType = VideoDownload.GROUP_PLAYLIST;
-                    _downloaded.save(existing);
-                }
-            }
         }
         if(playlist.videos.isNotEmpty() && Settings.instance.downloads.shouldDownload()) {
             if(hasNew) {
@@ -377,12 +434,12 @@ class StateDownloads {
     fun downloadWatchLater(targetPixelCount: Long?, targetBitrate: Long?) {
         val playlistDownload = PlaylistDownloadDescriptor(VideoDownload.GROUP_WATCHLATER, targetPixelCount, targetBitrate);
         _downloadPlaylists.save(playlistDownload);
-        continueDownloadWatchLater(playlistDownload);
+        continueDownloadWatchLater(playlistDownload, true);
     }
     fun download(playlist: Playlist, targetPixelcount: Long?, targetBitrate: Long?) {
         val playlistDownload = PlaylistDownloadDescriptor(playlist.id, targetPixelcount, targetBitrate);
         _downloadPlaylists.save(playlistDownload);
-        continueDownload(playlistDownload, playlist);
+        continueDownload(playlistDownload, playlist, true);
     }
     fun download(video: IPlatformVideo, targetPixelcount: Long?, targetBitrate: Long?) {
         download(VideoDownload(video, targetPixelcount, targetBitrate));
@@ -432,7 +489,8 @@ class StateDownloads {
         if(_downloading.hasItem { it.videoEither.url == videoState.videoEither.url })
             throw IllegalStateException("Video [${videoState.name}] is already queued for download");
 
-        val existing = getCachedVideo(videoState.id);
+        //Missing or empty files do not count: a new download replaces them.
+        val existing = getCachedVideo(videoState.id)?.takeIf { isOnDisk(it) };
         if(existing != null) {
             //Verify for better video
             val targetPx = if(videoState.targetPixelCount != null)

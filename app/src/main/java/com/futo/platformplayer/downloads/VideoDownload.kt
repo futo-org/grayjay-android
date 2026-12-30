@@ -1909,19 +1909,21 @@ class VideoDownload {
             localAudioSource.streamMetaData = audioStreamMetaData;
 
         if(existing != null) {
+            StateDownloads.instance.dropMissingSources(existing);
             existing.videoSerialized = videoDetails!!;
             if(localVideoSource != null) {
-                val newVideos = ArrayList(existing.videoSource);
+                //A download to the same file name replaces the old entry.
+                val newVideos = ArrayList(existing.videoSource.filter { it.filePath != localVideoSource.filePath });
                 newVideos.add(localVideoSource);
                 existing.videoSource = newVideos;
             }
             if(localAudioSource != null) {
-                val newAudios = ArrayList(existing.audioSource);
+                val newAudios = ArrayList(existing.audioSource.filter { it.filePath != localAudioSource.filePath });
                 newAudios.add(localAudioSource);
                 existing.audioSource = newAudios;
             }
             if (localSubtitleSource != null) {
-                val newSubtitles = ArrayList(existing.subtitlesSources);
+                val newSubtitles = ArrayList(existing.subtitlesSources.filter { it.filePath != localSubtitleSource.filePath });
                 newSubtitles.add(localSubtitleSource);
                 existing.subtitlesSources = newSubtitles;
             }

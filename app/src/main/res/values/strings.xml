@@ -1370,4 +1370,12 @@
         <item quantity="one">(%d video)</item>
         <item quantity="other">(%d videos)</item>
     </plurals>
+    <string name="playlist_downloaded_count">%1$d of %2$d videos downloaded</string>
+    <plurals name="playlist_missing_videos">
+        <item quantity="one">%d video is not on this device. Download only the missing video?</item>
+        <item quantity="other">%d videos are not on this device. Download only the missing videos?</item>
+    </plurals>
+    <string name="download_missing">Download missing</string>
+    <string name="delete_downloads">Delete downloads</string>
+    <string name="download_missing_registered">Missing videos registered. They download when downloads are allowed on this network.</string>
 </resources>

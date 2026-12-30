@@ -171,7 +171,8 @@ open class PreviewVideoView : LinearLayout {
         _imageChannel?.clipToOutline = true;
 
         _textVideoName.text = content.name;
-        _layoutDownloaded.visibility = if (StateDownloads.instance.isDownloaded(content.id)) VISIBLE else GONE;
+        //Check the files only for videos with a download record, so a feed without downloads reads nothing from disk.
+        _layoutDownloaded.visibility = if (StateDownloads.instance.isDownloaded(content.id) && StateDownloads.instance.isVideoOnDisk(content.id)) VISIBLE else GONE;
 
         _platformIndicator.setPlatformFromClientID(content.id.pluginId);
 
