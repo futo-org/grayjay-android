@@ -31,6 +31,7 @@ import com.futo.platformplayer.casting.StateCasting
 import com.futo.platformplayer.dialogs.AutoUpdateDialog
 import com.futo.platformplayer.dialogs.AutomaticBackupDialog
 import com.futo.platformplayer.dialogs.AutomaticRestoreDialog
+import com.futo.platformplayer.dialogs.SleepTimerCustomDialog
 import com.futo.platformplayer.dialogs.CastingAddDialog
 import com.futo.platformplayer.dialogs.CastingHelpDialog
 import com.futo.platformplayer.dialogs.ChangelogDialog
@@ -486,6 +487,13 @@ class UIDialogs {
             val dialog = CastingHelpDialog(context);
             registerDialogOpened(dialog);
             ownerActivity?.let { dialog.setOwnerActivity(it) }
+            dialog.setOnDismissListener { registerDialogClosed(dialog) };
+            dialog.show();
+        }
+
+        fun showSleepTimerCustomDialog(context: Context, initialMinutes: Int?, onConfirm: (minutes: Int) -> Unit) {
+            val dialog = SleepTimerCustomDialog(context, initialMinutes, onConfirm);
+            registerDialogOpened(dialog);
             dialog.setOnDismissListener { registerDialogClosed(dialog) };
             dialog.show();
         }
