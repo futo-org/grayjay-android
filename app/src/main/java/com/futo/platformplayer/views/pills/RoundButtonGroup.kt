@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.core.view.children
 import com.futo.platformplayer.R
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 class RoundButtonGroup : LinearLayout {
     var lastWidth = 0;
@@ -18,6 +19,8 @@ class RoundButtonGroup : LinearLayout {
 
     private var _buttons: List<RoundButton> = listOf();
     private var _numVisible = 0;
+    private val useAvailableWidth = context.usesMobileV2
+    private var availableWidth: Int? = null
 
     var alwaysShowLastButton = false;
 
@@ -35,9 +38,17 @@ class RoundButtonGroup : LinearLayout {
         return _buttons.drop(_numVisible).toList();
     }
 
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        // The centered V2 group wraps its buttons. Capacity still uses the entire space beside the rating.
+        availableWidth = if (useAvailableWidth && MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.AT_MOST) {
+            MeasureSpec.getSize(widthMeasureSpec)
+        } else null
+    }
+
     override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
         super.onLayout(changed, l, t, r, b);
-        val newWidth = width;
+        val newWidth = availableWidth ?: width
         if(newWidth != lastWidth) {
             lastWidth = newWidth;
             setViews();

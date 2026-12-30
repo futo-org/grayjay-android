@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.behavior.TouchInterceptFrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_bar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="bottom"
+    android:layoutDirection="ltr"
+    app:shouldInterceptTouches="true">
+
+    <com.futo.platformplayer.views.mobile.PlaybackTimeBarV2
+        android:id="@id/exo_progress"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:bar_height="@dimen/v2_playback_track_height"
+        app:scrubber_enabled_size="0dp"
+        app:scrubber_disabled_size="0dp"
+        app:scrubber_dragged_size="0dp"
+        app:played_color="?attr/v2Accent"
+        app:buffered_color="?attr/v2ProgressBuffered"
+        app:unplayed_color="?attr/v2ProgressTrack" />
+</com.futo.platformplayer.views.behavior.TouchInterceptFrameLayout>

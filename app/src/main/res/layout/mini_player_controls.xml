@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/minimize_controls"
+    android:orientation="horizontal"
+    android:layout_width="0dp"
+    android:layout_height="60dp"
+    android:gravity="center_vertical"
+    android:paddingStart="10dp"
+    android:clickable="false"
+    android:elevation="5dp"
+    android:alpha="1"
+    app:layout_constraintTop_toTopOf="@id/layout_player_container"
+    app:layout_constraintBottom_toBottomOf="@id/layout_player_container"
+    app:layout_constraintEnd_toEndOf="@id/layout_player_container"
+    app:layout_constraintWidth_percent="0.7">
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="10dp"
+        android:orientation="vertical">
+        <!--Video Title-->
+        <TextView
+            android:id="@+id/videodetail_title_minimized"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:maxLines="1"
+            android:fontFamily="@font/inter_medium"
+            android:textColor="@color/white"
+            android:textSize="12dp"
+            tools:text="Some video titles or whatever"/>
+        <!--Meta (Views+Time)-->
+        <TextView
+            android:id="@+id/videodetail_meta_minimized"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:maxLines="1"
+            android:fontFamily="@font/inter_regular"
+            android:textColor="#ACACAC"
+            android:textSize="8dp"
+            tools:text="Louis Rossman"/>
+
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/minimize_play"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/cd_minimize_play"
+        android:padding="10dp"
+        android:clickable="true"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/ic_play_white_nopad" />
+    <ImageButton
+        android:id="@+id/minimize_pause"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/cd_minimize_pause"
+        android:padding="5dp"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        app:srcCompat="@drawable/ic_pause_white" />
+    <ImageButton
+        android:id="@+id/minimize_close"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/cd_minimize_close"
+        android:padding="5dp"
+        android:scaleType="fitCenter"
+        android:layout_marginStart="2dp"
+        android:clickable="true"
+        app:srcCompat="@drawable/ic_close" />
+</LinearLayout>

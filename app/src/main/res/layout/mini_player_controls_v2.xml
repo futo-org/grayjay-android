@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/minimize_controls"
+    android:layout_width="0dp"
+    android:layout_height="60dp"
+    android:layout_marginStart="98dp"
+    android:elevation="5dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingEnd="4dp"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintTop_toTopOf="@id/layout_player_container"
+    app:layout_constraintBottom_toBottomOf="@id/layout_player_container">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="4dp"
+        android:paddingBottom="2dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/videodetail_title_minimized"
+            style="@style/V2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_medium"
+            android:includeFontPadding="true"
+            android:maxLines="1"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/videodetail_meta_minimized"
+            style="@style/V2.Meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="true"
+            android:textColor="?attr/v2Secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/minimize_play"
+        style="@style/V2Icon.MiniPlayer"
+        android:clickable="true"
+        android:contentDescription="@string/cd_minimize_play"
+        app:srcCompat="@drawable/ic_play_notif" />
+
+    <ImageButton
+        android:id="@+id/minimize_pause"
+        style="@style/V2Icon.MiniPlayer"
+        android:clickable="true"
+        android:contentDescription="@string/cd_minimize_pause"
+        app:srcCompat="@drawable/ic_pause_white" />
+
+    <ImageButton
+        android:id="@+id/minimize_close"
+        style="@style/V2Icon.MiniPlayer"
+        android:clickable="true"
+        android:contentDescription="@string/cd_minimize_close"
+        app:srcCompat="@drawable/v2_mini_close" />
+</LinearLayout>

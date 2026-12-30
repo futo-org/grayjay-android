@@ -10,7 +10,7 @@
         android:layout_height="0dp"
         android:visibility="invisible"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/navigation_container">
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <FrameLayout
             android:id="@+id/more_overlay_background"
@@ -21,7 +21,8 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="match_parent"
+            android:layout_marginBottom="@dimen/v2_navigation_height">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/container_more_options"
@@ -114,7 +115,6 @@
         android:id="@+id/navigation_container"
         android:layout_width="match_parent"
         android:layout_height="@dimen/v2_navigation_height"
-        android:background="?attr/v2Background"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <com.futo.platformplayer.views.mobile.NavigationBarV2
@@ -125,7 +125,9 @@
             android:layout_marginTop="6dp"
             android:layout_marginBottom="8dp"
             android:padding="4dp"
-            android:background="@drawable/v2_navigation"
+            android:background="@drawable/v2_floating_bar"
+            android:clickable="true"
+            android:importantForAccessibility="no"
             android:gravity="center_vertical"
             android:orientation="horizontal" />
     </FrameLayout>

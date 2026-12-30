@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/v2_accent"
-    android:insetTop="6dp"
-    android:insetBottom="6dp" />
+    android:insetTop="7dp"
+    android:insetBottom="7dp">
+    <shape>
+        <solid android:color="?attr/v2Accent" />
+        <corners android:radius="10dp" />
+    </shape>
+</inset>

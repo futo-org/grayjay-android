@@ -6,6 +6,7 @@
     android:background="?attr/v2Background">
 
     <ScrollView
+        android:id="@+id/v2_page_scroll"
         android:layout_width="0dp"
         app:layout_constraintWidth_max="760dp"
         app:layout_constraintStart_toStartOf="parent"

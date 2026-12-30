@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="1dp"
+        android:gravity="top|fill_horizontal"
+        android:drawable="@drawable/v2_mini_outline_fade" />
+    <item android:top="1dp" android:bottom="1dp">
+        <vector
+            android:width="@dimen/v2_mini_preview_width"
+            android:height="58dp"
+            android:viewportWidth="107"
+            android:viewportHeight="58"
+            android:autoMirrored="true"
+            android:tint="?attr/v2Surface">
+            <path
+                android:pathData="M0,0h107v58H0Z"
+                android:fillColor="@color/v2_mini_video_ramp" />
+        </vector>
+    </item>
+    <item
+        android:height="1dp"
+        android:gravity="bottom|fill_horizontal"
+        android:drawable="@drawable/v2_mini_outline_fade" />
+</layer-list>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <size
+        android:width="18dp"
+        android:height="@dimen/v2_watch_bar_height" />
+    <gradient
+        android:startColor="?attr/v2Accent"
+        android:endColor="?attr/v2ThumbnailProgressHighlight" />
+</shape>

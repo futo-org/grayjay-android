@@ -31,6 +31,7 @@
             android:background="@drawable/v2_panel"
             android:foreground="?attr/selectableItemBackground"
             android:layout_marginHorizontal="@dimen/v2_gutter"
+            android:layout_marginBottom="8dp"
             android:padding="14dp">
 
             <include layout="@layout/view_comment_body_v2" />

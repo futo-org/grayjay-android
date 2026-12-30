@@ -23,7 +23,8 @@
         <ImageButton
             android:id="@+id/button_share"
             style="@style/V2Icon"
-            android:background="@drawable/v2_button"
+            android:background="@drawable/v2_action_raised"
+            android:clipToOutline="true"
             android:foreground="?attr/selectableItemBackground"
             android:contentDescription="@string/cd_button_share"
             app:srcCompat="@drawable/ic_share" />

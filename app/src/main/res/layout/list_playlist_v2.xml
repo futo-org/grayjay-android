@@ -27,7 +27,7 @@
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.57" />
 
-    <FrameLayout
+    <com.futo.platformplayer.views.mobile.ThumbnailFrameV2
         android:id="@+id/layout_video_thumbnail"
         style="@style/V2VideoListArtwork"
         android:layout_width="0dp"
@@ -40,7 +40,7 @@
 
         <include layout="@layout/view_video_art_v2" />
         <include layout="@layout/view_download_badge_v2" />
-    </FrameLayout>
+    </com.futo.platformplayer.views.mobile.ThumbnailFrameV2>
 
     <LinearLayout
         style="@style/V2VideoListDetails"

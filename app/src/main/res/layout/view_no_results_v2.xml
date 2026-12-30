@@ -29,9 +29,9 @@
                 android:layout_height="64dp"
                 android:layout_marginBottom="16dp"
                 android:scaleType="fitCenter"
-                android:background="@drawable/v2_circle"
                 android:importantForAccessibility="no"
-                android:padding="12dp" />
+                android:padding="12dp"
+                app:tint="?attr/v2StrongIcon" />
 
             <TextView
                 android:id="@+id/text_title"

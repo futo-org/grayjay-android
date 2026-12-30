@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="@dimen/v2_watch_glow_diameter"
+        android:height="@dimen/v2_watch_glow_diameter"
+        android:gravity="right|center_vertical">
+        <shape>
+            <gradient
+                android:type="?attr/v2RadialGradientType"
+                android:gradientRadius="?attr/v2ProgressHaloRadius"
+                android:startColor="?attr/v2ProgressHalo"
+                android:centerColor="?attr/v2ProgressGlow"
+                android:endColor="?attr/v2ProgressEdge" />
+        </shape>
+    </item>
+    <item
+        android:width="8dp"
+        android:height="8dp"
+        android:right="8dp"
+        android:gravity="right|center_vertical">
+        <shape>
+            <gradient
+                android:type="?attr/v2RadialGradientType"
+                android:gradientRadius="?attr/v2ProgressTipRadius"
+                android:startColor="?attr/v2ProgressTip"
+                android:centerColor="?attr/v2ProgressHalo"
+                android:endColor="?attr/v2ProgressEdge" />
+        </shape>
+    </item>
+</layer-list>

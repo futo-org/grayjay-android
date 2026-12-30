@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <declare-styleable name="ThumbnailProgressV2">
+        <attr name="showOuterGlow" format="boolean" />
+    </declare-styleable>
+
     <dimen name="v2_watch_bar_height">2.5dp</dimen>
     <dimen name="v2_watch_glow_radius">12dp</dimen>
     <dimen name="v2_watch_glow_diameter">24dp</dimen>
     <!-- The glow starts at the center of the bottom-aligned strip. Leave room for it to fade out. -->
     <dimen name="v2_watch_progress_height">14dp</dimen>
+    <dimen name="v2_author_backdrop_size">100dp</dimen>
+    <integer name="v2_author_backdrop_alpha">60</integer>
     <dimen name="v2_post_photo_height">142dp</dimen>
     <dimen name="v2_preview_inset">0dp</dimen>
     <dimen name="v2_preview_details_height">96dp</dimen>
@@ -32,6 +38,12 @@
         <item name="android:layout_marginStart">8dp</item>
         <item name="android:paddingTop">0.5dp</item>
         <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="V2Icon.VideoAction.Feed">
+        <item name="layout_flexGrow">1</item>
+        <item name="android:backgroundTint">?attr/v2FeedActionSurface</item>
+        <item name="android:clipToOutline">true</item>
     </style>
 
     <style name="V2Icon.VideoAction.Remove">

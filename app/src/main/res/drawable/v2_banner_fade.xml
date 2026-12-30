@@ -2,7 +2,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <gradient
         android:angle="270"
-        android:startColor="@color/v2_background_0"
-        android:centerColor="@color/v2_background_7"
+        android:startColor="?attr/v2BannerFadeStart"
+        android:centerColor="?attr/v2BannerFadeMiddle"
         android:endColor="?attr/v2Background" />
 </shape>

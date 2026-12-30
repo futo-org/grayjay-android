@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.futo.platformplayer.views.mobile.VideoActionsV2 xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/container_buttons"
     android:layout_width="match_parent"
     android:layout_height="44dp">
 
     <ImageButton
         android:id="@+id/button_add_to_queue"
-        style="@style/V2Icon.VideoAction"
+        style="@style/V2Icon.VideoAction.Feed"
         android:contentDescription="@string/add_to_queue"
         android:paddingTop="9dp"
         android:paddingBottom="12dp"
@@ -15,28 +14,22 @@
 
     <ImageButton
         android:id="@+id/button_add_to_watch_later"
-        style="@style/V2Icon.VideoAction"
+        style="@style/V2Icon.VideoAction.Feed"
         android:contentDescription="@string/cd_button_add_to_watch_later"
         android:paddingVertical="14dp"
         android:src="@drawable/ic_clock_white" />
 
     <com.futo.platformplayer.views.mobile.FeedDownloadButtonV2
         android:id="@+id/layout_downloaded"
-        style="@style/V2Icon.VideoAction"
+        style="@style/V2Icon.VideoAction.Feed"
         android:paddingVertical="10dp"
         android:contentDescription="@string/cd_button_download"
         android:src="@drawable/ic_feed_download_v2"
         android:visibility="gone" />
 
-    <Space
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_flexGrow="1"
-        app:layout_flexShrink="0" />
-
     <ImageButton
         android:id="@+id/button_add_to"
-        style="@style/V2Icon.VideoAction"
+        style="@style/V2Icon.VideoAction.Feed"
         android:paddingVertical="10dp"
         android:contentDescription="@string/options"
         android:src="@drawable/ic_more" />

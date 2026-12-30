@@ -7,8 +7,10 @@
 
     <attr name="v2Background" format="color" />
     <attr name="v2Surface" format="color" />
+    <attr name="v2FloatingSurface" format="color" />
     <attr name="v2Raised" format="color" />
     <attr name="v2QuickActionSurface" format="color" />
+    <attr name="v2FeedActionSurface" format="color" />
     <attr name="v2SheetSurface" format="color" />
     <attr name="v2FileSurface" format="color" />
     <attr name="v2TagSurface" format="color" />
@@ -38,9 +40,25 @@
     <attr name="v2AppLogo" format="reference" />
     <attr name="v2CastBackground" format="reference" />
 
+    <attr name="v2TransferSurface" format="color" />
+    <attr name="v2TransferShade" format="color" />
+    <attr name="v2TransferTrack" format="color" />
+    <attr name="v2TransferSeparator" format="color" />
+    <attr name="v2TransferDot" format="color" />
+    <attr name="v2TransferMetadata" format="color" />
+    <attr name="v2TransferState" format="color" />
+    <attr name="v2TransferSize" format="color" />
+    <attr name="v2TransferUnit" format="color" />
+    <attr name="v2TransferDuration" format="color" />
+    <attr name="v2TransferCancelOutline" format="color" />
+
     <attr name="v2ProgressTrack" format="color" />
     <attr name="v2ProgressBuffered" format="color" />
     <attr name="v2ProgressHighlight" format="color" />
+    <attr name="v2ThumbnailProgressHighlight" format="color" />
+    <attr name="v2ProgressHalo" format="color" />
+    <attr name="v2ProgressGlow" format="color" />
+    <attr name="v2ProgressEdge" format="color" />
     <attr name="v2ProgressTip" format="color" />
     <attr name="v2PlaybackTip" format="color" />
 
@@ -56,6 +74,11 @@
     <attr name="v2PlayerShadeTop" format="color" />
     <attr name="v2PlayerShadeMiddle" format="color" />
     <attr name="v2PlayerShadeBottom" format="color" />
+    <attr name="v2SurfaceFadeStrong" format="color" />
+    <attr name="v2SurfaceFadeLight" format="color" />
+    <attr name="v2SurfaceFadeClear" format="color" />
+    <attr name="v2BannerFadeStart" format="color" />
+    <attr name="v2BannerFadeMiddle" format="color" />
     <attr name="v2ShortShadeMiddle" format="color" />
     <attr name="v2ShortShadeBottom" format="color" />
     <attr name="v2PlaylistShadeTop" format="color" />
@@ -93,8 +116,12 @@
         <!-- Surfaces -->
         <item name="v2Background">#000000</item>
         <item name="v2Surface">@color/v2_surface</item>
+        <!-- Composites to the same #141414 as v2Surface over black. -->
+        <item name="v2FloatingSurface">#F8151515</item>
         <item name="v2Raised">#212121</item>
         <item name="v2QuickActionSurface">#191919</item>
+        <!-- Matches the quick actions over black and lets creator photos show through. -->
+        <item name="v2FeedActionSurface">#19FFFFFF</item>
         <item name="v2SheetSurface">#101010</item>
         <item name="v2FileSurface">#1B1B1B</item>
         <item name="v2TagSurface">#2E2E2E</item>
@@ -123,14 +150,32 @@
         <item name="v2Cursor">@color/white</item>
         <item name="v2FilterActionSurface">?attr/v2Line</item>
         <item name="v2SwitchTrackSurface">?attr/v2Line</item>
-        <item name="v2CancelSurface">?attr/v2Line</item>
+        <item name="v2CancelSurface">#EE29292B</item>
         <item name="v2AppLogo">@drawable/foreground</item>
         <item name="v2CastBackground">?attr/selectableItemBackgroundBorderless</item>
 
+        <!-- Active downloads -->
+        <item name="v2TransferSurface">#0D0D0F</item>
+        <item name="v2TransferShade">#09090C</item>
+        <item name="v2TransferTrack">#4A4A4D</item>
+        <item name="v2TransferSeparator">#60FFFFFF</item>
+        <item name="v2TransferDot">#ACACAF</item>
+        <item name="v2TransferMetadata">#DFDFE2</item>
+        <item name="v2TransferState">#DEDEDE</item>
+        <item name="v2TransferSize">#F9F9FA</item>
+        <item name="v2TransferUnit">#D6D6DB</item>
+        <item name="v2TransferDuration">#D1D1D6</item>
+        <item name="v2TransferCancelOutline">#66666B</item>
+
         <!-- Progress -->
         <item name="v2ProgressTrack">#1E1E22</item>
-        <item name="v2ProgressBuffered">#CECED2</item>
+        <item name="v2ProgressBuffered">#5A5A60</item>
         <item name="v2ProgressHighlight">#41C7FF</item>
+        <item name="v2ThumbnailProgressHighlight">#76D9FF</item>
+        <!-- Android 11 can resolve nested theme selectors in a gradient to magenta. -->
+        <item name="v2ProgressHalo">#9941C7FF</item>
+        <item name="v2ProgressGlow">#4D2D63ED</item>
+        <item name="v2ProgressEdge">#002D63ED</item>
         <item name="v2ProgressTip">#A6E1FF</item>
         <item name="v2PlaybackTip">@color/white</item>
 
@@ -149,6 +194,12 @@
         <item name="v2PlayerShadeTop">#BC000000</item>
         <item name="v2PlayerShadeMiddle">#4A000000</item>
         <item name="v2PlayerShadeBottom">?attr/v2Scrim</item>
+        <!-- Keep gradient stops directly themeable. Nested selectors can turn magenta on older Android. -->
+        <item name="v2SurfaceFadeStrong">#E3141414</item>
+        <item name="v2SurfaceFadeLight">#21141414</item>
+        <item name="v2SurfaceFadeClear">#00141414</item>
+        <item name="v2BannerFadeStart">#00000000</item>
+        <item name="v2BannerFadeMiddle">#12000000</item>
         <item name="v2ShortShadeMiddle">#66000000</item>
         <item name="v2ShortShadeBottom">#E5000000</item>
         <item name="v2PlaylistShadeTop">#14000000</item>

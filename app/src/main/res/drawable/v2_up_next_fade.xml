@@ -7,17 +7,17 @@
                 android:angle="@integer/v2_up_next_fade_angle"
                 android:startColor="?attr/v2Surface"
                 android:centerX="0.70"
-                android:centerColor="@color/v2_surface_89"
-                android:endColor="@color/v2_surface_13" />
+                android:centerColor="?attr/v2SurfaceFadeStrong"
+                android:endColor="?attr/v2SurfaceFadeLight" />
         </shape>
     </item>
     <item>
         <shape>
             <gradient
                 android:angle="270"
-                android:startColor="@color/v2_surface_0"
+                android:startColor="?attr/v2SurfaceFadeClear"
                 android:centerY="0.46"
-                android:centerColor="@color/v2_surface_13"
+                android:centerColor="?attr/v2SurfaceFadeLight"
                 android:endColor="?attr/v2Surface" />
         </shape>
     </item>

@@ -30,7 +30,7 @@
             android:contentDescription="@string/channel_image"
             android:background="@drawable/rounded_outline"
             android:scaleType="centerCrop"
-            app:shapeAppearanceOverlay="@style/roundedCorners_16dp" />
+            app:shapeAppearanceOverlay="@style/V2Circle" />
 
         <LinearLayout
             android:layout_width="0dp"

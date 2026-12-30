@@ -48,6 +48,8 @@ class UpNextView : LinearLayout {
         inflateMobileLayout(R.layout.view_up_next, R.layout.view_up_next_v2);
 
         _layoutContainer = findViewById(R.id.videodetail_queue);
+        // Android versions before 12 ignore clipToOutline in XML.
+        if (context.usesMobileV2) _layoutContainer.clipToOutline = true
         _textType = findViewById(R.id.videodetail_queue_type);
         _textTitle = findViewById(R.id.videodetail_queue_title);
         _textMetadata = findViewById(R.id.videodetail_queue_meta);

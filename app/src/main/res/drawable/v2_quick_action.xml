@@ -7,7 +7,7 @@
         android:bottom="7dp">
         <shape>
             <solid android:color="?attr/v2QuickActionSurface" />
-            <corners android:radius="10dp" />
+            <corners android:radius="@dimen/v2_action_corner_radius" />
         </shape>
     </item>
 </layer-list>

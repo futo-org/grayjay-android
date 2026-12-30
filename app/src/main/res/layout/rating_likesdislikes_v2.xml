@@ -5,7 +5,8 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
-    android:background="@drawable/v2_button"
+    android:background="@drawable/v2_action_raised"
+    android:clipToOutline="true"
     android:orientation="horizontal">
 
     <LinearLayout
@@ -17,7 +18,7 @@
         android:paddingHorizontal="9dp"
         android:gravity="center"
         android:orientation="horizontal"
-        android:background="@drawable/v2_vote"
+        android:background="@drawable/v2_action_vote"
         android:foreground="?attr/selectableItemBackground">
 
         <ImageView
@@ -59,7 +60,7 @@
         android:paddingHorizontal="9dp"
         android:gravity="center"
         android:orientation="horizontal"
-        android:background="@drawable/v2_vote"
+        android:background="@drawable/v2_action_vote"
         android:foreground="?attr/selectableItemBackground">
 
         <ImageView

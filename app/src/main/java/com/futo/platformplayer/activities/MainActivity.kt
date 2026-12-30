@@ -29,6 +29,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnAttach
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentContainerView
@@ -121,6 +122,7 @@ import com.futo.platformplayer.stores.SubscriptionStorage
 import com.futo.platformplayer.stores.v2.ManagedStore
 import com.futo.platformplayer.tv.TvPlayback
 import com.futo.platformplayer.views.ToastView
+import com.futo.platformplayer.views.mobile.FloatingBarInsetsV2
 import com.futo.platformplayer.views.mobile.MobileUiV2
 import com.futo.platformplayer.views.mobile.NavigationBarV2
 import com.futo.platformplayer.views.mobile.usesMobileV2
@@ -356,6 +358,8 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
 
         _fragContainerTopBar = findViewById(R.id.fragment_top_bar);
         _fragContainerMain = findViewById(R.id.fragment_main);
+        if (usesMobileV2)
+            supportFragmentManager.registerFragmentLifecycleCallbacks(FloatingBarInsetsV2, true)
         _fragContainerBotBar = findViewById(R.id.fragment_bottom_bar);
         _fragContainerVideoDetail = findViewById(R.id.fragment_overlay);
         _fragContainerOverlay = findViewById(R.id.fragment_overlay_container);
@@ -585,6 +589,8 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         StateSubscriptions.instance;
 
         fragCurrent?.onShown(null, false);
+        // The initial tab can be selected before its fragment has created the scrolling view.
+        if (usesMobileV2) _fragContainerMain.doOnAttach { updateSegmentPaddings() }
 
         //Other stuff
 
@@ -1493,10 +1499,9 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         if (_fragVideoDetail.state == VideoDetailFragment.State.MINIMIZED)
             paddingBottom += HEIGHT_VIDEO_MINIMIZED_DP;
 
-        _fragContainerMain.setPadding(
-            0, 0, 0, TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, paddingBottom, resources.displayMetrics)
-                .toInt()
-        );
+        val bottom = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, paddingBottom, resources.displayMetrics).toInt()
+        val overlaps = usesMobileV2 && FloatingBarInsetsV2.applyTo(_fragContainerMain, bottom)
+        _fragContainerMain.setPadding(0, 0, 0, if (overlaps) 0 else bottom)
     }
 
     var _callbackPermissionAudio: ((Boolean)->Unit)? = null;

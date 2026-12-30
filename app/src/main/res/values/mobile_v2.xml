@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <attr name="grayjayMobileUiV2" format="boolean" />
+    <item type="id" name="v2_original_bottom" />
+    <item type="id" name="v2_pager_inset" />
     <attr name="playbackScrubber" format="reference" />
+    <attr name="playbackProgressLayout" format="reference" />
+    <attr name="miniPlayerControls" format="reference" />
+    <!-- Android 9 reapplies just the themed gradient attributes. Resolve the type and radius with the colors. -->
+    <attr name="v2RadialGradientType">
+        <enum name="radial" value="1" />
+    </attr>
+    <attr name="v2ProgressHaloRadius" format="dimension" />
+    <attr name="v2ProgressTipRadius" format="dimension" />
     <declare-styleable name="AdaptiveHeaderV2">
         <attr name="wideAtV2" format="dimension" />
         <attr name="scaleForTextV2" format="boolean" />
@@ -12,12 +22,19 @@
         <item name="v2LayoutSettingTheme">@null</item>
         <item name="grayjayMobileUiV2">true</item>
         <item name="playbackScrubber">@drawable/v2_playback_scrubber</item>
+        <item name="playbackProgressLayout">@layout/video_player_ui_bar_v2</item>
+        <item name="miniPlayerControls">@layout/mini_player_controls_v2</item>
+        <item name="v2RadialGradientType">radial</item>
+        <item name="v2ProgressHaloRadius">@dimen/v2_watch_glow_radius</item>
+        <item name="v2ProgressTipRadius">4dp</item>
+        <item name="v2SearchBackground">@drawable/v2_input</item>
     </style>
 
     <string name="v2_explore_groups">Explore Subscription Groups</string>
     <string name="v2_select_creators">Select creators</string>
     <string name="v2_group">Group</string>
     <string name="v2_description">Description</string>
+    <string name="v2_tap_to_read_more">Tap to read more</string>
     <string name="v2_recommended">Recommended</string>
     <string name="v2_download_saved">Downloaded. Open Downloads</string>
     <string name="v2_songs">Songs</string>
@@ -28,6 +45,11 @@
 
     <dimen name="v2_navigation_height">72dp</dimen>
     <dimen name="v2_navigation_gutter">6dp</dimen>
+    <dimen name="v2_mini_preview_width">107dp</dimen>
+    <dimen name="v2_playback_track_height">2dp</dimen>
+    <dimen name="v2_action_corner_radius">7dp</dimen>
+    <dimen name="v2_action_gap">4dp</dimen>
+    <dimen name="v2_vote_max_expansion">28dp</dimen>
     <dimen name="v2_channel_avatar">44dp</dimen>
     <dimen name="v2_channel_title_size">16sp</dimen>
     <dimen name="v2_channel_banner">116dp</dimen>
@@ -114,6 +136,11 @@
         <item name="android:padding">11dp</item>
         <item name="tint">?attr/v2Secondary</item>
     </style>
+    <style name="V2Icon.MiniPlayer">
+        <item name="android:padding">8dp</item>
+        <item name="android:background">@drawable/v2_transport_touch</item>
+        <item name="tint">?attr/v2StrongIcon</item>
+    </style>
     <style name="V2Icon.VideoAction" parent="">
         <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">44dp</item>
@@ -125,7 +152,7 @@
     </style>
     <style name="V2Search" parent="Theme.FutoVideo.EditText">
         <item name="android:textCursorDrawable">@drawable/v2_cursor</item>
-        <item name="android:background">@drawable/v2_input</item>
+        <item name="android:background">?attr/v2SearchBackground</item>
         <item name="android:textColor">?attr/v2Text</item>
         <item name="android:textColorHint">?attr/v2Secondary</item>
         <item name="android:fontFamily">@font/inter_regular</item>

@@ -7,8 +7,7 @@
     android:gravity="center"
     android:clickable="true"
     android:orientation="vertical"
-    android:background="@drawable/v2_nav_indicator"
-    android:foreground="?attr/selectableItemBackground">
+    android:background="@drawable/v2_nav_indicator">
 
     <ImageView
         android:id="@+id/image_button"

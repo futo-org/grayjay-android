@@ -154,6 +154,7 @@ import com.futo.platformplayer.views.adapters.feedtypes.PreviewVideoView
 import com.futo.platformplayer.views.behavior.TouchInterceptFrameLayout
 import com.futo.platformplayer.views.casting.CastView
 import com.futo.platformplayer.views.comments.AddCommentView
+import com.futo.platformplayer.views.mobile.MiniPlayerV2
 import com.futo.platformplayer.views.mobile.PlaybackControlsV2
 import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.mobile.usesMobileV2
@@ -228,6 +229,7 @@ class VideoDetailView : ConstraintLayout {
     private var _artworkTarget: CustomTarget<Bitmap>? = null
 
     private val rootView: ConstraintLayout;
+    private val miniPlayerV2: MiniPlayerV2?
 
     private val _title: TextView;
     private val _subTitle: TextView;
@@ -240,8 +242,6 @@ class VideoDetailView : ConstraintLayout {
     private val _channelMeta: TextView;
     private val _creatorThumbnail: CreatorThumbnail;
     private val _channelButton: LinearLayout;
-
-    private val _description_viewMore: TextView;
 
     private val _overlay_loading: FrameLayout;
     private val _overlay_loading_spinner: ImageView;
@@ -386,6 +386,7 @@ class VideoDetailView : ConstraintLayout {
 
         //Declare Views
         rootView = findViewById(R.id.videodetail_root);
+        miniPlayerV2 = if (context.usesMobileV2) MiniPlayerV2(rootView) else null
         _cast = findViewById(R.id.videodetail_cast);
         _player = findViewById(R.id.videodetail_player);
         _playerProgress = findViewById(R.id.videodetail_progress);
@@ -399,7 +400,6 @@ class VideoDetailView : ConstraintLayout {
         _channelMeta = findViewById(R.id.videodetail_channel_meta);
         _creatorThumbnail = findViewById(R.id.creator_thumbnail);
         _channelButton = findViewById(R.id.videodetail_channel_button);
-        _description_viewMore = findViewById(R.id.videodetail_description_view_more);
         _overlay_loading = findViewById(R.id.videodetail_loading_overlay);
         _overlay_loading_spinner = findViewById(R.id.videodetail_loader);
         _rating = findViewById(R.id.videodetail_rating);
@@ -845,7 +845,12 @@ class VideoDetailView : ConstraintLayout {
             handleSeek(it.timeStart.toLong() * 1000);
         }
 
-        _description_viewMore.setOnClickListener {
+        val descriptionTarget: View = if (context.usesMobileV2) {
+            _descriptionContainer
+        } else {
+            _descriptionContainer.findViewById(R.id.videodetail_description_view_more)
+        }
+        descriptionTarget.setOnClickListener {
             switchContentView(_container_content_description);
         };
 
@@ -1055,7 +1060,8 @@ class VideoDetailView : ConstraintLayout {
                     _slideUpOverlay?.hide();
                 },
             if(!isLimitedVersion)
-                RoundButton(context, R.drawable.ic_screen_share, context.getString(R.string.overlay), TAG_OVERLAY) {
+                RoundButton(context, if (context.usesMobileV2) R.drawable.ic_picture_in_picture_v2 else R.drawable.ic_screen_share,
+                    context.getString(R.string.overlay), TAG_OVERLAY) {
                     this.startPictureInPicture();
                     fragment.forcePictureInPicture();
                     //PiPActivity.startPiP(context);
@@ -1414,13 +1420,7 @@ class VideoDetailView : ConstraintLayout {
         _platform.setPlatformFromClientID(video.id.pluginId);
         _subTitle.text = subTitleSegments.joinToString(" • ");
         _playWhenReady = true;
-        if(video.author.subscribers != null) {
-            _channelMeta.text = if((video.author.subscribers ?: 0) > 0) video.author.subscribers!!.toHumanNumber() + " " + context.getString(R.string.subscribers)else "";
-            (_channelName.layoutParams as MarginLayoutParams).setMargins(0, (DP_5 * -1).toInt(), 0, 0);
-        } else {
-            _channelMeta.text = "";
-            (_channelName.layoutParams as MarginLayoutParams).setMargins(0, (DP_2).toInt(), 0, 0);
-        }
+        setSubscriberCount(video.author.subscribers)
         setDescription("".fixHtmlWhitespace());
         _player.setMetadata(video.name, video.author.name);
 
@@ -1621,20 +1621,7 @@ class VideoDetailView : ConstraintLayout {
         //UI
         _title.text = video.name;
         _channelName.text = video.author.name;
-        if (video.author.subscribers != null) {
-            _channelMeta.text = if ((video.author.subscribers
-                    ?: 0) > 0
-            ) video.author.subscribers!!.toHumanNumber() + " " + context.getString(R.string.subscribers) else "";
-            (_channelName.layoutParams as MarginLayoutParams).setMargins(
-                0,
-                (DP_5 * -1).toInt(),
-                0,
-                0
-            );
-        } else {
-            _channelMeta.text = "";
-            (_channelName.layoutParams as MarginLayoutParams).setMargins(0, (DP_2).toInt(), 0, 0);
-        }
+        setSubscriberCount(video.author.subscribers)
 
 
         video.author.let {
@@ -3089,6 +3076,19 @@ class VideoDetailView : ConstraintLayout {
     }
 
     //UI Actions
+    private fun setSubscriberCount(subscribers: Long?) {
+        _channelMeta.text = if (subscribers != null && subscribers > 0) {
+            subscribers.toHumanNumber() + " " + context.getString(R.string.subscribers)
+        } else ""
+
+        if (context.usesMobileV2) {
+            _channelMeta.visibility = if (_channelMeta.text.isEmpty()) GONE else VISIBLE
+        } else {
+            val top = if (subscribers != null) -DP_5 else DP_2
+            (_channelName.layoutParams as MarginLayoutParams).setMargins(0, top.toInt(), 0, 0)
+        }
+    }
+
     private fun setDescription(text: Spanned) {
         _container_content_description.load(text);
         _description.text = text;
@@ -3455,7 +3455,8 @@ class VideoDetailView : ConstraintLayout {
         }
         else if(isOverlayed) {
             _playerProgress.layoutParams = _playerProgress.layoutParams.apply {
-                (this as MarginLayoutParams).bottomMargin = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, -2f, resources.displayMetrics).toInt();
+                (this as MarginLayoutParams).bottomMargin = if (miniPlayerV2 != null) 0 else
+                    TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, -2f, resources.displayMetrics).toInt()
             };
             _playerProgress.elevation = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 5f, resources.displayMetrics);
         }
@@ -3491,12 +3492,17 @@ class VideoDetailView : ConstraintLayout {
     }
 
     fun setVideoMinimize(value : Float) {
+        if (miniPlayerV2 != null) {
+            miniPlayerV2.setMinimizedFraction(value)
+            return
+        }
         val padRight = (resources.displayMetrics.widthPixels * 0.70 * value).toInt()
         _player.setPadding(0, _player.paddingTop, padRight, 0)
         _cast.setPadding(0, _cast.paddingTop, padRight, 0)
     }
 
     fun setTopPadding(value: Float) {
+        if (miniPlayerV2 != null) return
         _player.setPadding(_player.paddingLeft, value.toInt(), _player.paddingRight, 0)
     }
 

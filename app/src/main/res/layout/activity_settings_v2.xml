@@ -28,6 +28,7 @@
     </LinearLayout>
 
     <ScrollView
+        android:id="@+id/v2_page_scroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"

@@ -10,7 +10,9 @@
     <ImageButton
         android:id="@+id/pill_icon"
         style="@style/V2Icon"
-        android:background="@drawable/v2_button"
+        android:layout_width="49dp"
+        android:background="@drawable/v2_playback_action"
+        android:clipToOutline="true"
         android:foreground="?attr/selectableItemBackground"
         app:srcCompat="@drawable/ic_thumb_up" />
 
@@ -18,13 +20,11 @@
         android:id="@+id/pill_text"
         style="@style/V2.Meta"
         android:layout_width="match_parent"
-        android:layout_height="18dp"
+        android:layout_height="wrap_content"
+        android:minHeight="18dp"
         android:layout_marginTop="2dp"
-        android:textSize="10sp"
-        app:autoSizeTextType="uniform"
-        app:autoSizeMinTextSize="9dp"
-        app:autoSizeMaxTextSize="11sp"
-        app:autoSizeStepGranularity="1px"
+        android:textSize="9sp"
+        android:ellipsize="end"
         android:gravity="center"
         android:maxLines="1"
         android:textColor="?attr/v2Secondary" />

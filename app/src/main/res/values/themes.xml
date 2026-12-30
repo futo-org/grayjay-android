@@ -36,6 +36,8 @@
     <style name="Theme.FutoVideo" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
         <item name="v2LayoutSettingTheme">@style/V2LayoutSettingClassic</item>
         <item name="playbackScrubber">@drawable/player_thumb</item>
+        <item name="playbackProgressLayout">@layout/video_player_ui_bar</item>
+        <item name="miniPlayerControls">@layout/mini_player_controls</item>
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>
         <item name="colorOnPrimary">@color/white</item>

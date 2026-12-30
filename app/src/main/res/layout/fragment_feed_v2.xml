@@ -8,8 +8,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/v2_feed_viewport"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:foregroundGravity="bottom|fill_horizontal"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/container_bottom"
         android:orientation="vertical"

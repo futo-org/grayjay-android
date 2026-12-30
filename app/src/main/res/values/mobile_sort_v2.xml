@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <attr name="v2SearchBackground" format="reference" />
     <declare-styleable name="SortButtonV2">
         <attr name="sortOptionsV2" format="reference" />
     </declare-styleable>
@@ -26,12 +27,17 @@
     <dimen name="v2_sort_icon_size">24dp</dimen>
     <dimen name="v2_sort_menu_width">264dp</dimen>
 
+    <style name="V2SortRow" parent="">
+        <item name="v2SearchBackground">@drawable/v2_sort_input</item>
+    </style>
+
     <style name="V2SortControl" parent="">
         <item name="android:layout_width">48dp</item>
         <item name="android:layout_height">48dp</item>
-        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:layout_marginStart">@dimen/v2_action_gap</item>
         <item name="android:padding">12dp</item>
-        <item name="android:background">@drawable/v2_input</item>
+        <item name="android:background">?attr/v2SearchBackground</item>
+        <item name="android:clipToOutline">true</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
     </style>
     <style name="V2SortControl.Direction">

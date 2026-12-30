@@ -32,7 +32,9 @@ import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.toHumanTime
 import com.futo.platformplayer.video.PlayerManager
 import com.futo.platformplayer.views.FeedStyle
+import com.futo.platformplayer.views.mobile.AuthorBackdropV2
 import com.futo.platformplayer.views.mobile.FeedDownloadButtonV2
+import com.futo.platformplayer.views.mobile.FeedRowV2
 import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.others.ProgressBar
@@ -158,11 +160,13 @@ open class PreviewVideoView : LinearLayout {
         val thumbnail = content.author.thumbnail
         if (thumbnail != null) {
             _imageChannel?.visibility = View.VISIBLE
-            _imageChannel?.let {
-                Glide.with(_imageChannel)
-                    .load(content.author.thumbnail)
+            _imageChannel?.let { avatar ->
+                val request = Glide.with(avatar)
+                    .load(thumbnail)
                     .placeholder(R.drawable.placeholder_channel_thumbnail)
-                    .into(_imageChannel);
+                if (_feedStyle != FeedStyle.PREVIEW && getChildAt(0) is FeedRowV2)
+                    request.apply(AuthorBackdropV2.imageOptions)
+                request.into(avatar)
             }
         } else {
             _imageChannel?.visibility = View.GONE

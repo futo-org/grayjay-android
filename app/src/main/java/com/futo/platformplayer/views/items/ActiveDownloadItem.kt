@@ -133,7 +133,7 @@ class ActiveDownloadItem: LinearLayout {
             _download.state.toString() + "\n(" + context.getString(R.string.last_error) + ": " + _download.error + ")";
         else
             _download.state.toString();
-        _videoState.setTextColor(if (context.usesMobileV2) context.getColor(R.color.v2_secondary) else Color.GRAY)
+        _videoState.setTextColor(if (context.usesMobileV2) context.getColor(R.color.v2_transfer_state) else Color.GRAY)
         when(_download.state) {
             VideoDownload.State.DOWNLOADING -> {
                 _videoBar.visibility = VISIBLE;

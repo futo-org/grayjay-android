@@ -15,11 +15,11 @@
     <style name="V2TransferAction" parent="V2.Label">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">8dp</item>
-        <item name="android:minWidth">72dp</item>
+        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:minWidth">68dp</item>
         <item name="android:minHeight">48dp</item>
-        <item name="android:paddingHorizontal">12dp</item>
-        <item name="android:paddingVertical">12dp</item>
+        <item name="android:paddingHorizontal">9dp</item>
+        <item name="android:paddingVertical">8dp</item>
         <item name="android:gravity">center</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>

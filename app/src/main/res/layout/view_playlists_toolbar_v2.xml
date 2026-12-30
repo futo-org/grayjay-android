@@ -40,6 +40,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
+        android:theme="@style/V2SortRow"
         android:gravity="center_vertical"
         app:layout_constraintTop_toBottomOf="@id/text_playlists"
         android:orientation="horizontal">

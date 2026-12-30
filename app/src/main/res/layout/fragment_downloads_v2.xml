@@ -100,7 +100,7 @@
                     android:gravity="end" />
             </LinearLayout>
 
-            <LinearLayout
+            <com.futo.platformplayer.views.mobile.TransferGridV2
                 android:id="@+id/downloads_active_downloads_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -187,6 +187,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginVertical="8dp"
+            android:theme="@style/V2SortRow"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 

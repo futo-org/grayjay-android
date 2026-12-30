@@ -4,9 +4,9 @@
         android:width="12dp"
         android:height="12dp" />
     <gradient
-        android:type="radial"
-        android:gradientRadius="4dp"
+        android:type="?attr/v2RadialGradientType"
+        android:gradientRadius="?attr/v2ProgressTipRadius"
         android:startColor="?attr/v2PlaybackTip"
         android:centerColor="?attr/v2ProgressHighlight"
-        android:endColor="@color/v2_accent_0" />
+        android:endColor="?attr/v2ProgressEdge" />
 </shape>

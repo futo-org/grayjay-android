@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/v2_floating_bar" />
+
+    <!-- Blend the opaque end of the video fade into the translucent card. -->
+    <item
+        android:start="@dimen/v2_mini_preview_width"
+        android:top="1dp"
+        android:bottom="1dp"
+        android:width="24dp"
+        android:gravity="start|fill_vertical">
+        <shape>
+            <gradient
+                android:angle="@integer/v2_up_next_fade_angle"
+                android:startColor="?attr/v2Surface"
+                android:endColor="?attr/v2SurfaceFadeClear" />
+        </shape>
+    </item>
+</layer-list>

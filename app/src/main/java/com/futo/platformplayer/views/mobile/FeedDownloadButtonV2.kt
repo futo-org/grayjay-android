@@ -28,6 +28,7 @@ import com.futo.platformplayer.states.StateDownloads
 import com.futo.platformplayer.states.StatePlatform
 
 class FeedDownloadButtonV2(context: Context, attrs: AttributeSet) : AppCompatImageButton(context, attrs) {
+    private val actionTint = backgroundTintList
     private var content: IPlatformContent? = null
     private var available = false
     private var observing = false
@@ -71,13 +72,12 @@ class FeedDownloadButtonV2(context: Context, attrs: AttributeSet) : AppCompatIma
     internal fun showStatus(current: VideoDownload?, saved: Boolean) {
         if (isAttachedToWindow) watch(current)
         val state = current?.state ?: if (saved) State.COMPLETED else null
-        // Keep the other controls aligned across videos that cannot be downloaded.
-        visibility = if (content != null && (available || state != null)) VISIBLE else INVISIBLE
+        visibility = if (content != null && (available || state != null)) VISIBLE else GONE
         if (state != status) {
             status = state
             backgroundTintList = if (state == State.COMPLETED) {
                 ColorStateList.valueOf(context.getColor(R.color.v2_accent))
-            } else null
+            } else actionTint
             val icon = when (state) {
                 null -> R.drawable.ic_feed_download_v2
                 State.QUEUED -> R.drawable.ic_sync_down

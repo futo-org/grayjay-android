@@ -23,6 +23,7 @@
             android:layout_height="wrap_content"
             android:breakStrategy="simple"
             android:hyphenationFrequency="none"
+            android:includeFontPadding="true"
             android:lineSpacingExtra="2sp" />
 
         <LinearLayout
@@ -96,6 +97,7 @@
                     style="@style/V2.Title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:includeFontPadding="true"
                     android:maxLines="2" />
 
                 <TextView
@@ -103,7 +105,7 @@
                     style="@style/V2.Meta"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
+                    android:includeFontPadding="true"
                     android:maxLines="2" />
             </LinearLayout>
         </LinearLayout>
@@ -114,26 +116,25 @@
             android:layout_height="wrap_content" />
     </LinearLayout>
 
-    <LinearLayout
+    <com.futo.platformplayer.views.mobile.PlaybackActionsV2
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginVertical="12dp"
         android:paddingHorizontal="@dimen/v2_feed_inset"
         android:orientation="horizontal"
-        android:gravity="top">
+        android:gravity="top|center_horizontal">
 
         <com.futo.platformplayer.views.pills.PillRatingLikesDislikes
             android:id="@+id/videodetail_rating"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="6dp" />
+            android:layout_marginHorizontal="3dp" />
 
         <com.futo.platformplayer.views.pills.RoundButtonGroup
             android:id="@+id/buttons_pins"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1" />
-    </LinearLayout>
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </com.futo.platformplayer.views.mobile.PlaybackActionsV2>
 
     <LinearLayout
         android:id="@+id/videodetail_description_container"
@@ -141,6 +142,10 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/v2_gutter"
         android:background="@drawable/v2_panel"
+        android:foreground="?attr/selectableItemBackground"
+        android:clipToOutline="true"
+        android:clickable="true"
+        android:focusable="true"
         android:animateLayoutChanges="true"
         android:orientation="vertical">
 
@@ -156,19 +161,21 @@
             android:background="@android:color/transparent"
             android:isScrollContainer="false" />
 
+        <!-- Balance the 18dp end chevron and its 6dp gap to center the text in the panel. -->
         <TextView
             android:id="@+id/videodetail_description_view_more"
-            style="@style/V2.Label"
+            style="@style/V2.Meta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="44dp"
-            android:paddingHorizontal="14dp"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center_vertical"
+            android:minHeight="38dp"
+            android:maxLines="2"
+            android:paddingStart="38dp"
+            android:paddingEnd="14dp"
+            android:gravity="center"
             android:drawableEnd="@drawable/v2_chevron"
-            android:drawableTint="?attr/v2Secondary"
+            android:drawableTint="?attr/v2Muted"
             android:drawablePadding="6dp"
-            android:text="@string/click_to_read_more" />
+            android:text="@string/v2_tap_to_read_more" />
     </LinearLayout>
 
     <com.futo.platformplayer.views.MonetizationView

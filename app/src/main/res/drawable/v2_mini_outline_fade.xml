@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/v2_mini_preview_width"
+    android:height="1dp"
+    android:viewportWidth="107"
+    android:viewportHeight="1"
+    android:autoMirrored="true"
+    android:tint="?attr/v2Line">
+    <path
+        android:pathData="M0,0h107v1H0Z"
+        android:fillColor="@color/v2_mini_video_ramp" />
+</vector>
