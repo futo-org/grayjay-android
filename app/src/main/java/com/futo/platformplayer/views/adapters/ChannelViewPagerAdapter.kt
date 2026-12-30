@@ -21,7 +21,7 @@ import com.google.android.material.tabs.TabLayout
 
 
 enum class ChannelTab {
-    VIDEOS, SHORTS, PLAYLISTS, ABOUT
+    VIDEOS, SHORTS, PLAYLISTS, POSTS, ABOUT
 }
 
 class ChannelViewPagerAdapter(fragmentManager: FragmentManager, lifecycle: Lifecycle) :
@@ -78,8 +78,9 @@ class ChannelViewPagerAdapter(fragmentManager: FragmentManager, lifecycle: Lifec
     override fun createFragment(position: Int): Fragment {
         val fragment: Fragment
         when (_tabs[position]) {
-            ChannelTab.VIDEOS -> {
-                fragment = ChannelContentsFragment.newInstance().apply {
+            ChannelTab.VIDEOS, ChannelTab.POSTS -> {
+                val subType = if (_tabs[position] == ChannelTab.POSTS) ResultCapabilities.TYPE_POSTS else null
+                fragment = ChannelContentsFragment.newInstance(subType).apply {
                     onContentClicked.subscribe { video, num, _ ->
                         this@ChannelViewPagerAdapter.onContentClicked.emit(video, num)
                     }

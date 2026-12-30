@@ -37,6 +37,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withStateAtLeast
 import androidx.media3.common.util.UnstableApi
 import com.futo.platformplayer.BuildConfig
+import com.futo.platformplayer.PostUrl
 import com.futo.platformplayer.R
 import com.futo.platformplayer.RootInsetsController
 import com.futo.platformplayer.Settings
@@ -834,7 +835,10 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
                 val url = intent.getStringExtra("VIDEO");
                 //navigateWhenReady(_fragVideoDetail, url);
                 url?.let {
-                    openExternalVideo(it);
+                    if(PostUrl.isPostUrl(it))
+                        openPost(it);
+                    else
+                        openExternalVideo(it);
                 }
             }
 
@@ -885,6 +889,34 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
             }
         } catch (ex: Throwable) {
             UIDialogs.showGeneralErrorDialog(this, getString(R.string.failed_to_handle_file), ex);
+        }
+    }
+
+    private fun openPost(url: String) {
+        navigateWhenReady(_fragPostDetail, url);
+    }
+
+    /***
+     * Opens a post in the YouTube app or a browser. This app handles YouTube links too, so it has to be avoided explicitly.
+     */
+    private fun openPostOnYouTube(url: String) {
+        val uri = Uri.parse(url);
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri).setPackage("com.google.android.youtube"));
+        }
+        catch(ex: ActivityNotFoundException) {
+            Logger.i(TAG, "YouTube app not available, opening post in browser");
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, uri).apply {
+                    addCategory(Intent.CATEGORY_BROWSABLE);
+                    //Without a host only browsers match
+                    selector = Intent(Intent.ACTION_VIEW, Uri.fromParts("https", "", null)).addCategory(Intent.CATEGORY_BROWSABLE);
+                });
+            }
+            catch(ex: ActivityNotFoundException) {
+                Logger.e(TAG, "No app found to open post", ex);
+                UIDialogs.toast(this, getString(R.string.no_app_to_open_post));
+            }
         }
     }
 
@@ -995,7 +1027,20 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
 
         return withContext(Dispatchers.IO) {
             Logger.i(TAG, "handleUrl(url=$url) on IO");
-            if (StatePlatform.instance.hasEnabledContentClient(url)) {
+            if (PostUrl.isVoteUrl(url)) {
+                withContext(Dispatchers.Main) {
+                    openPostOnYouTube(PostUrl.withoutVote(url));
+                }
+                return@withContext true;
+            } else if (PostUrl.isPostUrl(url) && StatePlatform.instance.hasEnabledContentClient(url)) {
+                Logger.i(TAG, "handleUrl(url=$url) found post client");
+                withContext(Dispatchers.Main) {
+                    openPost(url);
+                    delay(100);
+                    _fragVideoDetail.minimizeVideoDetail();
+                };
+                return@withContext true;
+            } else if (StatePlatform.instance.hasEnabledContentClient(url)) {
                 Logger.i(TAG, "handleUrl(url=$url) found video client");
                 withContext(Dispatchers.Main) {
                     openExternalVideo(url, if(position > 0) position.toLong() else 0);

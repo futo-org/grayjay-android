@@ -15,8 +15,10 @@ import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import com.futo.platformplayer.activities.MainActivity
 import com.futo.platformplayer.api.media.models.contents.IPlatformContent
+import com.futo.platformplayer.api.media.models.post.IPlatformPost
 import com.futo.platformplayer.api.media.models.video.IPlatformVideo
 import com.futo.platformplayer.api.media.models.video.SerializedPlatformContent
+import com.futo.platformplayer.fixHtmlWhitespace
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.receivers.PlannedNotificationReceiver
 import com.futo.platformplayer.serializers.PlatformContentSerializer
@@ -116,7 +118,7 @@ class StateNotifications {
         val notifBuilder = NotificationCompat.Builder(context, notificationChannel.id)
             .setSmallIcon(com.futo.platformplayer.R.drawable.foreground)
             .setContentTitle("New by [${content.author.name}]")
-            .setContentText("${content.name}")
+            .setContentText(if(content is IPlatformPost && content.name.isBlank()) content.description.fixHtmlWhitespace() else content.name)
             .setSubText(content.datetime?.toHumanNowDiffStringMinDay())
             .setSilent(true)
             .setContentIntent(PendingIntent.getActivity(context, content.hashCode(), MainActivity.getVideoIntent(context, content.url),
