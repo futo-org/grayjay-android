@@ -112,4 +112,15 @@ class ExtensionsFormattingTests {
         val now = OffsetDateTime.now(ZoneOffset.UTC)
         assertEquals("0 seconds", now.toHumanNowDiffString())
     }
+
+    @Test
+    fun testRealDateOrNull() {
+        val now = OffsetDateTime.now(ZoneOffset.UTC)
+        assertEquals(null, OffsetDateTime.MIN.realDateOrNull())
+        assertEquals(null, (null as OffsetDateTime?).realDateOrNull())
+        assertEquals(null, now.plusYears(5).realDateOrNull())
+        assertEquals(now, now.realDateOrNull())
+        val publish = OffsetDateTime.of(2026, 4, 2, 0, 0, 0, 0, ZoneOffset.UTC)
+        assertEquals(publish, publish.realDateOrNull())
+    }
 }
