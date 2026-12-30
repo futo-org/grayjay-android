@@ -15,8 +15,11 @@ import com.futo.platformplayer.toYesNo
 import com.futo.platformplayer.yesNoToBoolean
 import java.io.ByteArrayInputStream
 import java.net.URI
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
 import kotlin.text.ifEmpty
 
 class HLS {
@@ -142,6 +145,20 @@ class HLS {
             return attributes
         }
 
+        // The time zone is optional in HLS, and Twitch leaves it out for uploaded videos.
+        // Reads such a date as UTC, and returns null for a value that is not a date.
+        private fun parseProgramDateTime(value: String): ZonedDateTime? {
+            return try {
+                ZonedDateTime.parse(value, DateTimeFormatter.ISO_DATE_TIME)
+            } catch (_: DateTimeParseException) {
+                try {
+                    LocalDateTime.parse(value, DateTimeFormatter.ISO_LOCAL_DATE_TIME).atZone(ZoneOffset.UTC)
+                } catch (_: DateTimeParseException) {
+                    null
+                }
+            }
+        }
+
         fun parseVariantPlaylist(content: String, sourceUrl: String): VariantPlaylist {
             val baseUrl = URI(sourceUrl).resolve("./").toString()
             val lines = content.lines()
@@ -184,10 +201,7 @@ class HLS {
                     }
 
                     line.startsWith("#EXT-X-PROGRAM-DATE-TIME:") -> {
-                        programDateTime = ZonedDateTime.parse(
-                            line.substringAfter(":"),
-                            DateTimeFormatter.ISO_DATE_TIME
-                        )
+                        programDateTime = parseProgramDateTime(line.substringAfter(":"))
                     }
 
                     line.startsWith("#EXT-X-PLAYLIST-TYPE:") -> {
