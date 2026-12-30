@@ -5,9 +5,6 @@ import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaMuxer
 import android.util.Log
-import com.arthenica.ffmpegkit.FFmpegKit
-import com.arthenica.ffmpegkit.ReturnCode
-import com.arthenica.ffmpegkit.StatisticsCallback
 import com.futo.platformplayer.Settings
 import com.futo.platformplayer.UIDialogs
 import com.futo.platformplayer.api.http.ManagedHttpClient
@@ -68,12 +65,9 @@ import hasAnySource
 import isDownloadable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.Transient
 import java.io.ByteArrayOutputStream
@@ -84,7 +78,6 @@ import java.io.IOException
 import java.lang.Thread.sleep
 import java.nio.ByteBuffer
 import java.time.OffsetDateTime
-import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executors
@@ -96,7 +89,6 @@ import java.util.concurrent.atomic.AtomicLong
 import javax.crypto.Cipher
 import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
-import kotlin.coroutines.resumeWithException
 import kotlin.time.times
 
 @kotlinx.serialization.Serializable
@@ -697,59 +689,6 @@ class VideoDownload {
         return cipher.doFinal(encryptedSegment)
     }
 
-    private suspend fun combineSegments(context: Context, segmentFiles: List<File>, targetFile: File) = withContext(Dispatchers.IO) {
-        require(segmentFiles.isNotEmpty()) { "segmentFiles must not be empty" }
-
-        suspendCancellableCoroutine { continuation ->
-            val concatInput = buildString {
-                append("concat:")
-                append(
-                    segmentFiles.joinToString("|") { file ->
-                        file.absolutePath
-                    }
-                )
-            }
-
-            val cmd = "-i \"$concatInput\" -c copy \"${targetFile.absolutePath}\""
-
-            val statisticsCallback = StatisticsCallback { _ ->
-                //No callback
-            }
-
-            val executorService = Executors.newSingleThreadExecutor()
-
-            val session = FFmpegKit.executeAsync(
-                cmd,
-                { completedSession ->
-                    executorService.shutdown()
-
-                    if (ReturnCode.isSuccess(completedSession.returnCode)) {
-                        continuation.resumeWith(Result.success(Unit))
-                    } else {
-                        val errorMessage = if (ReturnCode.isCancel(completedSession.returnCode)) {
-                            "Command cancelled"
-                        } else {
-                            "Command failed with state '${completedSession.state}' " +
-                                    "and return code ${completedSession.returnCode}, " +
-                                    "stack trace ${completedSession.failStackTrace}"
-                        }
-                        continuation.resumeWithException(RuntimeException(errorMessage))
-                    }
-                },
-                { log ->
-                    Logger.v(TAG, log.message)
-                },
-                statisticsCallback,
-                executorService
-            )
-
-            continuation.invokeOnCancellation {
-                session.cancel()
-                executorService.shutdownNow()
-            }
-        }
-    }
-
     private suspend fun downloadHlsSource(context: Context, name: String, client: ManagedHttpClient, modifier: IRequestModifier?, hlsUrl: String, targetFile: File, onProgress: (Long, Long, Long) -> Unit): Long {
         if (targetFile.exists())
             targetFile.delete()
@@ -787,7 +726,8 @@ class VideoDownload {
                 .array()
         }
 
-        val segmentFiles = arrayListOf<File>()
+        // Segments go to FFmpeg as they download, so only the remuxed file takes up space
+        val remuxer = FFmpegPipeRemuxer(context, targetFile)
         try {
             val playlistResp = client.get(hlsUrl, mutableMapOf(), modifier)
 
@@ -817,6 +757,9 @@ class VideoDownload {
                     staticIvBytes = hlsDec.iv.hexStringToByteArray()
                 }
             }
+
+            check(variantPlaylist.segments.any { it is HLS.MediaSegment }) { "HLS playlist has no segments" }
+            remuxer.start()
 
             val mediaSequence = variantPlaylist.mediaSequence ?: 0L
             val rangeOffsets = mutableMapOf<String, Long>()
@@ -857,15 +800,7 @@ class VideoDownload {
                     throw IllegalStateException("HLS MAP segment too large to handle.")
                 }
 
-                val segmentFile = File(context.cacheDir, "segment-${UUID.randomUUID()}")
-                val outStr = segmentFile.outputStream()
-                try {
-                    segmentFiles.add(segmentFile)
-                    outStr.write(mapBytes)
-                    outStr.flush()
-                } finally {
-                    outStr.close()
-                }
+                remuxer.write(mapBytes)
                 downloadedTotalLength += mapBytes.size
             }
 
@@ -925,14 +860,7 @@ class VideoDownload {
                 }
                 val expectedTotal = avgLen * (totalSegments - 1) + segmentLength
 
-                val segmentFile = File(context.cacheDir, "segment-${UUID.randomUUID()}")
-                val outStr = segmentFile.outputStream()
-                try {
-                    segmentFiles.add(segmentFile)
-                    outStr.write(segmentBytes)
-                } finally {
-                    outStr.close()
-                }
+                remuxer.write(segmentBytes)
                 downloadedTotalLength += segmentLength
 
                 bytesSinceLastSpeedUpdate += segmentLength
@@ -948,24 +876,13 @@ class VideoDownload {
                 mediaSegmentIndex++
             }
 
-            combineSegments(context, segmentFiles, targetFile)
+            remuxer.finish()
             Logger.i(TAG, "Finished HLS Source for $name")
-        } catch (ioex: IOException) {
-            if (targetFile.exists())
-                targetFile.delete()
-            if (ioex.message?.contains("ENOSPC") == true)
-                throw Exception("Not enough space on device", ioex)
-            else
-                throw ioex
         } catch (ex: Throwable) {
+            remuxer.abort()
             if (targetFile.exists())
                 targetFile.delete()
             throw ex
-        }
-        finally {
-            for (segmentFile in segmentFiles) {
-                segmentFile.delete()
-            }
         }
 
         return downloadedTotalLength

@@ -490,6 +490,9 @@ class StateDownloads {
     }
 
     fun cleanupDownloads(): Pair<Int, Long> {
+        // This runs every time the main activity is created, also while the download service is writing.
+        // Read before the finished downloads, so a download finishing in between is in at least one list.
+        val downloadingFiles = getDownloading().flatMap { listOfNotNull(it.videoFilePath, it.audioFilePath, it.subtitleFilePath) };
         val expected = getDownloadedVideos();
         val validFiles = HashSet(expected.flatMap { e ->
             e.videoSource.map { it.filePath } +
@@ -501,7 +504,9 @@ class StateDownloads {
         _downloadsDirectory.listFiles()?.let {
             for(file in it) {
                 val absUrl = file.absolutePath;
-                if(!validFiles.contains(absUrl)) {
+                // "$path." also covers temporary files next to the download (.umpparts)
+                val isDownloading = downloadingFiles.any { path -> absUrl == path || absUrl.startsWith("$path.") };
+                if(!validFiles.contains(absUrl) && !isDownloading) {
                     Logger.i("StateDownloads", "Deleting unresolved ${file.name}");
                     totalDeletedCount++;
                     totalDeleted += file.length();
