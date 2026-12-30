@@ -788,6 +788,7 @@
     <string name="this_is_a_temporary_measure_to_prevent_people_from_hitting_rate_limit_until_we_have_better_support_for_lots_of_subscriptions">This is a temporary measure to prevent people from hitting rate limit until we have better support for lots of subscriptions.</string>
     <string name="you_have_too_many_subscriptions_for_the_following_plugins">\n\nYou have too many subscriptions for the following plugins:\n</string>
     <string name="posts">Posts</string>
+    <string name="no_app_to_open_post">No app found to open the post on YouTube</string>
     <string name="planned">Planned</string>
     <string name="watched">Watched</string>
     <string name="no_results_found_swipe_down_to_refresh">No results found\nSwipe down to refresh</string>

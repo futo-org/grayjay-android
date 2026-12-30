@@ -867,9 +867,9 @@ class StatePlatform {
             if(!clientCapabilities.hasType(ResultCapabilities.TYPE_MIXED) &&
                     (   clientCapabilities.hasType(ResultCapabilities.TYPE_VIDEOS) ||
                         clientCapabilities.hasType(ResultCapabilities.TYPE_STREAMS) ||
-                        clientCapabilities.hasType(ResultCapabilities.TYPE_LIVE) ||
-                        clientCapabilities.hasType(ResultCapabilities.TYPE_POSTS)
+                        clientCapabilities.hasType(ResultCapabilities.TYPE_LIVE)
                     )) {
+                //Posts have their own channel tab
                 val toQuery = mutableListOf<String>();
                 if(clientCapabilities.hasType(ResultCapabilities.TYPE_VIDEOS))
                     toQuery.add(ResultCapabilities.TYPE_VIDEOS);
@@ -877,8 +877,6 @@ class StatePlatform {
                     toQuery.add(ResultCapabilities.TYPE_STREAMS);
                 if(clientCapabilities.hasType(ResultCapabilities.TYPE_LIVE))
                     toQuery.add(ResultCapabilities.TYPE_LIVE);
-                if(clientCapabilities.hasType(ResultCapabilities.TYPE_POSTS))
-                    toQuery.add(ResultCapabilities.TYPE_POSTS);
 
                 if(isSubscriptionOptimized) {
                     val sub = StateSubscriptions.instance.getSubscription(channelUrl);
@@ -890,10 +888,6 @@ class StatePlatform {
                         if(!sub.shouldFetchLiveStreams()) {
                             Logger.i(TAG, "Subscription [${sub.channel.name}:${channelUrl}] Last livestream > 15 days, skipping streams [${sub.lastLiveStream.getNowDiffDays()} days ago]");
                             toQuery.remove(ResultCapabilities.TYPE_STREAMS);
-                        }
-                        if(!sub.shouldFetchPosts()) {
-                            Logger.i(TAG, "Subscription [${sub.channel.name}:${channelUrl}] Last livestream > 5 days, skipping posts [${sub.lastPost.getNowDiffDays()} days ago]");
-                            toQuery.remove(ResultCapabilities.TYPE_POSTS);
                         }
                     }
                 }

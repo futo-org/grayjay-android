@@ -2,6 +2,7 @@ package com.futo.platformplayer.api.media.structures
 
 import com.futo.platformplayer.api.media.models.contents.IPlatformContent
 import com.futo.platformplayer.api.media.models.contents.PlatformContentPlaceholder
+import com.futo.platformplayer.api.media.models.post.IPlatformPost
 import com.futo.platformplayer.constructs.Event2
 import com.futo.platformplayer.getDiffDays
 import com.futo.platformplayer.getNowDiffDays
@@ -76,6 +77,9 @@ class DedupContentPager : IPager<IPlatformContent>, IAsyncPager<IPlatformContent
     }
     private fun isSameItem(item: IPlatformContent, item2: IPlatformContent): Boolean {
         //return item == item2;
+        //Posts often have no title, comparing those would make them all the same
+        if(item is IPlatformPost && item2 is IPlatformPost && item.name.isBlank() && item2.name.isBlank())
+            return item.url == item2.url;
         val daysAgo = Math.abs(item.datetime?.getNowDiffDays() ?: return false);
         val maxDelta = Math.max(2, (daysAgo / 1.5).toInt()); //TODO: Better scaling delta
         val isSame = item.name.equals(item2.name, true) && (item.datetime == null || item2.datetime == null || abs(item.datetime!!.getDiffDays(item2.datetime!!)) < maxDelta);

@@ -267,6 +267,16 @@ class ChannelFragment : MainFragment() {
             setLoading(true)
         }
 
+        private fun updatePostsTab(supportsPosts: Boolean) {
+            val adapter = _viewPager.adapter as ChannelViewPagerAdapter
+            val position = adapter.getTabPosition(ChannelTab.POSTS)
+            if (supportsPosts && position < 0) {
+                adapter.insert(adapter.getTabPosition(ChannelTab.ABOUT), ChannelTab.POSTS)
+            } else if (!supportsPosts && position >= 0) {
+                adapter.remove(position)
+            }
+        }
+
         fun selectTab(tab: ChannelTab) {
             (_viewPager.adapter as ChannelViewPagerAdapter).getTabPosition(tab)
         }
@@ -428,6 +438,8 @@ class ChannelFragment : MainFragment() {
                             (_viewPager.adapter as ChannelViewPagerAdapter).insert(1, ChannelTab.SHORTS);
                         }
                     }
+                    updatePostsTab(plugin != null && plugin.capabilities.hasGetChannelCapabilities
+                            && plugin.getChannelCapabilities().hasType(ResultCapabilities.TYPE_POSTS))
                 }
             }
 

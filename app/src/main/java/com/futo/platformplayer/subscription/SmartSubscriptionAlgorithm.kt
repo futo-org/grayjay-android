@@ -42,16 +42,20 @@ class SmartSubscriptionAlgorithm(
                         val types = listOfNotNull(
                             if (sub.shouldFetchVideos()) ResultCapabilities.TYPE_VIDEOS else null,
                             if (sub.shouldFetchStreams()) ResultCapabilities.TYPE_STREAMS else null,
-                            if (sub.shouldFetchPosts()) ResultCapabilities.TYPE_POSTS else null,
                             if (sub.shouldFetchLiveStreams()) ResultCapabilities.TYPE_LIVE else null
                         ).filter { capabilities.hasType(it) };
+
+                        //Known posts should stay in the feed when it is not yet time to check for new ones
+                        val postTasks = if(sub.doFetchPosts && capabilities.hasType(ResultCapabilities.TYPE_POSTS))
+                            listOf(SubscriptionTask(client, sub, url, ResultCapabilities.TYPE_POSTS, !sub.shouldFetchPosts()))
+                        else listOf();
 
                         if(types.isNotEmpty()) {
                             return@innerFlatMap types.map {
                                 SubscriptionTask(client, sub, url, it);
-                            };
+                            } + postTasks;
                         } else {
-                            listOf(SubscriptionTask(client, sub, url, ResultCapabilities.TYPE_VIDEOS, true))
+                            listOf(SubscriptionTask(client, sub, url, ResultCapabilities.TYPE_VIDEOS, true)) + postTasks
                         }
                     }
                 };
@@ -76,8 +80,12 @@ class SmartSubscriptionAlgorithm(
                 val cacheTasks = mutableListOf<SubscriptionTask>();
                 var peekTasks = mutableListOf<SubscriptionTask>();
 
+                val toFetch = clientTasks.second.filter { !it.fromCache };
+                val postLimit = getPostLimit(limit, toFetch.count { it.type != ResultCapabilities.TYPE_POSTS });
+                val skippedPosts = toFetch.filter { it.type == ResultCapabilities.TYPE_POSTS }.drop(postLimit).toSet();
+
                 for(task in clientTasks.second) {
-                    if (!task.fromCache && fetchTasks.size < limit) {
+                    if (!task.fromCache && fetchTasks.size < limit && !skippedPosts.contains(task)) {
                         fetchTasks.add(task);
                     } else {
                         if(peekTasks.size < 100 &&
@@ -135,5 +143,13 @@ class SmartSubscriptionAlgorithm(
             return 0;
         else
             return (expectedHours * 100).toInt();
+    }
+
+    companion object {
+        /***
+         * Posts use what other content leaves of the rate limit, but at least a quarter so that they are never starved
+         */
+        fun getPostLimit(limit: Int, otherCount: Int): Int
+            = (limit - otherCount).coerceAtLeast(limit / 4);
     }
 }

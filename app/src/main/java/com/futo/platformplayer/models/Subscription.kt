@@ -9,6 +9,7 @@ import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.serializers.OffsetDateTimeSerializer
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StateSubscriptions
+import kotlinx.serialization.SerialName
 import java.time.OffsetDateTime
 
 @kotlinx.serialization.Serializable
@@ -23,7 +24,9 @@ class Subscription {
     var doFetchLive: Boolean = false;
     var doFetchStreams: Boolean = true;
     var doFetchVideos: Boolean = true;
-    var doFetchPosts: Boolean = false;
+    //Renamed when the default became true, existing subscriptions all had the old default saved
+    @SerialName("doFetchPostsDefaultOn")
+    var doFetchPosts: Boolean = true;
 
     //Last found content
     @kotlinx.serialization.Serializable(with = OffsetDateTimeSerializer::class)
@@ -71,7 +74,9 @@ class Subscription {
             (lastVideo.getNowDiffDays() < 180 || lastVideoUpdate.getNowDiffDays() >= 3);
     fun shouldFetchStreams() = doFetchStreams && (lastLiveStream.getNowDiffDays() < 7);
     fun shouldFetchLiveStreams() = doFetchLive && (lastLiveStream.getNowDiffDays() < 14);
-    fun shouldFetchPosts() = doFetchPosts && (lastPost.getNowDiffDays() < 5);
+    fun shouldFetchPosts() = doFetchPosts &&
+            (lastPost.getNowDiffDays() < 5 || lastPostUpdate.getNowDiffDays() >= 1) &&
+            (lastPost.getNowDiffDays() < 60 || lastPostUpdate.getNowDiffDays() >= 3);
 
     fun getClient() = StatePlatform.instance.getChannelClientOrNull(channel.url);
 

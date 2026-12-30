@@ -69,7 +69,7 @@ abstract class SubscriptionsTaskFetchAlgorithm(
         try {
             for(clientTasks in tasksGrouped) {
                 val clientTaskCount = clientTasks.value.count { !it.fromCache };
-                val clientCacheCount = clientTasks.value.count { it.fromCache && !it.fromPeek };
+                val clientCacheCount = clientTasks.value.count { it.fromCache && !it.fromPeek && it.type != ResultCapabilities.TYPE_POSTS };
                 val clientPeekCount = clientTasks.value.count { it.fromPeek };
                 val limit = clientTasks.key.getSubscriptionRateLimit();
                 if(clientCacheCount > 0 && clientTaskCount > 0 && limit != null && clientTaskCount >= limit && StateApp.instance.contextOrNull?.let { it is MainActivity && it.isFragmentActive<SubscriptionsFeedFragment>() } == true) {
@@ -100,7 +100,8 @@ abstract class SubscriptionsTaskFetchAlgorithm(
                 if (contract != null && contract!!.required.isNotEmpty()) {
                     providedTasks = mutableListOf()
                     for (task in tasks.toList()) {
-                        if (!task.fromCache && !task.fromPeek && contract!!.provided.contains(task.url)) {
+                        //The exchange does not have posts
+                        if (!task.fromCache && !task.fromPeek && task.type != ResultCapabilities.TYPE_POSTS && contract!!.provided.contains(task.url)) {
                             providedTasks!!.add(task);
                             tasks.remove(task);
                         }
@@ -293,6 +294,13 @@ abstract class SubscriptionsTaskFetchAlgorithm(
                     catch(ex: Throwable) {
                         Logger.e(StateSubscriptions.TAG, "Subscription peek [${task.sub.channel.name}] failed", ex);
                     }
+                }
+
+                if(task.fromCache && task.type == ResultCapabilities.TYPE_POSTS) {
+                    val cachedPosts = StateCache.instance.getChannelCachedPosts(task.sub.channel.url);
+                    finished++;
+                    onProgress.emit(finished, forkTasks.size);
+                    return@submit SubscriptionTaskResult(task, cachedPosts, null);
                 }
 
                 //Intercepts task.fromCache & task.fromPeek

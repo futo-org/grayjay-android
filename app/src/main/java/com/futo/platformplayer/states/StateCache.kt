@@ -1,10 +1,12 @@
 package com.futo.platformplayer.states
 
+import com.futo.platformplayer.api.media.models.contents.ContentType
 import com.futo.platformplayer.api.media.models.contents.IPlatformContent
 import com.futo.platformplayer.api.media.models.video.SerializedPlatformContent
 import com.futo.platformplayer.api.media.structures.DedupContentPager
 import com.futo.platformplayer.api.media.structures.IPager
 import com.futo.platformplayer.api.media.structures.MultiChronoContentPager
+import com.futo.platformplayer.api.media.structures.PlatformContentPager
 import com.futo.platformplayer.logging.Logger
 import com.futo.platformplayer.serializers.PlatformContentSerializer
 import com.futo.platformplayer.stores.db.ManagedDBStore
@@ -32,6 +34,13 @@ class StateCache {
 
     fun getChannelCachePager(channelUrl: String): IPager<IPlatformContent> {
         return _subscriptionCache.queryPager(DBSubscriptionCache.Index::channelUrl, channelUrl, 20) { it.obj }
+    }
+    fun getChannelCachedPosts(channelUrl: String): IPager<IPlatformContent> {
+        //Only looks through recent content, older posts are rarely reached
+        val posts = _subscriptionCache.queryInPage(DBSubscriptionCache.Index::channelUrl, listOf(channelUrl), 0, 50)
+            .map { it.obj }
+            .filter { it.contentType == ContentType.POST };
+        return PlatformContentPager(posts, 20);
     }
     fun getAllChannelCachePager(channelUrls: List<String>): IPager<IPlatformContent> {
         return _subscriptionCache.queryInPager(DBSubscriptionCache.Index::channelUrl, channelUrls, 20) { it.obj }
