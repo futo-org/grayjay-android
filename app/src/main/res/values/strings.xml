@@ -491,6 +491,11 @@
     <string name="watch_later_add_start">Add new videos to the beginning of Watch Later</string>
     <string name="watch_later_add_start_description">When adding videos to Watch Later add them to the beginning of the list instead of the end</string>
     <string name="already_in_watch_later">Already in watch later</string>
+    <string name="marked_as_watched">Marked as watched</string>
+    <string name="added_to_watch_later">Added to Watch Later</string>
+    <string name="undo">Undo</string>
+    <string name="feed_swipe_actions">Swipe actions in feeds</string>
+    <string name="feed_swipe_actions_description">Swipe a video left to mark it as watched, or right to add it to Watch Later</string>
     <string name="added_to_playlist">Added to playlist [%1$s]</string>
     <string name="video_already_in_playlist">Video is already in playlist [%1$s]</string>
     <string name="playlist_no_longer_exists">Playlist [%1$s] no longer exists</string>

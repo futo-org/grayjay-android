@@ -1,11 +1,17 @@
 package com.futo.platformplayer.fragment.mainactivity.main
 
 import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Typeface
 import android.util.Log
 import android.view.LayoutInflater
 import android.widget.LinearLayout
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.ItemTouchHelper
+import com.google.android.material.snackbar.Snackbar
 import androidx.recyclerview.widget.RecyclerView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.Settings
@@ -22,6 +28,7 @@ import com.futo.platformplayer.api.media.platforms.js.models.JSWeb
 import com.futo.platformplayer.api.media.structures.IPager
 import com.futo.platformplayer.fragment.mainactivity.main.ShortView.Companion
 import com.futo.platformplayer.logging.Logger
+import com.futo.platformplayer.states.StateHistory
 import com.futo.platformplayer.states.StateMeta
 import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.states.StatePlaylists
@@ -53,7 +60,103 @@ abstract class ContentFeedView<TFragment> : FeedView<TFragment, IPlatformContent
     private var _videoOptionsOverlay: SlideUpMenuOverlay? = null;
     protected open val shouldShowTimeBar: Boolean get() = true
 
-    constructor(fragment: TFragment, inflater: LayoutInflater, cachedRecyclerData: RecyclerData<InsertedViewAdapterWithLoader<ContentPreviewViewHolder>, GridLayoutManager, IPager<IPlatformContent>, IPlatformContent, IPlatformContent, InsertedViewHolder<ContentPreviewViewHolder>>? = null) : super(fragment, inflater, cachedRecyclerData)
+    constructor(fragment: TFragment, inflater: LayoutInflater, cachedRecyclerData: RecyclerData<InsertedViewAdapterWithLoader<ContentPreviewViewHolder>, GridLayoutManager, IPager<IPlatformContent>, IPlatformContent, IPlatformContent, InsertedViewHolder<ContentPreviewViewHolder>>? = null) : super(fragment, inflater, cachedRecyclerData) {
+        ItemTouchHelper(SwipeCallback()).attachToRecyclerView(_recyclerResults);
+    }
+
+    // Optional (Settings > Browsing): swipe a video left to mark it watched, or right
+    // to save it to Watch Later. A bar with an Undo button follows each swipe.
+    private inner class SwipeCallback : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT) {
+        private val _paintBackground = Paint();
+        private val _paintText = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.WHITE;
+            textSize = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 22f, resources.displayMetrics);
+            typeface = Typeface.DEFAULT_BOLD;
+        };
+
+        private fun videoOf(viewHolder: RecyclerView.ViewHolder): IPlatformVideo? {
+            val child = (viewHolder as? InsertedViewHolder<*>)?.childViewHolder as? PreviewVideoViewHolder ?: return null;
+            return child.currentVideo;
+        }
+
+        override fun getSwipeDirs(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder): Int {
+            if (!Settings.instance.browsing.feedSwipeActions || videoOf(viewHolder) == null)
+                return 0;
+            return super.getSwipeDirs(recyclerView, viewHolder);
+        }
+
+        override fun onMove(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder): Boolean = false;
+
+        override fun getSwipeThreshold(viewHolder: RecyclerView.ViewHolder): Float = 0.35f;
+
+        override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+            val video = videoOf(viewHolder);
+            val index = if (video != null) recyclerData.results.indexOf(video) else -1;
+            if (video == null || index < 0) {
+                recyclerData.adapter.notifyItemChanged(viewHolder.bindingAdapterPosition);
+                return;
+            }
+
+            if (direction == ItemTouchHelper.LEFT) {
+                val previousPosition = StateHistory.instance.getHistoryPosition(video.url);
+                StateHistory.instance.markAsWatched(video);
+                recyclerData.results.removeAt(index);
+                recyclerData.adapter.notifyItemRemoved(recyclerData.adapter.childToParentPosition(index));
+                showUndo(context.getString(R.string.marked_as_watched)) {
+                    // Put the watched progress back as it was, and the card back where it was.
+                    if (previousPosition <= 0) {
+                        StateHistory.instance.removeHistory(video.url);
+                    } else {
+                        StateHistory.instance.getHistoryByVideo(video, true)?.let {
+                            StateHistory.instance.updateHistoryPosition(video, it, true, previousPosition);
+                        };
+                    }
+                    val restoreAt = index.coerceAtMost(recyclerData.results.size);
+                    recyclerData.results.add(restoreAt, video);
+                    recyclerData.adapter.notifyItemInserted(recyclerData.adapter.childToParentPosition(restoreAt));
+                };
+            } else {
+                // Saving keeps the video in the feed: put the card back.
+                recyclerData.adapter.notifyItemChanged(recyclerData.adapter.childToParentPosition(index));
+                if (StatePlaylists.instance.addToWatchLater(SerializedPlatformVideo.fromVideo(video), true)) {
+                    showUndo(context.getString(R.string.added_to_watch_later)) {
+                        StatePlaylists.instance.removeFromWatchLater(video.url, true);
+                    };
+                } else {
+                    UIDialogs.toast(context.getString(R.string.already_in_watch_later));
+                }
+            }
+        }
+
+        // A bar at the bottom with a big UNDO button, for a swipe made by mistake.
+        private fun showUndo(message: String, undo: () -> Unit) {
+            val bar = Snackbar.make(this@ContentFeedView, message, UNDO_DURATION_MS)
+                .setAction(context.getString(R.string.undo)) { undo() };
+            bar.view.findViewById<android.widget.TextView>(com.google.android.material.R.id.snackbar_text)?.textSize = 18f;
+            bar.view.findViewById<android.widget.TextView>(com.google.android.material.R.id.snackbar_action)?.textSize = 20f;
+            bar.show();
+        }
+
+        override fun onChildDraw(c: Canvas, recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder, dX: Float, dY: Float, actionState: Int, isCurrentlyActive: Boolean) {
+            if (actionState == ItemTouchHelper.ACTION_STATE_SWIPE && dX != 0f) {
+                val item = viewHolder.itemView;
+                val pad = 24f * resources.displayMetrics.density;
+                val textY = item.top + item.height / 2f - (_paintText.descent() + _paintText.ascent()) / 2f;
+                if (dX > 0) {
+                    _paintBackground.color = Color.rgb(0x1E, 0x88, 0xE5);
+                    c.drawRect(item.left.toFloat(), item.top.toFloat(), item.left + dX, item.bottom.toFloat(), _paintBackground);
+                    _paintText.textAlign = Paint.Align.LEFT;
+                    c.drawText(context.getString(R.string.watch_later), item.left + pad, textY, _paintText);
+                } else {
+                    _paintBackground.color = Color.rgb(0x43, 0xA0, 0x47);
+                    c.drawRect(item.right + dX, item.top.toFloat(), item.right.toFloat(), item.bottom.toFloat(), _paintBackground);
+                    _paintText.textAlign = Paint.Align.RIGHT;
+                    c.drawText(context.getString(R.string.watched), item.right - pad, textY, _paintText);
+                }
+            }
+            super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
+        }
+    }
 
     override fun filterResults(results: List<IPlatformContent>): List<IPlatformContent> {
         return results;
@@ -291,5 +394,6 @@ abstract class ContentFeedView<TFragment> : FeedView<TFragment, IPlatformContent
 
     companion object {
         private const val TAG = "ContentFeedView";
+        private const val UNDO_DURATION_MS = 5000;
     }
 }
