@@ -618,6 +618,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
             ButtonDefinition(11, R.drawable.ic_smart_display, R.drawable.ic_smart_display_filled, R.string.shorts, canToggle = true, { it.currentMain is ShortsFragment && !(it.currentMain as ShortsFragment).isChannelShortsMode }, { it.navigateTab<ShortsFragment>() }),
             ButtonDefinition(5, R.drawable.ic_history, R.drawable.ic_history, R.string.history, canToggle = false, { it.currentMain is HistoryFragment }, { it.navigateTab<HistoryFragment>() }),
             ButtonDefinition(6, R.drawable.ic_download, R.drawable.ic_download, R.string.downloads, canToggle = false, { it.currentMain is DownloadsFragment }, { it.navigateTab<DownloadsFragment>() }),
+            ButtonDefinition(14, R.drawable.device_sync, R.drawable.device_sync, R.string.downloads_sync, canToggle = false, { it.currentMain is DownloadsSyncFragment }, { it.navigate<DownloadsSyncFragment>("Downloads sync", withHistory = true) }),
             ButtonDefinition(13, R.drawable.ic_live_tv, R.drawable.ic_live_tv, R.string.tv_install_menu, canToggle = false, { false }, {
                 it.startActivity(Intent(it.requireContext(), TvDevicesActivity::class.java))
             }),
