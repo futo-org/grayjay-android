@@ -1,5 +1,6 @@
 package com.futo.platformplayer.views.adapters.viewholders
 
+import com.futo.platformplayer.Settings
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -22,6 +23,9 @@ class SubscriptionGroupBarViewHolder(private val _viewGroup: ViewGroup) : AnyAda
 
     val onClick = Event1<SubscriptionGroup>();
     val onClickLong = Event1<SubscriptionGroup>();
+    // Optional (Settings > Browsing): a double tap on a group plays its feed as a queue.
+    val onDoubleClick = Event1<SubscriptionGroup>();
+    private var _lastClickTime = 0L;
 
     init {
         _root = _view.findViewById(R.id.root);
@@ -30,7 +34,14 @@ class SubscriptionGroupBarViewHolder(private val _viewGroup: ViewGroup) : AnyAda
 
         _view.setOnClickListener {
             _group?.let {
-                onClick.emit(it);
+                val now = android.os.SystemClock.uptimeMillis();
+                if (Settings.instance.browsing.feedDoubleTapPlayAll && now - _lastClickTime < DOUBLE_TAP_TIMEOUT_MS) {
+                    _lastClickTime = 0L;
+                    onDoubleClick.emit(it);
+                } else {
+                    _lastClickTime = now;
+                    onClick.emit(it);
+                }
             }
         }
         _view.setOnLongClickListener {
@@ -63,5 +74,6 @@ class SubscriptionGroupBarViewHolder(private val _viewGroup: ViewGroup) : AnyAda
 
     companion object {
         private const val TAG = "SubscriptionGroupBarViewHolder";
+        private const val DOUBLE_TAP_TIMEOUT_MS = 350L
     }
 }

@@ -24,6 +24,7 @@ import com.futo.platformplayer.models.SearchType
 import com.futo.platformplayer.models.SubscriptionGroup
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StateCache
+import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.states.StateHistory
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePlugins
@@ -280,6 +281,7 @@ class SubscriptionsFeedFragment : MainFragment() {
                         loadCache();
                 }
             };
+            _subscriptionBar?.onPlayGroup?.subscribe { g -> playGroupAsQueue(g) };
             _subscriptionBar?.onHoldGroup?.subscribe { g ->
                 if(g !is SubscriptionGroup.Add)
                     fragment.navigate<SubscriptionGroupFragment>(g);
@@ -357,6 +359,30 @@ class SubscriptionsFeedFragment : MainFragment() {
             loadResults(true);
         }
 
+
+        // Play a group's videos as a queue, from the top, through the same filters
+        // as the feed (so watched videos stay out if that filter is set).
+        private fun playGroupAsQueue(group: SubscriptionGroup) {
+            subGroup = group;
+            fragment.lifecycleScope.launch(Dispatchers.IO) {
+                val results = try {
+                    StateCache.instance.getSubscriptionCachePager().getResults();
+                } catch (ex: CancellationException) {
+                    throw ex;
+                } catch (ex: Throwable) {
+                    Logger.e(TAG, "Failed to read subscription cache for group queue", ex);
+                    listOf();
+                };
+                withContext(Dispatchers.Main) {
+                    val videos = filterResults(results).filterIsInstance<IPlatformVideo>();
+                    if (videos.isEmpty()) {
+                        UIDialogs.toast(context.getString(R.string.no_videos_to_play));
+                        return@withContext;
+                    }
+                    StatePlayer.instance.setQueue(videos, StatePlayer.TYPE_QUEUE, group.name, focus = true, shuffle = false);
+                }
+            }
+        }
 
         private fun loadCache() {
             fragment.lifecycleScope.launch(Dispatchers.IO) {
