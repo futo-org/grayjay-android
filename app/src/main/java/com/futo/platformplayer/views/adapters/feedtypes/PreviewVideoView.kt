@@ -4,12 +4,15 @@ import android.animation.ObjectAnimator
 import android.content.Context
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
+import androidx.constraintlayout.widget.ConstraintLayout
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.futo.platformplayer.R
+import com.futo.platformplayer.Settings
 import com.futo.platformplayer.api.media.PlatformID
 import com.futo.platformplayer.api.media.models.PlatformAuthorLink
 import com.futo.platformplayer.api.media.models.contents.IPlatformContent
@@ -99,6 +102,9 @@ open class PreviewVideoView : LinearLayout {
 
         this._exoPlayer = exoPlayer
 
+        if (feedStyle == FeedStyle.PREVIEW && Settings.instance.browsing.largeFeedText)
+            applyLargeText();
+
         setOnLongClickListener {
             onLongPress()
             true
@@ -113,6 +119,24 @@ open class PreviewVideoView : LinearLayout {
         _button_add_to.setOnClickListener { currentVideo?.let { onAddToClicked.emit(it) } };
         _button_add_to_queue.setOnClickListener { currentVideo?.let { onAddToQueueClicked.emit(it) } };
         _button_add_to_watch_later.setOnClickListener { currentVideo?.let { onAddToWatchLaterClicked.emit(it); } }
+    }
+
+    // Optional (Settings > Browsing): bigger title, channel and details text on
+    // full-width cards, with a taller card so two-line titles still fit.
+    private fun applyLargeText() {
+        _textVideoName.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 18f);
+        _textChannelName.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 15f);
+        _textVideoMetadata.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 15f);
+        _creatorThumbnail?.layoutParams?.let {
+            it.width = 40.dp(resources);
+            it.height = 40.dp(resources);
+            _creatorThumbnail.layoutParams = it;
+        };
+        val card = getChildAt(0)?.let { (it as? ViewGroup)?.getChildAt(0) };
+        (card?.layoutParams as? ConstraintLayout.LayoutParams)?.let {
+            it.dimensionRatio = "H,16:14.5";
+            card.layoutParams = it;
+        };
     }
 
     fun hideAddTo() {
