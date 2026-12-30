@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">Просмотр</string>
+    <string name="settings_topic_feeds">Ленты</string>
+    <string name="settings_topic_app">Приложение</string>
+    <string name="settings_topic_data">Данные</string>
+    <string name="settings_topic_about">О приложении</string>
+
+    <string name="settings_topic_app_actions">Настройки приложения</string>
+    <string name="settings_topic_data_actions">Работа с данными</string>
+    <string name="settings_account_support">Аккаунт и поддержка</string>
+
+    <string name="settings_topic_watch_description">Воспроизведение, жесты, трансляция и загрузки</string>
+    <string name="settings_topic_feeds_description">Главная, подписки, поиск и просмотр лент</string>
+    <string name="settings_topic_app_description">Оформление, вкладки и открытие ссылок</string>
+    <string name="settings_topic_data_description">Синхронизация Grayjay и импорт данных</string>
+    <string name="settings_topic_about_description">Сведения о версии</string>
+    <string name="settings_topic_more_description">Дополнительные настройки</string>
+    <string name="settings_account_support_description">Harbor, частые вопросы и проблемы</string>
+
+    <string name="settings_advanced_label">Расширенные</string>
+    <string name="settings_search_hint">Поиск по настройкам</string>
+    <string name="settings_search_empty">Настройки не найдены</string>
+    <string name="settings_show_groups">Показать группы</string>
+    <string name="settings_hide_groups">Закрыть список групп</string>
+    <string name="settings_autosave">Автосохранение</string>
+    <string name="settings_saving">Сохранение…</string>
+    <string name="settings_saved">Сохранено</string>
+    <string name="settings_save_failed">Не удалось сохранить</string>
+    <string name="settings_save_retry">Повторить сохранение настроек</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="one">Показать %1$d расширенную настройку</item>
+        <item quantity="few">Показать %1$d расширенные настройки</item>
+        <item quantity="many">Показать %1$d расширенных настроек</item>
+        <item quantity="other">Показать %1$d расширенной настройки</item>
+    </plurals>
+</resources>

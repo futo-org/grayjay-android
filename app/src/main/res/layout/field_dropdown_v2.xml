@@ -1,25 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingVertical="10dp">
+    android:id="@+id/settings_row"
+    style="@style/V2SettingsRow.Control">
 
-    <include layout="@layout/view_field_caption_v2" />
+    <LinearLayout
+        style="@style/V2SettingsRowCaption"
+        android:layout_marginEnd="12dp">
 
-    <FrameLayout
-        android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/field_title"
+            style="@style/V2SettingsRowTitle"
+            android:labelFor="@id/field_spinner" />
+
+        <TextView
+            android:id="@+id/field_description"
+            style="@style/V2SettingsRowDescription" />
+    </LinearLayout>
+
+    <Spinner
+        android:id="@+id/field_spinner"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/v2_button">
+        android:layout_weight="0.8"
+        android:minHeight="48dp"
+        android:gravity="end|center_vertical"
+        android:padding="0dp"
+        android:background="@null"
+        android:spinnerMode="dropdown"
+        android:dropDownWidth="wrap_content"
+        android:popupBackground="@drawable/v2_sort_menu" />
 
-        <Spinner
-            android:id="@+id/field_spinner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:paddingStart="2dp"
-            android:paddingEnd="38dp"
-            android:dropDownWidth="match_parent" />
-    </FrameLayout>
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="4dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/v2_chevron" />
 </LinearLayout>

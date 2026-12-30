@@ -38,6 +38,9 @@ import com.futo.platformplayer.views.fields.FieldForm
 import com.futo.platformplayer.views.fields.FormField
 import com.futo.platformplayer.views.fields.FormFieldButton
 import com.futo.platformplayer.views.fields.FormFieldWarning
+import com.futo.platformplayer.views.fields.SettingsActions
+import com.futo.platformplayer.views.fields.SettingsTopic
+import com.futo.platformplayer.views.fields.Topic
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -62,6 +65,7 @@ class Settings : FragmentedStorageFileJson() {
     @Transient
     val onTabsChanged = Event0();
 
+    @SettingsTopic(Topic.DATA)
     @FormField(R.string.sync_grayjay, FieldForm.BUTTON, R.string.sync_grayjay_description, -8)
     @FormFieldButton(R.drawable.ic_update)
     fun syncGrayjay() {
@@ -71,6 +75,7 @@ class Settings : FragmentedStorageFileJson() {
     }
 
 
+    @SettingsTopic(Topic.DATA, SettingsActions.ACCOUNT_SUPPORT)
     @FormField(R.string.manage_polycentric_identity, FieldForm.BUTTON, R.string.manage_your_polycentric_identity, -7)
     @FormFieldButton(R.drawable.ic_person)
     fun managePolycentricIdentity() {
@@ -87,6 +92,7 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
+    @SettingsTopic(Topic.DATA, SettingsActions.ACCOUNT_SUPPORT)
     @FormField(R.string.show_faq, FieldForm.BUTTON, R.string.get_answers_to_common_questions, -6)
     @FormFieldButton(R.drawable.ic_quiz)
     fun openFAQ() {
@@ -97,6 +103,7 @@ class Settings : FragmentedStorageFileJson() {
             //Ignored
         }
     }
+    @SettingsTopic(Topic.DATA, SettingsActions.ACCOUNT_SUPPORT)
     @FormField(R.string.show_issues, FieldForm.BUTTON, R.string.a_list_of_user_reported_and_self_reported_issues, -5)
     @FormFieldButton(R.drawable.ic_data_alert)
     fun openIssues() {
@@ -129,6 +136,7 @@ class Settings : FragmentedStorageFileJson() {
         }
     }*/
 
+    @SettingsTopic(Topic.APP)
     @FormField(R.string.manage_tabs, FieldForm.BUTTON, R.string.change_tabs_visible_on_the_home_screen, -4)
     @FormFieldButton(R.drawable.ic_tabs)
     fun manageTabs() {
@@ -143,6 +151,7 @@ class Settings : FragmentedStorageFileJson() {
 
 
 
+    @SettingsTopic(Topic.DATA)
     @FormField(R.string.import_data, FieldForm.BUTTON, R.string.import_data_description, -3)
     @FormFieldButton(R.drawable.ic_move_up)
     fun import() {
@@ -151,6 +160,7 @@ class Settings : FragmentedStorageFileJson() {
         act.startActivity(intent);
     }
 
+    @SettingsTopic(Topic.APP)
     @FormField(R.string.link_handling, FieldForm.BUTTON, R.string.allow_grayjay_to_handle_links, -2)
     @FormFieldButton(R.drawable.ic_link)
     fun manageLinks() {
@@ -183,7 +193,8 @@ class Settings : FragmentedStorageFileJson() {
     @FormField(R.string.advanced_settings, FieldForm.TOGGLE, R.string.advanced_settings_description, -1, "advancedSettings")
     var advancedSettings: Boolean = false;
 
-    @FormField(R.string.language, "group", -1, 0)
+    @SettingsTopic(Topic.APP)
+    @FormField(R.string.language, "group", -1, 0, icon = R.drawable.ic_language)
     var language = LanguageSettings();
     @Serializable
     class LanguageSettings {
@@ -212,7 +223,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.home, "group", R.string.configure_how_your_home_tab_works_and_feels, 1)
+    @SettingsTopic(Topic.FEEDS)
+    @FormField(R.string.home, "group", R.string.configure_how_your_home_tab_works_and_feels, 1, icon = R.drawable.ic_home)
     var home = HomeSettings();
     @Serializable
     class HomeSettings {
@@ -252,7 +264,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.search, "group", -1, 2)
+    @SettingsTopic(Topic.FEEDS)
+    @FormField(R.string.search, "group", -1, 2, icon = R.drawable.ic_search)
     var search = SearchSettings();
     @Serializable
     class SearchSettings {
@@ -286,7 +299,8 @@ class Settings : FragmentedStorageFileJson() {
     }
 
 
-    @FormField(R.string.channel, "group", -1, 3)
+    @SettingsTopic(Topic.FEEDS)
+    @FormField(R.string.channel, "group", -1, 3, icon = R.drawable.ic_person)
     var channel = ChannelSettings();
     @Serializable
     class ChannelSettings {
@@ -296,7 +310,8 @@ class Settings : FragmentedStorageFileJson() {
         var progressBar: Boolean = true;
     }
 
-    @FormField(R.string.subscriptions, "group", R.string.configure_how_your_subscriptions_works_and_feels, 4)
+    @SettingsTopic(Topic.FEEDS)
+    @FormField(R.string.subscriptions, "group", R.string.configure_how_your_subscriptions_works_and_feels, 4, icon = R.drawable.ic_subscriptions)
     var subscriptions = SubscriptionsSettings();
     @Serializable
     class SubscriptionsSettings {
@@ -382,7 +397,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.player, "group", R.string.change_behavior_of_the_player, 5)
+    @SettingsTopic(Topic.WATCH)
+    @FormField(R.string.player, "group", R.string.change_behavior_of_the_player, 5, icon = R.drawable.ic_settings_player_v2)
     var playback = PlaybackSettings();
     @Serializable
     class PlaybackSettings {
@@ -638,7 +654,8 @@ class Settings : FragmentedStorageFileJson() {
         var shortsFitVideo: Boolean = false;
     }
 
-    @FormField(R.string.comments, "group", R.string.comments_description, 6)
+    @SettingsTopic(Topic.FEEDS)
+    @FormField(R.string.comments, "group", R.string.comments_description, 6, icon = R.drawable.ic_comment)
     var comments = CommentSettings();
     @Serializable
     class CommentSettings {
@@ -668,7 +685,8 @@ class Settings : FragmentedStorageFileJson() {
 
     }
 
-    @FormField(R.string.downloads, "group", R.string.configure_downloading_of_videos, 7)
+    @SettingsTopic(Topic.WATCH)
+    @FormField(R.string.downloads, "group", R.string.configure_downloading_of_videos, 7, icon = R.drawable.ic_download)
     var downloads = Downloads();
     @Serializable
     class Downloads {
@@ -710,7 +728,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.browsing, "group", R.string.configure_browsing_behavior, 8)
+    @SettingsTopic(Topic.FEEDS)
+    @FormField(R.string.browsing, "group", R.string.configure_browsing_behavior, 8, icon = R.drawable.ic_explore)
     var browsing = Browsing();
     @Serializable
     class Browsing {
@@ -724,7 +743,8 @@ class Settings : FragmentedStorageFileJson() {
         var useDownloadedCABundle: Boolean = false;
     }
 
-    @FormField(R.string.casting, "group", R.string.configure_casting, 9)
+    @SettingsTopic(Topic.WATCH)
+    @FormField(R.string.casting, "group", R.string.configure_casting, 9, icon = R.drawable.ic_cast)
     var casting = Casting();
     @Serializable
     class Casting {
@@ -767,7 +787,8 @@ class Settings : FragmentedStorageFileJson() {
         }*/
     }
 
-    @FormField(R.string.logging, FieldForm.GROUP, -1, 10)
+    @SettingsTopic(Topic.APP)
+    @FormField(R.string.logging, FieldForm.GROUP, -1, 10, icon = R.drawable.ic_code)
     var logging = Logging();
     @Serializable
     class Logging {
@@ -793,7 +814,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.announcement, FieldForm.GROUP, -1, 11)
+    @SettingsTopic(Topic.APP)
+    @FormField(R.string.announcement, FieldForm.GROUP, -1, 11, icon = R.drawable.ic_settings_announcement_v2)
     var announcementSettings = AnnouncementSettings();
     @Serializable
     class AnnouncementSettings {
@@ -804,7 +826,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.notifications, FieldForm.GROUP, -1, 12)
+    @SettingsTopic(Topic.APP)
+    @FormField(R.string.notifications, FieldForm.GROUP, -1, 12, icon = R.drawable.ic_notifications)
     var notifications = NotificationSettings();
     @Serializable
     class NotificationSettings {
@@ -812,7 +835,8 @@ class Settings : FragmentedStorageFileJson() {
         var plannedContentNotification: Boolean = true;
     }
 
-    @FormField(R.string.plugins, FieldForm.GROUP, -1, 13)
+    @SettingsTopic(Topic.APP)
+    @FormField(R.string.plugins, FieldForm.GROUP, -1, 13, icon = R.drawable.ic_sources)
     var plugins = Plugins();
     @Serializable
     class Plugins {
@@ -862,7 +886,8 @@ class Settings : FragmentedStorageFileJson() {
     }
 
 
-    @FormField(R.string.external_storage, FieldForm.GROUP, -1, 14)
+    @SettingsTopic(Topic.DATA)
+    @FormField(R.string.external_storage, FieldForm.GROUP, -1, 14, icon = R.drawable.ic_settings_folder_v2)
     var storage = Storage();
     @Serializable
     class Storage {
@@ -896,7 +921,8 @@ class Settings : FragmentedStorageFileJson() {
     }
 
 
-    @FormField(R.string.auto_update, "group", R.string.configure_the_auto_updater, 15)
+    @SettingsTopic(Topic.APP)
+    @FormField(R.string.auto_update, "group", R.string.configure_the_auto_updater, 15, icon = R.drawable.ic_refresh)
     var autoUpdate = AutoUpdate();
     @Serializable
     class AutoUpdate {
@@ -980,7 +1006,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.backup, FieldForm.GROUP, -1, 16)
+    @SettingsTopic(Topic.DATA)
+    @FormField(R.string.backup, FieldForm.GROUP, -1, 16, icon = R.drawable.ic_settings_backup_v2)
     var backup = Backup();
     @Serializable
     class Backup {
@@ -1038,7 +1065,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.payment, FieldForm.GROUP, -1, 17)
+    @SettingsTopic(Topic.APP)
+    @FormField(R.string.payment, FieldForm.GROUP, -1, 17, icon = R.drawable.ic_paid)
     var payment = Payment();
     @Serializable
     class Payment {
@@ -1075,7 +1103,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.other, FieldForm.GROUP, -1, 18)
+    @SettingsTopic(Topic.APP)
+    @FormField(R.string.other, FieldForm.GROUP, -1, 18, icon = R.drawable.ic_more)
     var other = Other();
     @Serializable
     class Other {
@@ -1095,7 +1124,8 @@ class Settings : FragmentedStorageFileJson() {
         var showPrivacyModeDialog: Boolean = true;
     }
 
-    @FormField(R.string.gesture_controls, FieldForm.GROUP, -1, 19)
+    @SettingsTopic(Topic.WATCH)
+    @FormField(R.string.gesture_controls, FieldForm.GROUP, -1, 19, icon = R.drawable.ic_settings_gesture_v2)
     var gestureControls = GestureControls();
     @Serializable
     class GestureControls {
@@ -1124,7 +1154,8 @@ class Settings : FragmentedStorageFileJson() {
         var pan: Boolean = true;
     }
 
-    @FormField(R.string.synchronization, FieldForm.GROUP, -1, 20)
+    @SettingsTopic(Topic.DATA)
+    @FormField(R.string.synchronization, FieldForm.GROUP, -1, 20, icon = R.drawable.ic_settings_sync_v2)
     var synchronization = Synchronization();
     @Serializable
     class Synchronization {
@@ -1189,7 +1220,8 @@ class Settings : FragmentedStorageFileJson() {
         }
     }
 
-    @FormField(R.string.info, FieldForm.GROUP, -1, 21)
+    @SettingsTopic(Topic.ABOUT)
+    @FormField(R.string.info, FieldForm.GROUP, -1, 21, icon = R.drawable.ic_settings_info_v2)
     var info = Info();
     @Serializable
     class Info {

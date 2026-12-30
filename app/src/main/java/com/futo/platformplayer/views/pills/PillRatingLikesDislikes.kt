@@ -34,6 +34,8 @@ class PillRatingLikesDislikes : LinearLayout {
     private val _seperator: View;
     private val _iconLikes: ImageView;
     private val _iconDislikes: ImageView;
+    private val _layoutLike: LinearLayout;
+    private val _layoutDislike: LinearLayout;
     private var _isLoading: Boolean = false;
 
     private var _likes = 0L;
@@ -52,9 +54,11 @@ class PillRatingLikesDislikes : LinearLayout {
         _iconLikes = findViewById(R.id.pill_like_icon);
         _loaderViewLikes = findViewById(R.id.loader_likes)
         _loaderViewDislikes = findViewById(R.id.loader_dislikes)
+        _layoutLike = findViewById(R.id.layout_like);
+        _layoutDislike = findViewById(R.id.layout_dislike);
 
-        findViewById<LinearLayout>(R.id.layout_like).setOnClickListener { if (!_isLoading) PolycentricLoginFlow.requireLogin(context, context.getString(R.string.please_login_to_like)) { like() }; };
-        findViewById<LinearLayout>(R.id.layout_dislike).setOnClickListener { if (!_isLoading) PolycentricLoginFlow.requireLogin(context, context.getString(R.string.please_login_to_dislike)) { dislike() }; };
+        _layoutLike.setOnClickListener { if (!_isLoading) PolycentricLoginFlow.requireLogin(context, context.getString(R.string.please_login_to_like)) { like() }; };
+        _layoutDislike.setOnClickListener { if (!_isLoading) PolycentricLoginFlow.requireLogin(context, context.getString(R.string.please_login_to_dislike)) { dislike() }; };
     }
 
     fun setLoading(loading: Boolean) {
@@ -169,8 +173,8 @@ class PillRatingLikesDislikes : LinearLayout {
 
     private fun updateColors() {
         if (context.usesMobileV2) {
-            findViewById<View>(R.id.layout_like).isSelected = _hasLiked
-            findViewById<View>(R.id.layout_dislike).isSelected = _hasDisliked
+            _layoutLike.isSelected = _hasLiked
+            _layoutDislike.isSelected = _hasDisliked
             return
         }
         if (_hasLiked) {

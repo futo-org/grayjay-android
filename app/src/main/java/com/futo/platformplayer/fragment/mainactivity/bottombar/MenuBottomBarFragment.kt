@@ -251,6 +251,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
 
             if (visible) {
                 moreOverlay.visibility = VISIBLE
+                if (context.usesMobileV2) updateMenuIcons()
                 val animations = arrayListOf<Animator>()
                 animations.add(ObjectAnimator.ofFloat(moreOverlayBackground, "alpha", 0.0f, 1.0f).setDuration(duration))
                 animations.add(ObjectAnimator.ofFloat(_layoutMoreButtons, "alpha", 0.0f, 1.0f).setDuration(duration))
@@ -270,7 +271,6 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 animatorSet.doOnEnd {
                     _moreVisibleAnimating = false
                     _moreVisible = true
-                    if (context.usesMobileV2) updateMenuIcons()
                 }
                 animatorSet.playTogether(animations)
                 animatorSet.start()
@@ -300,8 +300,8 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 animatorSet.doOnEnd {
                     _moreVisibleAnimating = false
                     _moreVisible = false
-                    if (context.usesMobileV2) updateMenuIcons()
                     moreOverlay.visibility = INVISIBLE
+                    if (context.usesMobileV2) updateMenuIcons()
                 }
                 animatorSet.playTogether(animations)
                 animatorSet.start()
@@ -408,7 +408,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
             if (context.usesMobileV2) {
                 val current = currentButtonDefinitions?.firstOrNull { it.isActive(_fragment) }
                 val selected = when {
-                    _moreVisible -> 99
+                    _overlayMore.isVisible -> 99
                     current == null -> null
                     _bottomButtons.any { it.definition.id == current.id } -> current.id
                     else -> 99

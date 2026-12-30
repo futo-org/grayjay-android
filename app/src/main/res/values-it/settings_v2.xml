@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">Guarda</string>
+    <string name="settings_topic_feeds">Feed</string>
+    <string name="settings_topic_app">App</string>
+    <string name="settings_topic_data">Dati</string>
+    <string name="settings_topic_about">Info</string>
+
+    <string name="settings_topic_app_actions">Impostazioni dell’app</string>
+    <string name="settings_topic_data_actions">Gestione dati</string>
+    <string name="settings_account_support">Account e assistenza</string>
+
+    <string name="settings_topic_watch_description">Riproduzione, gesti, trasmissione e download</string>
+    <string name="settings_topic_feeds_description">Home, sottoscrizioni, ricerca e navigazione</string>
+    <string name="settings_topic_app_description">Interfaccia, schede e gestione dei link</string>
+    <string name="settings_topic_data_description">Sincronizza Grayjay e importa dati</string>
+    <string name="settings_topic_about_description">Informazioni sulla versione</string>
+    <string name="settings_topic_more_description">Impostazioni aggiuntive</string>
+    <string name="settings_account_support_description">Harbor, FAQ e problemi segnalati</string>
+
+    <string name="settings_advanced_label">Avanzate</string>
+    <string name="settings_search_hint">Cerca nelle impostazioni</string>
+    <string name="settings_search_empty">Nessuna impostazione trovata</string>
+    <string name="settings_show_groups">Mostra gruppi</string>
+    <string name="settings_hide_groups">Chiudi elenco gruppi</string>
+    <string name="settings_autosave">Salvataggio automatico</string>
+    <string name="settings_saving">Salvataggio…</string>
+    <string name="settings_saved">Salvato</string>
+    <string name="settings_save_failed">Salvataggio non riuscito</string>
+    <string name="settings_save_retry">Riprova a salvare le impostazioni</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="one">Mostra %1$d impostazione avanzata</item>
+        <item quantity="many">Mostra %1$d impostazioni avanzate</item>
+        <item quantity="other">Mostra %1$d impostazioni avanzate</item>
+    </plurals>
+</resources>

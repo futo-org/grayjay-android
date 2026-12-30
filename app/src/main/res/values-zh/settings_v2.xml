@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">观看</string>
+    <string name="settings_topic_feeds">信息流</string>
+    <string name="settings_topic_app">应用</string>
+    <string name="settings_topic_data">数据</string>
+    <string name="settings_topic_about">关于</string>
+
+    <string name="settings_topic_app_actions">应用设置</string>
+    <string name="settings_topic_data_actions">数据工具</string>
+    <string name="settings_account_support">账号与支持</string>
+
+    <string name="settings_topic_watch_description">播放、手势、投屏和下载</string>
+    <string name="settings_topic_feeds_description">首页、订阅、搜索和浏览</string>
+    <string name="settings_topic_app_description">布局、标签页和链接处理</string>
+    <string name="settings_topic_data_description">同步 Grayjay 和导入数据</string>
+    <string name="settings_topic_about_description">版本信息</string>
+    <string name="settings_topic_more_description">其他设置</string>
+    <string name="settings_account_support_description">Harbor、常见问题和故障反馈</string>
+
+    <string name="settings_advanced_label">高级</string>
+    <string name="settings_search_hint">搜索设置</string>
+    <string name="settings_search_empty">没有匹配的设置</string>
+    <string name="settings_show_groups">显示分组</string>
+    <string name="settings_hide_groups">关闭分组列表</string>
+    <string name="settings_autosave">更改会自动保存</string>
+    <string name="settings_saving">正在保存…</string>
+    <string name="settings_saved">已保存</string>
+    <string name="settings_save_failed">保存失败</string>
+    <string name="settings_save_retry">重新保存设置</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="other">显示匹配的 %1$d 项高级设置</item>
+    </plurals>
+</resources>

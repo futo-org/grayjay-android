@@ -43,11 +43,17 @@ class ToggleField : TableRow, IField {
     override val searchContent: String?
         get() = "${_title.text} ${_description.text}";
 
-    constructor(context : Context, attrs : AttributeSet? = null) : super(context, attrs){
-        inflateMobileLayout(R.layout.field_toggle, R.layout.field_toggle_v2);
+    @JvmOverloads
+    constructor(context : Context, attrs : AttributeSet? = null, header: Boolean = false) : super(context, attrs) {
+        inflateMobileLayout(R.layout.field_toggle, if(header) R.layout.settings_row_advanced_v2 else R.layout.field_toggle_v2);
         _toggle = findViewById(R.id.field_toggle);
         _title = findViewById(R.id.field_title);
         _description = findViewById(R.id.field_description);
+
+        findViewById<View>(R.id.settings_row)?.setOnClickListener {
+            if(_toggle.isEnabled)
+                _toggle.performClick();
+        };
 
         _toggle.onValueChanged.subscribe {
             val lastVal = _lastValue;

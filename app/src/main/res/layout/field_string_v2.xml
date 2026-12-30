@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge xmlns:android="http://schemas.android.com/apk/res/android">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/V2SettingsRow"
+    android:orientation="vertical"
+    android:paddingTop="12dp">
     <include layout="@layout/view_field_caption_v2" />
 
     <EditText
@@ -27,4 +30,4 @@
         android:textColor="?attr/v2Warning"
         android:accessibilityLiveRegion="polite"
         android:visibility="gone" />
-</merge>
+</LinearLayout>

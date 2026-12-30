@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">المشاهدة</string>
+    <string name="settings_topic_feeds">الخلاصات</string>
+    <string name="settings_topic_app">التطبيق</string>
+    <string name="settings_topic_data">البيانات</string>
+    <string name="settings_topic_about">حول</string>
+
+    <string name="settings_topic_app_actions">إعدادات التطبيق</string>
+    <string name="settings_topic_data_actions">أدوات البيانات</string>
+    <string name="settings_account_support">الحساب والدعم</string>
+
+    <string name="settings_topic_watch_description">التشغيل والإيماءات والبث والتنزيلات</string>
+    <string name="settings_topic_feeds_description">الرئيسية والاشتراكات والبحث والتصفح</string>
+    <string name="settings_topic_app_description">التخطيط والتبويبات وفتح الروابط</string>
+    <string name="settings_topic_data_description">مزامنة Grayjay واستيراد البيانات</string>
+    <string name="settings_topic_about_description">معلومات الإصدار</string>
+    <string name="settings_topic_more_description">إعدادات إضافية</string>
+    <string name="settings_account_support_description">Harbor والأسئلة المتكررة والمشكلات</string>
+
+    <string name="settings_advanced_label">متقدمة</string>
+    <string name="settings_search_hint">البحث في الإعدادات</string>
+    <string name="settings_search_empty">لا توجد إعدادات مطابقة</string>
+    <string name="settings_show_groups">عرض المجموعات</string>
+    <string name="settings_hide_groups">إغلاق قائمة المجموعات</string>
+    <string name="settings_autosave">تُحفظ التغييرات تلقائيًا</string>
+    <string name="settings_saving">جارٍ الحفظ…</string>
+    <string name="settings_saved">تم الحفظ</string>
+    <string name="settings_save_failed">تعذر الحفظ</string>
+    <string name="settings_save_retry">إعادة محاولة حفظ الإعدادات</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="zero">لا توجد إعدادات متقدمة مطابقة</item>
+        <item quantity="one">إظهار إعداد متقدم مطابق</item>
+        <item quantity="two">إظهار إعدادين متقدمين مطابقين</item>
+        <item quantity="few">إظهار %1$d إعدادات متقدمة مطابقة</item>
+        <item quantity="many">إظهار %1$d إعدادًا متقدمًا مطابقًا</item>
+        <item quantity="other">إظهار الإعدادات المتقدمة المطابقة (%1$d)</item>
+    </plurals>
+</resources>

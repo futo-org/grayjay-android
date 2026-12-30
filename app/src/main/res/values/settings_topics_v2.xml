@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">Watch</string>
+    <string name="settings_topic_feeds">Feeds</string>
+    <string name="settings_topic_app">App</string>
+    <string name="settings_topic_data">Data</string>
+    <string name="settings_topic_about">About</string>
+
+    <string name="settings_topic_app_actions">App settings</string>
+    <string name="settings_topic_data_actions">Data tools</string>
+    <string name="settings_account_support">Account &amp; support</string>
+
+    <string name="settings_topic_watch_description">Playback, gestures, casting and downloads</string>
+    <string name="settings_topic_feeds_description">Home, subscriptions, search and browsing</string>
+    <string name="settings_topic_app_description">Layout, tabs and link handling</string>
+    <string name="settings_topic_data_description">Sync Grayjay and import data</string>
+    <string name="settings_topic_about_description">Version information</string>
+    <string name="settings_topic_more_description">Additional settings</string>
+    <string name="settings_account_support_description">Harbor, FAQ and issues</string>
+</resources>

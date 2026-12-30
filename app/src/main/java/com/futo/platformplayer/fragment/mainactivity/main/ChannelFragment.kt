@@ -16,6 +16,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.content.ContextCompat.startActivity
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.bumptech.glide.Glide
@@ -50,6 +51,7 @@ import com.futo.platformplayer.toHumanNumber
 import com.futo.platformplayer.views.adapters.ChannelTab
 import com.futo.platformplayer.views.adapters.ChannelViewPagerAdapter
 import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuOverlay
 import com.futo.platformplayer.views.subscriptions.SubscribeButton
@@ -130,7 +132,7 @@ class ChannelFragment : MainFragment() {
         init {
             inflater.inflateMobileLayout(R.layout.fragment_channel, R.layout.fragment_channel_v2, this)
             _taskGetChannel = TaskHandler<String, IPlatformChannel>({ fragment.lifecycleScope },
-                { url -> StatePlatform.instance.getChannelLive(url) }).success { showChannel(it); }
+                { url -> StatePlatform.instance.getChannelLive(url) }).success { showChannel(it, isRefresh = true) }
                 .exception<NoPlatformClientException> {
 
                     UIDialogs.showDialog(
@@ -293,7 +295,7 @@ class ChannelFragment : MainFragment() {
                         _buttonSubscriptionSettings.visibility =
                             if (_buttonSubscribe.isSubscribed) View.VISIBLE else View.GONE
                         _textChannel.text = ""
-                        _textChannelSub.text = ""
+                        setSubscriberCount(null)
                         _creatorThumbnail.setThumbnail(null, true)
                         Glide.with(_imageBanner).clear(_imageBanner)
 
@@ -310,7 +312,7 @@ class ChannelFragment : MainFragment() {
                     is IPlatformChannel -> showChannel(parameter)
                     is PlatformAuthorLink -> {
                         _textChannel.text = parameter.name
-                        _textChannelSub.text = ""
+                        setSubscriberCount(if (context.usesMobileV2) parameter.subscribers else null)
                         _creatorThumbnail.setThumbnail(parameter.thumbnail, true)
                         Glide.with(_imageBanner).clear(_imageBanner)
 
@@ -320,7 +322,7 @@ class ChannelFragment : MainFragment() {
 
                     is Subscription -> {
                         _textChannel.text = parameter.channel.name
-                        _textChannelSub.text = ""
+                        setSubscriberCount(if (context.usesMobileV2) parameter.channel.subscribers else null)
                         _creatorThumbnail.setThumbnail(parameter.channel.thumbnail, true)
                         Glide.with(_imageBanner).clear(_imageBanner)
 
@@ -376,7 +378,14 @@ class ChannelFragment : MainFragment() {
             }
         }
 
-        private fun showChannel(channel: IPlatformChannel) {
+        private fun setSubscriberCount(count: Long?) {
+            _textChannelSub.text = if (count != null && count > 0) {
+                "${count.toHumanNumber()} ${context.getString(R.string.subscribers).lowercase()}"
+            } else ""
+            if (context.usesMobileV2) _textChannelSub.isVisible = _textChannelSub.text.isNotEmpty()
+        }
+
+        private fun showChannel(channel: IPlatformChannel, isRefresh: Boolean = false) {
             setLoading(false)
 
             _fragment.topBar?.onShown(channel)
@@ -436,10 +445,11 @@ class ChannelFragment : MainFragment() {
             _buttonSubscriptionSettings.visibility =
                 if (_buttonSubscribe.isSubscribed) View.VISIBLE else View.GONE
             _textChannel.text = channel.name
-            _textChannelSub.text =
-                if (channel.subscribers > 0) "${channel.subscribers.toHumanNumber()} " + context.getString(
-                    R.string.subscribers
-                ).lowercase() else ""
+            // Some sources omit the count on refresh even when the channel link supplied it.
+            val sameChannel = isRefresh && (_url == channel.url || _url in channel.urlAlternatives)
+            if (channel.subscribers > 0 || !sameChannel || !context.usesMobileV2) {
+                setSubscriberCount(channel.subscribers)
+            }
 
             var supportsPlaylists = false;
             try {

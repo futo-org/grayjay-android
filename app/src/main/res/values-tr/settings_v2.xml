@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">İzle</string>
+    <string name="settings_topic_feeds">Akışlar</string>
+    <string name="settings_topic_app">Uygulama</string>
+    <string name="settings_topic_data">Veriler</string>
+    <string name="settings_topic_about">Hakkında</string>
+
+    <string name="settings_topic_app_actions">Uygulama ayarları</string>
+    <string name="settings_topic_data_actions">Veri araçları</string>
+    <string name="settings_account_support">Hesap ve destek</string>
+
+    <string name="settings_topic_watch_description">Oynatma, hareketler, yayınlama ve indirmeler</string>
+    <string name="settings_topic_feeds_description">Ana sayfa, abonelikler, arama ve göz atma</string>
+    <string name="settings_topic_app_description">Düzen, sekmeler ve bağlantıların açılması</string>
+    <string name="settings_topic_data_description">Grayjay ile senkronizasyon ve verileri içe aktarma</string>
+    <string name="settings_topic_about_description">Sürüm bilgileri</string>
+    <string name="settings_topic_more_description">Ek ayarlar</string>
+    <string name="settings_account_support_description">Harbor, sıkça sorulan sorular ve sorunlar</string>
+
+    <string name="settings_advanced_label">Gelişmiş</string>
+    <string name="settings_search_hint">Ayarlarda ara</string>
+    <string name="settings_search_empty">Eşleşen ayar bulunamadı</string>
+    <string name="settings_show_groups">Grupları göster</string>
+    <string name="settings_hide_groups">Grup listesini kapat</string>
+    <string name="settings_autosave">Otomatik kaydedilir</string>
+    <string name="settings_saving">Kaydediliyor…</string>
+    <string name="settings_saved">Kaydedildi</string>
+    <string name="settings_save_failed">Kaydedilemedi</string>
+    <string name="settings_save_retry">Ayarları kaydetmeyi yeniden dene</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="one">Eşleşen %1$d gelişmiş ayarı göster</item>
+        <item quantity="other">Eşleşen %1$d gelişmiş ayarı göster</item>
+    </plurals>
+</resources>

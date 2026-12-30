@@ -57,6 +57,11 @@ class DropdownField : TableRow, IField {
         _title = findViewById(R.id.field_title);
         _description = findViewById(R.id.field_description);
 
+        findViewById<View>(R.id.settings_row)?.setOnClickListener {
+            if(_spinner.isEnabled)
+                _spinner.performClick();
+        };
+
         _isInitFire = true;
         _spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, pos: Int, id: Long) {
@@ -83,10 +88,10 @@ class DropdownField : TableRow, IField {
         _options = resources.getStringArray(R.array.enabled_disabled_array);
         _spinner.adapter = ArrayAdapter<String>(
             context,
-            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_settings_row_v2),
             _options
         ).also {
-            it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
+            it.setDropDownViewResource(context.mobileLayout(R.layout.spinner_dropdownitem_simple, R.layout.item_sort_v2));
         };
         _selected = if(obj) 1 else 0;
         _spinner.isSelected = false;
@@ -111,10 +116,10 @@ class DropdownField : TableRow, IField {
         _options = options.toTypedArray();
         _spinner.adapter = ArrayAdapter<String>(
             context,
-            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_settings_row_v2),
             _options
         ).also {
-            it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
+            it.setDropDownViewResource(context.mobileLayout(R.layout.spinner_dropdownitem_simple, R.layout.item_sort_v2));
         };
 
         _selected = value;
@@ -156,10 +161,10 @@ class DropdownField : TableRow, IField {
 
         _spinner.adapter = ArrayAdapter(
             context,
-            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+            context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_settings_row_v2),
             _options
         ).also {
-            it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);
+            it.setDropDownViewResource(context.mobileLayout(R.layout.spinner_dropdownitem_simple, R.layout.item_sort_v2));
         };
 
         _selected = if(field.type == Int::class.java) {

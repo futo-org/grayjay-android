@@ -25,6 +25,7 @@ import com.futo.platformplayer.views.LoaderView
 import com.futo.platformplayer.views.fields.FieldForm
 import com.futo.platformplayer.views.fields.ReadOnlyTextField
 import com.futo.platformplayer.views.mobile.MobileUiV2
+import com.futo.platformplayer.views.mobile.SettingsPageV2
 import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.google.android.material.button.MaterialButton
 
@@ -47,7 +48,10 @@ class SettingsFragment : MainFragment() {
         view?.onShown(parameter);
     }
 
+    override fun onBackPressed(): Boolean = view?.page?.onBackPressed() == true || super.onBackPressed();
+
     override fun onHide() {
+        view?.page?.header?.flush();
         super.onHide();
         onClosed.emit();
     }
@@ -72,6 +76,7 @@ class SettingsFragment : MainFragment() {
 
     class FragView: ConstraintLayout {
         val fragment: SettingsFragment;
+        val page: SettingsPageV2?;
 
         private val _form: FieldForm;
         private val _buttonBack: ImageButton;
@@ -92,9 +97,11 @@ class SettingsFragment : MainFragment() {
 
             val activity = fragment.activity;
 
-            findViewById<LinearLayout>(R.id.container_topbar).isVisible = false;
+            page = findViewById(R.id.settings_page);
+            findViewById<LinearLayout>(R.id.container_topbar).isVisible = page != null;
             _form = findViewById(R.id.settings_form);
-            MobileUiV2.addLayoutSetting(_form)
+            if(page == null)
+                MobileUiV2.addLayoutSetting(_form);
             _buttonBack = findViewById(R.id.button_back);
             _buttonDev = findViewById(R.id.button_dev);
             _devSets = findViewById(R.id.dev_settings);
@@ -104,7 +111,7 @@ class SettingsFragment : MainFragment() {
             _form.onChanged.subscribe { field, _ ->
                 Logger.i("SettingsActivity", "Setting [${field.field?.name}] changed, saving");
                 _form.setObjectValues();
-                Settings.instance.save();
+                page?.header?.save() ?: Settings.instance.save();
 
                 if(field.descriptor?.id == "app_language") {
                     Logger.i("SettingsActivity", "App language change detected, propogating to shared preferences");
@@ -123,7 +130,8 @@ class SettingsFragment : MainFragment() {
                 }
             };
             _buttonBack.setOnClickListener {
-                //finish();
+                if(page?.onBackPressed() == false)
+                    fragment.closeSegment();
             }
 
             _buttonDev.setOnClickListener {
@@ -140,11 +148,11 @@ class SettingsFragment : MainFragment() {
         fun reloadSettings() {
             val firstLoad = isFirstLoad;
             isFirstLoad = false;
-            _form.setSearchVisible(false);
+            page?.startLoading() ?: _form.setSearchVisible(false);
             _loaderView.start();
             _form.fromObject(fragment.lifecycleScope, Settings.instance) {
                 _loaderView.stop();
-                _form.setSearchVisible(true);
+                page?.displayFields() ?: _form.setSearchVisible(true);
 
                 var devCounter = 0;
                 _form.findField("code")?.assume<ReadOnlyTextField>()?.setOnClickListener {
@@ -171,15 +179,17 @@ class SettingsFragment : MainFragment() {
 
         fun onShown(str: Any? = null) {
             updateDevMode();
+            page?.setAtRoot((fragment.activity as? MainActivity)?._fragBotBarMenu?.isAtTabRoot() == true);
             if(str is String)
-                _form.setSearchQuery(str);
+                page?.setSearchQuery(str) ?: _form.setSearchQuery(str);
         }
 
         fun updateDevMode() {
-            if(SettingsDev.instance.developerMode)
-                _devSets.visibility = View.VISIBLE;
+            val enabled = SettingsDev.instance.developerMode;
+            if(page != null)
+                page.setDeveloperMode(enabled);
             else
-                _devSets.visibility = View.GONE;
+                _devSets.isVisible = enabled;
         }
 
     }

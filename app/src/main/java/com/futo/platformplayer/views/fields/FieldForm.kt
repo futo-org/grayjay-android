@@ -40,6 +40,8 @@ class FieldForm : LinearLayout {
 
     private var _showAdvancedSettings: Boolean = false;
 
+    val fields: List<IField> get() = _fields;
+
     constructor(context : Context, attrs : AttributeSet? = null) : super(context, attrs) {
         inflateMobileLayout(R.layout.field_form, R.layout.field_form_v2);
         _containerSearch = findViewById(R.id.container_search);
@@ -337,10 +339,11 @@ class FieldForm : LinearLayout {
                 val field = when(prop.second.type) {
                     GROUP -> GroupField(context).fromField(obj, prop.first.javaField!!, prop.second);
                     DROPDOWN -> DropdownField(context).fromField(obj, prop.first.javaField!!, prop.second, advanced);
-                    TOGGLE -> ToggleField(context).fromField(obj, prop.first.javaField!!, prop.second, advanced);
+                    TOGGLE -> ToggleField(context, header = prop.second.id == "advancedSettings").fromField(obj, prop.first.javaField!!, prop.second, advanced);
                     READONLYTEXT -> ReadOnlyTextField(context).fromField(obj, prop.first.javaField!!, prop.second);
                     else -> throw java.lang.IllegalStateException("Unknown field type ${prop.second.type} for ${prop.second.title}")
                 }
+                prop.first.findAnnotation<SettingsTopic>()?.let { field.setTag(R.id.settings_topic, it) };
                 fields.add(field as IField);
                 propertyMap.put(prop.first.javaField!!, prop.first);
             }
@@ -373,7 +376,7 @@ class FieldForm : LinearLayout {
                 .asSequence()
                 .asStream()
                 .filter { it.hasAnnotation<FormField>() && it.javaField == null && it.getter.javaMethod != null}
-                .map { Pair<Method, FormField>(it.getter.javaMethod!!, it.findAnnotation()!!) }
+                .map { Triple(it.getter.javaMethod!!, it.findAnnotation<FormField>()!!, it.findAnnotation<SettingsTopic>()) }
 
             for(prop in objProps) {
                 prop.first.isAccessible = true;
@@ -382,6 +385,7 @@ class FieldForm : LinearLayout {
                     READONLYTEXT -> ReadOnlyTextField(context).fromProp(obj, prop.first, prop.second);
                     else -> continue;
                 }
+                prop.third?.let { field.setTag(R.id.settings_topic, it) };
                 fields.add(field as IField);
             }
 
@@ -403,6 +407,7 @@ class FieldForm : LinearLayout {
                     BUTTON -> ButtonField(context).fromMethod(obj, meth.first);
                     else -> throw java.lang.IllegalStateException("Unknown method type ${meth.second!!.type} for ${meth.second!!.title}")
                 }
+                meth.first.getAnnotation(SettingsTopic::class.java)?.let { field.setTag(R.id.settings_topic, it) };
                 fields.add(field as IField);
             }
 

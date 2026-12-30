@@ -29,9 +29,9 @@ fun Long.toHumanNumber(): String {
     if(v >= countInBillion)
         return "${Math.floor((this / countInBillion).toDouble()).toLong()}B"
     if(v >= countInMillion)
-        return "${"%.2f".format((this.toDouble() / countInMillion)).trim('0').trim('.')}M"
+        return "${"%.2f".format((this.toDouble() / countInMillion)).trimEnd('0').trimEnd('.', ',')}M"
     if(v >= countInKilo)
-        return "${"%.2f".format((this.toDouble() / countInKilo)).trim('0').trim('.')}K"
+        return "${"%.2f".format((this.toDouble() / countInKilo)).trimEnd('0').trimEnd('.', ',')}K"
 
     return "${this}";
 }

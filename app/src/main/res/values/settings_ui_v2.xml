@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_advanced_label">Advanced</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_empty">No matching settings</string>
+    <string name="settings_show_groups">Show groups</string>
+    <string name="settings_hide_groups">Close group list</string>
+    <string name="settings_autosave">Saves automatically</string>
+    <string name="settings_saving">Saving…</string>
+    <string name="settings_saved">Saved</string>
+    <string name="settings_save_failed">Save failed</string>
+    <string name="settings_save_retry">Retry saving settings</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="one">Show %1$d advanced match</item>
+        <item quantity="other">Show %1$d advanced matches</item>
+    </plurals>
+</resources>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <LinearLayout
+        android:id="@+id/container_topbar"
+        android:paddingEnd="@dimen/v2_feed_inset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/button_back"
+            style="@style/V2Icon"
+            android:contentDescription="@string/cd_button_back"
+            app:srcCompat="@drawable/ic_back_nav" />
+
+        <include
+            layout="@layout/view_settings_header_v2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/settings_body"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:visibility="gone"
+        app:layout_constraintWidth_max="1080dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/container_topbar"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/container_search"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginVertical="6dp">
+
+                <EditText
+                    android:id="@+id/edit_search"
+                    style="@style/V2Search"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/v2_settings_index_button"
+                    android:hint="@string/settings_search_hint"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="44dp" />
+
+                <ImageButton
+                    android:id="@+id/button_clear_search"
+                    style="@style/V2Icon"
+                    android:layout_gravity="end|center_vertical"
+                    android:contentDescription="@string/cd_button_clear_search"
+                    android:padding="14dp"
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/ic_close_thin"
+                    app:tint="?attr/v2Secondary" />
+            </FrameLayout>
+
+            <ImageButton
+                android:id="@+id/settings_index_button"
+                style="@style/V2Icon"
+                android:layout_marginStart="7dp"
+                android:background="@drawable/v2_settings_index_button"
+                android:contentDescription="@string/settings_show_groups"
+                android:padding="9dp"
+                app:srcCompat="@drawable/ic_list" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/settings_tab_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            android:overScrollMode="ifContentScrolls"
+            android:scrollbars="none"
+            android:background="@drawable/v2_panel">
+
+            <LinearLayout
+                android:id="@+id/settings_tabs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="3dp" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <ScrollView
+                android:id="@+id/settings_index_scroll"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="37"
+                android:paddingBottom="16dp"
+                android:clipToPadding="false"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/settings_index"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/v2_panel"
+                    android:clipToOutline="true"
+                    android:divider="@drawable/v2_settings_divider"
+                    android:showDividers="middle"
+                    android:orientation="vertical" />
+            </ScrollView>
+
+            <View
+                android:id="@+id/settings_separator"
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:layout_marginTop="12dp"
+                android:layout_marginHorizontal="19dp"
+                android:background="?attr/v2Line"
+                android:visibility="gone" />
+
+            <ScrollView
+                android:id="@+id/v2_page_scroll"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="63"
+                android:clipToPadding="false"
+                android:paddingBottom="16dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <include
+                        android:id="@+id/settings_advanced_matches"
+                        layout="@layout/item_settings_index_v2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="0dp"
+                        android:visibility="gone" />
+
+                    <com.futo.platformplayer.views.fields.FieldForm
+                        android:id="@+id/settings_form"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/settings_empty"
+                        style="@style/V2.Subtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:paddingVertical="32dp"
+                        android:text="@string/settings_search_empty"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/dev_settings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        android:layout_marginTop="16dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/V2.Subtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="6dp"
+                            android:gravity="center"
+                            android:text="@string/you_re_apparantly_a_developer" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/button_dev"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:text="@string/developer_settings"
+                            android:textAllCaps="false"
+                            android:textColor="?attr/v2OnAccent"
+                            app:cornerRadius="12dp"
+                            app:backgroundTint="?attr/v2Accent" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.futo.platformplayer.views.LoaderView
+        android:id="@+id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="15dp"
+        app:layout_constraintTop_toBottomOf="@id/container_topbar" />
+
+    <FrameLayout
+        android:id="@+id/overlay_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:elevation="15dp" />
+</merge>

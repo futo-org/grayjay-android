@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">Lecture</string>
+    <string name="settings_topic_feeds">Flux</string>
+    <string name="settings_topic_app">Appli</string>
+    <string name="settings_topic_data">Données</string>
+    <string name="settings_topic_about">À propos</string>
+
+    <string name="settings_topic_app_actions">Paramètres de l’appli</string>
+    <string name="settings_topic_data_actions">Gestion des données</string>
+    <string name="settings_account_support">Compte et assistance</string>
+
+    <string name="settings_topic_watch_description">Lecture, gestes, diffusion et téléchargements</string>
+    <string name="settings_topic_feeds_description">Accueil, abonnements, recherche et navigation</string>
+    <string name="settings_topic_app_description">Interface, onglets et ouverture des liens</string>
+    <string name="settings_topic_data_description">Synchroniser Grayjay et importer des données</string>
+    <string name="settings_topic_about_description">Informations sur la version</string>
+    <string name="settings_topic_more_description">Paramètres supplémentaires</string>
+    <string name="settings_account_support_description">Harbor, FAQ et problèmes signalés</string>
+
+    <string name="settings_advanced_label">Avancés</string>
+    <string name="settings_search_hint">Rechercher un paramètre</string>
+    <string name="settings_search_empty">Aucun paramètre trouvé</string>
+    <string name="settings_show_groups">Afficher les groupes</string>
+    <string name="settings_hide_groups">Fermer la liste des groupes</string>
+    <string name="settings_autosave">Enregistrement auto.</string>
+    <string name="settings_saving">Enregistrement…</string>
+    <string name="settings_saved">Enregistré</string>
+    <string name="settings_save_failed">Échec de l’enregistrement</string>
+    <string name="settings_save_retry">Réessayer d’enregistrer les paramètres</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="one">Afficher %1$d paramètre avancé</item>
+        <item quantity="many">Afficher %1$d paramètres avancés</item>
+        <item quantity="other">Afficher %1$d paramètres avancés</item>
+    </plurals>
+</resources>

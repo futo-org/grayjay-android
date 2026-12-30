@@ -27,11 +27,11 @@ object MobileUiV2 {
         }
     }
 
-    fun addLayoutSetting(form: FieldForm) {
+    fun addLayoutSetting(form: FieldForm, group: LinearLayout? = null) {
         val context = form.context
         if (TvMode.isEnabled(context)) return
 
-        val container = form.findViewById<LinearLayout>(R.id.field_form_root)
+        val container = group ?: form.findViewById<LinearLayout>(R.id.field_form_root)
         val picker = LayoutInflater.from(context).inflate(R.layout.view_layout_setting_v2, container, false)
         val toggle = picker.findViewById<SwitchCompat>(R.id.mobile_layout_toggle)
         if (context.usesMobileV2) {
@@ -42,6 +42,11 @@ object MobileUiV2 {
         toggle.isChecked = prefs.getBoolean(LAYOUT_V2, false)
         toggle.setOnCheckedChangeListener { _, checked ->
             prefs.edit().putBoolean(LAYOUT_V2, checked).apply()
+        }
+        if (group != null) {
+            picker.setOnClickListener { toggle.performClick() }
+            group.addView(picker, 0)
+            return
         }
         container.addView(picker, container.indexOfChild(form.findViewById(R.id.field_form_container)))
         form.findViewById<EditText>(R.id.edit_search).doAfterTextChanged { query ->

@@ -568,7 +568,8 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         _fragLibraryVideos.topBar = _fragTopBarNavigation;
         _fragLibraryFiles.topBar = _fragTopBarFiles;
         _fragLibrarySearch.topBar = _fragTopBarSearch;
-        _fragSettings.topBar = _fragTopBarNavigation;
+        if(!usesMobileV2)
+            _fragSettings.topBar = _fragTopBarNavigation;
         _fragDeveloper.topBar = _fragTopBarNavigation;
         _fragNotifications.topBar = _fragTopBarGeneral;
 

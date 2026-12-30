@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">İzlə</string>
+    <string name="settings_topic_feeds">Lentlər</string>
+    <string name="settings_topic_app">Tətbiq</string>
+    <string name="settings_topic_data">Verilənlər</string>
+    <string name="settings_topic_about">Haqqında</string>
+
+    <string name="settings_topic_app_actions">Tətbiq tənzimləmələri</string>
+    <string name="settings_topic_data_actions">Verilənlər üçün alətlər</string>
+    <string name="settings_account_support">Hesab və dəstək</string>
+
+    <string name="settings_topic_watch_description">Oynatma, jestlər, yayım və yükləmələr</string>
+    <string name="settings_topic_feeds_description">Əsas səhifə, abunəliklər, axtarış və baxış</string>
+    <string name="settings_topic_app_description">Tərtibat, vərəqlər və keçidlərin açılması</string>
+    <string name="settings_topic_data_description">Grayjay ilə sinxronlaşdırma və məlumatların idxalı</string>
+    <string name="settings_topic_about_description">Versiya məlumatı</string>
+    <string name="settings_topic_more_description">Əlavə tənzimləmələr</string>
+    <string name="settings_account_support_description">Harbor, tez-tez verilən suallar və problemlər</string>
+
+    <string name="settings_advanced_label">Qabaqcıl</string>
+    <string name="settings_search_hint">Tənzimləmələrdə axtar</string>
+    <string name="settings_search_empty">Uyğun tənzimləmə tapılmadı</string>
+    <string name="settings_show_groups">Qrupları göstər</string>
+    <string name="settings_hide_groups">Qrup siyahısını bağla</string>
+    <string name="settings_autosave">Avtomatik saxlanır</string>
+    <string name="settings_saving">Saxlanır…</string>
+    <string name="settings_saved">Saxlanıldı</string>
+    <string name="settings_save_failed">Saxlamaq mümkün olmadı</string>
+    <string name="settings_save_retry">Tənzimləmələri yenidən saxlamağa çalış</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="one">%1$d uyğun qabaqcıl tənzimləməni göstər</item>
+        <item quantity="other">%1$d uyğun qabaqcıl tənzimləməni göstər</item>
+    </plurals>
+</resources>

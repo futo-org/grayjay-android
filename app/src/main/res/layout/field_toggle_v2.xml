@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:paddingVertical="10dp">
+    android:id="@+id/settings_row"
+    style="@style/V2SettingsRow.Control"
+    android:paddingEnd="10dp">
 
     <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:layout_marginEnd="16dp"
-        android:orientation="vertical">
+        style="@style/V2SettingsRowCaption"
+        android:layout_marginEnd="6dp">
 
-        <include layout="@layout/view_field_caption_v2" />
+        <TextView
+            android:id="@+id/field_title"
+            style="@style/V2SettingsRowTitle"
+            android:labelFor="@id/field_toggle" />
+
+        <TextView
+            android:id="@+id/field_description"
+            style="@style/V2SettingsRowDescription" />
     </LinearLayout>
 
     <com.futo.platformplayer.views.others.Toggle
         android:id="@+id/field_toggle"
-        android:layout_width="52dp"
-        android:layout_height="48dp"
-        android:paddingHorizontal="3dp"
-        android:background="?attr/selectableItemBackgroundBorderless" />
+        style="@style/V2SettingsRowToggle" />
 </LinearLayout>

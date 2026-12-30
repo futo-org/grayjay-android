@@ -54,6 +54,7 @@ object FloatingBarInsetsV2 : FragmentManager.FragmentLifecycleCallbacks() {
                 R.id.replies_overlay, R.id.layout_scroll_to_top, R.id.empty_pager_container,
                 R.id.layout_not_logged_in, R.id.layout_polycentric_disabled, R.id.no_results -> fixed.add(view)
                 R.id.container_bottom -> footer = view
+                R.id.settings_index_scroll -> view.applyScrollInset(bottom, null)
                 R.id.v2_page_scroll -> scroller = view
                 else -> when (view) {
                     is AppBarLayout -> return

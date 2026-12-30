@@ -67,9 +67,9 @@
 
             <LinearLayout
                 android:id="@+id/text_group_title_container"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:minHeight="40dp"
+                android:minHeight="44dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:foreground="?attr/selectableItemBackground">
@@ -83,12 +83,13 @@
                     android:maxLines="2" />
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:padding="4dp"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginStart="2dp"
+                    android:padding="2dp"
                     android:contentDescription="@string/cd_button_edit"
                     app:srcCompat="@drawable/ic_edit"
-                    app:tint="?attr/v2Secondary" />
+                    app:tint="?attr/v2Text" />
             </LinearLayout>
 
             <TextView
@@ -109,9 +110,14 @@
         <ImageButton
             android:id="@+id/button_delete"
             style="@style/V2Icon"
-            android:padding="14dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/v2_action_raised"
+            android:clipToOutline="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:padding="8dp"
             android:contentDescription="@string/cd_button_delete"
             app:srcCompat="@drawable/ic_trash"
-            app:tint="?attr/v2Secondary" />
+            app:tint="?attr/v2StrongIcon" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.SettingsHeaderV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settings_header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="58dp"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="6dp"
+        android:orientation="vertical"
+        android:paddingVertical="4dp">
+
+        <TextView
+            style="@style/V2.Title.Page"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:text="@string/settings" />
+
+        <TextView
+            android:id="@+id/settings_save_status"
+            style="@style/V2.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/settings_autosave"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/settings_advanced"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/settings_save"
+            style="@style/V2Icon"
+            android:contentDescription="@string/save"
+            android:padding="10dp"
+            app:tint="@null" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/settings_save_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="?attr/v2Accent"
+            app:indicatorInset="0dp"
+            app:indicatorSize="34dp"
+            app:trackColor="?attr/v2AccentSurface"
+            app:trackCornerRadius="1dp"
+            app:trackThickness="2dp" />
+    </FrameLayout>
+</com.futo.platformplayer.views.mobile.SettingsHeaderV2>

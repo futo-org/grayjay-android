@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="15dp"
+    android:insetRight="15dp">
+    <shape>
+        <size android:height="1dp" />
+        <solid android:color="?attr/v2Line" />
+    </shape>
+</inset>

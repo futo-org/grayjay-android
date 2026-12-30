@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import com.futo.platformplayer.R
@@ -11,6 +12,7 @@ import com.futo.platformplayer.constructs.Event2
 import com.futo.platformplayer.constructs.Event3
 import com.futo.platformplayer.dp
 import com.futo.platformplayer.views.buttons.BigButton
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import java.lang.reflect.Field
 import java.lang.reflect.Method
 
@@ -43,18 +45,15 @@ class ButtonField : BigButton, IField {
 
     override var isAdvanced: Boolean = false;
 
-    //private val _title : TextView;
-    //private val _subtitle : TextView;
+    private val _subtitle : TextView;
 
     override val onChanged = Event3<IField, Any, Any>();
 
     constructor(context : Context, attrs : AttributeSet? = null) : super(context, attrs){
-        //inflate(context, R.layout.field_button, this);
-        //_title = findViewById(R.id.field_title);
-        //_subtitle = findViewById(R.id.field_subtitle);
+        _subtitle = findViewById(R.id.button_sub_text);
 
         layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply {
-            val dp5 = 5.dp(context.resources);
+            val dp5 = if(context.usesMobileV2) 0 else 5.dp(context.resources);
             setMargins(0, dp5, 0, dp5)
         };
 
@@ -82,6 +81,8 @@ class ButtonField : BigButton, IField {
             super.withPrimaryText(context.getString(attrField.title))
                 .withSecondaryText(if (attrField.subtitle != -1) context.getString(attrField.subtitle) else "")
                 .withSecondaryTextMaxLines(2);
+            if(context.usesMobileV2)
+                _subtitle.isVisible = description.isNotBlank();
             descriptor = attrField;
         }
         else

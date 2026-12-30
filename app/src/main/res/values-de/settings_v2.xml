@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_topic_watch">Ansehen</string>
+    <string name="settings_topic_feeds">Feeds</string>
+    <string name="settings_topic_app">App</string>
+    <string name="settings_topic_data">Daten</string>
+    <string name="settings_topic_about">Über</string>
+
+    <string name="settings_topic_app_actions">App-Einstellungen</string>
+    <string name="settings_topic_data_actions">Datenverwaltung</string>
+    <string name="settings_account_support">Konto und Hilfe</string>
+
+    <string name="settings_topic_watch_description">Wiedergabe, Gesten, Casting und Downloads</string>
+    <string name="settings_topic_feeds_description">Startseite, Abos, Suche und Navigation</string>
+    <string name="settings_topic_app_description">Layout, Tabs und Öffnen von Links</string>
+    <string name="settings_topic_data_description">Grayjay synchronisieren und Daten importieren</string>
+    <string name="settings_topic_about_description">Versionsinformationen</string>
+    <string name="settings_topic_more_description">Weitere Einstellungen</string>
+    <string name="settings_account_support_description">Harbor, FAQ und gemeldete Probleme</string>
+
+    <string name="settings_advanced_label">Erweitert</string>
+    <string name="settings_search_hint">Einstellungen durchsuchen</string>
+    <string name="settings_search_empty">Keine passenden Einstellungen</string>
+    <string name="settings_show_groups">Gruppen anzeigen</string>
+    <string name="settings_hide_groups">Gruppenliste schließen</string>
+    <string name="settings_autosave">Speichert automatisch</string>
+    <string name="settings_saving">Speichern…</string>
+    <string name="settings_saved">Gespeichert</string>
+    <string name="settings_save_failed">Speichern fehlgeschlagen</string>
+    <string name="settings_save_retry">Einstellungen erneut speichern</string>
+    <plurals name="settings_advanced_matches">
+        <item quantity="one">%1$d erweiterten Treffer anzeigen</item>
+        <item quantity="other">%1$d erweiterte Treffer anzeigen</item>
+    </plurals>
+</resources>

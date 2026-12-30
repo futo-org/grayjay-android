@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_row"
+    android:layout_width="wrap_content"
+    android:layout_height="48dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:importantForAccessibility="no"
+    android:focusable="false"
+    android:background="?attr/selectableItemBackground">
+
+    <TextView
+        style="@style/V2.Subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="94dp"
+        android:text="@string/settings_advanced_label"
+        android:textSize="12sp"
+        android:labelFor="@id/field_toggle" />
+
+    <com.futo.platformplayer.views.others.Toggle
+        android:id="@+id/field_toggle"
+        style="@style/V2SettingsRowToggle"
+        android:paddingHorizontal="8dp" />
+
+    <!-- Keep the full field caption for binding and search while showing the compact header label. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <include layout="@layout/view_field_caption_v2" />
+    </LinearLayout>
+</LinearLayout>

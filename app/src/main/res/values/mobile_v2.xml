@@ -167,13 +167,13 @@
         <item name="android:drawableTint">?attr/v2Secondary</item>
     </style>
     <style name="V2PlaybackTab" parent="V2.Label">
-        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:gravity">center</item>
         <item name="android:minHeight">44dp</item>
         <item name="android:minWidth">0dp</item>
-        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingHorizontal">2dp</item>
         <item name="android:paddingVertical">6dp</item>
         <item name="android:textSize">12sp</item>
         <item name="android:letterSpacing">0</item>
