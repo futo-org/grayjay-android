@@ -62,6 +62,15 @@ class MediaPlaybackService : Service() {
     private var _isTransientLoss: Boolean = false;
     private var _focusRequest: AudioFocusRequest? = null;
     private var _audioFocusLossTime_ms: Long? = null
+    private var _audioFocusLossFromCall = false
+    private val _handler = Handler(Looper.getMainLooper())
+    //The system can set the call audio mode just after it takes audio focus, so check the mode again a short time after the loss.
+    private val _checkAudioFocusLossFromCall = Runnable {
+        if (_isTransientLoss && _audioFocusLossTime_ms != null && isInCall()) {
+            _audioFocusLossFromCall = true
+            Log.i(TAG, "Audio focus transient loss is from a call")
+        }
+    }
     private var _playbackState = PlaybackStateCompat.STATE_NONE;
     private var _lastAudioFocusAttempt_ms: Long? = null
     private val isPlaying get() = _playbackState != PlaybackStateCompat.STATE_PAUSED &&
@@ -478,7 +487,11 @@ class MediaPlaybackService : Service() {
         }
         _hasFocus = false;
         _isTransientLoss = false;
+        _audioFocusLossFromCall = false;
+        _handler.removeCallbacks(_checkAudioFocusLossFromCall)
     }
+
+    private fun isInCall(): Boolean = _audioManager?.let { AudioFocusResume.isCallMode(it.mode) } ?: false
 
     private val _audioFocusChangeListener =
         OnAudioFocusChangeListener { focusChange ->
@@ -488,26 +501,30 @@ class MediaPlaybackService : Service() {
                         _hasFocus = true;
                         _isTransientLoss = false;
 
+                        _handler.removeCallbacks(_checkAudioFocusLossFromCall)
                         val audioFocusLossDuration = _audioFocusLossTime_ms?.let { System.currentTimeMillis() - it }
+                        val audioFocusLossFromCall = _audioFocusLossFromCall
                         _audioFocusLossTime_ms = null
+                        _audioFocusLossFromCall = false
 
-                        Log.i(TAG, "Audio focus gained (restartPlaybackAfterLoss = ${Settings.instance.playback.restartPlaybackAfterLoss}, _audioFocusLossTime_ms = $_audioFocusLossTime_ms, audioFocusLossDuration = ${audioFocusLossDuration})");
+                        Log.i(TAG, "Audio focus gained (restartPlaybackAfterLoss = ${Settings.instance.playback.restartPlaybackAfterLoss}, audioFocusLossDuration = ${audioFocusLossDuration}, audioFocusLossFromCall = $audioFocusLossFromCall)");
 
                         if (audioFocusLossDuration == null) return@OnAudioFocusChangeListener
-                        when (Settings.instance.playback.restartPlaybackAfterLoss) {
-                            1 -> if (audioFocusLossDuration < 10_000) MediaControlReceiver.onPlayReceived.emit()
-                            2 -> if (audioFocusLossDuration < 30_000) MediaControlReceiver.onPlayReceived.emit()
-                            3 -> MediaControlReceiver.onPlayReceived.emit()
-                        }
+                        if (AudioFocusResume.shouldResume(Settings.instance.playback.restartPlaybackAfterLoss, audioFocusLossDuration, audioFocusLossFromCall))
+                            MediaControlReceiver.onPlayReceived.emit()
                     }
                     AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
                         val wasPlaying = isPlaying
                         _audioFocusLossTime_ms = if (wasPlaying) System.currentTimeMillis() else null
+                        _audioFocusLossFromCall = wasPlaying && isInCall()
 
                         _hasFocus = false;
                         _isTransientLoss = true;
                         MediaControlReceiver.onPauseReceived.emit();
-                        Log.i(TAG, "Audio focus transient loss (_audioFocusLossTime_ms = ${_audioFocusLossTime_ms})");
+                        _handler.removeCallbacks(_checkAudioFocusLossFromCall)
+                        if (wasPlaying)
+                            _handler.postDelayed(_checkAudioFocusLossFromCall, 1500)
+                        Log.i(TAG, "Audio focus transient loss (_audioFocusLossTime_ms = ${_audioFocusLossTime_ms}, _audioFocusLossFromCall = $_audioFocusLossFromCall)");
                     }
                     AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
                         Log.i(TAG, "Audio focus transient loss, can duck");
