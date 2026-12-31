@@ -2,6 +2,8 @@
 <resources>
     <string name="v2_nav_follows">@string/subscriptions</string>
     <string name="v2_tap_to_read_more">Нажмите, чтобы прочитать больше</string>
+    <string name="v2_enter_theater">Включить режим кинотеатра</string>
+    <string name="v2_exit_theater">Выйти из режима кинотеатра</string>
     <string name="v2_download_validating">Проверка</string>
     <string name="v2_download_finalizing">Завершение</string>
 </resources>

@@ -31,6 +31,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnAttach
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentContainerView
 import androidx.lifecycle.Lifecycle
@@ -361,6 +362,13 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
         if (usesMobileV2)
             supportFragmentManager.registerFragmentLifecycleCallbacks(FloatingBarInsetsV2, true)
         _fragContainerBotBar = findViewById(R.id.fragment_bottom_bar);
+        if (usesMobileV2) {
+            // The classic bar extends past the window. Floating controls share the player's edges.
+            _fragContainerBotBar.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                leftMargin = 0
+                rightMargin = 0
+            }
+        }
         _fragContainerVideoDetail = findViewById(R.id.fragment_overlay);
         _fragContainerOverlay = findViewById(R.id.fragment_overlay_container);
         _overlayContainer = findViewById(R.id.overlay_container);
@@ -737,6 +745,7 @@ class MainActivity : AppCompatActivity, IWithResultLauncher {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         _rootInsetsController.onConfigurationChanged()
+        if (usesMobileV2 && ::_fragVideoDetail.isInitialized) updateSegmentPaddings()
     }
 
     fun showUrlQrCodeScanner() {

@@ -14,6 +14,7 @@ import android.media.AudioManager
 import android.net.Uri
 import android.util.AttributeSet
 import android.util.Log
+import android.util.Size
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -149,6 +150,14 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
 
     var isFitMode : Boolean = false
         private set;
+
+    internal var inlineBoundsDp: Size? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            _lastSourceFit = null
+            if (isFitMode) fitHeight(exoPlayer?.player?.videoSize?.takeIf { it.width > 0 && it.height > 0 })
+        }
 
     private var _isScrubbing = false;
     private val _currentChapterLoopLock = Object();
@@ -890,11 +899,11 @@ class FutoVideoPlayer : FutoVideoPlayerBase {
 
         val configuration = resources.configuration
 
-        val windowWidth = configuration.screenWidthDp
+        val windowWidth = inlineBoundsDp?.width ?: configuration.screenWidthDp
         val windowHeight = configuration.screenHeightDp
 
         if (_lastSourceFit == null || windowWidth != _lastWindowWidth || windowHeight != _lastWindowHeight) {
-            val maxHeight = windowHeight * 0.4f
+            val maxHeight = inlineBoundsDp?.height?.toFloat() ?: (windowHeight * 0.4f)
             val minHeight = windowHeight * 0.1f
 
             val determinedHeight = windowWidth / w.toFloat() * h.toFloat()

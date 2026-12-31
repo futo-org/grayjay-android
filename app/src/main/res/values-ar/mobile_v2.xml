@@ -2,6 +2,8 @@
 <resources>
     <string name="v2_nav_follows">أتابع</string>
     <string name="v2_tap_to_read_more">اضغط لقراءة المزيد</string>
+    <string name="v2_enter_theater">تفعيل وضع السينما</string>
+    <string name="v2_exit_theater">إيقاف وضع السينما</string>
     <string name="v2_download_validating">جارٍ التحقق</string>
     <string name="v2_download_finalizing">جارٍ الإنهاء</string>
 </resources>

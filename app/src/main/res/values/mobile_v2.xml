@@ -35,6 +35,8 @@
     <string name="v2_group">Group</string>
     <string name="v2_description">Description</string>
     <string name="v2_tap_to_read_more">Tap to read more</string>
+    <string name="v2_enter_theater">Enter theater mode</string>
+    <string name="v2_exit_theater">Exit theater mode</string>
     <string name="v2_recommended">Recommended</string>
     <string name="v2_download_saved">Downloaded. Open Downloads</string>
     <string name="v2_download_validating">Validating</string>

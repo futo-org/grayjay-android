@@ -2,6 +2,8 @@
 <resources>
     <string name="v2_nav_follows">팔로잉</string>
     <string name="v2_tap_to_read_more">탭하여 더 읽기</string>
+    <string name="v2_enter_theater">영화관 모드 켜기</string>
+    <string name="v2_exit_theater">영화관 모드 끄기</string>
     <string name="v2_download_validating">확인 중</string>
     <string name="v2_download_finalizing">마무리 중</string>
 </resources>

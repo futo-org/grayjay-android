@@ -25,6 +25,7 @@ class PlaybackActionsV2(context: Context, attrs: AttributeSet) : LinearLayout(co
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         expansion = 0
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        if (childCount == 1) return // Wide layouts can place the votes beside Subscribe.
         val votes = getChildAt(0)
         val buttons = getChildAt(1)
 

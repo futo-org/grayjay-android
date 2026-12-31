@@ -2,6 +2,8 @@
 <resources>
     <string name="v2_nav_follows">Seguindo</string>
     <string name="v2_tap_to_read_more">Toque para ler mais</string>
+    <string name="v2_enter_theater">Ativar o modo cinema</string>
+    <string name="v2_exit_theater">Sair do modo cinema</string>
     <string name="v2_download_validating">A validar</string>
     <string name="v2_download_finalizing">A finalizar</string>
 </resources>

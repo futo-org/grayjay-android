@@ -117,6 +117,7 @@ class VideoDetailFragment() : MainFragment() {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        _view?.let { NavigationBarV2.alignMiniPlayer(it) }
 
         val isLandscapeVideo: Boolean = _viewDetail?.isLandscapeVideo() ?: false
         val isSmallWindow = isSmallWindow()

@@ -87,12 +87,14 @@ object FloatingBarInsetsV2 : FragmentManager.FragmentLifecycleCallbacks() {
 
     // Keep the fade below the last reachable row, even when the feed toolbar collapses.
     private fun View.applyHomeFade(bottom: Int) {
-        if ((foreground?.intrinsicHeight ?: 0) == bottom) return
+        // Keep the uncovered column readable down to the edge of a wide window.
+        val height = if (NavigationBarV2.isWide(resources)) minOf(bottom, 16.dp(resources)) else bottom
+        if ((foreground?.intrinsicHeight ?: 0) == height) return
         val color = MaterialColors.getColor(this, R.attr.v2Background)
         foreground = if (bottom == 0) null else GradientDrawable(
             GradientDrawable.Orientation.TOP_BOTTOM,
             intArrayOf(ColorUtils.setAlphaComponent(color, 0), color)
-        ).apply { setSize(-1, bottom) }
+        ).apply { setSize(-1, height) }
     }
 
     private fun View.applyScrollInset(bottom: Int, footer: ViewGroup?) {

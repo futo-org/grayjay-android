@@ -156,6 +156,7 @@ import com.futo.platformplayer.views.casting.CastView
 import com.futo.platformplayer.views.comments.AddCommentView
 import com.futo.platformplayer.views.mobile.MiniPlayerV2
 import com.futo.platformplayer.views.mobile.PlaybackControlsV2
+import com.futo.platformplayer.views.mobile.PlaybackPaneV2
 import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.CreatorThumbnail
@@ -230,6 +231,7 @@ class VideoDetailView : ConstraintLayout {
 
     private val rootView: ConstraintLayout;
     private val miniPlayerV2: MiniPlayerV2?
+    private val playbackPaneV2: PlaybackPaneV2?
 
     private val _title: TextView;
     private val _subTitle: TextView;
@@ -547,6 +549,7 @@ class VideoDetailView : ConstraintLayout {
         _commentsList.setPrependedView(layoutTop);
 
         _buttonPins = layoutTop.findViewById(R.id.buttons_pins);
+        playbackPaneV2 = if (context.usesMobileV2) PlaybackPaneV2(rootView, layoutTop) else null
         _buttonPins.alwaysShowLastButton = true;
 
         var buttonMore: RoundButton? = null;
@@ -1291,6 +1294,7 @@ class VideoDetailView : ConstraintLayout {
     fun setEmpty() {
         Logger.i(TAG, "setEmpty")
 
+        playbackPaneV2?.scrollTo(0, 0)
         _title.text = "";
         _rating.visibility = View.GONE;
 
@@ -1394,6 +1398,7 @@ class VideoDetailView : ConstraintLayout {
 
         setTabIndex(null)
 
+        playbackPaneV2?.scrollTo(0, 0)
         _title.text = video.name;
         _rating.visibility = View.GONE;
         _layoutRating.visibility = View.GONE;
@@ -1619,6 +1624,7 @@ class VideoDetailView : ConstraintLayout {
         }
 
         //UI
+        if (newVideo) playbackPaneV2?.scrollTo(0, 0)
         _title.text = video.name;
         _channelName.text = video.author.name;
         setSubscriberCount(video.author.subscribers)
@@ -1812,6 +1818,7 @@ class VideoDetailView : ConstraintLayout {
             _rating.visibility = View.VISIBLE;
             _layoutChangeBottomSection.visibility = View.VISIBLE
         }
+        playbackPaneV2?.updateLayout()
 
         if (StatePlayer.instance.autoplay) {
             _taskLoadRecommendations.cancel()
@@ -2980,6 +2987,7 @@ class VideoDetailView : ConstraintLayout {
             )
             setProgressBarOverlayed(false);
         }
+        playbackPaneV2?.updateLayout()
         onFullscreenChanged.emit(fullscreen);
         _layoutPlayerContainer.post {
             onShouldEnterPictureInPictureChanged.emit()
@@ -3027,6 +3035,7 @@ class VideoDetailView : ConstraintLayout {
         }
 
         if (changed) {
+            playbackPaneV2?.updateLayout()
             stopAllGestures();
         }
 
@@ -3290,6 +3299,7 @@ class VideoDetailView : ConstraintLayout {
 
         _player.fillHeight(false)
         _layoutPlayerContainer.setPadding(0, 0, 0, 0);
+        playbackPaneV2?.updateLayout()
     }
     fun handleLeavePictureInPicture() {
         Logger.i(TAG, "handleLeavePictureInPicture")
@@ -3301,6 +3311,7 @@ class VideoDetailView : ConstraintLayout {
         } else {
             _layoutPlayerContainer.setPadding(0, 0, 0, 0);
         }
+        playbackPaneV2?.updateLayout()
     }
     fun getPictureInPictureParams() : PictureInPictureParams {
         var videoSourceWidth = _player.exoPlayer?.player?.videoSize?.width ?: 0;
@@ -3425,6 +3436,7 @@ class VideoDetailView : ConstraintLayout {
                 };
                 setProgressBarOverlayed(false);
                 _player.hideControls(false);
+                playbackPaneV2?.updateLayout()
             }
         }
         else {
@@ -3438,6 +3450,7 @@ class VideoDetailView : ConstraintLayout {
                 _player.hideControls(false);
 
                 _layoutPlayerContainer.setPadding(0, 0, 0, 0);
+                playbackPaneV2?.updateLayout()
             }
         }
     }
@@ -3469,6 +3482,7 @@ class VideoDetailView : ConstraintLayout {
     }
     fun setContentAlpha(alpha: Float) {
         _container_content.alpha = alpha;
+        playbackPaneV2?.alpha = alpha
     }
     fun setControllerAlpha(alpha: Float) {
         _layoutResume.alpha = alpha;
@@ -3484,6 +3498,7 @@ class VideoDetailView : ConstraintLayout {
 
     override fun onConfigurationChanged(newConfig: Configuration?) {
         super.onConfigurationChanged(newConfig)
+        playbackPaneV2?.updateLayout()
         if (fragment.state == VideoDetailFragment.State.MINIMIZED) {
             _player.fillHeight(true)
         } else if (!fragment.isFullscreen && !fragment.isInPictureInPicture) {

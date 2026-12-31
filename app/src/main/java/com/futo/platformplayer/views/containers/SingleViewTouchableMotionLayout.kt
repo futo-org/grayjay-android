@@ -14,8 +14,10 @@ class SingleViewTouchableMotionLayout(context: Context, attributeSet: AttributeS
     private val viewToDetectTouch by lazy {
         findViewById<View>(R.id.touchContainer) //TODO move to Attributes
     }
+    private val discussion by lazy { findViewById<View>(R.id.contentContainer) }
     private val viewRect = Rect()
     private var touchStarted = false
+    private var scrollingDiscussion = false
     private val transitionListenerList = mutableListOf<TransitionListener?>()
 
     var allowMotion : Boolean = true;
@@ -71,6 +73,13 @@ class SingleViewTouchableMotionLayout(context: Context, attributeSet: AttributeS
         if(!allowMotion)
             return false;
         if(event != null) {
+            // The expanded drag region spans both columns. A swipe starting beside the video
+            // belongs to the discussion even if the finger later crosses into the player.
+            if (event.actionMasked == MotionEvent.ACTION_DOWN)
+                scrollingDiscussion = progress == 1f && discussion.left > 0 && event.x >= discussion.left && event.y >= discussion.top
+            if (scrollingDiscussion)
+                return false
+
             when (event.actionMasked) {
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     touchStarted = false

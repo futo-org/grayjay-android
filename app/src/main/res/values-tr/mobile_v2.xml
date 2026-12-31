@@ -2,6 +2,8 @@
 <resources>
     <string name="v2_nav_follows">Takipler</string>
     <string name="v2_tap_to_read_more">Daha fazla okumak için dokunun</string>
+    <string name="v2_enter_theater">Sinema moduna geç</string>
+    <string name="v2_exit_theater">Sinema modundan çık</string>
     <string name="v2_download_validating">Doğrulanıyor</string>
     <string name="v2_download_finalizing">Tamamlanıyor</string>
 </resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/button_theater_mode"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_marginBottom="16dp"
+    android:background="?attr/selectableItemBackgroundBorderless"
+    android:contentDescription="@string/v2_enter_theater"
+    android:paddingHorizontal="11dp"
+    android:paddingTop="21dp"
+    android:paddingBottom="2dp"
+    android:scaleType="fitCenter"
+    app:srcCompat="@drawable/ic_theater_v2"
+    app:tint="?attr/v2OnMedia"
+    app:layout_constraintRight_toLeftOf="@id/button_fullscreen"
+    app:layout_constraintBottom_toBottomOf="parent" />

@@ -4,12 +4,9 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.View
 import android.widget.LinearLayout
-import com.futo.platformplayer.R
 import com.futo.platformplayer.dp
 
 class TransferGridV2(context: Context, attrs: AttributeSet) : LinearLayout(context, attrs) {
-    private val twoColumnWidth = 752.dp(resources) - 2 * resources.getDimensionPixelSize(R.dimen.v2_gutter)
-    private val gap = 10.dp(resources)
     private var paired = false
 
     private val View.rowHeight: Int
@@ -17,15 +14,16 @@ class TransferGridV2(context: Context, attrs: AttributeSet) : LinearLayout(conte
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
-        paired = width >= twoColumnWidth && childCount > 1
+        paired = width >= 704.dp(resources)
         if (!paired) {
             super.onMeasure(widthMeasureSpec, heightMeasureSpec)
             return
         }
 
+        val gap = 10.dp(resources)
         val firstWidth = (width - gap) / 2
         val height = rows { first, second, _ ->
-            first.measureCard(if (second == null) width else firstWidth)
+            first.measureCard(firstWidth)
             second?.measureCard(width - gap - firstWidth)
         }
         setMeasuredDimension(width, resolveSize(height, heightMeasureSpec))

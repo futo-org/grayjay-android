@@ -3,6 +3,7 @@ package com.futo.platformplayer.views.mobile
 import android.animation.RectEvaluator
 import android.animation.ValueAnimator
 import android.content.Context
+import android.content.res.Resources
 import android.graphics.Canvas
 import android.graphics.Rect
 import android.util.AttributeSet
@@ -17,6 +18,7 @@ import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.view.children
 import androidx.core.view.updateLayoutParams
 import com.futo.platformplayer.R
+import com.futo.platformplayer.dp
 
 class NavigationBarV2(context: Context, attrs: AttributeSet) : LinearLayout(context, attrs) {
     private val indicator = requireNotNull(context.getDrawable(R.drawable.v2_chip_active))
@@ -31,6 +33,18 @@ class NavigationBarV2(context: Context, attrs: AttributeSet) : LinearLayout(cont
         }
     }
     private var selectedTab: View? = null
+
+    fun updateSlots(): Int {
+        val gutter = resources.getDimensionPixelSize(R.dimen.v2_navigation_gutter)
+        val start = startInset(resources, gutter)
+        updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            marginStart = start
+            marginEnd = gutter
+        }
+
+        val width = resources.configuration.screenWidthDp
+        return if (isWide(resources)) (width / 120).coerceIn(6, 7) else (width / 60).coerceIn(1, 8)
+    }
 
     override fun onViewAdded(child: View) {
         super.onViewAdded(child)
@@ -90,6 +104,14 @@ class NavigationBarV2(context: Context, attrs: AttributeSet) : LinearLayout(cont
     }
 
     companion object {
+        fun isWide(resources: Resources) = resources.configuration.screenWidthDp >= 720
+
+        fun startInset(resources: Resources, gutter: Int): Int {
+            if (!isWide(resources)) return gutter
+            val width = resources.displayMetrics.widthPixels
+            return maxOf(width / 2, width - gutter - 448.dp(resources))
+        }
+
         fun alignMessages(toast: View) {
             if (!toast.context.usesMobileV2) return
             toast.updateLayoutParams<ViewGroup.MarginLayoutParams> {
@@ -101,10 +123,11 @@ class NavigationBarV2(context: Context, attrs: AttributeSet) : LinearLayout(cont
             if (!player.context.usesMobileV2) return
             val offset = player.resources.getDimensionPixelSize(R.dimen.v2_navigation_height)
             val gutter = player.resources.getDimensionPixelSize(R.dimen.v2_navigation_gutter)
+            val start = startInset(player.resources, gutter)
             val collapsed = player.getConstraintSet(R.id.collapsed)
             for (id in intArrayOf(R.id.touchContainer, R.id.fragview_videodetail)) {
                 collapsed.constrainWidth(id, ConstraintSet.MATCH_CONSTRAINT)
-                collapsed.setMargin(id, ConstraintSet.START, gutter)
+                collapsed.setMargin(id, ConstraintSet.START, start)
                 collapsed.setMargin(id, ConstraintSet.END, gutter)
                 collapsed.setMargin(id, ConstraintSet.BOTTOM, offset)
             }

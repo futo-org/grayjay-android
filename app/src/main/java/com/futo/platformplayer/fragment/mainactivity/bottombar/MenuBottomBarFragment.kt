@@ -39,6 +39,7 @@ import com.futo.platformplayer.views.AnyAdapterView
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.adapters.AnyAdapter
 import com.futo.platformplayer.views.mobile.MoreMenuV2
+import com.futo.platformplayer.views.mobile.NavigationBarV2
 import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.pills.RoundButton
@@ -112,8 +113,6 @@ class MenuBottomBarFragment : MainActivityFragment() {
         private var _subscriptionsVisible = true;
 
         private var currentButtonDefinitions: List<ButtonDefinition>? = null;
-
-        private var moreColumns = 3;
 
         constructor(fragment: MenuBottomBarFragment, inflater: LayoutInflater) : super(inflater.context) {
             _fragment = fragment;
@@ -192,13 +191,12 @@ class MenuBottomBarFragment : MainActivityFragment() {
             val columns = MenuButtonItemViewHolder.getAutoSizeColumns(totalWidthDp);
             _layoutMoreButtonsAdapter = _layoutMoreButtons.asAny<MenuButtonItem, MenuButtonItemViewHolder>(_layoutMoreButtonItems,
                 RecyclerView.VERTICAL, false, { button ->
-                button.setAutoSize(totalWidthDp);
+                if (_layoutMoreButtons !is MoreMenuV2) button.setAutoSize(totalWidthDp);
                 button.parentFragment = this@MenuBottomBarView._fragment;
                 button.onClick.subscribe {
                     setMoreVisible(false);
                 }
             })
-            moreColumns = columns;
             val layoutManager = GridLayoutManager(context, columns, GridLayoutManager.VERTICAL, true);
             _layoutMoreButtons.layoutManager = layoutManager;
 
@@ -401,7 +399,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 val buttonItem = MenuButtonItem(data);
                 newButtons.add(buttonItem);
             }
-            (_layoutMoreButtons as? MoreMenuV2)?.fitLabels(buttons.map { it.string }, moreColumns);
+            (_layoutMoreButtons as? MoreMenuV2)?.fitLabels(buttons.map { it.string });
             _layoutMoreButtonsAdapter.setData(newButtons);
             _layoutMoreButtonsAdapter.notifyContentChanged();
         }
@@ -440,12 +438,8 @@ class MenuBottomBarFragment : MainActivityFragment() {
 
             val defs = currentButtonDefinitions?.toMutableList() ?: return
             val metrics = resources.displayMetrics
-            _buttonsVisible = if (context.usesMobileV2) {
-                // Leave room for up to seven destinations and More.
-                (metrics.widthPixels / metrics.density / 60).toInt().coerceIn(1, 8)
-            } else {
-                floor(metrics.widthPixels.toDouble() / 65.dp(resources).toDouble()).roundToInt()
-            }
+            _buttonsVisible = (_layoutBottomBarButtons as? NavigationBarV2)?.updateSlots()
+                ?: floor(metrics.widthPixels.toDouble() / 65.dp(resources).toDouble()).roundToInt()
             if (_buttonsVisible >= defs.size) {
                 updateBottomMenuButtons(defs.toMutableList(), false);
             } else if (_buttonsVisible > 0) {
