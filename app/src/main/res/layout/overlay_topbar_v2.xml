@@ -38,9 +38,11 @@
     <LinearLayout
         android:id="@+id/button_container"
         android:layout_width="wrap_content"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
@@ -53,7 +55,7 @@
         <ImageView
             android:id="@+id/button_close"
             style="@style/V2Icon"
-            android:layout_height="match_parent"
+            android:padding="8dp"
             android:contentDescription="@string/cd_button_close"
             app:srcCompat="@drawable/ic_close" />
     </LinearLayout>

@@ -5,9 +5,12 @@ import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.util.AttributeSet
+import android.view.View
+import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.annotation.IdRes
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import com.bumptech.glide.Glide
@@ -16,10 +19,12 @@ import com.futo.platformplayer.api.media.platforms.js.SourcePluginConfig
 import com.futo.platformplayer.states.StatePlugins
 import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.mobile.usesMobileV2
+import com.google.android.material.color.MaterialColors
 
 class SourceHeaderView : LinearLayout {
     private val _sourceImage: ImageView;
     private val _sourceTitle: TextView;
+    private val _sourcePlatformTag: TextView;
     private val _sourceBy: TextView;
     private val _sourceAuthorID: TextView;
     private val _sourceDescription: TextView;
@@ -40,6 +45,7 @@ class SourceHeaderView : LinearLayout {
 
         _sourceImage = findViewById(R.id.source_image);
         _sourceTitle = findViewById(R.id.source_title);
+        _sourcePlatformTag = findViewById(R.id.text_source_platform_tag);
         _sourceBy = findViewById(R.id.source_by);
         _sourceAuthorID = findViewById(R.id.source_author_id);
         _sourceDescription = findViewById(R.id.source_description);
@@ -56,19 +62,19 @@ class SourceHeaderView : LinearLayout {
             if(!_config?.authorUrl.isNullOrEmpty())
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(_config?.authorUrl)));
         }
-        _sourceRepositoryUrl.setOnClickListener {
+        bindLink(_sourceRepositoryUrl, R.id.source_repo_container) {
             if(!_config?.repositoryUrl.isNullOrEmpty())
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(_config?.repositoryUrl)));
         };
-        _sourceScriptUrl.setOnClickListener {
+        bindLink(_sourceScriptUrl, R.id.source_script_container) {
             if(!_config?.absoluteScriptUrl.isNullOrEmpty())
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(_config?.absoluteScriptUrl)));
         };
-        _sourceScriptConfig.setOnClickListener {
+        bindLink(_sourceScriptConfig, R.id.source_config_container) {
             if(!_config?.sourceUrl.isNullOrEmpty())
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(_config?.sourceUrl)));
         }
-        _sourcePlatformUrl.setOnClickListener {
+        bindLink(_sourcePlatformUrl, R.id.source_platform_container) {
             if(!_config?.platformUrl.isNullOrEmpty())
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(_config?.platformUrl)));
         };
@@ -90,26 +96,28 @@ class SourceHeaderView : LinearLayout {
             else StatePlugins.instance.getPlugin(config.id);
         val platformName = descriptor?.templateName
             ?: descriptor?.templateId?.let { StatePlugins.instance.getPlugin(it)?.config?.name };
-        findViewById<TextView>(R.id.text_source_platform_tag).apply {
+        _sourcePlatformTag.apply {
             text = platformName;
             isVisible = !platformName.isNullOrBlank();
         };
         _sourceBy.text = config.author
         _sourceDescription.text = config.description;
         _sourceVersion.text = config.version.toString();
-        _sourceScriptUrl.text = config.absoluteScriptUrl;
-        _sourceRepositoryUrl.text = config.repositoryUrl;
-        _sourceScriptConfig.text = config.sourceUrl
+        _sourceScriptUrl.setSourceUrl(config.absoluteScriptUrl);
+        _sourceRepositoryUrl.setSourceUrl(config.repositoryUrl);
+        _sourceScriptConfig.setSourceUrl(config.sourceUrl);
         _sourceAuthorID.text = "";
 
-        _sourcePlatformUrl.text = config.platformUrl ?: "";
+        _sourcePlatformUrl.setSourceUrl(config.platformUrl ?: "");
         if(!config.platformUrl.isNullOrEmpty())
             _sourcePlatformUrlContainer.visibility = VISIBLE;
         else
             _sourcePlatformUrlContainer.visibility = GONE;
 
         if (context.usesMobileV2) {
-            _sourceBy.paint.isUnderlineText = config.authorUrl.isNotEmpty()
+            val hasAuthorLink = config.authorUrl.isNotEmpty();
+            _sourceBy.paint.isUnderlineText = hasAuthorLink;
+            _sourceBy.setTextColor(MaterialColors.getColor(this, if (hasAuthorLink) R.attr.v2SourceLink else R.attr.v2Label));
         } else if(config.authorUrl.isNotEmpty())
             _sourceBy.setTextColor(ContextCompat.getColor(context, R.color.colorPrimary));
         else
@@ -117,17 +125,17 @@ class SourceHeaderView : LinearLayout {
 
         if (!config.scriptPublicKey.isNullOrEmpty() && !config.scriptSignature.isNullOrEmpty()) {
             if (script == null) {
-                _sourceSignature.setTextColor(Color.rgb(0xAC, 0xAC, 0xAC));
+                _sourceSignature.setTextColor(MaterialColors.getColor(this, R.attr.v2SignatureUnavailable, context.getColor(R.color.gray_ac)));
                 _sourceSignature.text = context.getString(R.string.script_is_not_available);
             } else  if (config.validate(script)) {
-                _sourceSignature.setTextColor(Color.rgb(0, 255, 0));
+                _sourceSignature.setTextColor(MaterialColors.getColor(this, R.attr.v2SignatureValid, Color.GREEN));
                 _sourceSignature.text = context.getString(R.string.signature_is_valid);
             } else {
-                _sourceSignature.setTextColor(Color.rgb(255, 0, 0));
+                _sourceSignature.setTextColor(MaterialColors.getColor(this, R.attr.v2SignatureInvalid, Color.RED));
                 _sourceSignature.text = context.getString(R.string.signature_is_invalid);
             }
         } else {
-            _sourceSignature.setTextColor(Color.rgb(255, 0, 0));
+            _sourceSignature.setTextColor(MaterialColors.getColor(this, R.attr.v2SignatureInvalid, Color.RED));
             _sourceSignature.text = context.getString(R.string.no_signature_available);
         }
     }
@@ -135,7 +143,7 @@ class SourceHeaderView : LinearLayout {
     fun clear() {
         _config = null;
         _sourceTitle.text = "";
-        findViewById<TextView>(R.id.text_source_platform_tag).isVisible = false;
+        _sourcePlatformTag.isVisible = false;
         _sourceBy.text = ""
         _sourceDescription.text = "";
         _sourceVersion.text = "";
@@ -144,5 +152,19 @@ class SourceHeaderView : LinearLayout {
         _sourceAuthorID.text = "";
         _sourcePlatformUrl.text = "";
         _sourcePlatformUrlContainer.visibility = GONE;
+    }
+
+    private fun bindLink(value: TextView, @IdRes rowId: Int, listener: View.OnClickListener) {
+        value.setOnClickListener(listener);
+        if (context.usesMobileV2) {
+            value.paint.isUnderlineText = true;
+            findViewById<View>(rowId).setOnClickListener(listener);
+        }
+    }
+
+    private fun TextView.setSourceUrl(url: String?) {
+        if (text != url)
+            (parent as? HorizontalScrollView)?.scrollTo(0, 0);
+        text = url;
     }
 }

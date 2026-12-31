@@ -28,12 +28,14 @@
     <string name="settings_saved">تم الحفظ</string>
     <string name="settings_save_failed">تعذر الحفظ</string>
     <string name="settings_save_retry">إعادة محاولة حفظ الإعدادات</string>
+    <string name="settings_next_layout_v2">سيستخدم Grayjay واجهة V2 عند التشغيل التالي.</string>
+    <string name="settings_next_layout_classic">سيستخدم Grayjay الواجهة الكلاسيكية عند التشغيل التالي.</string>
     <plurals name="settings_advanced_matches">
         <item quantity="zero">لا توجد إعدادات متقدمة مطابقة</item>
-        <item quantity="one">إظهار إعداد متقدم مطابق</item>
-        <item quantity="two">إظهار إعدادين متقدمين مطابقين</item>
-        <item quantity="few">إظهار %1$d إعدادات متقدمة مطابقة</item>
-        <item quantity="many">إظهار %1$d إعدادًا متقدمًا مطابقًا</item>
-        <item quantity="other">إظهار الإعدادات المتقدمة المطابقة (%1$d)</item>
+        <item quantity="one">فعّل «متقدمة» لعرض نتيجة واحدة</item>
+        <item quantity="two">فعّل «متقدمة» لعرض نتيجتين</item>
+        <item quantity="few">فعّل «متقدمة» لعرض %1$d نتائج</item>
+        <item quantity="many">فعّل «متقدمة» لعرض %1$d نتيجة</item>
+        <item quantity="other">فعّل «متقدمة» لعرض %1$d نتيجة</item>
     </plurals>
 </resources>

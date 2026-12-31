@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/v2Background">
+
+    <ScrollView
+        style="@style/V2ReadingColumn"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:paddingVertical="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/setup_icon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="14dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sources" />
+
+                <TextView
+                    android:id="@+id/setup_title"
+                    style="@style/V2.Title.Page"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_description"
+                style="@style/V2SourceDescription"
+                android:layout_marginVertical="14dp"
+                android:lineSpacingExtra="3sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/v2_panel"
+                android:orientation="vertical">
+
+                <com.futo.platformplayer.views.fields.StringField
+                    android:id="@+id/setup_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <com.futo.platformplayer.views.fields.FieldForm
+                    android:id="@+id/setup_properties"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        style="@style/V2ReadingColumn"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:paddingTop="10dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/setup_error"
+            style="@style/V2SourceError" />
+
+        <TextView
+            android:id="@+id/setup_create"
+            style="@style/V2SourceAction"
+            android:background="@drawable/v2_accent"
+            android:foreground="?attr/selectableItemBackground"
+            android:text="@string/plugin_create_instance"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+</LinearLayout>

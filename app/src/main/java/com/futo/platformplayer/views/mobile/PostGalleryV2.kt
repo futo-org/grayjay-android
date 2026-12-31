@@ -27,6 +27,7 @@ class PostGalleryV2(context: Context, attrs: AttributeSet) : LinearLayout(contex
         description = findViewById(R.id.text_description)
         media = findViewById(R.id.post_media)
         photos = findViewById(R.id.layout_images)
+        photos.setOnClickListener { (parent as? View)?.callOnClick() }
         reactions = findViewById(R.id.post_reactions)
     }
 

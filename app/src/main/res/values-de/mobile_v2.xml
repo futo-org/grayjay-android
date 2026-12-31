@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="v2_nav_follows">Abos</string>
     <string name="v2_tap_to_read_more">Tippen, um mehr zu lesen</string>
+    <string name="v2_download_validating">Überprüfung</string>
+    <string name="v2_download_finalizing">Abschluss</string>
 </resources>

@@ -9,6 +9,7 @@
     android:minHeight="38dp"
     android:gravity="center"
     android:maxLines="1"
+    android:paddingHorizontal="6dp"
     android:paddingVertical="6dp"
     android:background="@drawable/v2_playback_tab"
     android:textColor="@color/v2_filter_ink"

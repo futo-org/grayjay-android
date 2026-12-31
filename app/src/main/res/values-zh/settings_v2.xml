@@ -28,7 +28,9 @@
     <string name="settings_saved">已保存</string>
     <string name="settings_save_failed">保存失败</string>
     <string name="settings_save_retry">重新保存设置</string>
+    <string name="settings_next_layout_v2">下次启动 Grayjay 时将使用 V2 布局。</string>
+    <string name="settings_next_layout_classic">下次启动 Grayjay 时将使用经典布局。</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="other">显示匹配的 %1$d 项高级设置</item>
+        <item quantity="other">开启“高级”以显示 %1$d 项匹配结果</item>
     </plurals>
 </resources>

@@ -23,16 +23,13 @@
             android:contentDescription="@string/thumbnail"
             app:shapeAppearanceOverlay="@style/V2Thumbnail" />
 
-        <LinearLayout
-            android:id="@+id/thumbnail_duration_container"
-            style="@style/V2Badge">
-
-            <TextView
-                android:id="@+id/thumbnail_duration"
-                style="@style/V2.Duration"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-        </LinearLayout>
+        <TextView
+            android:id="@+id/thumbnail_duration"
+            style="@style/V2Badge"
+            android:textAppearance="@style/V2.Duration"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:ellipsize="end" />
     </FrameLayout>
 
     <TextView

@@ -28,10 +28,12 @@
     <string name="settings_saved">Сохранено</string>
     <string name="settings_save_failed">Не удалось сохранить</string>
     <string name="settings_save_retry">Повторить сохранение настроек</string>
+    <string name="settings_next_layout_v2">При следующем запуске Grayjay будет использовать интерфейс V2.</string>
+    <string name="settings_next_layout_classic">При следующем запуске Grayjay будет использовать классический интерфейс.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="one">Показать %1$d расширенную настройку</item>
-        <item quantity="few">Показать %1$d расширенные настройки</item>
-        <item quantity="many">Показать %1$d расширенных настроек</item>
-        <item quantity="other">Показать %1$d расширенной настройки</item>
+        <item quantity="one">Включить «Расширенные», чтобы увидеть %1$d результат</item>
+        <item quantity="few">Включить «Расширенные», чтобы увидеть %1$d результата</item>
+        <item quantity="many">Включить «Расширенные», чтобы увидеть %1$d результатов</item>
+        <item quantity="other">Включить «Расширенные», чтобы увидеть %1$d результата</item>
     </plurals>
 </resources>

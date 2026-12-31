@@ -18,6 +18,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.children
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePaddingRelative
 import androidx.core.widget.doAfterTextChanged
 import com.futo.platformplayer.R
@@ -52,6 +53,7 @@ class SettingsPageV2(context: Context, attrs: AttributeSet) : ConstraintLayout(c
     private val _whitespace = Regex("\\s+");
     private val _positions = mutableMapOf<Topic, Int>();
     private val _sections = mutableListOf<Section>();
+    private var _tabWidth = 0;
     private var _topic = Topic.entries.first();
     private var _developerMode = false;
     private var _split = false;
@@ -88,18 +90,40 @@ class SettingsPageV2(context: Context, attrs: AttributeSet) : ConstraintLayout(c
             if(field === _advanced)
                 filter();
         };
-        _scroll.setOnScrollChangeListener { _, _, _, _, _ -> updateHighlight() };
+        _scroll.setOnScrollChangeListener { _, _, _, _, _ -> updateHighlight(scrolled = true) };
         createTabs();
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val split = MeasureSpec.getSize(widthMeasureSpec) >= 700.dp(resources);
+        val width = MeasureSpec.getSize(widthMeasureSpec);
+        val split = width >= 700.dp(resources);
         if(split != _split) {
             _split = split;
             _showIndex = false;
             updatePanes();
         }
+        val available = width - _body.paddingLeft - _body.paddingRight - _tabs.paddingLeft - _tabs.paddingRight;
+        val tabWidth = if(_tabWidth * _tabs.children.count { it.isVisible } <= available) _tabWidth else ViewGroup.LayoutParams.WRAP_CONTENT;
+        if(_tabs.getChildAt(0).layoutParams.width != tabWidth)
+            _tabs.children.forEach { it.updateLayoutParams { this.width = tabWidth } };
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
+    class TopicState(val topic: Topic, val positions: Map<Topic, Int>)
+
+    fun saveTopic(): TopicState {
+        rememberPosition();
+        return TopicState(_topic, _positions.toMap());
+    }
+
+    fun restoreTopic(state: TopicState) {
+        _positions.putAll(state.positions);
+        _topic = state.topic;
+        updateTabs(false);
+        if(_body.isVisible) {
+            updateMoreTab();
+            restorePosition();
+        }
     }
 
     fun setAtRoot(root: Boolean) {
@@ -180,7 +204,10 @@ class SettingsPageV2(context: Context, attrs: AttributeSet) : ConstraintLayout(c
             updatePanes();
             _scroll.doOnLayout {
                 _scroll.scrollTo(0, group.top);
-                highlight(section);
+                if(_scroll.scrollY == 0 && !_scroll.canScrollVertically(1))
+                    highlight(section);
+                else
+                    updateHighlight();
                 section.title.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_FOCUSED);
             }
         };
@@ -191,18 +218,15 @@ class SettingsPageV2(context: Context, attrs: AttributeSet) : ConstraintLayout(c
 
     private fun createTabs() {
         val inflater = LayoutInflater.from(context);
-        val labels = Topic.entries.map { item ->
+        for(item in Topic.entries) {
             val tab = inflater.inflate(R.layout.item_settings_tab_v2, _tabs, false) as TextView;
             tab.setText(item.title);
             tab.contentDescription = context.getString(item.title) + ". " + context.getString(item.description);
             tab.isSelected = item == _topic;
             tab.setOnClickListener { selectTopic(item) };
-            tab
-        }
-        val longest = labels.maxOf { ceil(it.paint.measureText(it.text.toString())).toInt() };
-        for(tab in labels) {
-            tab.layoutParams.width = longest + 12.dp(resources);
             _tabs.addView(tab);
+            val labelWidth = ceil(tab.paint.measureText(tab.text.toString())).toInt();
+            _tabWidth = maxOf(_tabWidth, labelWidth + tab.paddingLeft + tab.paddingRight);
         }
     }
 
@@ -213,12 +237,22 @@ class SettingsPageV2(context: Context, attrs: AttributeSet) : ConstraintLayout(c
         header.flush();
         rememberPosition();
         _topic = item;
-        _tabs.children.forEachIndexed { index, tab -> tab.isSelected = index == _topic.ordinal };
-        val tab = _tabs.getChildAt(item.ordinal);
-        _tabScroll.smoothScrollTo(tab.left - (_tabScroll.width - tab.width) / 2, 0);
+        updateTabs(true);
         _indexScroll.scrollTo(0, 0);
         filter();
         restorePosition();
+    }
+
+    private fun updateTabs(animate: Boolean) {
+        _tabs.children.forEachIndexed { index, tab -> tab.isSelected = index == _topic.ordinal };
+        _tabScroll.doOnLayout {
+            val tab = _tabs.getChildAt(_topic.ordinal);
+            val x = tab.left - (_tabScroll.width - tab.width) / 2;
+            if(animate)
+                _tabScroll.smoothScrollTo(x, 0);
+            else
+                _tabScroll.scrollTo(x, 0);
+        }
     }
 
     private fun filter() {
@@ -228,17 +262,21 @@ class SettingsPageV2(context: Context, attrs: AttributeSet) : ConstraintLayout(c
         for(section in _sections) {
             val show = terms.isNotEmpty() || section.topic == _topic;
             var visible = false;
+            var showSubtitle = false;
             if(show) {
                 for((row, keywords) in section.rows) {
-                    val match = terms.all { keywords.contains(it) };
+                    val match = terms.all { keywords.contains(it) || section.subtitle.text.contains(it, ignoreCase = true) };
                     val hide = !advanced && (row as? IField)?.isAdvanced == true;
                     if(terms.isNotEmpty() && match && hide)
                         hidden++;
                     row.isVisible = match && !hide;
                     visible = visible || row.isVisible;
+                    if(row.isVisible && terms.any { !keywords.contains(it) })
+                        showSubtitle = true;
                 }
             }
             section.group.isVisible = visible;
+            section.subtitle.isVisible = showSubtitle;
             section.shortcut.isVisible = visible && terms.isEmpty();
             section.breadcrumb.isVisible = terms.isNotEmpty();
         }
@@ -282,9 +320,14 @@ class SettingsPageV2(context: Context, attrs: AttributeSet) : ConstraintLayout(c
         _scroll.doOnLayout { _scroll.scrollTo(0, y) };
     }
 
-    private fun updateHighlight() {
-        if(_query.isBlank())
-            highlight(_sections.lastOrNull { it.group.isVisible && it.group.top <= _scroll.scrollY + 2 });
+    private fun updateHighlight(scrolled: Boolean = false) {
+        if(_query.isNotBlank())
+            return;
+        val atEnd = _scroll.scrollY > 0 && !_scroll.canScrollVertically(1);
+        val section = _sections.lastOrNull { it.group.isVisible && (atEnd || it.group.top <= _scroll.scrollY + 2) };
+        if(atEnd && _split && (scrolled || section !== _active))
+            _indexScroll.scrollTo(0, _index.bottom);
+        highlight(section);
     }
 
     private fun highlight(section: Section?) {
@@ -309,21 +352,21 @@ class SettingsPageV2(context: Context, attrs: AttributeSet) : ConstraintLayout(c
 
     private class Section(val topic: Topic, val group: GroupField, val shortcut: View, defaultIcon: Int) {
         val title = group.findViewById<TextView>(R.id.field_group_title);
+        val subtitle = group.findViewById<TextView>(R.id.field_group_subtitle);
         val icon = group.findViewById<ImageView>(R.id.settings_icon);
-        val breadcrumb = group.findViewById<TextView>(R.id.settings_breadcrumb);
+        val breadcrumb = group.findViewById<TextView>(R.id.settings_breadcrumb).apply { setText(topic.title) };
         val next = shortcut.findViewById<ImageView>(R.id.settings_next);
         val rows = group.findViewById<LinearLayout>(R.id.field_group_container).children.associateWith {
             val text = (it as? IField)?.searchContent ?: with(it.resources) {
-                getString(R.string.mobile_layout_v2) + " " + getString(R.string.mobile_layout_v2_description)
+                listOf(R.string.mobile_layout_v2, R.string.mobile_layout_v2_description,
+                    R.string.settings_next_layout_v2, R.string.settings_next_layout_classic).joinToString(" ") { getString(it) }
             }
-            "${group.searchContent} $text".lowercase()
+            "${breadcrumb.text} ${title.text} $text".lowercase()
         };
 
         init {
             val image = group.descriptor?.icon?.takeIf { it != 0 } ?: defaultIcon;
-            val subtitle = group.findViewById<TextView>(R.id.field_group_subtitle);
             icon.setImageResource(image);
-            breadcrumb.setText(topic.title);
             shortcut.findViewById<ImageView>(R.id.settings_icon).setImageResource(image);
             shortcut.findViewById<TextView>(R.id.settings_label).text = title.text;
             shortcut.findViewById<TextView>(R.id.settings_summary).apply {

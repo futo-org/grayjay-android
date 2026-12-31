@@ -28,7 +28,9 @@
     <string name="settings_saved">저장됨</string>
     <string name="settings_save_failed">저장 실패</string>
     <string name="settings_save_retry">설정 저장 재시도</string>
+    <string name="settings_next_layout_v2">다음 실행 시 V2 레이아웃을 사용합니다.</string>
+    <string name="settings_next_layout_classic">다음 실행 시 기존 레이아웃을 사용합니다.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="other">검색된 고급 설정 %1$d개 보기</item>
+        <item quantity="other">‘고급’을 켜서 검색 결과 %1$d개 보기</item>
     </plurals>
 </resources>

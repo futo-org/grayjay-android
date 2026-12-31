@@ -35,6 +35,7 @@ class SettingsFragment : MainFragment() {
     override val hasBottomBar: Boolean get() = true;
 
     private var view: FragView? = null;
+    private var _topicState: SettingsPageV2.TopicState? = null;
 
     override fun onCreateMainView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): android.view.View {
         val newView = FragView(this);
@@ -46,11 +47,14 @@ class SettingsFragment : MainFragment() {
         super.onShownWithView(parameter, isBack);
         _currentView = view;
         view?.onShown(parameter);
+        if(isBack)
+            _topicState?.let { view?.page?.restoreTopic(it) };
     }
 
     override fun onBackPressed(): Boolean = view?.page?.onBackPressed() == true || super.onBackPressed();
 
     override fun onHide() {
+        _topicState = view?.page?.saveTopic();
         view?.page?.header?.flush();
         super.onHide();
         onClosed.emit();

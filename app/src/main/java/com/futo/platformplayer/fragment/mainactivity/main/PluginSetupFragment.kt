@@ -17,6 +17,7 @@ import com.futo.platformplayer.fragment.mainactivity.topbar.NavigationTopBarFrag
 import com.futo.platformplayer.states.StatePlugins
 import com.futo.platformplayer.views.fields.FieldForm
 import com.futo.platformplayer.views.fields.StringField
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.sources.PluginSetupViewModel
 import kotlinx.coroutines.launch
 
@@ -29,24 +30,28 @@ class PluginSetupFragment : MainFragment() {
     private val model get() = ViewModelProvider(requireActivity())[PluginSetupViewModel::class.java]
 
     override fun onCreateMainView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
-        inflater.inflate(R.layout.fragment_plugin_setup, container, false).also { content = it }
+        inflater.inflateMobileLayout(R.layout.fragment_plugin_setup, R.layout.fragment_plugin_setup_v2, container, false).also { content = it }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val error = view.findViewById<TextView>(R.id.setup_error)
+        val create = view.findViewById<TextView>(R.id.setup_create)
+        val name = view.findViewById<StringField>(R.id.setup_name)
+        val properties = view.findViewById<FieldForm>(R.id.setup_properties)
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 model.status.collect { status ->
                     (topBar as? NavigationTopBarFragment)?.setBackVisible(!status.creating)
-                    view.findViewById<TextView>(R.id.setup_error).apply {
+                    error.apply {
                         text = status.error
                         isVisible = status.error != null
                     }
-                    view.findViewById<TextView>(R.id.setup_create).apply {
+                    create.apply {
                         isEnabled = !status.creating
                         alpha = if (status.creating) .5f else 1f
                         setText(if (status.creating) R.string.plugin_creating_instance else R.string.plugin_review_install)
                     }
-                    setInputsEnabled(view.findViewById(R.id.setup_name), !status.creating)
-                    setInputsEnabled(view.findViewById(R.id.setup_properties), !status.creating)
+                    setInputsEnabled(name, !status.creating)
+                    setInputsEnabled(properties, !status.creating)
                 }
             }
         }

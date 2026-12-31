@@ -3099,7 +3099,7 @@ class VideoDetailView : ConstraintLayout {
             _descriptionContainer.visibility = View.GONE;
     }
     fun onBackPressed(): Boolean {
-        val slideUpOverlay = _slideUpOverlay;
+        val slideUpOverlay = SlideUpMenuOverlay.currentIn(_overlayContainer, _slideUpOverlay);
         if (slideUpOverlay != null) {
             if (slideUpOverlay.isVisible) {
                 slideUpOverlay.hide();

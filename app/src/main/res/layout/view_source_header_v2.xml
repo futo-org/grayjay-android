@@ -93,48 +93,62 @@
 
         <LinearLayout
             android:id="@+id/source_platform_container"
-            style="@style/V2SourceProperty">
+            style="@style/V2SourceProperty.Link">
 
             <TextView
                 style="@style/V2SourceKey"
                 android:text="@string/platform_url" />
 
-            <TextView
-                android:id="@+id/source_platform"
-                style="@style/V2SourceValue.Link" />
+            <HorizontalScrollView style="@style/V2SourceLinkScroll">
+                <TextView
+                    android:id="@+id/source_platform"
+                    style="@style/V2SourceValue.Link" />
+            </HorizontalScrollView>
         </LinearLayout>
 
-        <LinearLayout style="@style/V2SourceProperty">
+        <LinearLayout
+            android:id="@+id/source_repo_container"
+            style="@style/V2SourceProperty.Link">
 
             <TextView
                 style="@style/V2SourceKey"
                 android:text="@string/repository_url" />
 
-            <TextView
-                android:id="@+id/source_repo"
-                style="@style/V2SourceValue.Link" />
+            <HorizontalScrollView style="@style/V2SourceLinkScroll">
+                <TextView
+                    android:id="@+id/source_repo"
+                    style="@style/V2SourceValue.Link" />
+            </HorizontalScrollView>
         </LinearLayout>
 
-        <LinearLayout style="@style/V2SourceProperty">
+        <LinearLayout
+            android:id="@+id/source_script_container"
+            style="@style/V2SourceProperty.Link">
 
             <TextView
                 style="@style/V2SourceKey"
                 android:text="@string/script_url" />
 
-            <TextView
-                android:id="@+id/source_script"
-                style="@style/V2SourceValue.Link" />
+            <HorizontalScrollView style="@style/V2SourceLinkScroll">
+                <TextView
+                    android:id="@+id/source_script"
+                    style="@style/V2SourceValue.Link" />
+            </HorizontalScrollView>
         </LinearLayout>
 
-        <LinearLayout style="@style/V2SourceProperty">
+        <LinearLayout
+            android:id="@+id/source_config_container"
+            style="@style/V2SourceProperty.Link">
 
             <TextView
                 style="@style/V2SourceKey"
                 android:text="@string/config_url" />
 
-            <TextView
-                android:id="@+id/source_config"
-                style="@style/V2SourceValue.Link" />
+            <HorizontalScrollView style="@style/V2SourceLinkScroll">
+                <TextView
+                    android:id="@+id/source_config"
+                    style="@style/V2SourceValue.Link" />
+            </HorizontalScrollView>
         </LinearLayout>
 
         <LinearLayout style="@style/V2SourceProperty">

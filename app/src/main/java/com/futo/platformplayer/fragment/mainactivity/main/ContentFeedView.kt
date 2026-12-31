@@ -103,7 +103,7 @@ abstract class ContentFeedView<TFragment> : FeedView<TFragment, IPlatformContent
     }
 
     fun onBackPressed(): Boolean {
-        val videoOptionsOverlay = _videoOptionsOverlay
+        val videoOptionsOverlay = SlideUpMenuOverlay.currentIn(_overlayContainer, _videoOptionsOverlay)
         if (videoOptionsOverlay != null) {
             if (videoOptionsOverlay.isVisible) {
                 videoOptionsOverlay.hide();

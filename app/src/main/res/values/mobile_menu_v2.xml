@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="v2_nav_follows">Follows</string>
     <dimen name="v2_more_tile_margin">3dp</dimen>
+    <dimen name="v2_more_label_margin">4dp</dimen>
+    <dimen name="v2_more_label_size">12sp</dimen>
 </resources>

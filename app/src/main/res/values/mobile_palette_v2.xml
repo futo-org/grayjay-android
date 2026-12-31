@@ -40,6 +40,14 @@
     <attr name="v2AppLogo" format="reference" />
     <attr name="v2CastBackground" format="reference" />
 
+    <attr name="v2SourceLink" format="color" />
+    <attr name="v2SourceStatus" format="color" />
+    <attr name="v2SourceUpdate" format="color" />
+    <attr name="v2SourceSignedIn" format="color" />
+    <attr name="v2SignatureUnavailable" format="color" />
+    <attr name="v2SignatureValid" format="color" />
+    <attr name="v2SignatureInvalid" format="color" />
+
     <attr name="v2TransferSurface" format="color" />
     <attr name="v2TransferShade" format="color" />
     <attr name="v2TransferTrack" format="color" />
@@ -153,6 +161,15 @@
         <item name="v2CancelSurface">#EE29292B</item>
         <item name="v2AppLogo">@drawable/foreground</item>
         <item name="v2CastBackground">?attr/selectableItemBackgroundBorderless</item>
+
+        <!-- Sources -->
+        <item name="v2SourceLink">?attr/v2Accent</item>
+        <item name="v2SourceStatus">@color/gray_ac</item>
+        <item name="v2SourceUpdate">@color/light_blue_400</item>
+        <item name="v2SourceSignedIn">@color/light_blue_400</item>
+        <item name="v2SignatureUnavailable">@color/gray_ac</item>
+        <item name="v2SignatureValid">#00FF00</item>
+        <item name="v2SignatureInvalid">#FF0000</item>
 
         <!-- Active downloads -->
         <item name="v2TransferSurface">#0D0D0F</item>

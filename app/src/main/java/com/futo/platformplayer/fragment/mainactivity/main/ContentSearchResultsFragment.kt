@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.allViews
 import androidx.lifecycle.lifecycleScope
+import com.futo.platformplayer.R
 import com.futo.platformplayer.Settings
 import com.futo.platformplayer.UIDialogs
 import com.futo.platformplayer.UISlideOverlays
@@ -26,6 +27,7 @@ import com.futo.platformplayer.states.StateMeta
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.views.FeedStyle
 import com.futo.platformplayer.views.ToggleBar
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.others.RadioGroupView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -119,7 +121,10 @@ class ContentSearchResultsFragment : MainFragment() {
             if(_toolbarContentView.allViews.any { it is RadioGroupView })
                 _toolbarContentView.removeView(_toolbarContentView.allViews.find { it is RadioGroupView });
 
-            val radioGroup = RadioGroupView(context);
+            val radioGroup = if (context.usesMobileV2)
+                LayoutInflater.from(context).inflate(R.layout.view_search_categories_v2, _toolbarContentView, false) as RadioGroupView
+            else
+                RadioGroupView(context);
             radioGroup.onSelectedChange.subscribe {
 
                 if (it.size != 1)

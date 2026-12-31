@@ -2,6 +2,8 @@
 <resources>
     <string name="v2_add_sources">Add Sources</string>
     <string name="v2_install_sources">Install new sources to see more content.</string>
+    <string name="v2_install_by_store">Install by Store</string>
+    <string name="v2_browse_store_plugins">Browse plugins published through Harbor.</string>
 
     <style name="V2NoticeAction" parent="">
         <item name="android:layout_width">wrap_content</item>
@@ -24,6 +26,28 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">vertical</item>
         <item name="android:layout_marginTop">18dp</item>
+    </style>
+    <style name="V2SourceOption" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+    <style name="V2SourceAction" parent="V2.Label">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/v2OnAccent</item>
+    </style>
+    <style name="V2SourceError" parent="V2.Subtitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:textColor">?attr/v2Error</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+        <item name="android:visibility">gone</item>
     </style>
     <style name="V2SourceHeading" parent="V2.Title.Section">
         <item name="android:layout_width">match_parent</item>
@@ -54,6 +78,20 @@
         <item name="android:orientation">vertical</item>
         <item name="android:paddingVertical">8dp</item>
     </style>
+    <style name="V2SourceProperty.Link">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="V2SourceLinkScroll" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layoutDirection">ltr</item>
+        <item name="android:fillViewport">true</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:requiresFadingEdge">horizontal</item>
+        <item name="android:fadingEdgeLength">16dp</item>
+    </style>
     <style name="V2SourceKey" parent="V2.Label">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -66,8 +104,10 @@
         <item name="android:paddingTop">4dp</item>
     </style>
     <style name="V2SourceValue.Link">
-        <item name="android:breakStrategy">simple</item>
-        <item name="android:hyphenationFrequency">none</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:textColor">?attr/v2SourceLink</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">none</item>
         <item name="android:textDirection">ltr</item>
         <item name="android:background">?attr/selectableItemBackground</item>
     </style>

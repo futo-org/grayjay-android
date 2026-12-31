@@ -28,8 +28,10 @@
     <string name="settings_saved">Gespeichert</string>
     <string name="settings_save_failed">Speichern fehlgeschlagen</string>
     <string name="settings_save_retry">Einstellungen erneut speichern</string>
+    <string name="settings_next_layout_v2">Grayjay startet beim nächsten Mal mit dem V2-Layout.</string>
+    <string name="settings_next_layout_classic">Grayjay startet beim nächsten Mal mit dem klassischen Layout.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="one">%1$d erweiterten Treffer anzeigen</item>
-        <item quantity="other">%1$d erweiterte Treffer anzeigen</item>
+        <item quantity="one">„Erweitert“ aktivieren, um %1$d Treffer zu sehen</item>
+        <item quantity="other">„Erweitert“ aktivieren, um %1$d Treffer zu sehen</item>
     </plurals>
 </resources>

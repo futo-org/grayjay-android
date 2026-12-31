@@ -6,6 +6,7 @@ import android.widget.LinearLayout
 import androidx.core.view.isVisible
 import com.futo.platformplayer.R
 import com.futo.platformplayer.api.media.platforms.js.SourcePluginConfig
+import com.google.android.material.color.MaterialColors
 
 object SourceInstallReview {
     data class Permission(val icon: Int, val title: String, val description: String, val values: List<String>)
@@ -34,9 +35,10 @@ object SourceInstallReview {
         val warnings = config.getWarnings(script)
         view.findViewById<LinearLayout>(R.id.source_warnings).apply {
             removeAllViews()
+            val warningColor = MaterialColors.getColor(this, R.attr.v2Error, context.getColor(R.color.pastel_red))
             warnings.forEach { (title, description) ->
                 addView(SourceInfoView(context, R.drawable.ic_security_pred, title, description)
-                    .withDescriptionColor(context.getColor(R.color.pastel_red)))
+                    .withDescriptionColor(warningColor))
             }
         }
         view.findViewById<View>(R.id.container_source_warnings).isVisible = warnings.isNotEmpty()

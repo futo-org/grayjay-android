@@ -1,12 +1,12 @@
 package com.futo.platformplayer.views.others
 
 import android.content.Context
-import android.graphics.Color
 import android.util.AttributeSet
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.futo.platformplayer.R
 import com.futo.platformplayer.constructs.Event0
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 
 class BulletPointView : LinearLayout {
 
@@ -16,14 +16,14 @@ class BulletPointView : LinearLayout {
     var onClick = Event0();
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
-        inflate(context, R.layout.view_bullet_point, this);
+        inflateMobileLayout(R.layout.view_bullet_point, R.layout.view_bullet_point_v2);
 
         bulletPointValue = findViewById(R.id.bullet_text)
         bulletPoint = findViewById(R.id.bullet_point)
 
         val attrArr = context.obtainStyledAttributes(attrs, R.styleable.BulletPointView, 0, 0);
-        bulletPointValue.setTextColor(attrArr.getColor(R.styleable.BulletPointView_valueColor, Color.WHITE));
-        bulletPoint.setTextColor(attrArr.getColor(R.styleable.BulletPointView_bulletColor, Color.WHITE));
+        bulletPointValue.setTextColor(attrArr.getColor(R.styleable.BulletPointView_valueColor, bulletPointValue.currentTextColor));
+        bulletPoint.setTextColor(attrArr.getColor(R.styleable.BulletPointView_bulletColor, bulletPoint.currentTextColor));
         bulletPointValue.text = attrArr.getText(R.styleable.BulletPointView_bulletText) ?: "";
 
         this.setOnClickListener { onClick.emit() }

@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="v2_nav_follows">Seguindo</string>
     <string name="v2_tap_to_read_more">Toque para ler mais</string>
+    <string name="v2_download_validating">A validar</string>
+    <string name="v2_download_finalizing">A finalizar</string>
 </resources>

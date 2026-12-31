@@ -10,6 +10,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.futo.platformplayer.*
 import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.views.buttons.BigButton
+import com.futo.platformplayer.views.mobile.MobileUiV2
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuTextInput
 import com.google.zxing.integration.android.IntentIntegrator
 
@@ -53,7 +55,8 @@ class AddSourceOptionsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_add_source_options);
+        MobileUiV2.applyTo(this);
+        setContentView(mobileLayout(R.layout.activity_add_source_options, R.layout.activity_add_source_options_v2));
         setNavigationBarColorAndIcons();
 
         _overlayContainer = findViewById(R.id.overlay_container);

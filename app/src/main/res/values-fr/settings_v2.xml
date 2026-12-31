@@ -28,9 +28,11 @@
     <string name="settings_saved">Enregistré</string>
     <string name="settings_save_failed">Échec de l’enregistrement</string>
     <string name="settings_save_retry">Réessayer d’enregistrer les paramètres</string>
+    <string name="settings_next_layout_v2">Au prochain démarrage, Grayjay utilisera l’interface V2.</string>
+    <string name="settings_next_layout_classic">Au prochain démarrage, Grayjay utilisera l’interface classique.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="one">Afficher %1$d paramètre avancé</item>
-        <item quantity="many">Afficher %1$d paramètres avancés</item>
-        <item quantity="other">Afficher %1$d paramètres avancés</item>
+        <item quantity="one">Activer « Avancés » pour voir %1$d résultat</item>
+        <item quantity="many">Activer « Avancés » pour voir %1$d résultats</item>
+        <item quantity="other">Activer « Avancés » pour voir %1$d résultats</item>
     </plurals>
 </resources>

@@ -15,6 +15,7 @@ object MobileGridV2 {
     fun directory(list: RecyclerView) = grid(list, 360)
     fun cards(list: RecyclerView) = grid(list, 176, minimum = 2)
     fun avatars(list: RecyclerView) = grid(list, 88)
+    fun groupImages(list: RecyclerView) = grid(list, 84)
     fun playlists(list: RecyclerView) = grid(list, 360, maximum = 2)
 
     fun albums(list: RecyclerView): GridLayoutManager {
@@ -54,11 +55,13 @@ object MobileGridV2 {
         }
 
         val initial = list.width.takeIf { it > 0 } ?: (list.resources.configuration.screenWidthDp * density).toInt()
-        val manager = GridLayoutManager(list.context, columns(initial))
-        list.addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
-            val width = right - left
-            if (width > 0 && width != oldRight - oldLeft) manager.spanCount = columns(width)
+        return object : GridLayoutManager(list.context, columns(initial)) {
+            override fun onMeasure(recycler: RecyclerView.Recycler, state: RecyclerView.State, widthSpec: Int, heightSpec: Int) {
+                val width = View.MeasureSpec.getSize(widthSpec)
+                if (width > 0 && View.MeasureSpec.getMode(widthSpec) != View.MeasureSpec.UNSPECIFIED)
+                    spanCount = columns(width)
+                super.onMeasure(recycler, state, widthSpec, heightSpec)
+            }
         }
-        return manager
     }
 }

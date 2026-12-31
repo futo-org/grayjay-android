@@ -28,8 +28,10 @@
     <string name="settings_saved">Saxlanıldı</string>
     <string name="settings_save_failed">Saxlamaq mümkün olmadı</string>
     <string name="settings_save_retry">Tənzimləmələri yenidən saxlamağa çalış</string>
+    <string name="settings_next_layout_v2">Grayjay növbəti açılışda V2 tərtibatından istifadə edəcək.</string>
+    <string name="settings_next_layout_classic">Grayjay növbəti açılışda klassik tərtibatdan istifadə edəcək.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="one">%1$d uyğun qabaqcıl tənzimləməni göstər</item>
-        <item quantity="other">%1$d uyğun qabaqcıl tənzimləməni göstər</item>
+        <item quantity="one">%1$d nəticəni görmək üçün “Qabaqcıl” seçimini aktiv edin</item>
+        <item quantity="other">%1$d nəticəni görmək üçün “Qabaqcıl” seçimini aktiv edin</item>
     </plurals>
 </resources>

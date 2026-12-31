@@ -36,6 +36,7 @@ class UpNextView : LinearLayout {
     private val _buttonView: LinearLayout;
     private val _layoutRepeatDivider: FrameLayout;
     private val _layoutQueueBox: View;
+    private val _nextItemTarget: View?;
     private val _layoutEndOfPlaylist: ConstraintLayout;
     private val _textEndOfQueue: TextView;
     private val _buttonRestartNow: LinearLayout;
@@ -64,6 +65,7 @@ class UpNextView : LinearLayout {
         _buttonView = findViewById(R.id.button_view);
         _layoutRepeatDivider = findViewById(R.id.layout_repeat_divider);
         _layoutQueueBox = findViewById(if (context.usesMobileV2) R.id.v2_next_item else R.id.videodetail_queue_box);
+        _nextItemTarget = if (context.usesMobileV2) findViewById<View>(R.id.videodetail_queue_box) else null;
         _layoutEndOfPlaylist = findViewById(R.id.videodetail_end_of_playlist)
         _textEndOfQueue = findViewById(R.id.text_end_of_queue);
         _buttonRestartNow = findViewById(R.id.button_restart_now);
@@ -81,8 +83,12 @@ class UpNextView : LinearLayout {
 
         _buttonView.setOnClickListener { onOpenQueueClick.emit(); };
 
-        _imageThumbnail.setOnClickListener { onNextItem.emit() };
-        _textTitle.setOnClickListener { onNextItem.emit(); };
+        if (_nextItemTarget != null) {
+            _nextItemTarget.setOnClickListener { onNextItem.emit(); };
+        } else {
+            _imageThumbnail.setOnClickListener { onNextItem.emit() };
+            _textTitle.setOnClickListener { onNextItem.emit(); };
+        }
 
         _buttonRestartNow.setOnClickListener {
             onRestartQueue.emit();
@@ -117,6 +123,7 @@ class UpNextView : LinearLayout {
         }
 
         val nextItem = StatePlayer.instance.getNextQueueItem();
+        _nextItemTarget?.isClickable = nextItem != null;
 
         //End of queue
         if (nextItem == null) {

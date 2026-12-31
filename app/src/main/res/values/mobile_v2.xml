@@ -37,6 +37,8 @@
     <string name="v2_tap_to_read_more">Tap to read more</string>
     <string name="v2_recommended">Recommended</string>
     <string name="v2_download_saved">Downloaded. Open Downloads</string>
+    <string name="v2_download_validating">Validating</string>
+    <string name="v2_download_finalizing">Finalizing</string>
     <string name="v2_songs">Songs</string>
     <string name="v2_expanded">Expanded</string>
     <string name="v2_collapsed">Collapsed</string>
@@ -149,6 +151,9 @@
         <item name="tint">?attr/v2Text</item>
         <item name="android:background">@drawable/v2_quick_action</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="V2SearchIconAlignment" parent="">
+        <item name="android:scaleType">fitEnd</item>
     </style>
     <style name="V2Search" parent="Theme.FutoVideo.EditText">
         <item name="android:textCursorDrawable">@drawable/v2_cursor</item>

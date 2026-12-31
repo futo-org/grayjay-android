@@ -28,7 +28,9 @@
     <string name="settings_saved">保存済み</string>
     <string name="settings_save_failed">保存に失敗しました</string>
     <string name="settings_save_retry">設定の保存を再試行</string>
+    <string name="settings_next_layout_v2">次回の起動時に V2 レイアウトが適用されます。</string>
+    <string name="settings_next_layout_classic">次回の起動時に従来のレイアウトが適用されます。</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="other">一致する詳細設定を%1$d件表示</item>
+        <item quantity="other">「詳細設定」をオンにして%1$d件の結果を表示</item>
     </plurals>
 </resources>

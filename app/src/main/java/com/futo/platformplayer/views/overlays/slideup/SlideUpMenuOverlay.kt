@@ -207,7 +207,8 @@ class SlideUpMenuOverlay : RelativeLayout {
             val animatorSet = AnimatorSet();
             animatorSet.doOnEnd {
                 _container?.post {
-                    _container?.visibility = View.GONE;
+                    if (!context.usesMobileV2 || (parent === _container && !isVisible))
+                        _container?.visibility = View.GONE;
                 }
             };
 
@@ -222,5 +223,12 @@ class SlideUpMenuOverlay : RelativeLayout {
 
     companion object {
         private const val ANIMATION_DURATION_MS = 350L
+
+        // A feed's options, loader and quality picker replace one another in this container.
+        internal fun currentIn(container: ViewGroup, previous: SlideUpMenuOverlay?): SlideUpMenuOverlay? {
+            if (!container.context.usesMobileV2) return previous
+            val menu = container.getChildAt(0) as? SlideUpMenuOverlay
+            return menu?.takeIf { it.isVisible } ?: previous?.takeIf { it.parent != null && it.isVisible }
+        }
     }
 }

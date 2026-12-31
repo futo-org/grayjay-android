@@ -22,6 +22,8 @@ import com.futo.platformplayer.states.StateApp
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePlugins
 import com.futo.platformplayer.stores.FragmentedStorage
+import com.futo.platformplayer.views.mobile.MobileUiV2
+import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.sources.SourceHeaderView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -69,7 +71,8 @@ class AddSourceActivity : AppCompatActivity() {
                 StatePlatform.instance.updateAvailableClients(this@AddSourceActivity, false);
             }
 
-        setContentView(R.layout.activity_add_source);
+        MobileUiV2.applyTo(this);
+        setContentView(mobileLayout(R.layout.activity_add_source, R.layout.activity_add_source_v2));
         setNavigationBarColorAndIcons();
 
         _buttonBack = findViewById(R.id.button_back);

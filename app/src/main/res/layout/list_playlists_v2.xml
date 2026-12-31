@@ -84,11 +84,10 @@
 
     <ImageButton
         android:id="@+id/button_trash"
-        style="@style/V2Icon"
+        style="@style/V2Icon.VideoAction.Remove"
         android:contentDescription="@string/cd_button_delete"
-        android:padding="14dp"
-        app:srcCompat="@drawable/ic_trash_18dp"
-        app:tint="?attr/v2Muted"
+        app:srcCompat="@drawable/ic_remove_video_v2"
+        app:tint="?attr/v2StrongIcon"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />

@@ -26,11 +26,21 @@
             android:layout_marginTop="6dp"
             android:text="@string/these_are_all_commentcount_comments_you_have_made_in_grayjay" />
 
-        <include
-            layout="@layout/view_sort_v2"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="16dp"
+            android:background="@drawable/v2_thumb">
+
+            <Spinner
+                android:id="@+id/spinner_sortby"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:paddingStart="0dp"
+                android:paddingEnd="32dp"
+                android:dropDownWidth="wrap_content" />
+        </FrameLayout>
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -60,7 +70,6 @@
             android:layout_width="64dp"
             android:layout_height="64dp"
             android:padding="16dp"
-            android:background="@drawable/v2_circle"
             android:importantForAccessibility="no"
             android:tint="?attr/v2StrongIcon"
             android:src="@drawable/ic_chat" />

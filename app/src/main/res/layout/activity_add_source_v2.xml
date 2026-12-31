@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/v2Background"
+    android:orientation="vertical">
+
+    <include layout="@layout/view_add_source_header_v2" />
+
+    <ImageView
+        android:id="@+id/loader"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="80dp"
+        android:contentDescription="@string/loading"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_loader_animated" />
+
+    <ScrollView
+        android:id="@+id/configContainer"
+        style="@style/V2ReadingColumn"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/v2_gutter"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.futo.platformplayer.views.sources.SourceHeaderView
+                android:id="@+id/source_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout style="@style/V2SourceSection">
+
+                <TextView
+                    style="@style/V2SourceHeading"
+                    android:text="@string/permissions" />
+
+                <TextView
+                    style="@style/V2SourceDescription"
+                    android:text="@string/source_permissions_explanation" />
+
+                <LinearLayout
+                    android:id="@+id/source_permissions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/container_source_warnings"
+                style="@style/V2SourceSection">
+
+                <TextView
+                    style="@style/V2SourceHeading"
+                    android:text="@string/security_warnings" />
+
+                <TextView
+                    style="@style/V2SourceDescription"
+                    android:text="@string/these_are_warnings_of_plugin_behavior_and_implementation" />
+
+                <LinearLayout
+                    android:id="@+id/source_warnings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/setup_error"
+                style="@style/V2SourceError"
+                android:layout_marginTop="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/button_cancel"
+                    style="@style/V2SourceAction"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:minWidth="0dp"
+                    android:background="@drawable/v2_button"
+                    android:backgroundTint="@null"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:stateListAnimator="@null"
+                    android:letterSpacing="0"
+                    android:text="@string/cancel"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/v2Label"
+                    app:backgroundTint="@null" />
+
+                <LinearLayout
+                    android:id="@+id/button_install"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/v2_accent"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:focusable="true"
+                    android:gravity="center">
+
+                    <TextView
+                        style="@style/V2SourceAction"
+                        android:text="@string/install" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

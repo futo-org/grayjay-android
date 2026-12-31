@@ -46,7 +46,7 @@
                 android:textSize="12sp"
                 android:maxLines="1" />
 
-            <TextView
+            <com.futo.platformplayer.views.mobile.FeedMetadataV2
                 android:id="@+id/text_video_metadata"
                 style="@style/V2.Meta"
                 android:layout_width="match_parent"

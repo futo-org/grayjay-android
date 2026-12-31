@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
@@ -40,8 +41,15 @@ object MobileUiV2 {
         }
         val prefs = preferences(context)
         toggle.isChecked = prefs.getBoolean(LAYOUT_V2, false)
+        val description = if (group != null) picker.findViewById<TextView>(R.id.mobile_layout_description) else null
+        fun showSelection(checked: Boolean) {
+            description?.setText(if (checked) R.string.settings_next_layout_v2 else R.string.settings_next_layout_classic)
+        }
+        showSelection(toggle.isChecked)
+        description?.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         toggle.setOnCheckedChangeListener { _, checked ->
             prefs.edit().putBoolean(LAYOUT_V2, checked).apply()
+            showSelection(checked)
         }
         if (group != null) {
             picker.setOnClickListener { toggle.performClick() }

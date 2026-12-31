@@ -28,8 +28,10 @@
     <string name="settings_saved">Kaydedildi</string>
     <string name="settings_save_failed">Kaydedilemedi</string>
     <string name="settings_save_retry">Ayarları kaydetmeyi yeniden dene</string>
+    <string name="settings_next_layout_v2">Grayjay bir sonraki açılışta V2 düzenini kullanacak.</string>
+    <string name="settings_next_layout_classic">Grayjay bir sonraki açılışta klasik düzeni kullanacak.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="one">Eşleşen %1$d gelişmiş ayarı göster</item>
-        <item quantity="other">Eşleşen %1$d gelişmiş ayarı göster</item>
+        <item quantity="one">%1$d sonucu görmek için “Gelişmiş” seçeneğini açın</item>
+        <item quantity="other">%1$d sonucu görmek için “Gelişmiş” seçeneğini açın</item>
     </plurals>
 </resources>

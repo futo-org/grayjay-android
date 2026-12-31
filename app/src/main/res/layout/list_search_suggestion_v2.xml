@@ -42,9 +42,9 @@
     <ImageButton
         android:id="@+id/button_remove"
         style="@style/V2Icon"
-        android:padding="14dp"
+        android:padding="17dp"
         android:contentDescription="@string/remove_historical_suggestion"
         android:visibility="gone"
-        app:srcCompat="@drawable/ic_close_thin"
-        app:tint="?attr/v2Muted" />
+        app:srcCompat="@drawable/ic_clear_16dp"
+        app:tint="?attr/v2Label" />
 </LinearLayout>

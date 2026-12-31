@@ -28,9 +28,11 @@
     <string name="settings_saved">Salvato</string>
     <string name="settings_save_failed">Salvataggio non riuscito</string>
     <string name="settings_save_retry">Riprova a salvare le impostazioni</string>
+    <string name="settings_next_layout_v2">Al prossimo avvio Grayjay userà il layout V2.</string>
+    <string name="settings_next_layout_classic">Al prossimo avvio Grayjay userà il layout classico.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="one">Mostra %1$d impostazione avanzata</item>
-        <item quantity="many">Mostra %1$d impostazioni avanzate</item>
-        <item quantity="other">Mostra %1$d impostazioni avanzate</item>
+        <item quantity="one">Attiva “Avanzate” per vedere %1$d risultato</item>
+        <item quantity="many">Attiva “Avanzate” per vedere %1$d risultati</item>
+        <item quantity="other">Attiva “Avanzate” per vedere %1$d risultati</item>
     </plurals>
 </resources>

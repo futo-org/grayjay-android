@@ -103,7 +103,10 @@ class FeedDownloadButtonV2(context: Context, attrs: AttributeSet) : AppCompatIma
                 describeStatus(context.getString(R.string.loading))
             }
             State.DOWNLOADING -> updateProgress(current?.progress ?: 0.0, animate = false)
-            State.VALIDATING, State.FINALIZING -> updateProgress(1.0, animate = false)
+            State.VALIDATING, State.FINALIZING -> {
+                indicator?.setProgress(1.0, animate = false)
+                describeStatus(context.getString(if (state == State.VALIDATING) R.string.v2_download_validating else R.string.v2_download_finalizing))
+            }
         }
         invalidate()
     }
@@ -180,7 +183,6 @@ class FeedDownloadButtonV2(context: Context, attrs: AttributeSet) : AppCompatIma
             parent.children.firstOrNull { it.id == R.id.overlay_container } as? ViewGroup
         }.firstOrNull() ?: return
         UISlideOverlays.showDownloadVideoOverlay(item, overlay, useDetails = true)
-        FeedDownloadsV2.refreshAfterPicker(overlay)
     }
 }
 

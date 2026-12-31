@@ -356,6 +356,7 @@ class ChannelFragment : MainFragment() {
         }
 
         fun onBackPressed(): Boolean {
+            _slideUpOverlay = SlideUpMenuOverlay.currentIn(_overlayContainer, _slideUpOverlay)
             if (_slideUpOverlay != null) {
                 hideSlideUpOverlay()
                 return true

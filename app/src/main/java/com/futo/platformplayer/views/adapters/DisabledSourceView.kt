@@ -14,7 +14,7 @@ import com.futo.platformplayer.constructs.Event0
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.states.StatePlugins
 import com.futo.platformplayer.views.mobile.inflateMobileLayout
-import com.futo.platformplayer.views.mobile.styleSourceStatus
+import com.futo.platformplayer.views.mobile.setSourceStatus
 
 class DisabledSourceView : LinearLayout {
     private val _root: LinearLayout;
@@ -56,12 +56,10 @@ class DisabledSourceView : LinearLayout {
 
         if (client is JSClient && StatePlugins.instance.hasUpdateAvailable(client.config)) {
             _textSourceSubtitle.isVisible = true
-            _textSourceSubtitle.text = context.getString(R.string.update_available_exclamation)
-            _textSourceSubtitle.styleSourceStatus(highlighted = true)
+            _textSourceSubtitle.setSourceStatus(R.string.update_available_exclamation)
         } else {
             _textSourceSubtitle.isVisible = platformName.isNullOrBlank()
-            _textSourceSubtitle.text = context.getString(R.string.tap_to_open)
-            _textSourceSubtitle.styleSourceStatus(highlighted = false)
+            _textSourceSubtitle.setSourceStatus(R.string.tap_to_open)
         }
 
         _buttonAdd.setOnClickListener { onAdd.emit(client) }

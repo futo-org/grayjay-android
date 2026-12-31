@@ -90,6 +90,8 @@
             android:fillViewport="true"
             android:overScrollMode="ifContentScrolls"
             android:scrollbars="none"
+            android:requiresFadingEdge="horizontal"
+            android:fadingEdgeLength="16dp"
             android:background="@drawable/v2_panel">
 
             <LinearLayout
@@ -112,6 +114,7 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="37"
+                android:paddingTop="12dp"
                 android:paddingBottom="16dp"
                 android:clipToPadding="false"
                 android:scrollbars="none"
@@ -121,7 +124,6 @@
                     android:id="@+id/settings_index"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
                     android:background="@drawable/v2_panel"
                     android:clipToOutline="true"
                     android:divider="@drawable/v2_settings_divider"

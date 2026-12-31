@@ -27,6 +27,7 @@ import com.futo.platformplayer.views.AlbumHeaderView
 import com.futo.platformplayer.views.FeedStyle
 import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
 import com.futo.platformplayer.views.adapters.viewholders.TrackViewHolder
+import com.futo.platformplayer.views.mobile.usesMobileV2
 
 
 class LibraryAlbumFragment : MainFragment() {
@@ -108,7 +109,9 @@ class LibraryAlbumFragment : MainFragment() {
             val tracks = album.getTracks();
             _album = album;
             _tracks = tracks;
-            _header.setMetadata(resources.getCountString(R.plurals.library_track_count, R.string.no_tracks, tracks.size) +  if(tracks.size > 0) (" • " + tracks.sumOf { it.duration }.toHumanDuration(false)) else "");
+            val metadata = resources.getCountString(R.plurals.library_track_count, R.string.no_tracks, tracks.size) + if(tracks.size > 0) (" • " + tracks.sumOf { it.duration }.toHumanDuration(false)) else "";
+            val artist = album.artist;
+            _header.setMetadata(if(context.usesMobileV2 && !artist.isNullOrBlank()) "$artist\n$metadata" else metadata);
             setPager(AdhocPager({listOf()}, tracks));
         }
 

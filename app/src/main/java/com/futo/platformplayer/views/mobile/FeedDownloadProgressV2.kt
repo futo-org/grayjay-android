@@ -43,7 +43,8 @@ internal class FeedDownloadProgressV2(private val button: View) {
         }
     }
 
-    val percentage: String get() = format.format(target)
+    var percentage = ""
+        private set
 
     fun setVisible(visible: Boolean) {
         if (visible && ValueAnimator.areAnimatorsEnabled()) {
@@ -54,7 +55,9 @@ internal class FeedDownloadProgressV2(private val button: View) {
     }
 
     fun setProgress(fraction: Double, animate: Boolean) {
-        val next = if (fraction.isFinite()) fraction.toFloat().coerceIn(0f, 1f) else 0f
+        val bounded = if (fraction.isFinite()) fraction.coerceIn(0.0, 1.0) else 0.0
+        percentage = format.format((bounded * 100).toInt() / 100.0)
+        val next = bounded.toFloat()
         val now = SystemClock.uptimeMillis()
         start = if (animate && rotation.isRunning && next > target) current(now) else next
         target = next

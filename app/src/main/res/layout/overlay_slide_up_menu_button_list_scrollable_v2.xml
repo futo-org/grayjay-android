@@ -4,6 +4,8 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="10dp"
     android:clipToPadding="false"
+    android:requiresFadingEdge="horizontal"
+    android:fadingEdgeLength="10dp"
     android:scrollbars="none">
 
     <LinearLayout

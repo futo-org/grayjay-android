@@ -58,6 +58,8 @@ import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.states.StatePlaylists
 import com.futo.platformplayer.states.StateSubscriptionGroups
 import com.futo.platformplayer.views.AnyAdapterView
+import com.futo.platformplayer.views.mobile.FeedDownloadsV2
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.LoaderView
 import com.futo.platformplayer.views.adapters.viewholders.SubscriptionGroupBarViewHolder
@@ -954,10 +956,12 @@ class UISlideOverlays {
 
                                     withContext(Dispatchers.Main) {
                                         StateDownloads.instance.download(video, selectedVideo, selectedAudio, subtitlesRaw);
+                                        if (container.context.usesMobileV2) FeedDownloadsV2.refreshAfterPicker(container)
                                     }
                                 } else {
                                     withContext(Dispatchers.Main) {
                                         StateDownloads.instance.download(video, selectedVideo, selectedAudio, null);
+                                        if (container.context.usesMobileV2) FeedDownloadsV2.refreshAfterPicker(container)
                                     }
                                 }
                             } catch (e: Throwable) {
@@ -974,6 +978,7 @@ class UISlideOverlays {
             return menu.apply { show() };
         }
         fun showDownloadVideoOverlay(video: IPlatformVideo, container: ViewGroup, useDetails: Boolean = false) {
+            val mobileV2 = container.context.usesMobileV2
             val handleUnknownDownload: ()->Unit = {
                 showUnknownVideoDownload(container.context.getString(R.string.video), container) { px, bitrate ->
                     StateDownloads.instance.download(video, px, bitrate)
@@ -993,6 +998,7 @@ class UISlideOverlays {
                                 throw IllegalStateException("Not a video details");
 
                             withContext(Dispatchers.Main) {
+                                if (mobileV2 && (!loader.isVisible || loader.parent !== container)) return@withContext
                                 if(showDownloadVideoOverlay(videoDetails, container, StateApp.instance.contextOrNull?.contentResolver) == null)
                                     loader.hide(true);
                             }
@@ -1000,15 +1006,17 @@ class UISlideOverlays {
                         catch(ex: Throwable) {
                             Logger.e(TAG, "Fetching details for download failed due to: " + ex.message, ex);
                             withContext(Dispatchers.Main) {
+                                if (mobileV2 && (!loader.isVisible || loader.parent !== container)) return@withContext
                                 UIDialogs.toast(container.context.getString(R.string.failed_to_fetch_details_for_download) + "\n" + ex.message);
                                 handleUnknownDownload();
-                                loader.hide(true);
+                                if (!mobileV2) loader.hide(true);
                             }
                         }
                     }
                 }
                 else handleUnknownDownload();
             }
+            if (mobileV2) FeedDownloadsV2.refreshAfterPicker(container)
         }
         fun showDownloadPlaylistOverlay(playlist: Playlist, container: ViewGroup) {
             showUnknownVideoDownload(container.context.getString(R.string.playlist), container) { px, bitrate ->

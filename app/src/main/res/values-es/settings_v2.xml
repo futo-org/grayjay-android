@@ -28,9 +28,11 @@
     <string name="settings_saved">Guardado</string>
     <string name="settings_save_failed">Error al guardar</string>
     <string name="settings_save_retry">Volver a guardar la configuración</string>
+    <string name="settings_next_layout_v2">Grayjay usará el diseño V2 al volver a abrirse.</string>
+    <string name="settings_next_layout_classic">Grayjay usará el diseño clásico al volver a abrirse.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="one">Mostrar %1$d ajuste avanzado</item>
-        <item quantity="many">Mostrar %1$d ajustes avanzados</item>
-        <item quantity="other">Mostrar %1$d ajustes avanzados</item>
+        <item quantity="one">Activar «Avanzada» para ver %1$d coincidencia</item>
+        <item quantity="many">Activar «Avanzada» para ver %1$d coincidencias</item>
+        <item quantity="other">Activar «Avanzada» para ver %1$d coincidencias</item>
     </plurals>
 </resources>

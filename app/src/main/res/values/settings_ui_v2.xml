@@ -10,8 +10,10 @@
     <string name="settings_saved">Saved</string>
     <string name="settings_save_failed">Save failed</string>
     <string name="settings_save_retry">Retry saving settings</string>
+    <string name="settings_next_layout_v2">Grayjay will use the V2 layout next time it starts.</string>
+    <string name="settings_next_layout_classic">Grayjay will use the classic layout next time it starts.</string>
     <plurals name="settings_advanced_matches">
-        <item quantity="one">Show %1$d advanced match</item>
-        <item quantity="other">Show %1$d advanced matches</item>
+        <item quantity="one">Turn on Advanced to show %1$d match</item>
+        <item quantity="other">Turn on Advanced to show %1$d matches</item>
     </plurals>
 </resources>

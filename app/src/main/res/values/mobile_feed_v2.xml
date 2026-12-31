@@ -46,8 +46,13 @@
         <item name="android:clipToOutline">true</item>
     </style>
 
-    <style name="V2Icon.VideoAction.Remove">
-        <item name="android:paddingVertical">12dp</item>
+    <style name="V2Icon.VideoAction.Collection">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/v2_collection_action</item>
+    </style>
+
+    <style name="V2Icon.VideoAction.Remove" parent="V2Icon.VideoAction.Collection">
+        <item name="android:paddingVertical">14dp</item>
         <item name="tint">?attr/v2Secondary</item>
     </style>
 

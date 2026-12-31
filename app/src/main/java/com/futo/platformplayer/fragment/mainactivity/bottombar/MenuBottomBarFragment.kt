@@ -38,6 +38,7 @@ import com.futo.platformplayer.tv.install.TvDevicesActivity
 import com.futo.platformplayer.views.AnyAdapterView
 import com.futo.platformplayer.views.AnyAdapterView.Companion.asAny
 import com.futo.platformplayer.views.adapters.AnyAdapter
+import com.futo.platformplayer.views.mobile.MoreMenuV2
 import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.pills.RoundButton
@@ -400,6 +401,7 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 val buttonItem = MenuButtonItem(data);
                 newButtons.add(buttonItem);
             }
+            (_layoutMoreButtons as? MoreMenuV2)?.fitLabels(buttons.map { it.string }, moreColumns);
             _layoutMoreButtonsAdapter.setData(newButtons);
             _layoutMoreButtonsAdapter.notifyContentChanged();
         }
@@ -592,7 +594,8 @@ class MenuBottomBarFragment : MainActivityFragment() {
                 updateActive(fragment, isMore)
 
                 _textButton = findViewById(R.id.text_button);
-                _textButton.text = resources.getString(def.string);
+                val label = if (!isMore && def.string == R.string.subscriptions && context.usesMobileV2) R.string.v2_nav_follows else def.string;
+                _textButton.text = resources.getString(label);
 
                 val root = findViewById<LinearLayout>(R.id.root);
                 root.setOnClickListener {

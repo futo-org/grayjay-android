@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="v2_nav_follows">フォロー</string>
     <string name="v2_tap_to_read_more">タップして続きを読む</string>
+    <string name="v2_download_validating">検証中</string>
+    <string name="v2_download_finalizing">完了処理中</string>
 </resources>

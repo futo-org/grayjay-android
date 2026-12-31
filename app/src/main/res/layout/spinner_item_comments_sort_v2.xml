@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="0dp"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_weight="5"
-    android:layout_marginStart="10dp"
-    android:background="@drawable/v2_thumb"
     android:orientation="vertical">
 
     <TextView
@@ -16,12 +13,5 @@
         android:labelFor="@id/spinner_sortby"
         android:text="@string/sort_by" />
 
-    <Spinner
-        android:id="@+id/spinner_sortby"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="32dp"
-        android:paddingStart="0dp"
-        android:paddingEnd="32dp"
-        android:dropDownWidth="wrap_content" />
+    <include layout="@layout/spinner_item_simple_v2" />
 </LinearLayout>

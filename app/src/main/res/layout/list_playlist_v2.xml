@@ -53,7 +53,7 @@
         <com.futo.platformplayer.views.mobile.VideoActionsV2
             android:id="@+id/buttons"
             android:layout_width="match_parent"
-            android:layout_height="44dp"
+            android:layout_height="wrap_content"
             app:justifyContent="flex_end">
 
             <ImageButton
@@ -65,9 +65,9 @@
 
             <ImageButton
                 android:id="@+id/image_settings"
-                style="@style/V2Icon.VideoAction"
+                style="@style/V2Icon.VideoAction.Collection"
                 android:contentDescription="@string/options"
-                android:paddingVertical="10dp"
+                android:paddingVertical="12dp"
                 app:srcCompat="@drawable/ic_more" />
         </com.futo.platformplayer.views.mobile.VideoActionsV2>
     </LinearLayout>

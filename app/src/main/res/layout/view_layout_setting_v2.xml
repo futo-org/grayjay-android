@@ -25,6 +25,7 @@
         app:trackTint="@color/v2_switch_track" />
 
     <TextView
+        android:id="@+id/mobile_layout_description"
         style="@style/V2.Subtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

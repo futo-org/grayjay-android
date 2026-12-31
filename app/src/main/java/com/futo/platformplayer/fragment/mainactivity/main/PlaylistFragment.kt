@@ -24,6 +24,7 @@ import com.futo.platformplayer.states.StateDownloads
 import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePlayer
 import com.futo.platformplayer.states.StatePlaylists
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuItem
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuOverlay
 import com.futo.platformplayer.views.overlays.slideup.SlideUpMenuTextInput
@@ -354,6 +355,13 @@ class PlaylistFragment : MainFragment() {
                 return
             }
 
+            // Download and sharing replace the edit sheet in the same container.
+            _editPlaylistOverlay?.let {
+                if (context.usesMobileV2 && it.parent == null) {
+                    overlayContainer.removeAllViews();
+                    overlayContainer.addView(it);
+                }
+            }
             _editPlaylistNameInput?.text = playlist.name;
             _editPlaylistNameInput?.activate();
             _editPlaylistOverlay?.show();

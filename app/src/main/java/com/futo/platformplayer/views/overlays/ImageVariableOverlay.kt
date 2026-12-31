@@ -16,8 +16,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.net.toFile
 import androidx.core.net.toUri
+import androidx.core.view.updateLayoutParams
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.futo.platformplayer.PresetImages
@@ -40,6 +40,8 @@ import com.futo.platformplayer.views.adapters.AnyAdapter
 import com.futo.platformplayer.views.adapters.viewholders.CreatorBarViewHolder
 import com.futo.platformplayer.views.adapters.viewholders.SelectableCreatorBarViewHolder
 import com.futo.platformplayer.views.buttons.BigButton
+import com.futo.platformplayer.views.mobile.MobileGridV2
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.android.flexbox.FlexboxLayout
 import com.google.android.material.imageview.ShapeableImageView
@@ -108,9 +110,12 @@ class ImageVariableOverlay: ConstraintLayout {
                 updateSelected();
             };
         };
-        _recyclerCreators.view.layoutManager = GridLayoutManager(context, 5).apply {
-            this.orientation = LinearLayoutManager.VERTICAL;
-        };
+        if(context.usesMobileV2) {
+            _topbar.updateLayoutParams { height = ViewGroup.LayoutParams.WRAP_CONTENT; }
+            _recyclerCreators.view.layoutManager = MobileGridV2.groupImages(_recyclerCreators.view);
+        }
+        else
+            _recyclerCreators.view.layoutManager = GridLayoutManager(context, 5);
 
         _buttonGallery.onClick.subscribe {
             val context = StateApp.instance.contextOrNull;

@@ -39,7 +39,7 @@
     <LinearLayout
         android:id="@id/download_actions"
         android:layout_width="0dp"
-        android:layout_height="44dp"
+        android:layout_height="48dp"
         android:orientation="horizontal"
         android:baselineAligned="false"
         android:gravity="center_vertical"
@@ -52,10 +52,9 @@
 
         <ImageButton
             android:id="@+id/button_add_to_queue"
-            style="@style/V2Icon.VideoAction"
-            android:layout_width="44dp"
-            android:paddingTop="9dp"
-            android:paddingBottom="12dp"
+            style="@style/V2Icon.VideoAction.Collection"
+            android:paddingTop="11dp"
+            android:paddingBottom="14dp"
             android:contentDescription="@string/add_to_queue"
             app:srcCompat="@drawable/ic_queue" />
 

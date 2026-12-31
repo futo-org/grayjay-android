@@ -11,6 +11,7 @@
     <ImageButton
         android:id="@+id/button_edit"
         style="@style/V2PlaylistTool"
+        android:visibility="gone"
         android:padding="10dp"
         android:contentDescription="@string/cd_button_edit"
         app:srcCompat="@drawable/ic_edit" />

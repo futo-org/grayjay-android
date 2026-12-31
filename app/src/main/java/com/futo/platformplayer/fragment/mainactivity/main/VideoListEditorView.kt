@@ -30,6 +30,7 @@ import com.futo.platformplayer.toHumanTime
 import com.futo.platformplayer.views.SearchView
 import com.futo.platformplayer.views.lists.VideoListEditorView
 import com.futo.platformplayer.views.mobile.inflateMobileLayout
+import com.futo.platformplayer.views.mobile.usesMobileV2
 import com.futo.platformplayer.withMaxSizePx
 
 abstract class VideoListEditorView : LinearLayout {
@@ -191,7 +192,7 @@ abstract class VideoListEditorView : LinearLayout {
             }
         }
         else if(isDownloaded) {
-            setButtonExportVisible(true)
+            setButtonExportVisible(!context.usesMobileV2 || _buttonExport.hasOnClickListeners())
             setButtonSyncVisible(groupType == VideoDownload.GROUP_PLAYLIST);
             _buttonDownload.setImageResource(R.drawable.ic_download);
             _buttonDownload.contentDescription = context.getString(R.string.playlist_download_remove);

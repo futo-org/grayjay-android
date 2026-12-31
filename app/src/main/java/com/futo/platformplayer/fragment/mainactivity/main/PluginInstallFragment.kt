@@ -16,6 +16,7 @@ import com.futo.platformplayer.R
 import com.futo.platformplayer.activities.MainActivity
 import com.futo.platformplayer.fragment.mainactivity.topbar.NavigationTopBarFragment
 import com.futo.platformplayer.states.StatePlugins
+import com.futo.platformplayer.views.mobile.inflateMobileLayout
 import com.futo.platformplayer.views.sources.PluginSetupViewModel
 import com.futo.platformplayer.views.sources.SourceInstallReview
 import kotlinx.coroutines.launch
@@ -28,18 +29,20 @@ class PluginInstallFragment : MainFragment() {
     override val hasBottomBar = false
 
     override fun onCreateMainView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
-        inflater.inflate(R.layout.activity_add_source, container, false).also { content = it }
+        inflater.inflateMobileLayout(R.layout.activity_add_source, R.layout.activity_add_source_v2, container, false).also { content = it }
 
     override fun onViewCreated(view: View, state: Bundle?) {
-        val error = TextView(requireContext()).apply {
+        val error = view.findViewById<TextView>(R.id.setup_error) ?: TextView(requireContext()).apply {
             id = R.id.setup_error
             setTextColor(context.getColor(R.color.pastel_red))
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            (view as LinearLayout).addView(this, 1)
         }
-        (view as LinearLayout).addView(error, 1)
         (view.findViewById<View>(R.id.button_back).parent as View).isVisible = false
-        view.findViewById<View>(R.id.button_cancel).setOnClickListener { if (!model.status.value.creating) closeSegment() }
-        view.findViewById<View>(R.id.button_install).setOnClickListener { model.create(requireContext()) }
+        val cancel = view.findViewById<View>(R.id.button_cancel)
+        val install = view.findViewById<View>(R.id.button_install)
+        cancel.setOnClickListener { if (!model.status.value.creating) closeSegment() }
+        install.setOnClickListener { model.create(requireContext()) }
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 model.status.collect { status ->
@@ -55,8 +58,8 @@ class PluginInstallFragment : MainFragment() {
                     }
                     error.text = status.error
                     error.isVisible = status.error != null
-                    view.findViewById<View>(R.id.button_install).isEnabled = !status.creating
-                    view.findViewById<View>(R.id.button_cancel).isEnabled = !status.creating
+                    install.isEnabled = !status.creating
+                    cancel.isEnabled = !status.creating
                     (topBar as? NavigationTopBarFragment)?.setBackVisible(!status.creating)
                 }
             }

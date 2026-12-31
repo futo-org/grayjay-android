@@ -143,7 +143,8 @@ class CommentsFragment : MainFragment() {
             _spinnerSortBy = commentHeader.findViewById(R.id.spinner_sortby);
             _spinnerSortBy.adapter = ArrayAdapter(
                 context,
-                context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_simple_v2),
+                context.mobileLayout(R.layout.spinner_item_simple, R.layout.spinner_item_comments_sort_v2),
+                android.R.id.text1,
                 resources.getStringArray(R.array.comments_sortby_array)
             ).also {
                 it.setDropDownViewResource(R.layout.spinner_dropdownitem_simple);

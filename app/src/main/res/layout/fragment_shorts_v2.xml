@@ -56,7 +56,6 @@
                         android:layout_width="72dp"
                         android:layout_height="72dp"
                         android:layout_marginBottom="16dp"
-                        android:background="@drawable/v2_circle"
                         android:importantForAccessibility="no"
                         android:padding="18dp"
                         app:srcCompat="@drawable/ic_smart_display"

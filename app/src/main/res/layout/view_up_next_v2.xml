@@ -12,14 +12,12 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/videodetail_queue_box"
-        android:clickable="true"
-        android:importantForAccessibility="no"
+        android:foreground="?attr/selectableItemBackground"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <ImageView
             android:id="@+id/videodetail_queue_thumbnail"
-            android:clickable="true"
             android:layout_width="@dimen/v2_up_next_width"
             android:layout_height="0dp"
             android:scaleType="centerCrop"
@@ -108,7 +106,6 @@
 
             <TextView
                 android:id="@+id/videodetail_queue_title"
-                android:clickable="true"
                 style="@style/V2.Title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

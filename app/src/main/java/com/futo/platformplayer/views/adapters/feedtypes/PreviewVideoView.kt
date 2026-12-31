@@ -34,6 +34,7 @@ import com.futo.platformplayer.video.PlayerManager
 import com.futo.platformplayer.views.FeedStyle
 import com.futo.platformplayer.views.mobile.AuthorBackdropV2
 import com.futo.platformplayer.views.mobile.FeedDownloadButtonV2
+import com.futo.platformplayer.views.mobile.FeedMetadataV2
 import com.futo.platformplayer.views.mobile.FeedRowV2
 import com.futo.platformplayer.views.mobile.mobileLayout
 import com.futo.platformplayer.views.others.CreatorThumbnail
@@ -186,13 +187,9 @@ open class PreviewVideoView : LinearLayout {
 
         _platformIndicator.setPlatformFromClientID(content.id.pluginId);
 
-        var metadata = ""
-        if (content is IPlatformVideo && content.viewCount > 0) {
-            if(content.isLive)
-                metadata += "${content.viewCount.toHumanNumber()} ${context.getString(R.string.watching)} • ";
-            else
-                metadata += "${content.viewCount.toHumanNumber()} ${context.getString(R.string.views)} • ";
-        }
+        val views = if (content is IPlatformVideo && content.viewCount > 0) content.viewCount.toHumanNumber() else ""
+        val live = content is IPlatformVideo && content.isLive
+        val metadata = if (views.isEmpty()) "" else "$views ${context.getString(if (live) R.string.watching else R.string.views)} • "
 
         var timeMeta = if(isPlanned) {
             val ago = content.datetime?.toHumanNowDiffString(true) ?: ""
@@ -254,7 +251,11 @@ open class PreviewVideoView : LinearLayout {
             _timeBar?.visibility = GONE;
         }
 
-        _textVideoMetadata.text = metadata + timeMeta;
+        if (_textVideoMetadata is FeedMetadataV2) {
+            _textVideoMetadata.bind(metadata + timeMeta, views, content.datetime, timeMeta.takeIf { live && !isPlanned })
+        } else {
+            _textVideoMetadata.text = metadata + timeMeta;
+        }
     }
 
     open suspend fun preview(video: IPlatformContentDetails?, paused: Boolean) {

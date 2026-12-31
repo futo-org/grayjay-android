@@ -5,6 +5,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.widget.LinearLayout
 import com.futo.platformplayer.R
+import com.futo.platformplayer.views.pills.RoundButton
 
 class PlaybackActionsV2(context: Context, attrs: AttributeSet) : LinearLayout(context, attrs) {
     private val gutter = resources.getDimensionPixelSize(R.dimen.v2_gutter)
@@ -26,7 +27,18 @@ class PlaybackActionsV2(context: Context, attrs: AttributeSet) : LinearLayout(co
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
         val votes = getChildAt(0)
         val buttons = getChildAt(1)
-        if (votes.visibility == GONE || buttons.visibility == GONE || buttons.measuredWidth == 0) return
+
+        // Keep More reachable even before the button group has populated its children.
+        val margins = votes.layoutParams as LayoutParams
+        val space = measuredWidth - paddingLeft - paddingRight - margins.leftMargin - margins.rightMargin - votes.measuredWidth
+        val showBoth = votes.visibility != GONE && buttons.visibility != GONE
+        val direction = if (showBoth && space < RoundButton.WIDTH) VERTICAL else HORIZONTAL
+        if (orientation != direction) {
+            orientation = direction
+            (buttons.layoutParams as LayoutParams).topMargin = if (direction == VERTICAL) paddingStart else 0
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        }
+        if (!showBoth || direction == VERTICAL || buttons.measuredWidth == 0) return
 
         // The vote margins match the inset on each action icon.
         val gap = measuredWidth - 2 * gutter - votes.measuredWidth - buttons.measuredWidth

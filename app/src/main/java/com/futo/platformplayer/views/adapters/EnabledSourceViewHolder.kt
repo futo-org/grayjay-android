@@ -14,12 +14,13 @@ import com.futo.platformplayer.api.media.IPlatformClient
 import com.futo.platformplayer.api.media.platforms.js.JSClient
 import com.futo.platformplayer.constructs.Event1
 import com.futo.platformplayer.states.StatePlugins
-import com.futo.platformplayer.views.mobile.styleSourceStatus
+import com.futo.platformplayer.views.mobile.setSourceStatus
 
 class EnabledSourceViewHolder : ViewHolder {
     private val _imageSource: ImageView;
     private val _textSource: TextView;
     private val _textSourceSubtitle: TextView;
+    private val _textSourcePlatformTag: TextView;
     private val _imageDragDrop: ImageView;
     private val _buttonRemove: LinearLayout;
 
@@ -33,6 +34,7 @@ class EnabledSourceViewHolder : ViewHolder {
         _imageSource = view.findViewById(R.id.image_source);
         _textSource = view.findViewById(R.id.text_source);
         _textSourceSubtitle = itemView.findViewById(R.id.text_source_subtitle);
+        _textSourcePlatformTag = itemView.findViewById(R.id.text_source_platform_tag);
         _imageDragDrop = view.findViewById(R.id.image_drag_drop);
         _buttonRemove = view.findViewById(R.id.button_remove);
         val root = view.findViewById<LinearLayout>(R.id.root);
@@ -66,7 +68,7 @@ class EnabledSourceViewHolder : ViewHolder {
         val descriptor = plugin?.descriptor
         val platformName = descriptor?.templateName
             ?: descriptor?.templateId?.let { StatePlugins.instance.getPlugin(it)?.config?.name };
-        itemView.findViewById<TextView>(R.id.text_source_platform_tag).apply {
+        _textSourcePlatformTag.apply {
             text = platformName;
             isVisible = !platformName.isNullOrBlank();
         };
@@ -77,11 +79,9 @@ class EnabledSourceViewHolder : ViewHolder {
             plugin?.config?.authentication != null -> R.string.source_login_available
             else -> R.string.tap_to_open
         }
-        val highlighted = subtitle == R.string.update_available_exclamation || subtitle == R.string.source_logged_in
         _textSourceSubtitle.apply {
             isVisible = subtitle != R.string.tap_to_open || platformName.isNullOrBlank()
-            setText(subtitle)
-            styleSourceStatus(highlighted)
+            setSourceStatus(subtitle)
         }
 
         source = client

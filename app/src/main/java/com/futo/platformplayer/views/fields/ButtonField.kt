@@ -79,10 +79,11 @@ class ButtonField : BigButton, IField {
         val attrButtonField = method.getAnnotation(FormFieldButton::class.java);
         if(attrField != null) {
             super.withPrimaryText(context.getString(attrField.title))
-                .withSecondaryText(if (attrField.subtitle != -1) context.getString(attrField.subtitle) else "")
-                .withSecondaryTextMaxLines(2);
+                .withSecondaryText(if (attrField.subtitle != -1) context.getString(attrField.subtitle) else "");
             if(context.usesMobileV2)
                 _subtitle.isVisible = description.isNotBlank();
+            else
+                withSecondaryTextMaxLines(2);
             descriptor = attrField;
         }
         else

@@ -1,11 +1,9 @@
 package com.futo.platformplayer.views
 
 import android.content.Context
-import android.graphics.Color
 import android.util.AttributeSet
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import com.futo.platformplayer.R
 import com.futo.platformplayer.dp
@@ -17,12 +15,14 @@ class ToastView : LinearLayout {
     private val title: TextView;
     private val text: TextView;
     private val action: TextView;
+    private val defaultTextColor: Int;
     init {
         inflateMobileLayout(R.layout.toast, R.layout.toast_v2);
         root = findViewById(R.id.root);
         title = findViewById(R.id.title);
         text = findViewById(R.id.text);
         action = findViewById(R.id.action);
+        defaultTextColor = text.currentTextColor;
     }
 
     constructor(context: Context, attrs: AttributeSet? = null) : super(context, attrs) {
@@ -73,10 +73,7 @@ class ToastView : LinearLayout {
             title.isVisible = true;
         }
         text.text = toast.msg;
-        if(toast.color != null)
-            text.setTextColor(toast.color);
-        else
-            text.setTextColor(Color.WHITE);
+        text.setTextColor(toast.color ?: defaultTextColor);
 
         if(toast.action == null) {
             action.isVisible = false;
