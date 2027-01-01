@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Canvas
 import android.util.AttributeSet
+import android.view.Gravity
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.widget.ImageView
@@ -19,6 +20,8 @@ class FeedRowV2(context: Context, attrs: AttributeSet) : LinearLayout(context, a
     private var mediaFrame: View? = null
     private var previewDetails: View? = null
     private var previewActions: VideoActionsV2? = null
+    private var recommendationThumbnail: LayoutParams? = null
+    private var thumbnailWidth = 0
     private val preview = orientation == VERTICAL
     private val heightRes = if (preview) R.dimen.v2_preview_details_height else R.dimen.v2_feed_row_min_height
     private var base = resources.getDimensionPixelSize(heightRes)
@@ -28,6 +31,12 @@ class FeedRowV2(context: Context, attrs: AttributeSet) : LinearLayout(context, a
     private val extraTextSpace = (resources.displayMetrics.density * 76 *
         (resources.configuration.fontScale - 1f).coerceAtLeast(0f)).roundToInt()
     private val previewOutline get() = if (previewInset == 0) ViewOutlineProvider.BOUNDS else ViewOutlineProvider.BACKGROUND
+
+    fun useRecommendationLayout() {
+        recommendationThumbnail = (mediaFrame?.parent as? View)?.layoutParams as? LayoutParams ?: return
+        thumbnailWidth = resources.getDimensionPixelSize(R.dimen.v2_feed_width)
+        setPaddingRelative(paddingStart, paddingTop, resources.getDimensionPixelSize(R.dimen.v2_recommendation_padding_end), paddingBottom)
+    }
 
     override fun onFinishInflate() {
         super.onFinishInflate()
@@ -67,7 +76,8 @@ class FeedRowV2(context: Context, attrs: AttributeSet) : LinearLayout(context, a
         base = resources.getDimensionPixelSize(heightRes)
         previewInset = resources.getDimensionPixelSize(R.dimen.v2_preview_inset)
         if (!preview) {
-            (mediaFrame?.parent as? View)?.layoutParams?.width = resources.getDimensionPixelSize(R.dimen.v2_feed_width)
+            if (recommendationThumbnail != null) useRecommendationLayout()
+            else (mediaFrame?.parent as? View)?.layoutParams?.width = resources.getDimensionPixelSize(R.dimen.v2_feed_width)
         } else if (mediaFrame != null) {
             setPadding(previewInset, paddingTop, previewInset, paddingBottom)
             mediaFrame?.outlineProvider = previewOutline
@@ -80,6 +90,10 @@ class FeedRowV2(context: Context, attrs: AttributeSet) : LinearLayout(context, a
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val width = MeasureSpec.getSize(widthMeasureSpec)
+        recommendationThumbnail?.let {
+            it.width = if (smallestWidth >= 600 && width > 0) minOf(thumbnailWidth, width / 2) else thumbnailWidth
+            it.gravity = if (it.width < thumbnailWidth) Gravity.CENTER_VERTICAL else Gravity.TOP
+        }
         val media = if (preview) ((width - previewInset * 2) * 9f / 16).roundToInt() else 0
         val height = resolveSize(base + extraTextSpace + media, heightMeasureSpec)
         super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY))

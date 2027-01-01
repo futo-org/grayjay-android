@@ -4,7 +4,7 @@
     android:id="@+id/layout_comment"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingHorizontal="@dimen/v2_gutter"
+    android:paddingHorizontal="@dimen/v2_discussion_gutter"
     android:paddingTop="8dp"
     android:paddingBottom="4dp">
 

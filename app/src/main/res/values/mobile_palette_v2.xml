@@ -11,6 +11,7 @@
     <attr name="v2Raised" format="color" />
     <attr name="v2QuickActionSurface" format="color" />
     <attr name="v2FeedActionSurface" format="color" />
+    <attr name="v2GridActionSurface" format="color" />
     <attr name="v2SheetSurface" format="color" />
     <attr name="v2FileSurface" format="color" />
     <attr name="v2TagSurface" format="color" />
@@ -130,6 +131,7 @@
         <item name="v2QuickActionSurface">#191919</item>
         <!-- Matches the quick actions over black and lets creator photos show through. -->
         <item name="v2FeedActionSurface">#19FFFFFF</item>
+        <item name="v2GridActionSurface">#B90A0A0A</item>
         <item name="v2SheetSurface">#101010</item>
         <item name="v2FileSurface">#1B1B1B</item>
         <item name="v2TagSurface">#2E2E2E</item>

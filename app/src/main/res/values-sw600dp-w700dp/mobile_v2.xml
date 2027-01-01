@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="v2_feed_width">168dp</dimen>
+    <dimen name="v2_feed_row_min_height">112dp</dimen>
+    <dimen name="v2_discussion_gutter">16dp</dimen>
+    <item type="dimen" name="v2_recommendation_gutter">@dimen/v2_discussion_gutter</item>
+    <dimen name="v2_recommendation_padding_end">0dp</dimen>
+    <style name="V2PlaybackTabs" parent="">
+        <item name="android:showDividers">middle</item>
+        <item name="android:divider">@drawable/v2_playback_tab_divider</item>
+        <item name="android:dividerPadding">12dp</item>
+    </style>
+</resources>

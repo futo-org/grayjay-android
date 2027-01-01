@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.futo.platformplayer.views.mobile.VideoGridCardV2 xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/item_video"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="17dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <com.futo.platformplayer.views.mobile.ThumbnailFrameV2
+        android:id="@+id/player_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="@dimen/v2_grid_gap_half"
+        android:background="@drawable/v2_thumb"
+        app:layout_constraintDimensionRatio="H,16:9"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/image_video_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/thumbnail"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/v2_grid_action_shade" />
+
+        <LinearLayout
+            android:id="@+id/container_buttons"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="1dp"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/button_add_to_queue"
+                style="@style/V2Icon.VideoAction.Grid"
+                android:contentDescription="@string/add_to_queue"
+                android:paddingTop="9dp"
+                android:paddingBottom="12dp"
+                android:src="@drawable/ic_queue" />
+
+            <ImageButton
+                android:id="@+id/button_add_to_watch_later"
+                style="@style/V2Icon.VideoAction.Grid"
+                android:contentDescription="@string/cd_button_add_to_watch_later"
+                android:paddingVertical="14dp"
+                android:src="@drawable/ic_clock_white" />
+
+            <com.futo.platformplayer.views.mobile.FeedDownloadButtonV2
+                android:id="@+id/layout_downloaded"
+                style="@style/V2Icon.VideoAction.Grid"
+                android:paddingVertical="10dp"
+                android:contentDescription="@string/cd_button_download"
+                android:src="@drawable/ic_feed_download_v2"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <include
+            android:id="@+id/grid_badge"
+            layout="@layout/view_feed_badge_v2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="12dp" />
+
+        <com.futo.platformplayer.views.mobile.ThumbnailProgressV2
+            android:id="@+id/time_bar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/v2_watch_progress_height"
+            android:layout_gravity="bottom"
+            app:showOuterGlow="false"
+            app:activeColor="?attr/v2Accent"
+            app:inactiveColor="@android:color/transparent" />
+    </com.futo.platformplayer.views.mobile.ThumbnailFrameV2>
+
+    <LinearLayout
+        android:id="@+id/video_meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="top"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/v2_grid_gap_half"
+        android:paddingEnd="0dp"
+        app:layout_constraintTop_toBottomOf="@id/player_container">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/image_channel_thumbnail"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginTop="11dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/rounded_outline"
+            android:contentDescription="@string/channel_image"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/V2Circle" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/text_video_name"
+                style="@style/V2.Title.Video"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:breakStrategy="balanced"
+                android:hyphenationFrequency="none"
+                android:lineSpacingExtra="1dp"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/text_channel_name"
+                style="@style/V2.Subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="1"
+                android:textSize="12.5sp" />
+
+            <com.futo.platformplayer.views.mobile.FeedMetadataV2
+                android:id="@+id/text_video_metadata"
+                style="@style/V2.Meta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/button_add_to"
+            style="@style/V2Icon.VideoAction"
+            android:layout_width="44dp"
+            android:background="@android:color/transparent"
+            android:contentDescription="@string/options"
+            android:paddingStart="10dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="14dp"
+            android:src="@drawable/ic_more" />
+    </LinearLayout>
+</com.futo.platformplayer.views.mobile.VideoGridCardV2>

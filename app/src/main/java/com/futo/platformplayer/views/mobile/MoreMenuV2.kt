@@ -32,8 +32,7 @@ class MoreMenuV2(context: Context, attrs: AttributeSet) : RecyclerView(context, 
         val panelWidth = resources.displayMetrics.widthPixels - offset
         val available = panelWidth - paddingLeft - paddingRight
         val panelWidthDp = resources.configuration.screenWidthDp - (offset / resources.displayMetrics.density).toInt()
-        val tileWidth = if (NavigationBarV2.isWide(resources)) 84 else 90
-        val maxColumns = (panelWidthDp / tileWidth).coerceIn(1, labels.size)
-        (layoutManager as? GridLayoutManager)?.spanCount = (available / cellWidth).coerceIn(1, maxColumns)
+        val maxColumns = if (NavigationBarV2.isWide(resources)) minOf(5, panelWidthDp / 84) else panelWidthDp / 90
+        (layoutManager as? GridLayoutManager)?.spanCount = minOf(available / cellWidth, maxColumns, labels.size).coerceAtLeast(1)
     }
 }

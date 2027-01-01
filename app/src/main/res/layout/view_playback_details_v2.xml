@@ -11,12 +11,13 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/v2_gutter"
+        android:layout_marginHorizontal="@dimen/v2_discussion_gutter"
         android:fillViewport="true"
         android:scrollbars="none">
 
         <LinearLayout
             android:id="@+id/layout_change_bottom_section"
+            style="@style/V2PlaybackTabs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginVertical="14dp"
@@ -47,7 +48,7 @@
         android:id="@+id/layout_recommended"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/v2_row_gutter"
+        android:layout_marginHorizontal="@dimen/v2_recommendation_gutter"
         android:orientation="vertical"
         android:gravity="center_horizontal" />
 
@@ -55,6 +56,6 @@
         android:id="@+id/add_comment_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/v2_gutter"
+        android:layout_marginHorizontal="@dimen/v2_discussion_gutter"
         android:layout_marginBottom="12dp" />
 </LinearLayout>

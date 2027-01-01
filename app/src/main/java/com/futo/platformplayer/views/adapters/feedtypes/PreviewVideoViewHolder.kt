@@ -28,8 +28,8 @@ class PreviewVideoViewHolder : ContentPreviewViewHolder {
 
     private val view: PreviewVideoView get() = itemView as PreviewVideoView;
 
-    constructor(viewGroup: ViewGroup, feedStyle : FeedStyle, exoPlayer: PlayerManager? = null, shouldShowTimeBar: Boolean = true): super(
-        PreviewVideoView(viewGroup.context, feedStyle, exoPlayer, shouldShowTimeBar)
+    constructor(viewGroup: ViewGroup, feedStyle : FeedStyle, exoPlayer: PlayerManager? = null, shouldShowTimeBar: Boolean = true, grid: Boolean = false): super(
+        PreviewVideoView(viewGroup.context, feedStyle, exoPlayer, shouldShowTimeBar, grid)
     ) {
         view.onVideoClicked.subscribe(onVideoClicked::emit);
         view.onChannelClicked.subscribe(onChannelClicked::emit);

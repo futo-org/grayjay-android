@@ -21,7 +21,7 @@
             android:id="@+id/add_comment_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/v2_gutter"
+            android:layout_marginHorizontal="@dimen/v2_discussion_gutter"
             android:layout_marginBottom="12dp" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/v2_panel"
             android:foreground="?attr/selectableItemBackground"
-            android:layout_marginHorizontal="@dimen/v2_gutter"
+            android:layout_marginHorizontal="@dimen/v2_discussion_gutter"
             android:layout_marginBottom="8dp"
             android:padding="14dp">
 

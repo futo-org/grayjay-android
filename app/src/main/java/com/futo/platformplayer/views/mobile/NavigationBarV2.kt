@@ -43,6 +43,7 @@ class NavigationBarV2(context: Context, attrs: AttributeSet) : LinearLayout(cont
         }
 
         val width = resources.configuration.screenWidthDp
+        if (isLargeTablet(resources)) return 8
         return if (isWide(resources)) (width / 120).coerceIn(6, 7) else (width / 60).coerceIn(1, 8)
     }
 
@@ -104,12 +105,16 @@ class NavigationBarV2(context: Context, attrs: AttributeSet) : LinearLayout(cont
     }
 
     companion object {
-        fun isWide(resources: Resources) = resources.configuration.screenWidthDp >= 720
+        fun isWide(resources: Resources) = resources.configuration.screenWidthDp >= 720 || MobileGridV2.supportsPanes(resources.configuration)
+
+        private fun isLargeTablet(resources: Resources) = resources.configuration.smallestScreenWidthDp >= 600 &&
+                resources.configuration.screenWidthDp >= 1000
 
         fun startInset(resources: Resources, gutter: Int): Int {
             if (!isWide(resources)) return gutter
             val width = resources.displayMetrics.widthPixels
-            return maxOf(width / 2, width - gutter - 448.dp(resources))
+            val maxWidth = if (isLargeTablet(resources)) 520 else 448
+            return maxOf(width / 2, width - gutter - maxWidth.dp(resources))
         }
 
         fun alignMessages(toast: View) {

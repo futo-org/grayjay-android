@@ -13,6 +13,8 @@ import androidx.constraintlayout.widget.ConstraintLayout.LayoutParams as Constra
 import androidx.constraintlayout.widget.ConstraintSet.PARENT_ID
 import androidx.constraintlayout.widget.ConstraintSet.UNSET
 import androidx.core.view.isVisible
+import androidx.core.view.marginBottom
+import androidx.core.view.marginTop
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.NestedScrollView
 import com.futo.platformplayer.R
@@ -20,12 +22,11 @@ import com.futo.platformplayer.dp
 import com.futo.platformplayer.views.video.FutoVideoPlayer
 
 internal class PlaybackPaneV2(root: ConstraintLayout, private val header: LinearLayout) : NestedScrollView(root.context) {
-    private val info = header.findViewById<View>(R.id.playback_info)
+    private val info = header.findViewById<LinearLayout>(R.id.playback_info)
+    private val card = info.findViewById<View>(R.id.videodetail_description_container)
     private val description = info.findViewById<TextView>(R.id.videodetail_description)
     private val descriptionLines = description.maxLines
-    private val votes = info.findViewById<View>(R.id.videodetail_rating)
-    private val actions = votes.parent as PlaybackActionsV2
-    private val creator = info.findViewById<View>(R.id.button_subscribe).parent as LinearLayout
+    private var previewLines = descriptionLines
     private val tabs = header.findViewById<View>(R.id.layout_change_bottom_section)
     private val discussion = root.findViewById<View>(R.id.contentContainer)
     private val player = root.findViewById<FutoVideoPlayer>(R.id.videodetail_player)
@@ -33,10 +34,12 @@ internal class PlaybackPaneV2(root: ConstraintLayout, private val header: Linear
     private val frame = root.findViewById<View>(R.id.layout_player_container)
     private val videoInset = (discussion.layoutParams as Constraints).topMargin
     private val toggle: View
+    private var theaterChoice: Boolean? = null
 
     init {
         visibility = GONE
         isVerticalScrollBarEnabled = false
+        clipToPadding = false
         setPadding(0, 0, 0, 16.dp(resources))
         root.addView(this, Constraints(0, 0).apply {
             leftToLeft = PARENT_ID
@@ -56,18 +59,39 @@ internal class PlaybackPaneV2(root: ConstraintLayout, private val header: Linear
         row.addView(toggle)
         chapter.updateLayoutParams<Constraints> { rightToLeft = toggle.id }
         toggle.setOnClickListener {
-            toggle.isSelected = !toggle.isSelected
+            theaterChoice = !toggle.isSelected
             updateLayout()
         }
         updateLayout()
     }
 
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        if (info.parent !== this || !card.isVisible || MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.EXACTLY) return
+
+        // Reserve the card footer, but let Up next and other content below the card scroll.
+        var space = measuredHeight - paddingBottom - info.paddingTop - (card.measuredHeight - description.measuredHeight)
+        for (i in 0 until info.indexOfChild(card)) {
+            val row = info.getChildAt(i)
+            if (row.visibility != GONE) space -= row.marginTop + row.measuredHeight + row.marginBottom
+        }
+        // Android adds line spacing between lines, but not after the last one.
+        val lines = ((space + description.lineSpacingExtra) / description.lineHeight).toInt().coerceIn(1, previewLines)
+        if (description.maxLines != lines) {
+            description.maxLines = lines
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        }
+    }
+
     fun updateLayout() {
         val config = resources.configuration
         val width = config.screenWidthDp
-        val wide = width >= 720 && config.smallestScreenWidthDp >= resources.getInteger(R.integer.smallest_width_dp)
-        val split = wide && tabs.isVisible && !cast.isVisible
-        val theater = toggle.isSelected
+        val split = MobileGridV2.supportsPanes(config) && tabs.isVisible && !cast.isVisible
+        // A portrait tablet has room for the full-width video above both columns.
+        // Keep the side-by-side default on squarer displays until the viewer chooses a mode.
+        val tall = config.screenHeightDp >= width * 1.25f
+        val theater = theaterChoice ?: tall
+        toggle.isSelected = theater
         val right = if (theater) width / 2 else (width * 2 / 5).coerceIn(340, 480)
         // Only move the details when crossing between one and two columns. The video and the
         // discussion list stay attached, including when switching between the two wide layouts.
@@ -78,15 +102,10 @@ internal class PlaybackPaneV2(root: ConstraintLayout, private val header: Linear
             } else {
                 removeView(info)
                 header.addView(info, 0)
+                description.maxLines = descriptionLines
             }
         }
-        val besideCreator = split && width - right >= 420 * config.fontScale.coerceAtLeast(1f)
-        if (besideCreator != (votes.parent === creator)) {
-            (votes.parent as LinearLayout).removeView(votes)
-            if (besideCreator) creator.addView(votes, 1) else actions.addView(votes, 0)
-        }
-        val lines = if (!split) descriptionLines else if (theater) 7 else 16
-        if (description.maxLines != lines) description.maxLines = lines
+        previewLines = if (theater && !tall) 7 else 16
 
         val expanded = split && discussion.isVisible && player.layoutParams.height == WRAP_CONTENT
         toggle.isVisible = expanded
@@ -94,7 +113,9 @@ internal class PlaybackPaneV2(root: ConstraintLayout, private val header: Linear
         isVisible = expanded
         val sideBySide = expanded && !theater
         val videoWidth = if (sideBySide) width - right else width
-        val maxHeight = minOf(config.screenHeightDp * 2 / 3, config.screenHeightDp - 240)
+        // Only reserve space for the preview and read-more action when there is a description.
+        val detailsHeight = if (card.isVisible) 304 else 240
+        val maxHeight = minOf(config.screenHeightDp * 2 / 3, config.screenHeightDp - detailsHeight)
         player.inlineBoundsDp = if (expanded) Size(videoWidth, maxHeight) else null
 
         frame.updateLayoutParams<Constraints> {

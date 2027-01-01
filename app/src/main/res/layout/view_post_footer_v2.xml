@@ -33,7 +33,7 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/v2_gutter"
+        android:layout_marginHorizontal="@dimen/v2_discussion_gutter"
         android:fillViewport="true"
         android:scrollbars="none">
 
@@ -64,6 +64,6 @@
         android:id="@+id/add_comment_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/v2_gutter"
+        android:layout_marginHorizontal="@dimen/v2_discussion_gutter"
         android:layout_marginBottom="12dp" />
 </merge>

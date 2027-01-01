@@ -11,6 +11,7 @@ class PlaybackActionsV2(context: Context, attrs: AttributeSet) : LinearLayout(co
     private val gutter = resources.getDimensionPixelSize(R.dimen.v2_gutter)
     private val maxExpansion = resources.getDimensionPixelSize(R.dimen.v2_vote_max_expansion)
     private var expansion = 0
+    private var separation = 0
 
     override fun onFinishInflate() {
         super.onFinishInflate()
@@ -24,8 +25,8 @@ class PlaybackActionsV2(context: Context, attrs: AttributeSet) : LinearLayout(co
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         expansion = 0
+        separation = 0
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
-        if (childCount == 1) return // Wide layouts can place the votes beside Subscribe.
         val votes = getChildAt(0)
         val buttons = getChildAt(1)
 
@@ -46,7 +47,18 @@ class PlaybackActionsV2(context: Context, attrs: AttributeSet) : LinearLayout(co
         if (gap in 1..maxExpansion) {
             expansion = gap
             super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        } else if (gap > maxExpansion) {
+            separation = gap / 2
         }
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        if (separation == 0) return
+
+        val offset = if (layoutDirection == LAYOUT_DIRECTION_RTL) -separation else separation
+        getChildAt(0).offsetLeftAndRight(-offset)
+        getChildAt(1).offsetLeftAndRight(offset)
     }
 
     override fun measureChildWithMargins(child: View, parentWidthSpec: Int, widthUsed: Int, parentHeightSpec: Int, heightUsed: Int) {

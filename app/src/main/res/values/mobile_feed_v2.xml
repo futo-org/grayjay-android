@@ -11,6 +11,9 @@
     <dimen name="v2_watch_progress_height">14dp</dimen>
     <dimen name="v2_author_backdrop_size">100dp</dimen>
     <integer name="v2_author_backdrop_alpha">60</integer>
+    <integer name="v2_grid_backdrop_alpha">103</integer>
+    <dimen name="v2_grid_inset">10dp</dimen>
+    <dimen name="v2_grid_gap_half">6dp</dimen>
     <dimen name="v2_post_photo_height">142dp</dimen>
     <dimen name="v2_preview_inset">0dp</dimen>
     <dimen name="v2_preview_details_height">96dp</dimen>
@@ -44,6 +47,13 @@
         <item name="layout_flexGrow">1</item>
         <item name="android:backgroundTint">?attr/v2FeedActionSurface</item>
         <item name="android:clipToOutline">true</item>
+    </style>
+
+    <style name="V2Icon.VideoAction.Grid">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:backgroundTint">?attr/v2GridActionSurface</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="tint">?attr/v2OnMediaText</item>
     </style>
 
     <style name="V2Icon.VideoAction.Collection">

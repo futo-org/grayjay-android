@@ -5,6 +5,7 @@ import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
+import com.futo.platformplayer.R
 import com.futo.platformplayer.api.media.models.PlatformAuthorLink
 import com.futo.platformplayer.api.media.models.contents.ContentType
 import com.futo.platformplayer.api.media.models.contents.IPlatformContent
@@ -40,6 +41,14 @@ class PreviewContentListAdapter : InsertedViewAdapterWithLoader<ContentPreviewVi
     private var _paused: Boolean = false;
     private val _shouldShowTimeBar: Boolean
     private val _scope: CoroutineScope
+
+    internal var thumbnailGrid = false
+        set(value) {
+            if (field == value) return
+            field = value
+            notifyDataSetChanged()
+        }
+    internal val isThumbnailFeed get() = _feedStyle == FeedStyle.THUMBNAIL
 
     val onUrlClicked = Event1<String>();
     val onContentUrlClicked = Event2<String, ContentType>();
@@ -88,12 +97,19 @@ class PreviewContentListAdapter : InsertedViewAdapterWithLoader<ContentPreviewVi
             return -1;
         }
 
-        val item = _dataSet.getOrNull(p) ?: return -1;
-        return item.contentType.value;
+        val type = _dataSet.getOrNull(p)?.contentType ?: return -1;
+        // Keep grid and row holders separate when the same feed folds or unfolds.
+        if (thumbnailGrid) {
+            if (type == ContentType.MEDIA) return R.layout.list_video_grid_v2
+            if (type == ContentType.PLACEHOLDER) return R.layout.list_placeholder_preview_v2
+        }
+        return type.value;
     }
     override fun createChild(viewGroup: ViewGroup, viewType: Int): ContentPreviewViewHolder {
         if(viewType == -1)
             return EmptyPreviewViewHolder(viewGroup);
+        if (viewType == R.layout.list_video_grid_v2) return createVideoPreviewViewHolder(viewGroup, true)
+        if (viewType == R.layout.list_placeholder_preview_v2) return PreviewPlaceholderViewHolder(viewGroup, FeedStyle.PREVIEW)
         val contentType = ContentType.fromInt(viewType);
         return when(contentType) {
             ContentType.PLACEHOLDER -> createPlaceholderViewHolder(viewGroup);
@@ -126,7 +142,8 @@ class PreviewContentListAdapter : InsertedViewAdapterWithLoader<ContentPreviewVi
     };
     private fun createPlaceholderViewHolder(viewGroup: ViewGroup): PreviewPlaceholderViewHolder
         = PreviewPlaceholderViewHolder(viewGroup, _feedStyle);
-    private fun createVideoPreviewViewHolder(viewGroup: ViewGroup): PreviewVideoViewHolder = PreviewVideoViewHolder(viewGroup, _feedStyle, _exoPlayer, _shouldShowTimeBar).apply {
+    private fun createVideoPreviewViewHolder(viewGroup: ViewGroup, grid: Boolean = false): PreviewVideoViewHolder =
+        PreviewVideoViewHolder(viewGroup, _feedStyle, _exoPlayer, _shouldShowTimeBar, grid).apply {
             this.onVideoClicked.subscribe(this@PreviewContentListAdapter.onContentClicked::emit);
             this.onChannelClicked.subscribe(this@PreviewContentListAdapter.onChannelClicked::emit);
             this.onAddToClicked.subscribe(this@PreviewContentListAdapter.onAddToClicked::emit);

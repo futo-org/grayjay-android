@@ -38,13 +38,13 @@ import com.futo.platformplayer.states.StatePlatform
 import com.futo.platformplayer.states.StatePlugins
 import com.futo.platformplayer.states.StateSubscriptions
 import com.futo.platformplayer.views.FeedStyle
+import com.futo.platformplayer.views.mobile.MobileGridV2
 import com.futo.platformplayer.views.SearchView
 import com.futo.platformplayer.views.adapters.ContentPreviewViewHolder
 import com.futo.platformplayer.views.adapters.InsertedViewAdapterWithLoader
 import com.futo.platformplayer.views.adapters.feedtypes.PreviewContentListAdapter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlin.math.max
 
 class ChannelContentsFragment(private val subType: String? = null) : Fragment(), IChannelTabFragment {
     private var _recyclerResults: RecyclerView? = null;
@@ -212,10 +212,11 @@ class ChannelContentsFragment(private val subType: String? = null) : Fragment(),
             this.onLongPress.subscribe(this@ChannelContentsFragment.onLongPress::emit);
         }
 
-        val numColumns = max((resources.configuration.screenWidthDp.toDouble() / resources.getInteger(R.integer.column_width_dp)).toInt(), 1)
+        val numColumns = MobileGridV2.feedColumns(requireContext(), FeedStyle.THUMBNAIL)
         _glmVideo = GridLayoutManager(view.context, numColumns);
         _recyclerResults?.adapter = _adapterResults;
         _recyclerResults?.layoutManager = _glmVideo;
+        _recyclerResults?.let { MobileGridV2.attachThumbnailFeed(it) }
         _recyclerResults?.addOnScrollListener(_scrollListener);
 
 
@@ -237,8 +238,7 @@ class ChannelContentsFragment(private val subType: String? = null) : Fragment(),
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
 
-        _glmVideo?.spanCount =
-            max((resources.configuration.screenWidthDp.toDouble() / resources.getInteger(R.integer.column_width_dp)).toInt(), 1)
+        _recyclerResults?.let { MobileGridV2.updateFeed(it, FeedStyle.THUMBNAIL) }
     }
 
     /*

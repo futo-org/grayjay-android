@@ -45,6 +45,7 @@ import com.futo.platformplayer.views.video.FutoThumbnailPlayer
 
 open class PreviewVideoView : LinearLayout {
     protected val _feedStyle : FeedStyle;
+    private val _useAuthorBackdrop: Boolean
 
     protected val _imageVideo: ImageView
     protected val _imageChannel: ImageView?
@@ -80,8 +81,10 @@ open class PreviewVideoView : LinearLayout {
     val content: IPlatformContent? get() = currentVideo;
     val shouldShowTimeBar: Boolean
 
-    constructor(context: Context, feedStyle : FeedStyle, exoPlayer: PlayerManager? = null, shouldShowTimeBar: Boolean = true) : super(context) {
-        inflate(feedStyle);
+    constructor(context: Context, feedStyle : FeedStyle, exoPlayer: PlayerManager? = null, shouldShowTimeBar: Boolean = true, grid: Boolean = false) : super(context) {
+        if (grid) inflate(context, R.layout.list_video_grid_v2, this)
+        else inflate(feedStyle);
+        _useAuthorBackdrop = grid || (feedStyle != FeedStyle.PREVIEW && getChildAt(0) is FeedRowV2)
         _feedStyle = feedStyle;
         this.shouldShowTimeBar = shouldShowTimeBar
 
@@ -122,6 +125,7 @@ open class PreviewVideoView : LinearLayout {
 
     fun hideAddTo() {
         _button_add_to.visibility = View.GONE
+        (getChildAt(0) as? FeedRowV2)?.useRecommendationLayout()
         //_button_add_to_queue.visibility = View.GONE
     }
 
@@ -165,7 +169,7 @@ open class PreviewVideoView : LinearLayout {
                 val request = Glide.with(avatar)
                     .load(thumbnail)
                     .placeholder(R.drawable.placeholder_channel_thumbnail)
-                if (_feedStyle != FeedStyle.PREVIEW && getChildAt(0) is FeedRowV2)
+                if (_useAuthorBackdrop)
                     request.apply(AuthorBackdropV2.imageOptions)
                 request.into(avatar)
             }

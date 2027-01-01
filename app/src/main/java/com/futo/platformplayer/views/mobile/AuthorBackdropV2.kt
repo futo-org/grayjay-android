@@ -18,27 +18,37 @@ import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy
 import com.bumptech.glide.request.RequestOptions
 import com.futo.platformplayer.R
 
-internal class AuthorBackdropV2(val avatar: ImageView) {
-    private val size = avatar.resources.getDimension(R.dimen.v2_author_backdrop_size)
+internal class AuthorBackdropV2(val avatar: ImageView, private val grid: Boolean = false) {
+    private var size = avatar.resources.getDimension(R.dimen.v2_author_backdrop_size)
+    private var maskHeight = size
     private val placeholder = (avatar.context.getDrawable(R.drawable.placeholder_channel_thumbnail) as? BitmapDrawable)?.bitmap
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG).apply {
-        alpha = avatar.resources.getInteger(R.integer.v2_author_backdrop_alpha)
+        alpha = avatar.resources.getInteger(if (grid) R.integer.v2_grid_backdrop_alpha else R.integer.v2_author_backdrop_alpha)
     }
     private val matrix = Matrix()
     private var artwork: Bitmap? = null
     private var mask: Shader? = null
     private var mirrored = false
 
-    fun draw(canvas: Canvas, width: Int, rtl: Boolean) {
+    fun draw(canvas: Canvas, width: Int, rtl: Boolean, detailsHeight: Int = 0) {
         // Reuse the image before the avatar's circular clip. A recycled row can still hold a hidden image.
         val bitmap = (avatar.drawable as? BitmapDrawable)?.bitmap
         if (!avatar.isVisible || bitmap == null || bitmap === placeholder || bitmap.isRecycled) {
             clear()
             return
         }
-        if (bitmap !== artwork || mirrored != rtl) updateArtwork(bitmap, rtl)
+        if (grid) {
+            if (width <= 0 || detailsHeight <= 0) return
+            val extent = minOf(width * .60f, detailsHeight * 2.35f)
+            if (size != extent || maskHeight != detailsHeight.toFloat()) {
+                size = extent
+                maskHeight = detailsHeight.toFloat()
+                mask = null
+            }
+        }
+        if (bitmap !== artwork || mirrored != rtl || mask == null) updateArtwork(bitmap, rtl)
         canvas.withTranslation(if (rtl) 0f else width - size, 0f) {
-            drawRect(0f, 0f, size, size, paint)
+            drawRect(0f, 0f, size, maskHeight, paint)
         }
     }
 
@@ -53,9 +63,9 @@ internal class AuthorBackdropV2(val avatar: ImageView) {
         // Move baked-in circular edges into the fades while keeping the face in view.
         val extent = 1.15f * size
         val scale = extent / minOf(bitmap.width, bitmap.height)
-        val shift = (extent - size) / 2f
+        val shift = if (grid) size * .10f else (extent - size) / 2f
         val left = (size - bitmap.width * scale) / 2f + (if (rtl) -shift else shift)
-        val top = (size - bitmap.height * scale) / 2f - shift
+        val top = (maskHeight - bitmap.height * scale) / 2f + (if (grid) maskHeight * .025f else -shift)
         // Blend before masking so the faint gradient is rounded to screen colors only once.
         val softened = soften(bitmap, scale, left, top)
         paint.shader = ComposeShader(softened, fade, PorterDuff.Mode.DST_IN)
@@ -79,6 +89,19 @@ internal class AuthorBackdropV2(val avatar: ImageView) {
     }
 
     private fun createMask(rtl: Boolean): Shader {
+        if (grid) {
+            val horizontal = LinearGradient(
+                if (rtl) size else 0f, 0f, if (rtl) 0f else size, 0f,
+                alphaStops(0, 8, 35, 102, 181, 224, 255, 255, 221, 104, 0),
+                floatArrayOf(0f, .11f, .24f, .40f, .55f, .66f, .78f, .89f, .947f, .981f, 1f), Shader.TileMode.CLAMP
+            )
+            val vertical = LinearGradient(
+                0f, 0f, 0f, maskHeight,
+                alphaStops(0, 21, 105, 213, 255, 255, 213, 105, 21, 0),
+                floatArrayOf(0f, .038f, .105f, .205f, .35f, .55f, .706f, .86f, .955f, 1f), Shader.TileMode.CLAMP
+            )
+            return ComposeShader(horizontal, vertical, PorterDuff.Mode.DST_IN)
+        }
         val horizontal = LinearGradient(
             if (rtl) size else 0f, 0f, if (rtl) 0f else size, 0f,
             alphaStops(0, 20, 133, 224, 255),
